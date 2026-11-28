@@ -145,6 +145,31 @@ describe('updateStudentStats — mirrors todayXP into student_daily_log', () => 
 });
 
 describe('completeLesson', () => {
+  test('a concurrent completion retries against the newer row without a second XP award', async () => {
+    const version = '2026-11-05T12:00:00.000Z';
+    const completed = { ...STATS_ROW, updated_at: '2026-11-05T12:00:01.000Z', xp_points: 350, completed_topics: ['t1', 't2'] };
+    supabase._chain.maybeSingle
+      .mockResolvedValueOnce({ data: { ...STATS_ROW, updated_at: version } })
+      .mockResolvedValueOnce({ data: completed });
+    supabase._chain.single
+      .mockResolvedValueOnce({ error: { code: 'PGRST116', message: 'No row matched' } })
+      .mockResolvedValueOnce({ data: completed });
+
+    await expect(completeLesson('s1', { topic: 't2', subject: 'English' })).resolves.toMatchObject({
+      xpPoints: 350, completedTopics: ['t1', 't2'],
+    });
+    expect(supabase._chain.eq).toHaveBeenCalledWith('updated_at', version);
+    expect(supabase._chain.update.mock.calls[1][0]).not.toHaveProperty('xp_points');
+    expect(supabase._chain.upsert).not.toHaveBeenCalled();
+    expect(supabase._chain.insert).not.toHaveBeenCalled();
+  });
+
+  test('a failed completion write does not add XP or a topic to the daily log', async () => {
+    supabase._chain.single.mockResolvedValue({ error: { message: 'Database unavailable' } });
+    await expect(completeLesson('s1', { topic: 't2' })).rejects.toMatchObject({ status: 500 });
+    expect(supabase._chain.upsert).not.toHaveBeenCalled();
+  });
+
   test('a real missing topic throws a real 400', async () => {
     await expect(completeLesson('s1', {})).rejects.toMatchObject({ status: 400 });
   });
@@ -237,6 +262,24 @@ describe('recordStudyTime', () => {
 });
 
 describe('getWeeklyActivity', () => {
+  test('a database error is returned as a failure instead of an empty chart', async () => {
+    const error = { message: 'Storage unavailable' };
+    supabase._chain.then = resolve => resolve({ data: null, error });
+    await expect(getWeeklyActivity('s1')).rejects.toEqual(error);
+  });
+
+  test('the week starts on UTC Monday across the UTC Sunday boundary', async () => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-11-23T00:01:00Z'));
+    try {
+      supabase._chain.then = resolve => resolve({ data: [] });
+      const result = await getWeeklyActivity('s1');
+      expect(result.days[0]).toMatchObject({ date: '2026-11-23', day: 'Mon' });
+      expect(result.days[6]).toMatchObject({ date: '2026-11-29', day: 'Sun' });
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   test('returns a real 7-day window with real zeros for days with no log', async () => {
     supabase._chain.limit.mockResolvedValue({ data: [] }); // .gte/.lte chain resolves via `then`
     supabase._chain.then = (resolve) => resolve({ data: [] });

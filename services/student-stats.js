@@ -120,18 +120,20 @@ function normalise(row) {
 }
 
 async function getOrCreate(studentId) {
-  let { data } = await supabase
+  let { data, error } = await supabase
     .from('student_stats')
     .select('*')
     .eq('student_id', studentId)
     .maybeSingle();
+  if (error) throw error;
 
   if (!data) {
-    const { data: userExists } = await supabase
+    const { data: userExists, error: userError } = await supabase
       .from('users')
       .select('id')
       .eq('id', studentId)
       .maybeSingle();
+    if (userError) throw userError;
 
     if (!userExists) {
       return {
@@ -288,28 +290,17 @@ async function syncDailyXP(id, body) {
   }
 }
 
-async function completeLesson(id, body) {
+async function completeLesson(id, body, retries = 2) {
   const { topic, subject, grade, curriculum } = body ?? {};
   if (!topic) { const e = new Error('topic required'); e.status = 400; throw e; }
 
-  const record = await getOrCreate(id);
+  const record = await loadStatsRecord(id);
   const today  = todayISO();
   const alreadyDone = (record.completed_topics ?? []).includes(topic);
 
-  if (subject) {
-    const { data: userRow } = await supabase.from('users').select('grade, curriculum').eq('id', id).maybeSingle();
-    const resolvedGrade = grade || userRow?.grade;
-    if (resolvedGrade) {
-      supabase.from('topic_attempts').insert({
-        student_id: id, topic, subject, grade: resolvedGrade,
-        curriculum: curriculum || userRow?.curriculum || '',
-        attempt_number: 1, total_questions: 0, correct_answers: 0,
-        score: 100, passed: true, time_spent_seconds: 0, per_question_results: [],
-      }).then(() => {}).catch(() => {});
-    }
-  }
-
-  const patch = { last_lesson: topic, last_active_date: today, updated_at: new Date().toISOString() };
+  const previousUpdate = Date.parse(record.updated_at);
+  const updatedAt = new Date(Math.max(Date.now(), (Number.isFinite(previousUpdate) ? previousUpdate + 1 : 0))).toISOString();
+  const patch = { last_lesson: topic, last_active_date: today, updated_at: updatedAt };
 
   if (!alreadyDone) {
     const newXP = (record.xp_points || 0) + 150;
@@ -318,7 +309,19 @@ async function completeLesson(id, body) {
     patch.topics_explored  = (record.topics_explored || 0) + 1;
     patch.level             = computeLevel(newXP);
     patch.completed_topics = [...(record.completed_topics ?? []), topic];
+  }
 
+  const update = supabase.from('student_stats').update(patch).eq('student_id', id);
+  // If another write changed the row after the read, recompute against its latest state.
+  if (record.updated_at) update.eq('updated_at', record.updated_at);
+  const { data: updated, error } = await update.select().single();
+  if (error?.code === 'PGRST116' && record.updated_at && retries > 0) {
+    return completeLesson(id, body, retries - 1);
+  }
+
+  if (error) { const e = new Error(error.message); e.status = 500; throw e; }
+
+  if (!alreadyDone) {
     // Increment, not overwrite — a second topic on the same day used to reset this to 1.
     const { data: todayLog } = await supabase
       .from('student_daily_log')
@@ -333,16 +336,20 @@ async function completeLesson(id, body) {
       xp_earned:        (record.today_xp || 0) + 150,
       topics_completed: (todayLog?.topics_completed || 0) + 1,
     }, { onConflict: 'student_id,log_date', ignoreDuplicates: false });
+
+    if (subject) {
+      const { data: userRow } = await supabase.from('users').select('grade, curriculum').eq('id', id).maybeSingle();
+      const resolvedGrade = grade || userRow?.grade;
+      if (resolvedGrade) {
+        supabase.from('topic_attempts').insert({
+          student_id: id, topic, subject, grade: resolvedGrade,
+          curriculum: curriculum || userRow?.curriculum || '',
+          attempt_number: 1, total_questions: 0, correct_answers: 0,
+          score: 100, passed: true, time_spent_seconds: 0, per_question_results: [],
+        }).then(() => {}).catch(() => {});
+      }
+    }
   }
-
-  const { data: updated, error } = await supabase
-    .from('student_stats')
-    .update(patch)
-    .eq('student_id', id)
-    .select()
-    .single();
-
-  if (error) { const e = new Error(error.message); e.status = 500; throw e; }
   return normalise(updated);
 }
 
@@ -421,16 +428,17 @@ async function getWeeklyActivity(id, period = 'week') {
 
   if (period === 'month') {
     const from = new Date(today);
-    from.setDate(today.getDate() - 27);
+    from.setUTCDate(today.getUTCDate() - 27);
     const fromStr = from.toISOString().split('T')[0];
     const toStr = today.toISOString().split('T')[0];
 
-    const { data: logs } = await supabase
+    const { data: logs, error } = await supabase
       .from('student_daily_log')
       .select('*')
       .eq('student_id', id)
       .gte('log_date', fromStr)
       .lte('log_date', toStr);
+    if (error) throw error;
 
     const buckets = [0, 1, 2, 3].map(() => ({ studyMinutes: 0, xp: 0, topicsCompleted: 0 }));
     (logs ?? []).forEach(l => {
@@ -444,33 +452,34 @@ async function getWeeklyActivity(id, period = 'week') {
     return {
       days: buckets.map((b, i) => {
         const bucketStart = new Date(from);
-        bucketStart.setDate(from.getDate() + i * 7);
+        bucketStart.setUTCDate(from.getUTCDate() + i * 7);
         return { date: bucketStart.toISOString().split('T')[0], day: `Wk ${i + 1}`, ...b };
       }),
     };
   }
 
-  const todayDay = today.getDay();
+  const todayDay = today.getUTCDay();
   const mondayOffset = todayDay === 0 ? -6 : 1 - todayDay;
   const monday = new Date(today);
-  monday.setDate(today.getDate() + mondayOffset);
+  monday.setUTCDate(today.getUTCDate() + mondayOffset);
 
   const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const days = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
-    days.push({ date: d.toISOString().split('T')[0], day: DAY_NAMES[d.getDay()], future: d > today });
+    d.setUTCDate(monday.getUTCDate() + i);
+    days.push({ date: d.toISOString().split('T')[0], day: DAY_NAMES[d.getUTCDay()], future: d > today });
   }
   const from = days[0].date;
   const to   = days[days.length - 1].date;
 
-  const { data: logs } = await supabase
+  const { data: logs, error } = await supabase
     .from('student_daily_log')
     .select('*')
     .eq('student_id', id)
     .gte('log_date', from)
     .lte('log_date', to);
+  if (error) throw error;
 
   const logMap = {};
   (logs ?? []).forEach(l => { logMap[l.log_date] = l; });
