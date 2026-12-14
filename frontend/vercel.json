@@ -1,0 +1,30 @@
+{
+  "buildCommand": "EXPO_NO_TELEMETRY=1 CI=1 npx expo export --platform web",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/_expo/static/js/web/((?!index-|__common-|__expo-metro-runtime-).*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/_expo/static/js/web/(index-|__common-|__expo-metro-runtime-)(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/((?!_expo/|assets/).*)",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://aivorah-auth-service-1.onrender.com>; rel=preconnect; crossorigin, <https://aivorah-profile-service-h51m.onrender.com>; rel=preconnect; crossorigin, <https://securetoken.googleapis.com>; rel=preconnect; crossorigin, <https://identitytoolkit.googleapis.com>; rel=preconnect; crossorigin"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/((?!_expo/|assets/).*)", "destination": "/index.html" }
+  ]
+}

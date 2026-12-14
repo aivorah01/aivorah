@@ -1,0 +1,31 @@
+// Ask Aivorah: only the AI Teacher, in one scrollable column, with this page's subject, chapter and topic.
+// Practice This Skill has its own page and the book lives in View in Book.
+import React from 'react';
+import { render, screen, within } from '@testing-library/react-native';
+import AskTab from '../AskTab';
+import { makeStyles } from '../../styles';
+
+const mockPanel = jest.fn();
+jest.mock('../../../../ai-teacher/components/AITeacherPanel', () => {
+  const { Text: T } = require('react-native');
+  return function MockAITeacherPanel(props: any) { mockPanel(props); return <T testID="ai-teacher">teacher</T>; };
+});
+
+const COLORS: any = { primary: '#B8860B', textMain: '#111', textMuted: '#666', borderColor: '#ddd', cardDark: '#fff', bgDark: '#fff', accentYellow: '#B8860B', accentGreen: '#5A8A70' };
+
+test('only the AI Teacher is in the scrollable column, with the topic as context', async () => {
+  await render(
+    <AskTab
+      topic={{ name: 'Wisdom Paves the Way', pdfFile: 'book.pdf', pdfPage: 3 }}
+      chapter={{ title: 'Wit and Wisdom' }}
+      grade="Grade 8" subject="English" curriculum="CBSE" chapterIndex={0}
+      colors={COLORS} styles={makeStyles(COLORS)}
+    />,
+  );
+  const column = within(screen.getByTestId('ask-tab-scroll'));
+  expect(column.getByTestId('ai-teacher')).toBeTruthy();
+  expect(screen.queryByText('Practice This Skill')).toBeNull();
+  expect(screen.queryByTestId('book-pane')).toBeNull();
+  expect(mockPanel.mock.calls.at(-1)[0].context).toEqual({ subject: 'English', chapter: 'Wit and Wisdom', topic: 'Wisdom Paves the Way' });
+  expect(screen.getByText(/Context loaded: Grade 8 · English · Unit 1 · Wisdom Paves the Way/)).toBeTruthy();
+});

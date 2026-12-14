@@ -1,0 +1,145 @@
+(function () {
+  const root = document.documentElement;
+  const intro = document.getElementById('siteIntro');
+  if (!root.classList.contains('intro-active')) {
+    intro.remove();
+    return;
+  }
+
+  const video = document.getElementById('introVideo');
+  const finalFrame = document.getElementById('introFinal');
+  // Blurred copy behind the video on portrait screens only; it loads only when it is shown.
+  const backdrop = document.getElementById('introBackdrop');
+  const portrait = window.matchMedia('(orientation: portrait)');
+  // Phones held upright get the portrait cut of the intro (720×1280), with its own poster and end frame.
+  // Chosen once, when the intro starts. Tablets, desktops and TVs keep the 16:9 video.
+  const phone = window.matchMedia('(orientation: portrait) and (max-width: 767px)').matches;
+  if (phone) {
+    root.classList.add('intro-phone');
+    video.poster = '/home/ai-tutor-mobile-poster.jpg';
+    video.src = '/home/ai-tutor-mobile.mp4';
+    finalFrame.src = '/home/ai-tutor-mobile-final.jpg';
+  }
+  const curtain = intro.querySelector('.intro-curtain-left');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  const holdDuration = 2000;
+  const playbackLimit = 30000;
+  let playbackDeadline = setTimeout(closeIntro, playbackLimit);
+  let holdTimer;
+  let revealTimer;
+  let playAttempt = 0;
+  let closed = false;
+  const startupTimer = setTimeout(closeIntro, 8000);
+
+  function closeIntro() {
+    if (closed) return;
+    const returnFocus = intro.contains(document.activeElement);
+    closed = true;
+    clearTimeout(startupTimer);
+    clearTimeout(playbackDeadline);
+    clearTimeout(holdTimer);
+    clearTimeout(revealTimer);
+    listeners.abort();
+    video.pause();
+    if (backdrop) backdrop.pause();
+    intro.remove();
+    root.classList.remove('intro-active', 'intro-revealing');
+    if (returnFocus) {
+      const heading = document.querySelector('.hero h1');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  function revealHome() {
+    if (closed) return;
+    root.classList.add('intro-revealing');
+    curtain.addEventListener('animationend', closeIntro, { ...options, once: true });
+    revealTimer = setTimeout(closeIntro, 2200);
+  }
+
+  function playMuted(attempt) {
+    intro.setAttribute('data-awaiting-audio', '');
+    video.tabIndex = 0;
+    video.muted = true;
+    video.play().catch(function (error) {
+      if (closed || attempt !== playAttempt) return;
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') closeIntro();
+    });
+  }
+
+  function playWithSound(restart) {
+    const attempt = ++playAttempt;
+    if (restart) {
+      video.pause();
+      clearTimeout(holdTimer);
+      clearTimeout(playbackDeadline);
+      playbackDeadline = setTimeout(closeIntro, playbackLimit);
+      finalFrame.hidden = true;
+      video.currentTime = 0;
+    }
+    video.muted = false;
+    video.volume = 1;
+    video.play().then(function () {
+      if (closed || attempt !== playAttempt) return;
+      intro.removeAttribute('data-awaiting-audio');
+      video.removeAttribute('tabindex');
+    }).catch(function (error) {
+      if (closed || attempt !== playAttempt || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') playMuted(attempt);
+      else closeIntro();
+    });
+  }
+
+  function enableSound() {
+    if (root.classList.contains('intro-revealing')) return;
+    if (!video.muted && (!video.paused || video.ended)) return;
+    playWithSound(video.muted);
+  }
+
+  intro.addEventListener('click', enableSound, options);
+  video.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    enableSound();
+  }, options);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeIntro();
+    else enableSound();
+  }, options);
+  // Browsers start a video with sound only after the visitor has touched, clicked or pressed a key on the
+  // page. When the intro had to start muted, the first such touch anywhere turns the sound on — no buttons.
+  ['pointerup', 'touchend', 'mousedown'].forEach(function (name) {
+    document.addEventListener(name, enableSound, options);
+  });
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener('change', function () {
+      if (reducedMotion.matches) closeIntro();
+    }, options);
+  }
+  function syncBackdrop() {
+    if (!backdrop || closed) return;
+    if (phone || !portrait.matches) { backdrop.pause(); return; }
+    if (!backdrop.getAttribute('src')) backdrop.src = video.currentSrc || video.src;
+    backdrop.muted = true;
+    if (Math.abs(backdrop.currentTime - video.currentTime) > 0.3) backdrop.currentTime = video.currentTime;
+    if (video.paused || video.ended) backdrop.pause();
+    else backdrop.play().catch(function () {});
+  }
+  ['playing', 'pause', 'seeked', 'timeupdate'].forEach(function (name) {
+    video.addEventListener(name, syncBackdrop, options);
+  });
+  if (portrait.addEventListener) portrait.addEventListener('change', syncBackdrop, options);
+  video.addEventListener('playing', function () { clearTimeout(startupTimer); }, options);
+  video.addEventListener('error', closeIntro, options);
+  video.addEventListener('ended', function () {
+    clearTimeout(playbackDeadline);
+    finalFrame.hidden = false;
+    holdTimer = setTimeout(revealHome, holdDuration);
+  }, options);
+
+  try { window.sessionStorage.setItem('aivorah-intro-seen', '1'); } catch (e) {}
+  playWithSound(false);
+})();

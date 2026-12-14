@@ -1,0 +1,31 @@
+/* Align the artwork's visible center within the original transparent canvas. */
+.logo-img {
+  height: 1.3em;
+  width: auto;
+  margin-right: .3em;
+  flex-shrink: 0;
+  transform: translateY(7.71484375%);
+}
+
+.brand-wordmark {
+  --brand-ink: #A21B80, #AE2555, #AC3F1E, #A84D09, #88630B, #267343, #126481;
+}
+
+:root[data-theme="dark"] .brand-wordmark {
+  --brand-ink: #F07BCB, #FB88A3, #FB9873, #FFB055, #F5CD62, #83D398, #65C9E4;
+}
+
+@supports (background-clip: text) {
+  .brand-wordmark {
+    background-image: linear-gradient(90deg, var(--brand-ink));
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand-wordmark {
+    background: none;
+    color: inherit;
+  }
+}

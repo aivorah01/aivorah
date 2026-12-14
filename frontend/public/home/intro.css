@@ -1,0 +1,135 @@
+.site-intro {
+  display: none;
+  --intro-frame: url('/home/ai-tutor-final.jpg');
+}
+
+html.intro-active { overflow: hidden; }
+html.intro-active:not(.intro-revealing) body > :not(.site-intro) { visibility: hidden; }
+.intro-active .site-intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  /* The whole 16:9 frame is always shown; any space around it is the video's night-sky navy. */
+  background: #101e32 url('/home/ai-tutor-poster.jpg') center / contain no-repeat;
+}
+
+.intro-video,
+.intro-final,
+.intro-curtains {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-video,
+.intro-final { object-fit: contain; object-position: center; }
+/* Portrait screens: the bands around the 16:9 video show a soft blurred copy of it (decorative). */
+.intro-backdrop { display: none; }
+@media (orientation: portrait) {
+  .intro-active .intro-backdrop {
+    display: block;
+    position: absolute;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    filter: blur(28px) brightness(.62) saturate(1.15);
+    pointer-events: none;
+  }
+}
+.intro-revealing .intro-backdrop { display: none; }
+
+/* Landscape screens (desktop, laptop, TV, a sideways tablet or phone): fill the whole display, like a
+   full-screen video. Portrait screens keep the whole frame with the blurred fill above. */
+@media (orientation: landscape) {
+  .intro-active .site-intro { background-size: cover; }
+  .intro-video,
+  .intro-final { object-fit: cover; }
+  .intro-curtain::before { background-size: cover; }
+}
+.intro-video:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.intro-final { pointer-events: none; }
+.intro-final[hidden] { display: none; }
+.site-intro[data-awaiting-audio] { cursor: pointer; }
+
+
+.intro-curtains { display: none; pointer-events: none; }
+.intro-revealing .site-intro { background: transparent; pointer-events: none; }
+.intro-revealing .intro-video,
+.intro-revealing .intro-final { display: none; }
+.intro-revealing .intro-curtains { display: block; }
+
+.intro-curtain {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  overflow: hidden;
+  animation: intro-open-curtain 1900ms cubic-bezier(.65,0,.24,1) both;
+}
+
+.intro-curtain::before,
+.intro-curtain::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+}
+
+.intro-curtain::before {
+  width: 200%;
+  background: var(--intro-frame) center / contain no-repeat, #101e32;
+}
+
+.intro-curtain::after {
+  width: clamp(24px, 6vw, 120px);
+  background: linear-gradient(var(--edge-direction), #0007, transparent);
+  box-shadow: 0 0 14px #080f2238;
+}
+
+.intro-curtain-left {
+  left: 0;
+  --travel: -104%;
+  --edge-direction: to left;
+}
+.intro-curtain-left::before { left: 0; }
+.intro-curtain-left::after { right: 0; }
+
+.intro-curtain-right {
+  right: 0;
+  --travel: 104%;
+  --edge-direction: to right;
+}
+.intro-curtain-right::before { right: 0; }
+.intro-curtain-right::after { left: 0; }
+
+/* Phones held upright play the portrait video, filling the screen (no blurred bands needed). */
+.intro-phone .site-intro { --intro-frame: url('/home/ai-tutor-mobile-final.jpg'); }
+.intro-active.intro-phone:not(.intro-revealing) .site-intro {
+  background-image: url('/home/ai-tutor-mobile-poster.jpg');
+  background-size: cover;
+}
+.intro-phone .intro-video,
+.intro-phone .intro-final { object-fit: cover; }
+.intro-phone .intro-curtain::before { background-size: cover; }
+html.intro-phone .intro-backdrop { display: none; }
+
+@keyframes intro-open-curtain {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--travel)); }
+}
+
+html.motion.intro-enabled:not(.intro-revealing) .hero .portrait { animation: none; }
+html.motion.intro-revealing .hero .portrait {
+  transform-origin: center bottom;
+  animation: intro-student 1120ms 580ms cubic-bezier(.2,.8,.23,1) both;
+}
+.intro-revealing .portrait-l { --student-inset: clamp(40px, 11vw, 210px); }
+.intro-revealing .portrait-r { --student-inset: clamp(-210px, -11vw, -40px); }
+
+@keyframes intro-student {
+  from { opacity: 0; transform: translate(var(--student-inset), 15%) scale(.83); }
+  38% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}

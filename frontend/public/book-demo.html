@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Book a Demo · Aivorah</title>
+<meta name="description" content="Tell us about your school and we'll set up a personalised walkthrough of Aivorah." />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/brand/wordmark.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<script>
+/* Same theme rule and key as the homepage (public/landing.html). */
+(function(){
+  var t = null;
+  try { t = window.localStorage.getItem('aivorah-home-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  try { if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('motion'); } catch (e) {}
+})();
+</script>
+<style>
+  /* Website Redesign, Phase 2 — same palette as the homepage */
+  :root{
+    --bg:#F7F3E9; --surface:#FFFCF6; --input:#F9F5ED;
+    --heading:#302117; --text:#4F4035; --muted:#6A584A; --accent:#B84312; --eyebrow:#B3311A;
+    --primary:#B84312; --primary-hover:#9F390E; --on-primary:#FFFFFF; --line:#D5C6B3; --input-line:#D5C6B3; --focus:#1D5DB5;
+    --ok:#23803A; --ok-soft:rgba(35,128,58,0.10); --warn:#B3261E; --warn-soft:rgba(179,38,30,0.07); --soft:rgba(184,67,18,0.08);
+    --shadow:0 2px 4px rgba(48,33,23,0.05), 0 20px 40px -22px rgba(48,33,23,0.32);
+    --green:#77B742; --yellow:#F6C931; --orange:#F58B3A; --blue:#61ABD7; --ink:#302117; --paper:#FFFFFF;
+    --gutter:16px; --t:200ms; --ease:cubic-bezier(.2,.7,.2,1);
+    --serif:"Fraunces", ui-serif, Georgia, serif;
+    --sans:"DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{
+    --bg:#101827; --surface:#1C2A40; --input:#162238;
+    --heading:#FFF3DC; --text:#DCE6F4; --muted:#B4C3D8; --accent:#FFB27A; --eyebrow:#FF9E6E;
+    --primary:#A9D5FF; --primary-hover:#C3E4FF; --on-primary:#101827; --line:#425775; --input-line:#425775; --focus:#8DD1FF;
+    --ok:#7BD389; --ok-soft:rgba(123,211,137,0.12); --warn:#FF9C8A; --warn-soft:rgba(255,156,138,0.10); --soft:rgba(169,213,255,0.12);
+    --shadow:0 2px 4px rgba(0,0,0,0.3), 0 20px 40px -22px rgba(0,0,0,0.7);
+    --green:#6A9F3E; --yellow:#DCA928; --orange:#C85F24; --blue:#477EAB; --ink:#FFF3DC; --paper:#22324B;
+    color-scheme:dark;
+  }
+  @media (min-width:640px){:root{--gutter:24px}}
+  @media (min-width:1200px){:root{--gutter:40px}}
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{background:var(--bg)}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
+    transition:background-color var(--t) var(--ease), color var(--t) var(--ease)}
+  @media (min-width:1920px){body{font-size:18px}}
+  @media (min-width:2560px){body{zoom:1.3}}
+  @media (min-width:3200px){body{zoom:1.6}}
+  a{color:inherit}
+  button{font-family:inherit}
+  :where(a,button,input,textarea):focus{outline:none}
+  :where(a,button):focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+  .container{width:100%;padding-inline:var(--gutter)}
+
+  /* Header */
+  header{position:relative;z-index:2}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+  .logo{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-0.02em;color:var(--heading);text-decoration:none;line-height:1}
+  .logo{display:inline-flex;align-items:center}
+  @media (max-width:479px){.logo{font-size:26px}}
+  @media (min-width:1920px){.logo{font-size:36px}}
+  .actions{display:flex;align-items:center;gap:10px}
+  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--heading);background:transparent;color:var(--heading);font-size:14.5px;font-weight:700;cursor:pointer;transition:background-color var(--t) var(--ease)}
+  .back:hover,.back:active{background:var(--soft)}
+  .back svg{width:16px;height:16px}
+  .back:focus-visible{border-radius:999px}
+  @media (max-width:479px){.back span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.back{padding:0 13px}}
+  .theme-toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;flex-shrink:0;width:84px;height:42px;padding:3px;border-radius:999px;border:1.5px solid var(--heading);background:var(--surface);color:var(--heading);cursor:pointer;transition:background-color var(--t) var(--ease)}
+  .theme-toggle::before{content:"";position:absolute;inset:-3px -2px}
+  .theme-toggle:focus-visible{border-radius:999px}
+  .theme-toggle svg{position:relative;z-index:1;width:18px;height:18px;transition:color var(--t) var(--ease)}
+  .tt-knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--orange);transition:transform var(--t) var(--ease),background-color var(--t) var(--ease)}
+  .tt-sun{color:#FFFFFF}
+  .theme-toggle[aria-checked="true"] .tt-knob{transform:translateX(100%);background:var(--primary)}
+  .theme-toggle[aria-checked="true"] .tt-sun{color:var(--heading)}
+  .theme-toggle[aria-checked="true"] .tt-moon{color:var(--on-primary)}
+
+  /* Layout: introduction beside the form on wide screens, above it on phones */
+  main{position:relative;z-index:1;flex:1 0 auto;display:flex;align-items:center;padding-block:clamp(28px,3.5vh,48px);overflow-x:hidden;overflow-x:clip}
+  .split{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start;max-width:720px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+  @media (min-width:768px){
+    .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:clamp(34px,5vw,68px);align-items:center;max-width:1120px}
+  }
+  .intro{max-width:560px}
+  .badge{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--eyebrow)}
+  h1{font-family:var(--serif);font-weight:600;color:var(--heading);font-size:clamp(38px, 2.6vw + 22px, 72px);line-height:1.04;letter-spacing:-0.02em;margin:8px 0 0}
+  @media (min-width:768px) and (max-width:1023px){.intro h1{max-width:8ch}}
+  .rule{display:block;width:180px;height:16px;margin:6px 0 0}
+  .rule path{stroke:var(--orange);stroke-width:4;fill:none;stroke-linecap:round}
+  html.motion .rule path{stroke-dasharray:200;stroke-dashoffset:200;animation:draw .9s .2s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .lead{margin:16px 0 0;font-size:clamp(16px, 0.4vw + 14px, 20px);line-height:1.6;color:var(--text);max-width:34em}
+  .art{display:none;margin-top:28px;width:clamp(144px,17vw,200px);max-width:100%;pointer-events:none}
+  .art svg{display:block;width:100%;height:auto}
+  @media (min-width:768px){.art{display:block}}
+
+  /* Form card with the homepage's coloured shapes peeking out behind it */
+  .stage{position:relative;justify-self:stretch}
+  .blob{position:absolute;z-index:0;pointer-events:none}
+  .b1{top:-26px;right:-30px;width:34%;height:46%;background:var(--orange);border-radius:58% 42% 50% 50% / 46% 54% 46% 54%}
+  .b2{top:22%;left:-28px;width:22%;height:50%;background:var(--green);border-radius:44% 56% 52% 48% / 52% 46% 54% 48%}
+  .b3{bottom:-24px;left:-14px;width:28%;height:32%;background:var(--yellow);border-radius:52% 48% 40% 60% / 56% 50% 50% 44%}
+  .b4{bottom:-22px;right:-24px;width:22%;height:42%;background:var(--blue);border-radius:48% 52% 56% 44% / 50% 54% 46% 50%}
+  @media (min-width:640px) and (max-width:1199px){.b1{right:-18px}.b4{right:-16px}}
+  @media (max-width:639px){.b1{top:-14px;right:-10px}.b2{left:-10px}.b3{bottom:-12px;left:-8px}.b4{bottom:-12px;right:-10px}}
+  .card{position:relative;z-index:1;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);width:100%;
+    transition:background-color var(--t) var(--ease), border-color var(--t) var(--ease)}
+  @media (min-width:640px){.card{padding:28px clamp(22px,3vw,32px)}}
+  @media (min-width:1920px){.card{padding:36px 44px}}
+  .cs-form{text-align:left}
+  .cs-field{margin-bottom:16px}
+  .cs-row{display:flex;flex-wrap:wrap;gap:0 16px}
+  .cs-row .cs-field{flex:1 1 200px;min-width:0}
+  @media (min-width:768px){.cs-row .cs-field{flex-basis:140px}}
+  .cs-form label,.cs-form .lbl{display:block;font-size:14.5px;font-weight:600;color:var(--heading);margin-bottom:6px}
+  .cs-form label .opt,.cs-form .lbl .opt{font-weight:400;color:var(--muted)}
+  .cs-form input,.cs-form textarea{width:100%;min-height:48px;background:var(--input);border:1.5px solid var(--input-line);border-radius:12px;padding:11px 14px;color:var(--text);font-size:16px;font-family:inherit;transition:border-color .15s,box-shadow .15s,background-color var(--t)}
+  .cs-form input::placeholder,.cs-form textarea::placeholder{color:var(--muted);opacity:.8}
+  .cs-form input:focus,.cs-form textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent)}
+  .cs-form input[aria-invalid="true"]{border-color:var(--warn)}
+  .cs-form textarea{resize:vertical;min-height:96px}
+  .cs-datepick{position:relative}
+  .cs-dateinput{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;background:var(--input);border:1.5px solid var(--input-line);border-radius:12px;padding:11px 14px;color:var(--text);font-size:16px;font-family:inherit;cursor:pointer;text-align:left}
+  .cs-dateinput:hover{border-color:var(--heading)}
+  .cs-dateinput:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent)}
+  .cs-dateinput svg{color:var(--heading);flex:0 0 auto}
+  .cs-dateinput.placeholder #csDateLabel{color:var(--muted)}
+  .cs-cal{position:absolute;z-index:10;top:calc(100% + 6px);left:0;width:300px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .cs-cal[hidden]{display:none}
+  .cs-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .cs-cal-head span{font-size:15px;font-weight:700;color:var(--heading)}
+  .cs-cal-nav{width:36px;height:36px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--heading);font-size:18px;line-height:1;cursor:pointer}
+  .cs-cal-nav:hover{border-color:var(--heading)}
+  .cs-cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px}
+  .cs-cal-dow span{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+  .cs-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .cs-cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--text);font-size:14px;border-radius:999px;cursor:pointer;font-family:inherit}
+  .cs-cal-day:hover:not(.disabled):not(.empty){background:var(--soft)}
+  .cs-cal-day.disabled{color:var(--muted);opacity:.4;cursor:default}
+  .cs-cal-day.empty{cursor:default}
+  .cs-cal-day.sel{background:var(--primary);color:var(--on-primary);font-weight:700}
+  .cs-cal-day.today:not(.sel){box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .cs-slots{display:flex;flex-wrap:wrap;gap:8px}
+  .cs-slot{min-height:40px;border:1.5px solid var(--input-line);background:var(--input);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .cs-slot:hover{border-color:var(--heading)}
+  .cs-slot.sel{background:var(--primary);color:var(--on-primary);border-color:var(--primary);font-weight:700}
+  .cs-slot.empty{color:var(--muted);border:0;background:none;padding:8px 0;cursor:default}
+  .submit{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:16.5px;font-weight:700;cursor:pointer;transition:transform var(--t) var(--ease),background-color var(--t) var(--ease),opacity var(--t)}
+  .submit:hover{background:var(--primary-hover)}
+  .submit:active{transform:translateY(1px) scale(.99)}
+  .submit[disabled]{opacity:.6;cursor:default;transform:none}
+  .submit:focus-visible{border-radius:999px}
+  @media (min-width:1920px){.submit{min-height:58px;font-size:19px}}
+  .cs-status{font-size:14px;margin:14px 0 0;text-align:center;display:none;padding:10px 12px;border-radius:14px}
+  .cs-status.ok{display:block;color:var(--ok);background:var(--ok-soft)}
+  .cs-status.err{display:block;color:var(--warn);background:var(--warn-soft)}
+  .cs-note{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:14px;line-height:1.5;color:var(--text);margin:16px 0 0;text-align:center}
+  .cs-note svg{width:16px;height:16px}
+  .cs-note a{color:var(--accent);font-weight:700}
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container bar">
+    <a href="/" class="logo" id="homeLogo" aria-label="Aivorah home"><img class="logo-img" src="/brand/aivorah-tree-logo.png" width="2048" height="2048" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></a>
+    <div class="actions">
+      <button type="button" class="back" id="backHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Back to home</span></button>
+      <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+        <span class="tt-knob" aria-hidden="true"></span>
+        <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container split">
+    <section class="intro" aria-labelledby="demoTitle">
+      <span class="badge">For Schools</span>
+      <h1 id="demoTitle">Book a Demo</h1>
+      <svg class="rule" viewBox="0 0 180 16" aria-hidden="true"><path d="M4 10 C40 4 80 4 110 8 S160 12 176 6"/></svg>
+      <p class="lead">Tell us about your school and we'll set up a personalised walkthrough. Once our team confirms a time, we'll email you a calendar invite with a Google Meet link.</p>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 200 150">
+          <path d="M20 120 L92 92 L170 112 L98 146 Z" style="fill:var(--blue);stroke:var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M92 92 L98 146" style="stroke:var(--ink)" stroke-width="1.8" opacity=".6"/>
+          <path d="M20 120 L80 66 L92 92 Z" style="fill:var(--orange);stroke:var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M124 64 L190 22 L164 96 L148 74 Z" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M124 64 L190 22 L148 74" fill="none" style="stroke:var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M100 86 C110 80 116 76 124 68" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" opacity=".55"/>
+          <path d="M60 40 L64 28 M74 46 L84 36 M48 50 L42 42" style="stroke:var(--yellow)" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="stage">
+      <span class="blob b1" aria-hidden="true"></span>
+      <span class="blob b2" aria-hidden="true"></span>
+      <span class="blob b3" aria-hidden="true"></span>
+      <span class="blob b4" aria-hidden="true"></span>
+    <div class="card">
+      <form class="cs-form" id="csForm" novalidate>
+        <div class="cs-field">
+          <label for="csName">Your name</label>
+          <input type="text" id="csName" name="name" autocomplete="name" required>
+        </div>
+        <div class="cs-field">
+          <label for="csEmailIn">Email</label>
+          <input type="email" id="csEmailIn" name="email" autocomplete="email" required>
+        </div>
+        <div class="cs-field">
+          <label for="csSchool">School / organisation</label>
+          <input type="text" id="csSchool" name="school" autocomplete="organization">
+        </div>
+        <div class="cs-row">
+          <div class="cs-field">
+            <label for="csRole">Your role</label>
+            <input type="text" id="csRole" name="role" placeholder="e.g. Principal, Coordinator" autocomplete="organization-title">
+          </div>
+          <div class="cs-field">
+            <label for="csSize">No. of students</label>
+            <input type="text" id="csSize" name="size" placeholder="e.g. 500" inputmode="numeric">
+          </div>
+        </div>
+        <div class="cs-field">
+          <span class="lbl" id="csDateLbl">Preferred date</span>
+          <div class="cs-datepick" id="csDatePick">
+            <button type="button" class="cs-dateinput placeholder" id="csDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="csDateLbl csDateLabel">
+              <span id="csDateLabel">Select a date</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </button>
+            <div class="cs-cal" id="csCal" role="dialog" aria-label="Choose a date" hidden>
+              <div class="cs-cal-head">
+                <button type="button" class="cs-cal-nav" id="csCalPrev" aria-label="Previous month">‹</button>
+                <span id="csCalMonth" aria-live="polite"></span>
+                <button type="button" class="cs-cal-nav" id="csCalNext" aria-label="Next month">›</button>
+              </div>
+              <div class="cs-cal-dow" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+              <div class="cs-cal-grid" id="csCalGrid"></div>
+            </div>
+          </div>
+          <input type="hidden" id="csDate" name="date">
+        </div>
+        <div class="cs-field" id="csSlotsField" style="display:none">
+          <span class="lbl">Preferred time <span class="opt">(IST · we'll confirm)</span></span>
+          <div class="cs-slots" id="csSlots"></div>
+          <input type="hidden" id="csSlot" name="slot">
+        </div>
+        <div class="cs-field">
+          <label for="csMsg" id="csMsgLabel">Anything else? (optional)</label>
+          <textarea id="csMsg" name="message"></textarea>
+        </div>
+        <button type="submit" class="submit" id="csSubmit">Request demo</button>
+        <p class="cs-status" id="csStatus" role="status" aria-live="polite"></p>
+        <p class="cs-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Or email us directly at <a href="mailto:aivorah24@gmail.com" id="csMailto">aivorah24@gmail.com</a></p>
+      </form>
+    </div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* Back to home: inside the app the host switches pages; opened on its own, go to "/". */
+(function(){
+  function home(e){
+    if(window.parent && window.parent !== window){
+      if(e) e.preventDefault();
+      try { window.parent.postMessage({ type:'aivorah-nav', page:'home' }, '*'); } catch(err){}
+    } else if(e && e.currentTarget.tagName === 'BUTTON'){ window.location.href = '/'; }
+  }
+  document.getElementById('backHome').addEventListener('click', home);
+  document.getElementById('homeLogo').addEventListener('click', home);
+})();
+
+/* Light / dark switch — same key as the homepage, so the choice is shared. */
+(function(){
+  var KEY = 'aivorah-home-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  function saved(){ try { return window.localStorage.getItem(KEY); } catch(e){ return null; } }
+  function apply(theme){ root.setAttribute('data-theme', theme); btn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false'); }
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { window.localStorage.setItem(KEY, next); } catch(e){}
+  });
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if(mq){
+    var onSystem = function(e){ var s = saved(); if(s !== 'light' && s !== 'dark') apply(e.matches ? 'dark' : 'light'); };
+    if(mq.addEventListener) mq.addEventListener('change', onSystem); else if(mq.addListener) mq.addListener(onSystem);
+  }
+})();
+
+/* Demo request form. Slots, calendar and submission are the homepage's
+   original "Book a Demo" logic (public/landing.html), unchanged: same
+   availability, same /api/demo-request payload, same messages. */
+(function(){
+  var csForm = document.getElementById('csForm');
+  var csStatus = document.getElementById('csStatus');
+  var csSubmit = document.getElementById('csSubmit');
+  var isDemo = true;
+
+  /* ── Demo slot picker (preferred time; founder confirms the final time) ──────
+     Availability is expressed in IST. Edit AVAILABILITY to change demo windows.
+     Keys are weekdays (0=Sun … 6=Sat); values are [startHour, endHour] ranges. */
+  var AVAILABILITY = {
+    1: [[10, 13], [15, 18]], // Mon
+    2: [[10, 13], [15, 18]], // Tue
+    3: [[10, 13], [15, 18]], // Wed
+    4: [[10, 13], [15, 18]], // Thu
+    5: [[10, 13], [15, 18]], // Fri
+  };
+  var SLOT_MINUTES = 30;
+  var csDate = document.getElementById('csDate');
+  var csSlotsField = document.getElementById('csSlotsField');
+  var csSlots = document.getElementById('csSlots');
+  var csSlot = document.getElementById('csSlot');
+
+  function renderSlots(dateStr){
+    csSlots.innerHTML = '';
+    csSlot.value = '';
+    if(!dateStr){ csSlotsField.style.display = 'none'; return; }
+    // Weekday of the picked calendar date (parse as UTC so no timezone shift).
+    var wd = new Date(dateStr + 'T00:00:00Z').getUTCDay();
+    var windows = AVAILABILITY[wd];
+    csSlotsField.style.display = 'block';
+    if(!windows){
+      var none = document.createElement('div');
+      none.className = 'cs-slot empty';
+      none.textContent = 'No demo slots on this day. Please pick a weekday.';
+      csSlots.appendChild(none);
+      return;
+    }
+    var now = Date.now();
+    windows.forEach(function(rng){
+      for(var h = rng[0]; h < rng[1]; h++){
+        for(var m = 0; m < 60; m += SLOT_MINUTES){
+          var hh = String(h).padStart(2, '0'), mm = String(m).padStart(2, '0');
+          var iso = dateStr + 'T' + hh + ':' + mm + ':00+05:30';
+          if(new Date(iso).getTime() < now + 3600000) continue; // hide past / <1h away
+          var label = (h % 12 === 0 ? 12 : h % 12) + ':' + mm + ' ' + (h < 12 ? 'AM' : 'PM');
+          var chip = document.createElement('button');
+          chip.type = 'button'; chip.className = 'cs-slot'; chip.textContent = label;
+          chip.setAttribute('data-iso', iso);
+          chip.setAttribute('aria-pressed', 'false');
+          chip.addEventListener('click', function(){
+            Array.prototype.forEach.call(csSlots.children, function(c){ c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false'); });
+            this.classList.add('sel');
+            this.setAttribute('aria-pressed', 'true');
+            csSlot.value = this.getAttribute('data-iso');
+          });
+          csSlots.appendChild(chip);
+        }
+      }
+    });
+    if(!csSlots.children.length){
+      var e = document.createElement('div');
+      e.className = 'cs-slot empty';
+      e.textContent = 'No slots left for this date. Try another day.';
+      csSlots.appendChild(e);
+    }
+  }
+  // ── Custom themed calendar ──────────────────────────────────────────────
+  var csDateBtn = document.getElementById('csDateBtn');
+  var csDateLabel = document.getElementById('csDateLabel');
+  var csCal = document.getElementById('csCal');
+  var csCalGrid = document.getElementById('csCalGrid');
+  var csCalMonth = document.getElementById('csCalMonth');
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var calView;   // {y, m} currently displayed month
+  var minDate;   // earliest selectable (tomorrow, midnight)
+
+  function pad2(n){ return String(n).padStart(2, '0'); }
+  function ymd(y, m, d){ return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+
+  function renderCalendar(){
+    if(!calView) return;
+    var y = calView.y, m = calView.m;
+    csCalMonth.textContent = MONTHS[m] + ' ' + y;
+    csCalGrid.innerHTML = '';
+    var first = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    var days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var todayStr = ymd(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    for(var i = 0; i < first; i++){ var b = document.createElement('span'); b.className = 'cs-cal-day empty'; csCalGrid.appendChild(b); }
+    for(var d = 1; d <= days; d++){
+      var cell = document.createElement('button');
+      cell.type = 'button'; cell.className = 'cs-cal-day'; cell.textContent = d;
+      var iso = ymd(y, m, d);
+      cell.setAttribute('aria-label', d + ' ' + MONTHS[m] + ' ' + y);
+      var wd = new Date(iso + 'T00:00:00Z').getUTCDay();
+      var dateObj = new Date(iso + 'T00:00:00');
+      var noWindows = !AVAILABILITY[wd];
+      var tooEarly = dateObj < minDate;
+      if(tooEarly || noWindows){ cell.classList.add('disabled'); cell.disabled = true; }
+      else { cell.addEventListener('click', (function(s){ return function(){ pickDate(s); }; })(iso)); }
+      if(iso === todayStr) cell.classList.add('today');
+      if(csDate.value === iso) cell.classList.add('sel');
+      csCalGrid.appendChild(cell);
+    }
+  }
+  function pickDate(iso){
+    csDate.value = iso;
+    var dt = new Date(iso + 'T00:00:00');
+    csDateLabel.textContent = dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    csDateBtn.classList.remove('placeholder');
+    closeCal();
+    csDateBtn.focus();
+    renderSlots(iso);
+  }
+  function openCal(){
+    minDate = new Date(); minDate.setHours(0,0,0,0); minDate.setDate(minDate.getDate() + 1);
+    var base = csDate.value ? new Date(csDate.value + 'T00:00:00') : minDate;
+    calView = { y: base.getFullYear(), m: base.getMonth() };
+    renderCalendar();
+    csCal.hidden = false;
+    csDateBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeCal(){ csCal.hidden = true; csDateBtn.setAttribute('aria-expanded', 'false'); }
+  csDateBtn.addEventListener('click', function(e){ e.stopPropagation(); if(csCal.hidden) openCal(); else closeCal(); });
+  document.getElementById('csCalPrev').addEventListener('click', function(){ calView.m--; if(calView.m < 0){ calView.m = 11; calView.y--; } renderCalendar(); });
+  document.getElementById('csCalNext').addEventListener('click', function(){ calView.m++; if(calView.m > 11){ calView.m = 0; calView.y++; } renderCalendar(); });
+  csCal.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(){ if(!csCal.hidden) closeCal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !csCal.hidden){ closeCal(); csDateBtn.focus(); } });
+
+  csForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('csName').value.trim();
+    var email = document.getElementById('csEmailIn').value.trim();
+    var message = document.getElementById('csMsg').value.trim();
+    // For demos the message is optional; name + email always required.
+    document.getElementById('csName').setAttribute('aria-invalid', name ? 'false' : 'true');
+    document.getElementById('csEmailIn').setAttribute('aria-invalid', email ? 'false' : 'true');
+    if(!name || !email || (!isDemo && !message)){
+      csStatus.className = 'cs-status err';
+      csStatus.textContent = 'Please fill in your name and email.';
+      return;
+    }
+    var endpoint = '/api/demo-request';
+    var restoreLabel = 'Request demo';
+    var payload = {
+      name: name, email: email, message: message,
+      school: document.getElementById('csSchool').value.trim(),
+      role: document.getElementById('csRole').value.trim(),
+      size: document.getElementById('csSize').value.trim(),
+      slot: csSlot.value || ''
+    };
+    csSubmit.disabled = true;
+    csSubmit.textContent = 'Sending…';
+    csStatus.className = 'cs-status';
+    csStatus.textContent = '';
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+    .then(function(res){
+      if(res.ok){
+        csForm.reset();
+        csStatus.className = 'cs-status ok';
+        csStatus.textContent = "Thanks! We've received your request. Our team will confirm a time and email you a Google Meet invite shortly.";
+        csSubmit.textContent = 'Request sent';
+      } else {
+        csStatus.className = 'cs-status err';
+        csStatus.textContent = (res.d && res.d.error) || 'Something went wrong. Please try again.';
+        csSubmit.disabled = false;
+        csSubmit.textContent = restoreLabel;
+      }
+    })
+    .catch(function(){
+      csStatus.className = 'cs-status err';
+      csStatus.textContent = 'Network error. You can email us directly at aivorah24@gmail.com.';
+      csSubmit.disabled = false;
+      csSubmit.textContent = restoreLabel;
+    });
+  });
+})();
+</script>
+</body>
+</html>
