@@ -1,0 +1,141 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+server/.env
+
+# Build outputs
+dist/
+build/
+.expo/
+web-build/
+
+# Expo
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache
+.cache/
+.vercel/
+
+# ML model files (downloaded during Docker build)
+server/python/models/
+AIMentorApp/dist2/models/
+server/python/__pycache__/
+server/python/test_output/
+
+# Large media / temp
+server/data/images/concepts/
+server/data/images/ncert/
+server/data/images/generated/
+server/data/images/scenes/
+server/data/audio/*.mp3
+server/data/videos/*.mp4
+*.db
+support.db
+
+# Misc
+Dashboard.html
+Landing_page.html
+help-data.js
+help-data.ts
+server.js
+
+.vercel
+.mcp.json
+.claude/
+
+# Firebase service account — NEVER commit (contains private keys)
+server/firebase-service-account.json
+*-firebase-adminsdk-*.json
+
+# Playwright test artifacts
+playwright-report/
+test-results/
+.playwright-mcp/
+AIMentorApp/playwright-report/
+AIMentorApp/test-results/
+tests/
+playwright.config.ts
+
+# Temp / runtime data files
+server/tempassign_test.json
+"server/C\357\200\272tempassign_test.json"
+docs/
+AGENTS.md
+
+# ── Never commit these (they bloated a push & broke deploy, 2026-06-26) ──
+# Decoy build outputs — Dockerfile copies AIMentorApp/dist2 ONLY; these are unused
+server/dist2/
+server/public/dist2/
+server/public/_expo/
+# Large models / data dumps / caches — must never enter git
+server/dist2/models/
+server/data/ncert_books/
+server/data/audio/_tmp/
+server/data/read-aloud/history/
+server/data/read-aloud/lexile/
+qd*.json
+server/qd.json
+backend/**/__pycache__/
+**/__pycache__/
+# Dev probe / scratch artifacts
+AIMentorApp/readaloud_*.png
+AIMentorApp/readaloud_probe.js
+AIMentorApp/test_*.png
+AIMentorApp/test_*.js
+AIMentorApp/web/
+AIMentorApp/*.png
+
+# Large model archives (runtime-extracted, never commit)
+server/public/models/
+*.tar.gz
+
+# Backups (may contain secrets)
+*.bak
+.env*.bak
+
+# Per-generation quiz crops/pages (temp; quiz HTML embeds images as base64)
+server/data/images/quiz/
+
+# Local scratch / debug artifacts — never ship (kept out of live deploys)
+archive/
+AIMentorApp/_probe*.js
+server/_gen_worksheet.js
+server/worksheet_test.png
+bulk_import_test_sample.xlsx
+
+# Ad-hoc manual test screenshots left at repo root by various debug sessions
+/dashboard.png
+/drag-*.png
+/learning_paths*.png
+/lp_screen.png
+/schedule-*.png
+/screen1.png
+/stepper-check-*.png
+/subjects*.png
+/test-result.png
+server/data/test-screenshots/
+
+# Personal AI assistant files (a team CLAUDE.md, if added, is committed)
+CLAUDE.local.md
+.claude/settings.local.json

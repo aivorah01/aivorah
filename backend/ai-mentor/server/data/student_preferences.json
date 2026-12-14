@@ -1,0 +1,281 @@
+{
+  "0f661e3190a9b850d657d53bddf9fb39bc7b7a0531f32a5df6218e010b9596d2": {
+    "createdAt": "2026-04-11T08:44:02.543Z",
+    "name": "Saimohan",
+    "role": "student",
+    "grade": "Grade 4",
+    "curriculum": "IB PYP",
+    "school": "Hyderabad International School ",
+    "location": "Hyderabad",
+    "avatarStyle": "casual",
+    "learningStyle": "hands-on",
+    "updatedAt": "2026-04-11T08:44:02.551Z",
+    "emailHash": "0f661e3190a9b850d657d53bddf9fb39bc7b7a0531f32a5df6218e010b9596d2"
+  },
+  "b22850b6d78d0cf60801eba05689a4509678ca1a364691f233530730889a4e10": {
+    "name": "Ms. Anjali Kumar",
+    "role": "teacher",
+    "teaches": [
+      {
+        "grade": "Grade 4",
+        "curriculum": "IB PYP"
+      },
+      {
+        "grade": "Grade 5",
+        "curriculum": "IB PYP"
+      }
+    ],
+    "updatedAt": "2026-04-12T00:00:00.000Z",
+    "emailHash": "b22850b6d78d0cf60801eba05689a4509678ca1a364691f233530730889a4e10"
+  },
+  "cd2274ee54bad0fa17c2705a39b1fe92d62ecc90b1f6843e55f28925de16fa0a": {
+    "name": "Priya Kapoor",
+    "role": "teacher",
+    "teaches": [
+      {
+        "grade": "Grade 3",
+        "curriculum": "IB PYP"
+      }
+    ],
+    "children": [
+      {
+        "name": "Aanya Kapoor",
+        "grade": "Grade 3",
+        "curriculum": "IB PYP",
+        "email": "aanya@test.ai"
+      }
+    ],
+    "updatedAt": "2026-04-12T00:00:00.000Z",
+    "emailHash": "cd2274ee54bad0fa17c2705a39b1fe92d62ecc90b1f6843e55f28925de16fa0a"
+  },
+  "8841886ba4c71228b67c50014e71c860e0ed8b3c3c1b3bffe836a2351ec53d85": {
+    "name": "Vikram Sharma",
+    "role": "teacher",
+    "teaches": [
+      {
+        "grade": "Grade 3",
+        "curriculum": "IB PYP"
+      },
+      {
+        "grade": "Grade 4",
+        "curriculum": "IB PYP"
+      }
+    ],
+    "children": [
+      {
+        "name": "Diya Sharma",
+        "grade": "Grade 3",
+        "curriculum": "IB PYP",
+        "email": "diya@test.ai"
+      }
+    ],
+    "updatedAt": "2026-04-12T00:00:00.000Z",
+    "emailHash": "8841886ba4c71228b67c50014e71c860e0ed8b3c3c1b3bffe836a2351ec53d85"
+  },
+  "988b074286b20c503e3015c2076533f3bf4ce5ca6f8a507ab52c2e0f98d620b7": {
+    "createdAt": "2026-04-13T12:30:18.942Z",
+    "name": "jane",
+    "role": "student",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "Hyderabad International School",
+    "location": "Hyderabad",
+    "avatarStyle": "default",
+    "learningStyle": "visual",
+    "updatedAt": "2026-04-13T12:30:18.950Z",
+    "emailHash": "988b074286b20c503e3015c2076533f3bf4ce5ca6f8a507ab52c2e0f98d620b7"
+  },
+  "f5964265e5931da00bcd461c7e0df565a16d1dc89d946de611ac8a05538c7936": {
+    "createdAt": "2026-04-15T04:45:34.025Z",
+    "name": "Sai mohan",
+    "role": "parent",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "",
+    "location": "Salem",
+    "avatarStyle": "default",
+    "learningStyle": "visual",
+    "updatedAt": "2026-04-15T07:31:24.219Z",
+    "children": [
+      {
+        "name": "Sai",
+        "grade": "Grade 3",
+        "school": "Hyderabad International School",
+        "curriculum": "IB PYP",
+        "email": "student@example.com"
+      }
+    ],
+    "emailHash": "f5964265e5931da00bcd461c7e0df565a16d1dc89d946de611ac8a05538c7936"
+  },
+  "4a780cbb4a2ce0a8fcdfdbcf6fe8469daf4aacae8ac552e52bb670ed95287426": {
+    "createdAt": "2026-04-15T05:54:52.326Z",
+    "name": "sam",
+    "role": "student",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "Hyderabad International School",
+    "location": "Hyderabad",
+    "avatarStyle": "default",
+    "learningStyle": "visual",
+    "updatedAt": "2026-04-15T05:55:45.086Z",
+    "emailHash": "4a780cbb4a2ce0a8fcdfdbcf6fe8469daf4aacae8ac552e52bb670ed95287426"
+  },
+  "d0c3024b8ebb1f8490a6ab1011eed350fdd0650606494a8db2994e052397c585": {
+    "createdAt": "2026-04-15T06:57:40.610Z",
+    "name": "Sai",
+    "role": "student",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "Hyderabad Intrenational School",
+    "location": "Hyderabad",
+    "avatarStyle": "default",
+    "learningStyle": "visual",
+    "updatedAt": "2026-04-15T07:26:41.230Z",
+    "emailHash": "d0c3024b8ebb1f8490a6ab1011eed350fdd0650606494a8db2994e052397c585"
+  },
+  "4b270bbdac116791365d30cd73791a1b1228c3b6f210aa306b99ad8f5b36351e": {
+    "createdAt": "2026-04-15T07:34:10.405Z",
+    "name": "aivorah",
+    "role": "teacher",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "Hyderabad International School",
+    "location": "Hyderabad",
+    "avatarStyle": "default",
+    "learningStyle": "visual",
+    "updatedAt": "2026-04-15T07:43:19.720Z",
+    "teaches": [
+      {
+        "grade": "Grade 3",
+        "curriculum": "IB PYP",
+        "subjects": [
+          "Mathematics"
+        ]
+      },
+      {
+        "grade": "Grade 4",
+        "curriculum": "IB PYP",
+        "subjects": [
+          "Mathematics"
+        ]
+      },
+      {
+        "grade": "Grade 5",
+        "curriculum": "IB PYP",
+        "subjects": [
+          "Mathematics"
+        ]
+      }
+    ],
+    "emailHash": "4b270bbdac116791365d30cd73791a1b1228c3b6f210aa306b99ad8f5b36351e"
+  },
+  "f717ff68bef881f9b5453cd66782ace287bdae024a2520362c15b25e1e9c8c31": {
+    "createdAt": "2026-04-15T07:49:25.640Z",
+    "name": "Sai brintha T",
+    "role": "student",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "Vethathiri Maharish ",
+    "location": "Salem",
+    "avatarStyle": "default",
+    "learningStyle": "visual",
+    "updatedAt": "2026-04-15T07:49:25.647Z",
+    "emailHash": "f717ff68bef881f9b5453cd66782ace287bdae024a2520362c15b25e1e9c8c31"
+  },
+  "ff41265e7f145f092358fb18025b8d58a1371a177803127e358ebec0b2e3594c": {
+    "createdAt": "2026-04-17T03:48:26.992Z",
+    "name": "Saimohan",
+    "role": "student",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "HIS",
+    "location": "Hyderabad",
+    "avatarStyle": "default",
+    "learningStyle": "visual",
+    "updatedAt": "2026-04-19T07:19:03.964Z",
+    "emailHash": "ff41265e7f145f092358fb18025b8d58a1371a177803127e358ebec0b2e3594c"
+  },
+  "afdc05911cd8241ed72b3c088a54bda6822ba50b872c69620b38a4a05941dab4": {
+    "emailHash": "afdc05911cd8241ed72b3c088a54bda6822ba50b872c69620b38a4a05941dab4",
+    "name": "Jarvis",
+    "role": "student",
+    "grade": "Grade 3",
+    "curriculum": "IB PYP",
+    "school": "HIS",
+    "location": "Hyderabd",
+    "avatarStyle": "default",
+    "learningStyle": "hands-on",
+    "updatedAt": "2026-04-19T07:32:29.029Z"
+  },
+  "c1c11eec1e4e2d84854b7355f473420018d2f14ca3de83445413ff5f50ae5646": {
+    "emailHash": "c1c11eec1e4e2d84854b7355f473420018d2f14ca3de83445413ff5f50ae5646",
+    "children": [
+      {
+        "name": "Aliya",
+        "grade": "Grade 3",
+        "school": "HIS",
+        "curriculum": "IB PYP",
+        "email": "arjun.student@aivorah.ai"
+      }
+    ],
+    "updatedAt": "2026-04-27T17:25:32.516Z",
+    "name": "Sai",
+    "role": "parent",
+    "school": "Hyderabad International School",
+    "location": "Salem",
+    "avatarStyle": "default",
+    "phone": "FD7lBAdi9uRw8g==:F1xWgPacD2m+FQp0:jluL4S/97oQakCg2TZGLZA=="
+  },
+  "f660ab912ec121d1b1e928a0bb4bc61b15f5ad44d5efdc4e1c92a25e99b8e44a": {
+    "emailHash": "f660ab912ec121d1b1e928a0bb4bc61b15f5ad44d5efdc4e1c92a25e99b8e44a",
+    "children": [
+      {
+        "name": "Arjun",
+        "grade": "Grade 3",
+        "curriculum": "IB PYP",
+        "school": "HIS",
+        "email": "arjun@test.com"
+      }
+    ],
+    "updatedAt": "2026-04-27T15:35:18.406Z"
+  },
+  "b6db32282c132abf3adae3f0ef6da06324007304c13771da8d061148c4c06eb3": {
+    "emailHash": "b6db32282c132abf3adae3f0ef6da06324007304c13771da8d061148c4c06eb3",
+    "children": [
+      {
+        "name": "Arjun",
+        "grade": "Grade 3",
+        "curriculum": "IB PYP",
+        "school": "HIS",
+        "email": "arjun99@aivorah.ai"
+      }
+    ],
+    "updatedAt": "2026-04-27T15:35:53.102Z"
+  },
+  "74706f32579843db029a7218d5fc108668ea2269ec5f71860a461af8c159b3c2": {
+    "emailHash": "74706f32579843db029a7218d5fc108668ea2269ec5f71860a461af8c159b3c2",
+    "name": "Ishaan Mehta",
+    "role": "student",
+    "grade": "Grade 4",
+    "curriculum": "IB PYP",
+    "school": "Hyderabad International School",
+    "location": "Hyderabad, India",
+    "avatarStyle": "gamer",
+    "interests": [
+      "english"
+    ],
+    "updatedAt": "2026-04-27T17:56:10.838Z"
+  },
+  "50370b8ac97f44715bf35ff176398d1ae6febb6e8513369d23049525167488d1": {
+    "emailHash": "50370b8ac97f44715bf35ff176398d1ae6febb6e8513369d23049525167488d1",
+    "learningStyle": "visual",
+    "bio": "I love maths",
+    "updatedAt": "2026-04-28T05:36:12.593Z"
+  },
+  "4cb3670081eda2780ae12110f693c71397e2f35b365b6231b3ac3d3e1d38b7d9": {
+    "emailHash": "4cb3670081eda2780ae12110f693c71397e2f35b365b6231b3ac3d3e1d38b7d9",
+    "learningStyle": "visual",
+    "bio": "Test bio",
+    "updatedAt": "2026-04-28T05:38:06.854Z"
+  }
+}

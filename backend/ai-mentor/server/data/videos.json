@@ -1,0 +1,125 @@
+[
+  {
+    "id": "vid_math_addition_pyp_grade3",
+    "title": "Addition Step-by-Step",
+    "topic": "Addition",
+    "grade": "Grade 3",
+    "url": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1776068352/aivorah/videos/addition_final.mp4",
+    "embedUrl": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1776068352/aivorah/videos/addition_final.mp4",
+    "description": "Learn vertical addition with regrouping (carrying) in 3 simple steps.",
+    "source": "custom",
+    "createdAt": "2026-04-09T15:00:00.000Z"
+  },
+  {
+    "id": "vid_math_subtraction",
+    "title": "Subtraction with Ms. Zara",
+    "topic": "Subtraction",
+    "grade": "Grade 3",
+    "url": "https://www.youtube.com/watch?v=LLRXSMUHIk0",
+    "embedUrl": "https://www.youtube.com/embed/LLRXSMUHIk0",
+    "description": "Subtraction made easy with real-world examples",
+    "source": "youtube",
+    "createdAt": "2026-03-21T07:05:00.000Z"
+  },
+  {
+    "id": "vid_math_fractions",
+    "title": "Introduction to Fractions",
+    "topic": "Introduction to Fractions",
+    "grade": "Grade 4",
+    "url": "https://www.youtube.com/watch?v=n0FZhQ_GkKw",
+    "embedUrl": "https://www.youtube.com/embed/n0FZhQ_GkKw",
+    "description": "Understanding fractions with pizza and shapes",
+    "source": "youtube",
+    "createdAt": "2026-03-21T07:10:00.000Z"
+  },
+  {
+    "id": "vid_science_plants",
+    "title": "Plant Life Cycles",
+    "topic": "Plant Life Cycles",
+    "grade": "Grade 3",
+    "url": "https://www.youtube.com/watch?v=FfCBNL6lWK0",
+    "embedUrl": "https://www.youtube.com/embed/FfCBNL6lWK0",
+    "description": "How plants grow from seed to flower",
+    "source": "youtube",
+    "createdAt": "2026-03-21T07:15:00.000Z"
+  },
+  {
+    "id": "vid_science_solar",
+    "title": "Solar System & Planets",
+    "topic": "Solar System & Planets",
+    "grade": "Grade 5",
+    "url": "https://www.youtube.com/watch?v=libKVRa01L8",
+    "embedUrl": "https://www.youtube.com/embed/libKVRa01L8",
+    "description": "Explore the planets of our solar system",
+    "source": "youtube",
+    "createdAt": "2026-03-21T07:20:00.000Z"
+  },
+  {
+    "id": "vid_science_living_nonliving_final",
+    "title": "Living and Non-Living Things",
+    "topic": "Living and Non-Living Things",
+    "grade": "Grade 3",
+    "url": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775979374/aivorah/videos/living_nonliving_final.mp4",
+    "embedUrl": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775979374/aivorah/videos/living_nonliving_final.mp4",
+    "description": "NCERT Grade 3 EVS lesson for living and non-living things with high-energy voiceover.",
+    "source": "custom",
+    "createdAt": "2026-04-12T13:00:00.000Z"
+  },
+  {
+    "id": "vid_science_living_nonliving_canva",
+    "title": "Living and Non-Living Things",
+    "topic": "Living and Non-Living Things",
+    "grade": "Grade 3",
+    "url": "https://www.canva.com/design/DAHFaVRRvZ4/a02c1P1QyoHIItPMuS8zBw/view",
+    "embedUrl": "https://www.canva.com/design/DAHFaVRRvZ4/a02c1P1QyoHIItPMuS8zBw/view?embed&meta",
+    "description": "NCERT Grade 3 EVS lesson deck for living and non-living things",
+    "source": "canva",
+    "createdAt": "2026-03-30T12:00:00.000Z"
+  },
+  {
+    "id": "vid_motorskills_grade3",
+    "title": "Fundamental Motor Skills",
+    "topic": "Fundamental Motor Skills",
+    "subject": "Physical Education",
+    "curriculum": "IB PYP",
+    "grade": "Grade 3",
+    "url": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775473202/aivorah/grade3/physical_ed/aivorah/grade3/physical_ed/motor_skills_locomotor.mp4",
+    "embedUrl": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775473202/aivorah/grade3/physical_ed/aivorah/grade3/physical_ed/motor_skills_locomotor.mp4",
+    "description": "Learn Locomotor, Non-Locomotor and Manipulative Skills. IB PYP Grade 3 PE.",
+    "source": "cloudinary",
+    "createdAt": "2026-04-06T11:00:03.122Z"
+  },
+  {
+    "id": "vid_nutrition_grade3_pyp",
+    "title": "Nutrition and Healthy Living",
+    "topic": "Nutrition and Healthy Living",
+    "grade": "Grade 3",
+    "url": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775880158/aivorah/videos/nutrition_lesson_final.mp4",
+    "embedUrl": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775880158/aivorah/videos/nutrition_lesson_final.mp4",
+    "description": "Learn about the five food groups, staying active, and superhero habits! IB PYP Grade 3 PE.",
+    "source": "custom",
+    "createdAt": "2026-04-07T16:00:00.000Z"
+  },
+  {
+    "id": "vid_ict_computer_basics_grade3",
+    "title": "Computer Basics",
+    "topic": "Computer Basics",
+    "grade": "Grade 3",
+    "url": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775880167/aivorah/videos/computer_basics_final.mp4",
+    "embedUrl": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775880167/aivorah/videos/computer_basics_final.mp4",
+    "description": "Learn about the main parts of a computer, hardware vs software, and how to take care of your digital tools.",
+    "source": "custom",
+    "createdAt": "2026-04-08T11:30:00.000Z"
+  },
+  {
+    "id": "vid_ict_internet_safety_grade3",
+    "title": "Internet Safety",
+    "topic": "Internet Safety",
+    "grade": "Grade 3",
+    "url": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775880175/aivorah/videos/internet_safety_final.mp4",
+    "embedUrl": "https://res.cloudinary.com/di5iq2mmb/video/upload/v1775880175/aivorah/videos/internet_safety_final.mp4",
+    "description": "Learn about staying safe online, keeping passwords secret, and being a kind digital citizen.",
+    "source": "custom",
+    "createdAt": "2026-04-08T13:00:00.000Z"
+  }
+]
