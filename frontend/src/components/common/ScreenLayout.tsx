@@ -10,7 +10,7 @@ import TeacherAIPanel from './TeacherAIPanel';
 import ParentAIPanel from './ParentAIPanel';
 import type { AppColors } from '../../theme';
 import { Feather } from '@expo/vector-icons';
-import PARENTAL_CONTROLS_SERVER_URL from '../../config/parentalControlsServerUrl';
+import { subscribeScreenTimeStatus } from '../../services/screenTimeStatus';
 import { setStudentLocked } from '../../services/lockStatus';
 import AnnouncementBanner from '../../screens/shared/announcements/components/AnnouncementBanner';
 
@@ -172,7 +172,6 @@ export default function ScreenLayout({ children, hideAIPanel }: ScreenLayoutProp
   const [breakSecondsLeft, setBreakSecondsLeft] = useState(computeRestoredSecsLeft);
   const lastBreakThresholdRef = useRef<number>(getLastBreakThreshold());
   const breakTimerRef = useRef<any>(null);
-  const controlsIntervalRef = useRef<any>(null);
 
   // "Study Time" must reflect real learning activity (Learning Paths, Challenges,
   // Assignments) — NOT "the app was open". This used to run a 1-min heartbeat on
@@ -189,16 +188,10 @@ export default function ScreenLayout({ children, hideAIPanel }: ScreenLayoutProp
   const [controlsLoaded, setControlsLoaded] = useState(!isStudent || !!getCachedControls());
   useEffect(() => {
     if (!isStudent || !user?.email) return;
-    const fetch_ = () => {
-      fetch(`${PARENTAL_CONTROLS_SERVER_URL}/parent/screen-time-status/${encodeURIComponent(user.email)}`)
-        .then(r => r.json())
-        .then(data => { setControls(data); saveCachedControls(data); })
-        .catch(() => {})
-        .finally(() => setControlsLoaded(true));
-    };
-    fetch_();
-    controlsIntervalRef.current = setInterval(fetch_, 15 * 1000);
-    return () => clearInterval(controlsIntervalRef.current);
+    return subscribeScreenTimeStatus(user.email, {
+      onStatus: (data) => { setControls(data); saveCachedControls(data); },
+      onSettled: () => setControlsLoaded(true),
+    });
   }, [isStudent, user?.email]);
 
   // Break enforcer: triggers when cumulative daily usage crosses a NEW multiple of intervalMinutes

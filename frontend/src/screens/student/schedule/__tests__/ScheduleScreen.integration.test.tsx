@@ -52,7 +52,7 @@ let scheduleEventsState: any;
 
 function baseScheduleEventsState(overrides: any = {}) {
   return {
-    eventsMap: {}, deadlines: [], eventDates: new Set<string>(), timetableData: null, loading: false,
+    eventsMap: {}, deadlines: [], eventDates: new Set<string>(), loading: false,
     fetchEvents: jest.fn(), addEvent: mockAddEvent, removeEvent: mockRemoveEvent,
     ...overrides,
   };

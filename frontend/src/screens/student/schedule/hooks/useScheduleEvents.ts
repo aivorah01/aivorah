@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import SERVER_URL from '../../../../config/serverUrl';
 import SCHEDULE_SERVER_URL from '../../../../config/scheduleServerUrl';
 import { authHeader } from '../../../../services/authHeader';
 import type { ScheduleEvent } from '../types';
@@ -23,7 +22,6 @@ export function useScheduleEvents({
   const [eventsMap, setEventsMap] = useState<Record<string, ScheduleEvent[]>>({});
   const [deadlines, setDeadlines] = useState<ScheduleEvent[]>([]);
   const [eventDates, setEventDates] = useState<Set<string>>(new Set());
-  const [timetableData, setTimetableData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
 
   // True once the first events load completes — gates the full-screen spinner so it
@@ -38,7 +36,7 @@ export function useScheduleEvents({
     if (!firstLoadDoneRef.current) setLoading(true);
     try {
       const headers = await authHeader();
-      // Fetch all 7 days of the week in parallel + deadlines + month dots + timetable
+      // Fetch all 7 days of the week in parallel + deadlines + month dots
       const weekDates = week.map(d => d.iso);
       const dayFetches = weekDates.map(d =>
         fetch(`${SCHEDULE_SERVER_URL}/schedule?studentId=${studentId}&date=${d}&hideCompleted=${hideCompleted}`, { headers })
@@ -46,11 +44,10 @@ export function useScheduleEvents({
           .then((evs: ScheduleEvent[]) => ({ date: d, events: evs }))
           .catch(() => ({ date: d, events: [] }))
       );
-      const [dlRes, monthRes, ttRes, ...dayResults] = await Promise.all([
+      const [dlRes, monthRes, ...dayResults] = await Promise.all([
         // Upcoming deadlines never list completed work, regardless of the calendar's toggle.
         fetch(`${SCHEDULE_SERVER_URL}/schedule/upcoming?studentId=${studentId}&hideCompleted=true`, { headers }),
         fetch(`${SCHEDULE_SERVER_URL}/schedule/month?studentId=${studentId}&year=${calYear}&month=${calMonth}&hideCompleted=${hideCompleted}`, { headers }),
-        fetch(`${SERVER_URL}/timetable?studentId=${studentId}`),
         ...dayFetches,
       ]);
 
@@ -64,9 +61,6 @@ export function useScheduleEvents({
       if (monthRes.ok) {
         const m = await monthRes.json();
         setEventDates(new Set(m.dates ?? []));
-      }
-      if (ttRes.ok) {
-        setTimetableData(await ttRes.json());
       }
     } catch {}
     if (!firstLoadDoneRef.current) { setLoading(false); firstLoadDoneRef.current = true; }
@@ -117,7 +111,7 @@ export function useScheduleEvents({
   }
 
   return {
-    eventsMap, deadlines, eventDates, timetableData, loading,
+    eventsMap, deadlines, eventDates, loading,
     fetchEvents, addEvent, removeEvent,
   };
 }

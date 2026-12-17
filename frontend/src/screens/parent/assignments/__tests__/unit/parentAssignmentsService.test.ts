@@ -1,5 +1,4 @@
 import * as parentAssignmentsService from '../../services/parentAssignmentsService';
-import SERVER_URL from '../../../../../config/serverUrl';
 import LEARNING_PATHS_SERVER_URL from '../../../../../config/learningPathsServerUrl';
 import STUDENTS_SERVER_URL from '../../../../../config/studentsServerUrl';
 import ASSIGNMENTS_SERVER_URL from '../../../../../config/assignmentsServerUrl';
@@ -82,27 +81,27 @@ describe('parentAssignmentsService', () => {
   });
 
   describe('fetchCurriculumTopics', () => {
-    it('filters topics by grade correctly', async () => {
+    it("lists the child's own chapters from the learning-paths service", async () => {
       (fetch as jest.Mock).mockResolvedValueOnce({
         json: jest.fn().mockResolvedValueOnce({
-          topics: [
-            { subject: 'Math', topic: 'Algebra', grade: 'Grade 5' },
-            { subject: 'Science', topic: 'Biology', grade: 'Grade 6' },
+          subjects: [
+            { subject: 'English', topics: [], chapters: [{ title: 'Wit and Wisdom' }] },
+            { subject: 'Science', topics: [{ topic: 'Plants' }], chapters: [] },
           ],
         }),
       });
 
-      const res = await parentAssignmentsService.fetchCurriculumTopics('Grade 5');
-      expect(res).toEqual([{ subject: 'Math', topic: 'Algebra', grade: 'Grade 5' }]);
+      const res = await parentAssignmentsService.fetchCurriculumTopics('CBSE', 'Grade 8');
+      expect(fetch).toHaveBeenCalledWith(`${LEARNING_PATHS_SERVER_URL}/curriculum/subjects?grade=Grade%208&curriculum=CBSE`);
+      expect(res).toEqual([
+        { subject: 'English', topic: 'Wit and Wisdom', grade: 'Grade 8' },
+        { subject: 'Science', topic: 'Plants', grade: 'Grade 8' },
+      ]);
     });
 
-    it('returns empty array if topics is missing', async () => {
-      (fetch as jest.Mock).mockResolvedValueOnce({
-        json: jest.fn().mockResolvedValueOnce({}),
-      });
-
-      const res = await parentAssignmentsService.fetchCurriculumTopics('Grade 5');
-      expect(res).toEqual([]);
+    it('returns empty array if subjects is missing', async () => {
+      (fetch as jest.Mock).mockResolvedValueOnce({ json: jest.fn().mockResolvedValueOnce({}) });
+      expect(await parentAssignmentsService.fetchCurriculumTopics('CBSE', 'Grade 5')).toEqual([]);
     });
   });
 
@@ -131,12 +130,12 @@ describe('parentAssignmentsService', () => {
       expect(fetch).toHaveBeenCalledWith(`${LEARNING_PATHS_SERVER_URL}/curriculum/subjects?grade=Grade%206&curriculum=Cambridge`);
     });
 
-    it('routes IB PYP to SERVER_URL', async () => {
+    it('routes IB PYP to LEARNING_PATHS_SERVER_URL', async () => {
       (fetch as jest.Mock).mockResolvedValueOnce({
         json: jest.fn().mockResolvedValueOnce({ subjects: ['Math'] }),
       });
       await parentAssignmentsService.fetchSubjectOptions('IB PYP', 'Grade 3');
-      expect(fetch).toHaveBeenCalledWith(`${SERVER_URL}/curriculum/subjects?grade=Grade%203&curriculum=IB%20PYP`);
+      expect(fetch).toHaveBeenCalledWith(`${LEARNING_PATHS_SERVER_URL}/curriculum/subjects?grade=Grade%203&curriculum=IB%20PYP`);
     });
 
     it('falls back to IB_PYP_SUBJECTS if subjects is missing', async () => {
@@ -145,6 +144,13 @@ describe('parentAssignmentsService', () => {
       });
       const res = await parentAssignmentsService.fetchSubjectOptions('IB PYP', 'Grade 3');
       expect(res).toEqual(parentAssignmentsService.IB_PYP_SUBJECTS);
+    });
+
+    it('reads the subject field the service really sends', async () => {
+      (fetch as jest.Mock).mockResolvedValueOnce({
+        json: jest.fn().mockResolvedValueOnce({ subjects: [{ subject: 'Hindi' }, { subject: 'Social Science' }] }),
+      });
+      expect(await parentAssignmentsService.fetchSubjectOptions('CBSE', 'Grade 8')).toEqual(['Hindi', 'Social Science']);
     });
 
     it('returns subjects as string array handling objects with name', async () => {

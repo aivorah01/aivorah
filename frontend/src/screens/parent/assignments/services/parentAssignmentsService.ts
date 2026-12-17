@@ -1,9 +1,7 @@
-import SERVER_URL from '../../../../config/serverUrl';
-import LEARNING_PATHS_SERVER_URL from '../../../../config/learningPathsServerUrl';
 import STUDENTS_SERVER_URL from '../../../../config/studentsServerUrl';
 import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 import PARENT_SERVER_URL from '../../../../config/parentServerUrl';
-import { isCbseCurriculum } from '../../../../utils/curriculum';
+import { curriculumSubjectsUrl, topicsFromSubjects, type CurriculumTopic } from '../../../../utils/curriculumTopics';
 
 // Fallback only - used before the child's curriculum/grade is known, or if
 // the /curriculum/subjects lookup below fails. The real subject list is
@@ -35,29 +33,21 @@ export async function fetchAssignmentsAndStats(childId: string): Promise<{ assig
   };
 }
 
-export async function fetchCurriculumTopics(grade: string): Promise<{ subject: string; topic: string; grade: string }[]> {
-  const res = await fetch(`${SERVER_URL}/curriculum`);
-  const data = await res.json();
-  return (data.topics || []).filter((t: any) => t.grade === grade);
+export async function fetchCurriculumTopics(curriculum: string | undefined, grade: string): Promise<CurriculumTopic[]> {
+  const res = await fetch(curriculumSubjectsUrl(curriculum, grade));
+  return topicsFromSubjects(await res.json(), grade);
 }
 
 // Subject options for the modal must match the selected child's actual
 // curriculum (IB PYP/MYP/DP, CBSE, IGCSE, ...) - not be hardcoded to IB PYP,
 // or e.g. a CBSE Grade 11 child would only see IB subjects and never
 // Accountancy/Business Studies/etc. Same /curriculum/subjects source the
-// student learning-paths screen uses (see useSubjects.ts for why IB DP/MYP
-// and CBSE route to the learning-paths service instead of the monolith).
+// student learning-paths screen uses.
 export async function fetchSubjectOptions(curriculum: string, grade: string): Promise<string[]> {
-  const isCBSE = isCbseCurriculum(curriculum);
-  const isIBDPorMYP = /^ib.?(dp|myp)$/i.test(curriculum.trim());
-  const gradeNum = parseInt(String(grade).replace(/\D/g, ''), 10);
-  const isCambridgeQdrant = /^cambridge$/i.test(curriculum.trim()) && gradeNum >= 6;
-  const base = (isIBDPorMYP || isCambridgeQdrant || isCBSE) ? LEARNING_PATHS_SERVER_URL : SERVER_URL;
-  const queryCurriculum = isCBSE ? 'CBSE' : curriculum;
-  const res = await fetch(`${base}/curriculum/subjects?grade=${encodeURIComponent(grade)}&curriculum=${encodeURIComponent(queryCurriculum)}`);
-  const data: { subjects?: ({ name?: string } | string)[] } = await res.json();
+  const res = await fetch(curriculumSubjectsUrl(curriculum, grade));
+  const data: { subjects?: ({ subject?: string; name?: string } | string)[] } = await res.json();
   const names = (data.subjects || [])
-    .map((s) => (typeof s === 'string' ? s : s?.name))
+    .map((s) => (typeof s === 'string' ? s : s?.subject ?? s?.name))
     .filter(Boolean) as string[];
   return names.length > 0 ? names : IB_PYP_SUBJECTS;
 }

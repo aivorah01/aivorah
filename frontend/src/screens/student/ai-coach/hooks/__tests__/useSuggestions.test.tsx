@@ -14,44 +14,43 @@ beforeEach(() => {
 
 describe('useSuggestions', () => {
   test('starts with the real fallback suggestions for the given grade', async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ topics: [] }) });
+    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ subjects: [] }) });
     await render(<Harness userGrade="Grade 4" userCurriculum="IB PYP" />);
     const result = JSON.parse(screen.getByTestId('suggestions').props.children);
     expect(result).toContain('What are fractions?');
   });
 
   test('an unknown grade falls back to the Grade 3 suggestion set', async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ topics: [] }) });
+    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ subjects: [] }) });
     await render(<Harness userGrade="Grade 99" userCurriculum="IB PYP" />);
     const result = JSON.parse(screen.getByTestId('suggestions').props.children);
     expect(result).toContain('What is colour theory?');
   });
 
-  test('an IB PYP curriculum hits the IB_PYP endpoint', async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ topics: [] }) });
+  test('an IB PYP curriculum asks the learning-paths service for IB PYP', async () => {
+    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ subjects: [] }) });
     await render(<Harness userGrade="Grade 4" userCurriculum="IB PYP" />);
-    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('curriculum=IB_PYP'), expect.anything());
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/curriculum/subjects?grade=Grade%204&curriculum=IB%20PYP'), expect.anything());
   });
 
-  test('a non-IB curriculum hits the NCERT endpoint', async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ topics: [] }) });
+  test('a CBSE student gets CBSE content from the learning-paths service', async () => {
+    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ subjects: [] }) });
     await render(<Harness userGrade="Grade 4" userCurriculum="CBSE" />);
-    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('curriculum=NCERT'), expect.anything());
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('curriculum=CBSE'), expect.anything());
   });
 
   test('no curriculum given -> treated as IB PYP by default', async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ topics: [] }) });
+    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ subjects: [] }) });
     await render(<Harness userGrade="Grade 4" userCurriculum="" />);
-    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('curriculum=IB_PYP'), expect.anything());
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/curriculum/subjects?grade=Grade%204&curriculum=IB%20PYP'), expect.anything());
   });
 
   test('real topics from the server replace the fallback, one question per subject, capped at 6', async () => {
     (global.fetch as jest.Mock).mockResolvedValueOnce({
       json: async () => ({
-        topics: [
-          { subject: 'Mathematics', topic: 'Fractions' },
-          { subject: 'Mathematics', topic: 'Decimals' }, // 2nd Maths topic ignored - only first per subject
-          { subject: 'Science', topic: 'Photosynthesis' },
+        subjects: [
+          { subject: 'Mathematics', topics: [{ topic: 'Fractions' }, { topic: 'Decimals' }] },
+          { subject: 'Science', topics: [{ topic: 'Photosynthesis' }] },
         ],
       }),
     });
@@ -70,11 +69,9 @@ describe('useSuggestions', () => {
     // chapter title — must not become an AI Coach suggestion chip.
     (global.fetch as jest.Mock).mockResolvedValueOnce({
       json: async () => ({
-        topics: [
-          { subject: 'Mathematics', topic: 'aemr101' },
-          { subject: 'Mathematics', topic: 'Addition' },
-          { subject: 'English', topic: '[IMAGE]' },
-          { subject: 'English', topic: 'Animals Around Us' },
+        subjects: [
+          { subject: 'Mathematics', topics: [{ topic: 'aemr101' }, { topic: 'Addition' }] },
+          { subject: 'English', topics: [{ topic: '[IMAGE]' }, { topic: 'Animals Around Us' }] },
         ],
       }),
     });
@@ -90,9 +87,9 @@ describe('useSuggestions', () => {
   test('a subject whose only ingested topic is a raw PDF code contributes no suggestion at all, rather than a garbled one', async () => {
     (global.fetch as jest.Mock).mockResolvedValueOnce({
       json: async () => ({
-        topics: [
-          { subject: 'Hindi', topic: 'bhsr101' },
-          { subject: 'Mathematics', topic: 'Fractions' },
+        subjects: [
+          { subject: 'Hindi', topics: [{ topic: 'bhsr101' }] },
+          { subject: 'Mathematics', topics: [{ topic: 'Fractions' }] },
         ],
       }),
     });
@@ -119,9 +116,9 @@ describe('useSuggestions', () => {
       .mockRejectedValueOnce(new Error('transient network blip'))
       .mockResolvedValueOnce({
         json: async () => ({
-          topics: [
-            { subject: 'Mathematics', topic: 'Algebraic Identities' },
-            { subject: 'English', topic: 'Ability Beyond Disability' },
+          subjects: [
+            { subject: 'Mathematics', topics: [{ topic: 'Algebraic Identities' }] },
+            { subject: 'English', topics: [{ topic: 'Ability Beyond Disability' }] },
           ],
         }),
       });
@@ -139,10 +136,18 @@ describe('useSuggestions', () => {
   });
 
   test('an empty topics list keeps the fallback suggestions, does not clear them', async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ topics: [] }) });
+    (global.fetch as jest.Mock).mockResolvedValueOnce({ json: async () => ({ subjects: [] }) });
     await render(<Harness userGrade="Grade 4" userCurriculum="IB PYP" />);
     const result = JSON.parse(screen.getByTestId('suggestions').props.children);
     expect(result.length).toBeGreaterThan(0);
+  });
+
+  test('CBSE subjects carry chapters, and those become the suggestions', async () => {
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
+      json: async () => ({ subjects: [{ subject: 'English', topics: [], chapters: [{ title: 'Wit and Wisdom' }, { title: 'Environment' }] }] }),
+    });
+    await render(<Harness userGrade="Grade 8" userCurriculum="CBSE" />);
+    await waitFor(() => expect(JSON.parse(screen.getByTestId('suggestions').props.children)).toEqual(['What is Wit and Wisdom?']));
   });
 
   test('a fetch failure keeps the fallback suggestions, no crash', async () => {

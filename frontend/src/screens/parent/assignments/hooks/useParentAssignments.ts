@@ -134,13 +134,15 @@ export function useParentAssignments() {
     };
   }, [fetchAssignments]));
 
-  // Load IB PYP curriculum topics for the child's grade
+  // Chapters/topics of the child's own curriculum and grade, for the quick-picker
   useEffect(() => {
     if (!child?.grade) return;
-    parentAssignmentsService.fetchCurriculumTopics(child.grade)
-      .then(setCurriculumTopics)
-      .catch(() => {});
-  }, [child?.grade]);
+    let cancelled = false;
+    parentAssignmentsService.fetchCurriculumTopics(child.curriculum, child.grade)
+      .then((topics) => { if (!cancelled) setCurriculumTopics(topics); })
+      .catch(() => { if (!cancelled) setCurriculumTopics([]); });
+    return () => { cancelled = true; };
+  }, [child?.curriculum, child?.grade]);
 
   // Subject options for the modal must match the selected child's actual
   // curriculum (IB PYP/MYP/DP, CBSE, IGCSE, ...) - not be hardcoded to IB

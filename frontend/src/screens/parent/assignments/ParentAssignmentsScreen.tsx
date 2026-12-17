@@ -272,7 +272,7 @@ export default function ParentAssignmentsScreen({ navigation, route }: any) {
                     onChangeText={setChapter}
                   />
 
-                  {/* Topic quick-picker from IB PYP curriculum */}
+                  {/* Quick-picker from the child's own curriculum */}
                   {curriculumTopics.filter(t => t.subject === subject).length > 0 && (
                     <View>
                       <TouchableOpacity
@@ -282,7 +282,7 @@ export default function ParentAssignmentsScreen({ navigation, route }: any) {
                       >
                         <Feather name="list" size={13} color={colors.accentYellow} />
                         <Text style={{ fontFamily: fonts.serif, fontSize: 12, color: colors.accentYellow, fontWeight: '700' }}>
-                          {showTopicPicker ? 'Hide' : 'Pick from IB PYP topics'}
+                          {showTopicPicker ? 'Hide' : 'Pick from the syllabus'}
                         </Text>
                       </TouchableOpacity>
                       {showTopicPicker && (

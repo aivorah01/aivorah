@@ -21,7 +21,6 @@ function Harness({ studentId = 's1', hideCompleted = false, week = WEEK, clearUn
       <Text testID="deadlinesCount">{hook.deadlines.length}</Text>
       <Text testID="day1Count">{(hook.eventsMap['2026-04-13'] ?? []).length}</Text>
       <Text testID="eventDatesCount">{hook.eventDates.size}</Text>
-      <Text testID="hasTimetable">{String(!!hook.timetableData)}</Text>
       <TouchableOpacity testID="addEvent" onPress={() => hook.addEvent({ title: 'New task', date: '2026-04-13', startTime: '10:00', endTime: '11:00', type: 'study', tag: 'Study Session', note: '' })}><Text>x</Text></TouchableOpacity>
       <TouchableOpacity testID="addBlank" onPress={() => hook.addEvent({ title: '  ', date: '2026-04-13', startTime: '10:00', endTime: '', type: 'study', tag: '', note: '' })}><Text>x</Text></TouchableOpacity>
       <TouchableOpacity testID="removeEvent" onPress={() => hook.removeEvent('ev1', '2026-04-13')}><Text>x</Text></TouchableOpacity>
@@ -44,11 +43,10 @@ describe('useScheduleEvents — initial fetch', () => {
     expect(global.fetch).not.toHaveBeenCalled();
   });
 
-  test('fetches all 7 days + deadlines + month dots + timetable in parallel, populates real state', async () => {
+  test('fetches all 7 days + deadlines + month dots in parallel, populates real state', async () => {
     global.fetch = jest.fn((url: string) => {
       if (url.includes('/schedule/upcoming')) return jsonRes([{ id: 'd1', title: 'Deadline 1' }]);
       if (url.includes('/schedule/month')) return jsonRes({ dates: ['2026-04-13', '2026-04-20'] });
-      if (url.includes('/timetable')) return jsonRes({ periods: [] });
       if (url.includes('/schedule?')) return jsonRes([{ id: 'e1', date: '2026-04-13' }]);
       return jsonRes([]);
     }) as any;
@@ -59,7 +57,8 @@ describe('useScheduleEvents — initial fetch', () => {
     expect(screen.getByTestId('deadlinesCount').props.children).toBe(1);
     expect(screen.getByTestId('day1Count').props.children).toBe(1);
     expect(screen.getByTestId('eventDatesCount').props.children).toBe(2);
-    expect(screen.getByTestId('hasTimetable').props.children).toBe('true');
+    const urls = (global.fetch as jest.Mock).mock.calls.map(([u]) => String(u));
+    expect(urls.some(u => u.includes('/timetable'))).toBe(false);
   });
 
   test('upcoming deadlines always exclude completed work, even with the calendar toggle off', async () => {
@@ -75,7 +74,7 @@ describe('useScheduleEvents — initial fetch', () => {
 
   test('a per-day fetch failure yields an empty array for that day, not a crash', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/schedule/upcoming') || url.includes('/schedule/month') || url.includes('/timetable')) return jsonRes([]);
+      if (url.includes('/schedule/upcoming') || url.includes('/schedule/month')) return jsonRes([]);
       if (url.includes('date=2026-04-13')) return Promise.reject(new Error('down'));
       return jsonRes([]);
     }) as any;
