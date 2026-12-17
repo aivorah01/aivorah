@@ -2,8 +2,7 @@ const express  = require('express');
 const router   = express.Router();
 const supabase = require('../services/supabase');
 const { scopeLinks } = require('../services/teacherScope');
-const { client: qdrant, resolveCollection } = require('../services/qdrant');
-const { normalizeCurriculum } = require('../utils/curriculum');
+const { fetchSyllabusTopics } = require('../services/syllabusTopics');
 const { computeTopicStatus } = require('../utils/topicStatus');
 const { computeStudentStatus } = require('../utils/studentStatus');
 
@@ -25,76 +24,19 @@ function todayISO() {
 const CURRICULUM_NAME_SET = new Set([
   'ib pyp', 'ib_pyp', 'ibpyp', 'ncert', 'cbse', 'cambridge', 'oxford', 'pearson',
   'singapore moe', 'singapore_moe', 'general',
+  'homeroom', // class-teacher link: covers every subject, not one called "Homeroom"
 ]);
 function isRealSubject(subject) {
   const s = String(subject || '').trim().toLowerCase();
   return s.length > 0 && !CURRICULUM_NAME_SET.has(s);
 }
 
-// Module-level cache for real syllabus topics — avoids repeated Qdrant
-// pagination on every page load. Stores the NAMES; the count used by the
-// roster route is derived from these, so both stay in sync by construction.
-const _topicCache = new Map(); // key → { topics: [{subject, topic}], expiresAt }
-const TOPIC_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
-
-// The NCERT/CBSE Qdrant collection has inconsistent ingestion: some chunks
-// carry a real chapter name in `topic` ("Data Handling"), others only carry
-// an internal chapter code with no readable title anywhere in the payload
-// ("cemm109", "demm104" — verified by inspecting every payload field, incl.
-// `source`, which is just the same code as a filename). Showing a raw code
-// as a syllabus column is more confusing than not showing it at all, and an
-// attempted automatic title-recovery from the OCR'd content proved
-// unreliable (many "best guesses" were story character names, not chapters)
-// — so these are excluded rather than mislabeled. Real student activity
-// against ANY topic (readable or coded) is never affected by this filter;
-// it only controls which UNTOUCHED syllabus topics get added as extra
-// columns. IB PYP's collection doesn't have this problem.
-function isReadableTopicName(topic) {
-  return !/^[a-z]{4,6}\d{2,4}$/i.test(String(topic || '').trim());
-}
-
-async function fetchSyllabusTopicsFromQdrant(curriculum, grade, subject) {
-  const cacheKey = `${curriculum}|${grade}|${subject || ''}`;
-  const cached = _topicCache.get(cacheKey);
-  if (cached && cached.expiresAt > Date.now()) return cached.topics;
-
-  try {
-    const normCurr = normalizeCurriculum(curriculum, 'IB PYP');
-    const { collection, qdrantCurriculum, qdrantGrade } = resolveCollection(normCurr, grade);
-    const mustFilters = [
-      { key: 'curriculum', match: { value: qdrantCurriculum } },
-      { key: 'grade',      match: { value: qdrantGrade } },
-    ];
-    if (isRealSubject(subject)) mustFilters.push({ key: 'subject', match: { value: subject } });
-    const seen = new Map(); // "subject|topic" → { subject, topic }
-    let offset = null;
-    do {
-      const result = await qdrant.scroll(collection, {
-        filter:       { must: mustFilters },
-        limit:        100,
-        offset:       offset ?? undefined,
-        with_payload: true,
-        with_vector:  false,
-      });
-      for (const point of result.points) {
-        const p = point.payload;
-        if (!isReadableTopicName(p.topic)) continue;
-        const key = `${p.subject}|${p.topic}`;
-        if (!seen.has(key)) seen.set(key, { subject: p.subject ?? null, topic: p.topic });
-      }
-      offset = result.next_page_offset ?? null;
-    } while (offset !== null);
-    const topics = [...seen.values()];
-    _topicCache.set(cacheKey, { topics, expiresAt: Date.now() + TOPIC_CACHE_TTL_MS });
-    return topics;
-  } catch {
-    return [];
-  }
-}
-
-// Kept for the roster route — same unique subject|topic pair semantics as before.
-async function fetchTotalTopicsFromQdrant(curriculum, grade, subject) {
-  return (await fetchSyllabusTopicsFromQdrant(curriculum, grade, subject)).length;
+// Syllabus topics for a grade, narrowed to one subject when the teacher has one.
+async function syllabusTopicsFor(curriculum, grade, subject) {
+  const topics = await fetchSyllabusTopics(curriculum, grade);
+  if (!isRealSubject(subject)) return topics;
+  const wanted = String(subject).trim().toLowerCase();
+  return topics.filter((t) => String(t.subject || '').trim().toLowerCase() === wanted);
 }
 
 const TEACHER_ID_MAP = {
@@ -307,8 +249,7 @@ router.get('/by-teacher/:teacherId', async (req, res) => {
     const studentIds = uniqueLinks.map(l => l.student_id);
     if (studentIds.length === 0) return res.json([]);
 
-    // Pre-fetch totalTopics once per unique curriculum+grade(+subject) combo — avoids
-    // N Qdrant queries. Includes one combo per teacher-scoped subject per student.
+    // Pre-fetch totalTopics once per unique curriculum+grade(+subject) combo. Includes one combo per teacher-scoped subject per student.
     const combos = new Set();
     uniqueLinks.forEach(l => {
       const curriculum = l.users?.curriculum ?? '';
@@ -322,7 +263,7 @@ router.get('/by-teacher/:teacherId', async (req, res) => {
     });
     const topicsCache = {};
 
-    // All per-student lookups (and the Qdrant topic counts) at once — each only
+    // All per-student lookups (and the topic counts) at once — each only
     // needs studentIds.
     const [
       { data: stats },
@@ -353,7 +294,7 @@ router.get('/by-teacher/:teacherId', async (req, res) => {
         .in('student_id', studentIds),
       ...[...combos].map(async key => {
         const [curriculum, grade, subject] = key.split('|');
-        topicsCache[key] = await fetchTotalTopicsFromQdrant(curriculum, grade, subject || undefined);
+        topicsCache[key] = (await syllabusTopicsFor(curriculum, grade, subject)).length;
       }),
     ]);
 
@@ -563,11 +504,12 @@ router.get('/by-teacher/:teacherId/insights', async (req, res) => {
       .eq('teacher_id', teacherId ?? rawId);
     const links = await scopeLinks(teacherId ?? rawId, rawLinks);
 
-    const studentIds = (links || []).map(l => l.student_id);
+    // One link per subject, so a student can appear more than once.
+    const studentIds = [...new Set((links || []).map(l => l.student_id))];
     if (studentIds.length === 0) return res.json({ assignments: [], challenges: [] });
 
     // Fetch all assignment submissions for these students
-    const { data: subs } = await supabase
+    const { data: allSubs } = await supabase
       .from('assignment_submissions')
       .select('student_id, assignment_id, score, status, completed_at')
       .in('student_id', studentIds);
@@ -599,6 +541,11 @@ router.get('/by-teacher/:teacherId/insights', async (req, res) => {
       .from('assignments')
       .select('id, student_id, grade, curriculum, subject')
       .eq('created_by_id', teacherId ?? rawId);
+
+    // Only work handed in for this teacher's own assignments. Counting every
+    // submission showed "2/0" for students who did another teacher's work.
+    const ownAssignmentIds = new Set((teacherAssignments || []).map(a => a.id));
+    const subs = (allSubs || []).filter(sub => ownAssignmentIds.has(sub.assignment_id));
 
     // Real subject mapping (same Staff Subject Mapping source used for Learning Path
     // scoping) — lets Assignments be scoped/broken-down by subject too (Mathematics
@@ -826,7 +773,7 @@ router.get('/by-teacher/:teacherId/heatmap', async (req, res) => {
       for (const subj of subjects) {
         const key = `${u.curriculum}|${u.grade}|${subj || ''}`;
         if (!syllabusCombos.has(key)) {
-          syllabusCombos.set(key, fetchSyllabusTopicsFromQdrant(u.curriculum, u.grade, subj || undefined));
+          syllabusCombos.set(key, syllabusTopicsFor(u.curriculum, u.grade, subj));
         }
         perStudent.push(syllabusCombos.get(key));
       }

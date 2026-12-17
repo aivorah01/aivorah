@@ -18,13 +18,7 @@ jest.mock('../../services/supabase', () => {
   return { from: jest.fn(() => chain), rpc: jest.fn(() => rpcResult), _chain: chain, _rpcResult: rpcResult };
 });
 
-jest.mock('../../services/qdrant', () => ({
-  client: { scroll: jest.fn() },
-  resolveCollection: jest.fn(() => ({ collection: 'c', qdrantCurriculum: 'IB PYP', qdrantGrade: 'Grade 4' })),
-}));
-
 const supabase = require('../../services/supabase');
-const qdrant = require('../../services/qdrant');
 const { getStudentStats, updateStudentStats, completeLesson, startTopic, recordStudyTime, getWeeklyActivity, getStudentPerformance, getTopicAttempts, trackAttempt } = require('../../services/student-stats');
 
 const STATS_ROW = {
@@ -39,7 +33,7 @@ beforeEach(() => {
   supabase._chain.maybeSingle.mockResolvedValue({ data: STATS_ROW });
   supabase._chain.single.mockResolvedValue({ data: { curriculum: 'IB PYP', grade: 'Grade 4' } });
   supabase._chain.limit.mockResolvedValue({ count: 0 });
-  qdrant.client.scroll.mockResolvedValue({ points: [], next_page_offset: null });
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ totalTopics: 352 }) });
 });
 
 describe('getStudentStats', () => {
@@ -47,6 +41,12 @@ describe('getStudentStats', () => {
     const result = await getStudentStats('s1');
     expect(result.xpPoints).toBe(200);
     expect(result.studentId).toBe('s1');
+  });
+
+  test('totalTopics is the shared syllabus total', async () => {
+    const result = await getStudentStats('s1');
+    expect(result.totalTopics).toBe(352);
+    expect(global.fetch.mock.calls[0][0]).toContain('/curriculum/topic-count?curriculum=IB+PYP&grade=Grade+4');
   });
 
   test('the stats row, the users row and the challenge count are requested at the same time', async () => {
@@ -62,8 +62,8 @@ describe('getStudentStats', () => {
     expect(result.xpPoints).toBe(200);
   });
 
-  test('a real Qdrant failure falls back to totalTopics: 0, not a thrown error', async () => {
-    qdrant.client.scroll.mockRejectedValue(new Error('unreachable'));
+  test('an unreachable learning-paths service falls back to totalTopics: 0, not a thrown error', async () => {
+    global.fetch.mockRejectedValue(new Error('unreachable'));
     const result = await getStudentStats('s1');
     expect(result.totalTopics).toBe(0);
   });

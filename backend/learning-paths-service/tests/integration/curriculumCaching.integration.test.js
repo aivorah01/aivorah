@@ -4,10 +4,10 @@
 
 const mockListSubjects = jest.fn();
 const mockListSyllabus = jest.fn();
+jest.mock('../../services/supabase', () => ({ from: jest.fn() }));
 jest.mock('../../services/qdrant', () => ({
   listSubjects: (...args) => mockListSubjects(...args),
   listSyllabus: (...args) => mockListSyllabus(...args),
-  topicCount: jest.fn(),
 }));
 
 const express = require('express');

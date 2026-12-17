@@ -161,4 +161,38 @@ describe('GET /student/by-teacher/:teacherId/insights', () => {
     expect(res.status).toBe(500);
     expect(res.body.error).toBe('connection lost');
   });
+
+  test("work handed in for another teacher's assignment is not counted", async () => {
+    mockSb.setTable('teacher_student', { data: [{ student_id: S1 }], error: null });
+    mockSb.setTable('assignment_submissions', {
+      data: [
+        { student_id: S1, assignment_id: 'a1', score: 50, status: 'completed' },
+        { student_id: S1, assignment_id: 'other-teachers', score: 100, status: 'completed' },
+      ],
+      error: null,
+    });
+    mockSb.setTable('challenge_assignments', { data: [], error: null });
+    mockSb.setTable('users', { data: [{ id: S1, name: 'Aarav', grade: 'Grade 4', curriculum: 'IB PYP' }], error: null });
+    mockSb.setTable('assignments', { data: [{ id: 'a1', student_id: S1, subject: 'Maths' }], error: null });
+    mockSb.setTable('user_preferences', { data: null, error: null });
+
+    const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}/insights`);
+
+    expect(res.body.totals).toMatchObject({ totalSubmissions: 1, totalAssignmentsAssigned: 1, classAvgScore: 50 });
+    expect(res.body.assignments[0]).toMatchObject({ submitted: 1, avgScore: 50 });
+  });
+
+  test('a student linked for two subjects is counted once', async () => {
+    mockSb.setTable('teacher_student', { data: [{ student_id: S1 }, { student_id: S1 }], error: null });
+    mockSb.setTable('assignment_submissions', { data: [], error: null });
+    mockSb.setTable('challenge_assignments', { data: [], error: null });
+    mockSb.setTable('users', { data: [{ id: S1, name: 'Aarav', grade: 'Grade 4', curriculum: 'IB PYP' }], error: null });
+    mockSb.setTable('assignments', { data: [{ id: 'a1', student_id: null, grade: 'Grade 4', curriculum: 'IB PYP' }], error: null });
+    mockSb.setTable('user_preferences', { data: null, error: null });
+
+    const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}/insights`);
+
+    expect(res.body.assignments).toHaveLength(1);
+    expect(res.body.totals.totalAssignmentsAssigned).toBe(1);
+  });
 });

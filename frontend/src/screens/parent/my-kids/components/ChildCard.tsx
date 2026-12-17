@@ -53,7 +53,7 @@ export function ChildCard({ child, colors, styles, navigation, onRemove, onEdit,
         </View>
         <View style={styles.statDivider} />
         <View style={styles.statBox}>
-          <Text style={styles.statLabel}>Chapters Done</Text>
+          <Text style={styles.statLabel}>Topics Done</Text>
           <Text style={[styles.statValue, { color: totalTopics > 0 && progressPct >= 50 ? colors.accentGreen : colors.textMain }]}>
             {totalTopics > 0 ? `${child.completedTopics?.length ?? 0}/${totalTopics}` : 'Coming Soon'}
           </Text>
@@ -69,7 +69,7 @@ export function ChildCard({ child, colors, styles, navigation, onRemove, onEdit,
 
       <View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
-          <Text style={styles.statLabel}>Chapter Progress</Text>
+          <Text style={styles.statLabel}>Topic Progress</Text>
           <Text style={[styles.statLabel, { color: colors.accentYellow }]}>{progressPct}%</Text>
         </View>
         <View style={[styles.progressTrack, { backgroundColor: colors.borderColor }]}>

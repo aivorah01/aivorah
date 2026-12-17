@@ -4,15 +4,11 @@ jest.mock('../../services/supabase', () => mockSb.supabase);
 // The class scoping of teacher_student links has its own unit test.
 jest.mock('../../services/teacherScope', () => ({ scopeLinks: async (_teacherId, links) => links || [] }));
 
-// Qdrant is only used for the "total topics for this curriculum/grade" count —
-// mock its scroll() to return zero points so totalTopics resolves to 0 and
-// tests can focus on the status logic.
-jest.mock('../../services/qdrant', () => ({
-  client: { scroll: jest.fn().mockResolvedValue({ points: [], next_page_offset: null }) },
-  resolveCollection: () => ({ collection: 'fake', qdrantCurriculum: 'IB PYP', qdrantGrade: 'Grade 4' }),
-}));
+// The syllabus is only used for totalTopics: empty by default, so tests can
+// focus on the status logic.
+const mockTopics = jest.fn();
+jest.mock('../../services/syllabusTopics', () => ({ fetchSyllabusTopics: (...args) => mockTopics(...args) }));
 
-const { client: mockQdrantClient } = require('../../services/qdrant');
 const request = require('supertest');
 const app = require('../../index');
 
@@ -33,6 +29,7 @@ function linkRow(userOverrides = {}) {
 
 beforeEach(() => {
   mockSb.reset();
+  mockTopics.mockReset().mockResolvedValue([]);
   mockSb.setTable('users', { data: null, error: null }); // teacher lookup (maybeSingle) — no email on record
   mockSb.setTable('user_preferences', { data: null, error: null });
   mockSb.setTable('topic_attempts', { data: [], error: null });
@@ -205,10 +202,7 @@ describe('GET /student/by-teacher/:teacherId', () => {
 
     // Real Qdrant points for this curriculum/grade/subject combo, so totalTopics
     // resolves to a real non-zero count instead of the default empty mock.
-    mockQdrantClient.scroll.mockResolvedValueOnce({
-      points: [{ payload: { subject: 'Mathematics', topic: 'Fractions' } }],
-      next_page_offset: null,
-    });
+    mockTopics.mockResolvedValue([{ subject: 'Mathematics', topic: 'Fractions' }, { subject: 'Art', topic: 'Painting' }]);
 
     const res = await request(app).get(`/student/by-teacher/teacher@aivorah.test`);
 
@@ -218,7 +212,7 @@ describe('GET /student/by-teacher/:teacherId', () => {
     expect(student.scopedSubjects).toEqual(['Mathematics']);
     // Art topic filtered out by subject scoping - only Fractions (Mathematics) remains.
     expect(student.completedTopics).toEqual(['Fractions']);
-    expect(student.totalTopics).toBeGreaterThan(0);
+    expect(student.totalTopics).toBe(1);
     expect(student.subjectTime).toEqual({ Mathematics: 30 });
     expect(student.otherSubjectTime).toEqual({ Art: 12 });
   });
@@ -250,7 +244,7 @@ describe('GET /student/by-teacher/:teacherId', () => {
     // hit the module-level topic-count cache from an earlier test's real lookup.
     mockSb.setTable('teacher_student', { data: [linkRow({ curriculum: 'CBSE', grade: 'Grade 5' })], error: null });
     mockSb.setTable('student_stats', { data: [{ student_id: S1, completed_topics: [] }], error: null });
-    mockQdrantClient.scroll.mockRejectedValueOnce(new Error('qdrant unreachable'));
+    mockTopics.mockResolvedValue([]); // what fetchSyllabusTopics returns on failure
 
     const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}`);
 
@@ -344,5 +338,16 @@ describe('GET /student/by-teacher/:teacherId — speed', () => {
     // Round 2: every per-student table back to back.
     const i = tables.indexOf('student_stats');
     expect(tables.slice(i, i + 5)).toEqual(['student_stats', 'topic_attempts', 'student_subject_time', 'assignment_submissions', 'challenge_assignments']);
+  });
+
+  test('a Homeroom link counts the whole syllabus, not a subject called "Homeroom"', async () => {
+    mockSb.setTable('teacher_student', { data: [{ ...linkRow(), subject: 'Homeroom' }], error: null });
+    mockSb.setTable('student_stats', { data: [], error: null });
+    mockTopics.mockResolvedValue([{ subject: 'Mathematics', topic: 'Fractions' }, { subject: 'Art', topic: 'Painting' }]);
+
+    const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}`);
+
+    expect(res.body[0].scopedSubjects).toEqual([]);
+    expect(res.body[0].totalTopics).toBe(2);
   });
 });

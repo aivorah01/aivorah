@@ -6,55 +6,21 @@
 // already reads — so this is the natural home for it rather than splitting
 // XP/level logic across services.
 const supabase = require('./supabase');
-const { client: qdrant, resolveCollection } = require('./qdrant');
 const { normalizeCurriculum } = require('../utils/curriculum');
 
-const CURRICULUM_NAME_SET = new Set([
-  'ib pyp', 'ib_pyp', 'ibpyp', 'ncert', 'cbse', 'cambridge', 'oxford', 'pearson',
-  'singapore moe', 'singapore_moe', 'general',
-]);
-function isRealSubject(subject) {
-  const s = String(subject || '').trim().toLowerCase();
-  return s.length > 0 && !CURRICULUM_NAME_SET.has(s);
-}
+const LEARNING_PATHS_SERVICE_URL =
+  process.env.LEARNING_PATHS_SERVICE_URL || 'http://localhost:3014';
 
-const _topicCountCache = new Map();
-const TOPIC_CACHE_TTL_MS = 30 * 60 * 1000;
-
-async function fetchTotalTopicsFromQdrant(curriculum, grade, subject) {
-  const cacheKey = `${curriculum}|${grade}|${subject || ''}`;
-  const cached = _topicCountCache.get(cacheKey);
-  if (cached && cached.expiresAt > Date.now()) return cached.count;
-
+// Same total as the parent and teacher screens (learning-paths-service counts
+// the syllabus students see). 0 when it can't be reached.
+async function fetchTotalTopics(curriculum, grade) {
+  if (!grade) return 0;
+  const query = new URLSearchParams({ curriculum: normalizeCurriculum(curriculum, 'IB PYP'), grade });
   try {
-    const normCurr = normalizeCurriculum(curriculum, 'IB PYP');
-    const { collection, qdrantCurriculum, qdrantGrade } = resolveCollection(normCurr, grade);
-    const mustFilters = [
-      { key: 'curriculum', match: { value: qdrantCurriculum } },
-      { key: 'grade',      match: { value: qdrantGrade } },
-    ];
-    if (isRealSubject(subject)) mustFilters.push({ key: 'subject', match: { value: subject } });
-    const seen = new Set();
-    let offset = null;
-    do {
-      const result = await qdrant.scroll(collection, {
-        filter:       { must: mustFilters },
-        limit:        100,
-        offset:       offset ?? undefined,
-        with_payload: true,
-        with_vector:  false,
-      });
-      for (const point of result.points) {
-        const p = point.payload;
-        seen.add(`${p.subject}|${p.topic}`);
-      }
-      offset = result.next_page_offset ?? null;
-    } while (offset !== null);
-    const count = seen.size;
-    _topicCountCache.set(cacheKey, { count, expiresAt: Date.now() + TOPIC_CACHE_TTL_MS });
-    return count;
+    const res = await fetch(`${LEARNING_PATHS_SERVICE_URL}/curriculum/topic-count?${query}`);
+    if (!res.ok) return 0;
+    return (await res.json()).totalTopics || 0;
   } catch {
-    // Qdrant unreachable / not configured — same graceful fallback as the monolith.
     return 0;
   }
 }
@@ -184,7 +150,7 @@ async function loadTotalTopics(id) {
 
   const curriculum  = userRow?.curriculum ?? '';
   const grade       = userRow?.grade ?? '';
-  return fetchTotalTopicsFromQdrant(curriculum, grade);
+  return fetchTotalTopics(curriculum, grade);
 }
 
 async function getStudentStats(id) {

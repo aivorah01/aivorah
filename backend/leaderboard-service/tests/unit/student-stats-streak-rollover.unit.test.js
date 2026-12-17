@@ -4,7 +4,7 @@
 // from the monolith's GET /student/:id and had the identical bug.
 
 jest.mock('../../services/supabase', () => ({ from: jest.fn(), rpc: jest.fn() }));
-jest.mock('../../services/qdrant', () => ({ client: { scroll: jest.fn() }, resolveCollection: jest.fn() }));
+global.fetch = jest.fn().mockRejectedValue(new Error('offline')); // topic total
 jest.mock('../../services/analytics', () => ({ readEvents: jest.fn() }));
 
 const { computeStreakRollover } = require('../../services/student-stats');

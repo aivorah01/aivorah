@@ -3,11 +3,11 @@
 // Uses the real syllabus-map.js book data; only Qdrant is mocked.
 
 const mockListSubjects = jest.fn();
-const mockTopicCount = jest.fn();
+const mockCurrentUnits = jest.fn();
+jest.mock('../../services/syllabusUnits', () => ({ currentUnits: (...args) => mockCurrentUnits(...args) }));
 jest.mock('../../services/qdrant', () => ({
   listSubjects: (...args) => mockListSubjects(...args),
   listSyllabus: jest.fn(),
-  topicCount: (...args) => mockTopicCount(...args),
 }));
 
 const express = require('express');
@@ -37,11 +37,15 @@ describe('CBSE Grade 8 sees the same content NCERT Grade 8 did', () => {
     expect(mockListSubjects).not.toHaveBeenCalled();
   });
 
-  test('topic-count queries Qdrant with the same key for CBSE and NCERT', async () => {
-    mockTopicCount.mockResolvedValue(42);
-    await request(app).get('/curriculum/topic-count').query({ curriculum: 'NCERT', grade: 'Grade 8' });
-    await request(app).get('/curriculum/topic-count').query({ curriculum: 'CBSE', grade: 'Grade 8' });
-    expect(mockTopicCount.mock.calls).toEqual([['CBSE', 'Grade 8'], ['CBSE', 'Grade 8']]);
+  test('topic-count adds up the topics students see in each subject, same for CBSE and NCERT', async () => {
+    mockCurrentUnits.mockResolvedValue([{ topics: [{ name: 'A' }, { name: 'B' }] }, { topics: [] }]);
+    const count = async (curriculum) =>
+      (await request(app).get('/curriculum/topic-count').query({ curriculum, grade: 'Grade 8' })).body.totalTopics;
+    const { subjects } = await subjectsFor('CBSE');
+
+    expect(await count('CBSE')).toBe(subjects.length * 2);
+    expect(await count('NCERT')).toBe(subjects.length * 2);
+    expect(mockCurrentUnits).toHaveBeenCalledTimes(subjects.length); // second call is cached
     expect(toQdrantCurriculum('CBSE')).toBe('NCERT');
   });
 });

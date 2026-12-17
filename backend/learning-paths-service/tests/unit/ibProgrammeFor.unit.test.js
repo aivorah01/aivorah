@@ -1,3 +1,4 @@
+jest.mock('../../services/supabase', () => ({ from: jest.fn() }));
 const { ibProgrammeFor } = require('../../routes/curriculum');
 
 test('IB DP + Grade 9 is served IB MYP', () => expect(ibProgrammeFor('IB DP', 'Grade 9')).toBe('IB MYP'));

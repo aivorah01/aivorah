@@ -4,11 +4,10 @@
 
 const mockListSubjects = jest.fn();
 const mockListSyllabus = jest.fn();
-const mockTopicCount = jest.fn();
+jest.mock('../../services/supabase', () => ({ from: jest.fn() }));
 jest.mock('../../services/qdrant', () => ({
   listSubjects: (...args) => mockListSubjects(...args),
   listSyllabus: (...args) => mockListSyllabus(...args),
-  topicCount: (...args) => mockTopicCount(...args),
 }));
 
 const mockBoardSubjects = jest.fn();
@@ -99,23 +98,37 @@ describe('GET /curriculum/topic-count', () => {
     expect(res.status).toBe(400);
   });
 
-  test('returns totalTopics from the service layer', async () => {
-    mockTopicCount.mockResolvedValueOnce(42);
+  test('counts the topics listed on each subject', async () => {
+    mockListSubjects.mockResolvedValueOnce([
+      { subject: 'Mathematics', topics: [{ topic: 'Fractions' }, { topic: 'Shapes' }] },
+      { subject: 'Arts', topics: ['Colour'] },
+    ]);
+    const query = { curriculum: 'IB PYP', grade: 'Grade 3' };
 
-    const res = await request(app).get('/curriculum/topic-count').query({ curriculum: 'IB PYP', grade: 'Grade 3' });
+    const count = await request(app).get('/curriculum/topic-count').query(query);
+    const names = await request(app).get('/curriculum/syllabus-topics').query(query);
 
-    expect(res.status).toBe(200);
-    expect(res.body).toEqual({ totalTopics: 42 });
-    expect(mockTopicCount).toHaveBeenCalledWith('IB PYP', 'Grade 3');
+    expect(count.body).toEqual({ totalTopics: 3 });
+    expect(names.body.topics).toEqual([
+      { subject: 'Mathematics', topic: 'Fractions' },
+      { subject: 'Mathematics', topic: 'Shapes' },
+      { subject: 'Arts', topic: 'Colour' },
+    ]);
   });
 
-  test('service layer already degrades Qdrant errors to 0, not a 500', async () => {
-    mockTopicCount.mockResolvedValueOnce(0);
+  test('a subject with no topics of its own is counted from its syllabus units', async () => {
+    mockBoardSubjects.mockResolvedValueOnce([{ subject: 'English', topics: [] }]);
+    mockBoardSyllabus.mockResolvedValueOnce([{ topics: [{ name: 'T1' }, { name: 'T2' }] }]);
+    const res = await request(app).get('/curriculum/topic-count').query({ curriculum: 'Cambridge', grade: 'Grade 5' });
+    expect(res.body).toEqual({ totalTopics: 2 });
+  });
 
-    const res = await request(app).get('/curriculum/topic-count').query({ curriculum: 'CBSE', grade: 'Grade 11' });
-
-    expect(res.status).toBe(200);
-    expect(res.body).toEqual({ totalTopics: 0 });
+  test('an outage reads as 0 and is not remembered', async () => {
+    const query = { curriculum: 'IB PYP', grade: 'Grade 4' };
+    mockListSubjects.mockRejectedValueOnce(new Error('down'));
+    expect((await request(app).get('/curriculum/topic-count').query(query)).body).toEqual({ totalTopics: 0 });
+    mockListSubjects.mockResolvedValueOnce([{ subject: 'ICT', topics: ['Files'] }]);
+    expect((await request(app).get('/curriculum/topic-count').query(query)).body).toEqual({ totalTopics: 1 });
   });
 });
 

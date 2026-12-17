@@ -9,7 +9,8 @@
  */
 const express = require('express');
 const router = express.Router();
-const { listSubjects, listSyllabus, topicCount } = require('../services/qdrant');
+const { listSubjects, listSyllabus } = require('../services/qdrant');
+const { syllabusTopics } = require('../services/syllabusTopics');
 const { subjectsFor } = require('../services/syllabus-map');
 const { isCbse } = require('../services/curriculumName');
 const { isBoardWithoutBooks, listBoardSubjects, listBoardSyllabus } = require('../services/boardSyllabus');
@@ -81,18 +82,27 @@ router.get('/syllabus', async (req, res) => {
 });
 
 // ── GET /curriculum/topic-count ──────────────────────────────────────────
-// Total distinct topics ingested for one curriculum+grade — used by
-// aivorah-students-service's GET /parent/:email/children (per-child
-// totalTopics) so that service never has to own Qdrant directly. Ported
-// from the monolith's fetchTotalTopicsFromQdrant() (ai-mentor/server/
-// routes/student.js), which this endpoint replaces for that caller.
+// How many topics a grade's syllabus has, counted from the same topic lists the
+// Learning Path screens show. Used by every "X of Y topics" total.
 router.get('/topic-count', async (req, res) => {
-  const { curriculum, grade } = req.query;
+  const { grade } = req.query;
+  const curriculum = ibProgrammeFor(req.query.curriculum, grade);
   if (!curriculum || !grade) {
     return res.status(400).json({ error: 'curriculum and grade are required.' });
   }
-  const totalTopics = await topicCount(curriculum, grade);
-  res.json({ totalTopics });
+  res.json({ totalTopics: (await syllabusTopics(curriculum, grade)).length });
+});
+
+// ── GET /curriculum/syllabus-topics ──────────────────────────────────────
+// The same topics by name: [{ subject, topic }]. The teacher dashboard counts
+// per subject and lists untouched topics from it.
+router.get('/syllabus-topics', async (req, res) => {
+  const { grade } = req.query;
+  const curriculum = ibProgrammeFor(req.query.curriculum, grade);
+  if (!curriculum || !grade) {
+    return res.status(400).json({ error: 'curriculum and grade are required.' });
+  }
+  res.json({ topics: await syllabusTopics(curriculum, grade) });
 });
 
 router.post('/school-quizzes', async (req, res) => { const { quizId, vector, payload } = req.body; if (!quizId || !vector || !payload) return res.status(400).json({ error: 'Missing payload' }); const { saveSchoolQuiz } = require('../services/qdrant'); try { await saveSchoolQuiz(quizId, vector, payload); res.json({ success: true }); } catch (err) { res.status(500).json({ error: err.message }); } });

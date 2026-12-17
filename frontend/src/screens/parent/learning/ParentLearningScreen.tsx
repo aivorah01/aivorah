@@ -111,7 +111,7 @@ export default function ParentLearningScreen({ navigation, route }: any) {
                 <Text style={[styles.pctText, { color: overallPct >= 50 ? colors.accentGreen : colors.accentYellow }]}>{overallPct}%</Text>
               </View>
             </View>
-            <Text style={styles.progressLabel}>{doneItems} of {totalItems} topics done</Text>
+            <Text style={styles.progressLabel}>{loading ? 'Counting topics…' : `${doneItems} of ${totalItems} topics done`}</Text>
             <View style={[styles.progressTrack, { backgroundColor: colors.borderColor }]}>
               <View style={[styles.progressFill, { width: `${overallPct}%`, backgroundColor: colors.accentYellow }]} />
             </View>

@@ -4,12 +4,9 @@ jest.mock('../../services/supabase', () => mockSb.supabase);
 // The class scoping of teacher_student links has its own unit test.
 jest.mock('../../services/teacherScope', () => ({ scopeLinks: async (_teacherId, links) => links || [] }));
 
-jest.mock('../../services/qdrant', () => ({
-  client: { scroll: jest.fn().mockResolvedValue({ points: [], next_page_offset: null }) },
-  resolveCollection: () => ({ collection: 'fake', qdrantCurriculum: 'IB PYP', qdrantGrade: 'Grade 4' }),
-}));
+const mockTopics = jest.fn();
+jest.mock('../../services/syllabusTopics', () => ({ fetchSyllabusTopics: (...args) => mockTopics(...args) }));
 
-const { client: mockQdrantClient } = require('../../services/qdrant');
 const request = require('supertest');
 const app = require('../../index');
 
@@ -26,6 +23,7 @@ function linkRow(studentId, userOverrides = {}, subject = 'General') {
 
 beforeEach(() => {
   mockSb.reset();
+  mockTopics.mockReset().mockResolvedValue([]);
   mockSb.setTable('users', { data: null, error: null }); // teacher lookup (maybeSingle)
   mockSb.setTable('user_preferences', { data: null, error: null });
   mockSb.setTable('topic_attempts', { data: [], error: null });
@@ -165,13 +163,10 @@ describe('GET /student/by-teacher/:teacherId/heatmap', () => {
       data: [linkRow(S1, { curriculum: 'CBSE', grade: 'Grade 3' })],
       error: null,
     });
-    mockQdrantClient.scroll.mockResolvedValueOnce({
-      points: [
-        { payload: { subject: 'Mathematics', topic: 'Double Century' } },
-        { payload: { subject: 'Mathematics', topic: 'Time Goes On' } },
-      ],
-      next_page_offset: null,
-    });
+    mockTopics.mockResolvedValue([
+        { subject: 'Mathematics', topic: 'Double Century' },
+        { subject: 'Mathematics', topic: 'Time Goes On' },
+      ]);
 
     const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}/heatmap`);
 
@@ -191,10 +186,7 @@ describe('GET /student/by-teacher/:teacherId/heatmap', () => {
       data: [{ student_id: S1, topic: 'Give and Take', subject: 'Mathematics', grade: 'Grade 3', score: 90, passed: true, attempt_number: 1, created_at: '2026-08-20T00:00:00Z' }],
       error: null,
     });
-    mockQdrantClient.scroll.mockResolvedValueOnce({
-      points: [{ payload: { subject: 'Mathematics', topic: 'Give and Take' } }],
-      next_page_offset: null,
-    });
+    mockTopics.mockResolvedValue([{ subject: 'Mathematics', topic: 'Give and Take' }]);
 
     const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}/heatmap`);
 
@@ -215,7 +207,7 @@ describe('GET /student/by-teacher/:teacherId/heatmap', () => {
       data: [{ student_id: S1, topic: 'Algebra Basics', subject: 'Mathematics', grade: 'Grade 7', score: 80, passed: true, attempt_number: 1, created_at: '2026-08-20T00:00:00Z' }],
       error: null,
     });
-    mockQdrantClient.scroll.mockRejectedValueOnce(new Error('qdrant unreachable'));
+    mockTopics.mockResolvedValue([]); // what fetchSyllabusTopics returns on failure
 
     const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}/heatmap`);
 
