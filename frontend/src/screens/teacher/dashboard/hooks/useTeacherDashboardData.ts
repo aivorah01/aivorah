@@ -5,6 +5,7 @@ import {
   fetchTeacherInsights,
   fetchTeacherRecentActivity,
 } from '../services/teacherDashboardService';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 // Consolidates the data-fetching + polling that used to live directly inside
 // TeacherDashboardScreen: initial fetch, 30s auto-refresh, refetch on screen
@@ -48,9 +49,8 @@ export function useTeacherDashboardData(teacherEmail: string | undefined) {
     // data fetching effect — setState happens inside fetchStudents, not synchronously here
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchStudents();
-    const interval = setInterval(fetchStudents, 30 * 1000);
-    return () => clearInterval(interval);
   }, [fetchStudents]);
+  usePollWhileFocused(fetchStudents, 30 * 1000);
 
   // Also refetch immediately whenever this screen regains focus or the browser
   // tab becomes visible again (covers switching tabs back to the teacher view).

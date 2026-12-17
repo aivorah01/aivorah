@@ -100,12 +100,16 @@ type V2Poll =
 
 async function pollV2(): Promise<V2Poll> {
   try {
-    const [page, unreadPage, unreadTotal] = await Promise.all([
-      fetchNotifications({ limit: V2_PAGE_SIZE, unreadOnly: true }),
-      fetchNotifications({ limit: V2_UNREAD_SCAN, unreadOnly: true }),
-      fetchUnreadCount(),
+    const scan = await fetchNotifications({ limit: V2_UNREAD_SCAN, unreadOnly: true });
+    const complete = !scan.nextCursor;
+    // This runs every few seconds, so ask for more only when the scan can't answer:
+    // a list longer than one bell page needs that page's cursor, and a cut-off scan
+    // needs the real total.
+    const [page, unreadTotal] = await Promise.all([
+      complete && scan.items.length <= V2_PAGE_SIZE ? scan : fetchNotifications({ limit: V2_PAGE_SIZE, unreadOnly: true }),
+      complete ? scan.items.length : fetchUnreadCount(),
     ]);
-    return { kind: 'ok', page: page.items, nextCursor: page.nextCursor, unread: unreadPage.items, unreadTotal };
+    return { kind: 'ok', page: page.items, nextCursor: page.nextCursor, unread: scan.items, unreadTotal };
   } catch (err) {
     return err instanceof NotificationsUnavailableError ? { kind: 'unavailable' } : { kind: 'error' };
   }

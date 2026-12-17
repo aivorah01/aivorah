@@ -4,6 +4,7 @@ import SERVER_URL from '../../../../config/challengesServerUrl';
 import { fetchWithRetry } from '../../../../utils/fetchWithRetry';
 import { readScreenCache, writeScreenCache } from '../../../../utils/screenCache';
 import type { Challenge } from '../types';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 // Started by the student from Available, not given by a teacher/parent.
 const isSelfStarted = (c: Challenge) => c.assignedByRole === 'student';
@@ -78,11 +79,10 @@ export function useChallengesList({
     // data fetching effect — setState happens inside fetchChallenges, not synchronously here
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchChallenges();
-    // isRefresh=true so the periodic poll doesn't blank the list back to the
-    // full-screen spinner every 30s (that was the "challenge blinking off" bug).
-    const interval = setInterval(() => fetchChallenges(true), 30 * 1000);
-    return () => clearInterval(interval);
   }, [fetchChallenges]);
+  // isRefresh=true so the periodic poll doesn't blank the list back to the
+  // full-screen spinner every 30s (that was the "challenge blinking off" bug).
+  usePollWhileFocused(() => fetchChallenges(true), 30 * 1000);
 
   useFocusEffect(useCallback(() => {
     refreshProfile().catch(() => {});

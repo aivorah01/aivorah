@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import type { Student } from '../types';
 import { fetchStudentsByTeacher, fetchTeacherPreferences, removeStudent as removeStudentApi } from '../services/studentsService';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 export function useStudentsList(user: any) {
   const [students, setStudents] = useState<Student[]>([]);
@@ -13,9 +14,10 @@ export function useStudentsList(user: any) {
   const [fetchedCurricula, setFetchedCurricula] = useState<string[]>([]);
   const [removingId, setRemovingId] = useState<string | null>(null);
 
+  const userEmail = user?.email;
   const load = useCallback(async () => {
     try {
-      const email = user?.email || '';
+      const email = userEmail || '';
       if (!email) { setLoading(false); setRefreshing(false); return; }
       const res = await fetchStudentsByTeacher(email);
       if (res.ok) {
@@ -34,7 +36,7 @@ export function useStudentsList(user: any) {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [user?.email]);
+  }, [userEmail]);
 
   // Initial load + auto-refresh every 15s so a student's name/profile edit shows
   // up here on its own (no manual refresh).
@@ -42,9 +44,8 @@ export function useStudentsList(user: any) {
     // data fetching effect — setState happens inside load, not synchronously here
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
-    const interval = setInterval(load, 15 * 1000);
-    return () => clearInterval(interval);
   }, [load]);
+  usePollWhileFocused(load, 15 * 1000);
 
   // Reload the student list on focus and when the browser tab becomes visible.
   useFocusEffect(useCallback(() => { load(); }, [load]));

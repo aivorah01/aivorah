@@ -3,6 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import SERVER_URL from '../../../../config/dailyHabitsServerUrl';
 import { useAuth } from '../../../../context/AuthContext';
 import type { CoinPop, TodayData } from '../types';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 export function useDailyHabits() {
   const { user } = useAuth();
@@ -34,9 +35,8 @@ export function useDailyHabits() {
     // data fetching effect — setState happens inside fetchData, not synchronously here
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
-    const interval = setInterval(fetchData, 10 * 1000);
-    return () => clearInterval(interval);
   }, [fetchData]);
+  usePollWhileFocused(fetchData, 10 * 1000);
 
   // Refresh immediately whenever the screen regains focus.
   useFocusEffect(useCallback(() => { fetchData(); }, [fetchData]));

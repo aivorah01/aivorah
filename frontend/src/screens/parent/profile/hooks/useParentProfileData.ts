@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { syncUser, fetchChildrenActivity } from '../services/parentProfileService';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 export function useParentProfileData(email: string, parentEmail: string) {
   const [phone, setPhone] = useState('');
@@ -38,9 +39,8 @@ export function useParentProfileData(email: string, parentEmail: string) {
   // server-side), so the parent never has to manually refresh.
   useEffect(() => {
     loadActivity();
-    const interval = setInterval(loadActivity, 15 * 1000);
-    return () => clearInterval(interval);
   }, [loadActivity]);
+  usePollWhileFocused(loadActivity, 15 * 1000);
 
   // Refresh instantly when the screen regains focus.
   useFocusEffect(useCallback(() => { loadActivity(); }, [loadActivity]));

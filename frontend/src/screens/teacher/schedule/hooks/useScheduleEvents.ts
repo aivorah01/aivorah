@@ -4,6 +4,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import type { ScheduleEvent, WeekDay } from '../types';
 import { fetchEventsForDate, deleteEvent as deleteEventApi } from '../services/scheduleService';
 import { dateISO } from '../utils/scheduleUtils';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 export function useScheduleEvents(week: WeekDay[], userEmail: string | undefined, firstLoadDoneRef: MutableRefObject<boolean>) {
   const [eventsMap, setEventsState] = useState<Record<string, ScheduleEvent[]>>({});
@@ -43,12 +44,9 @@ export function useScheduleEvents(week: WeekDay[], userEmail: string | undefined
     // data fetching effect — setState happens inside fetchEvents, not synchronously here
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchEvents();
-    const interval = setInterval(() => fetchEvents(), 30 * 1000);
-    return () => {
-      clearInterval(interval);
-      fetchVersion.current += 1;
-    };
+    return () => { fetchVersion.current += 1; };
   }, [fetchEvents]);
+  usePollWhileFocused(fetchEvents, 30 * 1000);
 
   useFocusEffect(useCallback(() => { fetchEvents(); }, [fetchEvents]));
 

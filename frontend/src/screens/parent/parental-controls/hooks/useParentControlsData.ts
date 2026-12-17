@@ -3,6 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { fetchChildren, fetchScreenTime, saveScreenTime } from '../services/parentControlsService';
 import { DEFAULT_LIMITS } from '../constants';
 import type { Child, Controls } from '../types';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 const DEFAULT_CONTROLS: Controls = {
   isEnabled: false, dailyLimitMinutes: 60, lockWhenReached: false, todayUsageMinutes: 0, weeklyUsageMinutes: 0,
@@ -104,9 +105,8 @@ export function useParentControlsData(parentEmail: string, onSaved: () => void) 
     isInitialLoadRef.current = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- kicks off the initial + polling fetch, not derivable from render-time values
     fetchControls(true);
-    const interval = setInterval(() => fetchControls(false), 15 * 1000);
-    return () => clearInterval(interval);
   }, [fetchControls]);
+  usePollWhileFocused(() => fetchControls(false), 15 * 1000);
 
   // Auto-save whenever controls change (debounced 800ms), skip initial load and usage-only polls.
   useEffect(() => {

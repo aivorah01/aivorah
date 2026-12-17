@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import * as dailyTasksService from '../services/dailyTasksService';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 const POLL_INTERVAL_MS = 10 * 1000;
 
@@ -50,9 +51,8 @@ export function useDailyTasks(parentEmail: string) {
     if (!selectedChild) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- triggers a fetch for the newly selected child
     fetchTasks(selectedChild);
-    const interval = setInterval(() => fetchTasks(selectedChild, true), POLL_INTERVAL_MS);
-    return () => clearInterval(interval);
   }, [selectedChild, fetchTasks]);
+  usePollWhileFocused(() => fetchTasks(selectedChild, true), POLL_INTERVAL_MS);
 
   useFocusEffect(useCallback(() => {
     if (selectedChild) fetchTasks(selectedChild, true);

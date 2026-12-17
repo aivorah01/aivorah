@@ -14,8 +14,9 @@ import { render, screen, waitFor, act } from '@testing-library/react-native';
 import { useTeacherDashboardData } from '../../hooks/useTeacherDashboardData';
 
 let focusEffectCb: (() => void) | undefined;
+let mockFocusCbs: (() => void | (() => void))[] = [];
 jest.mock('@react-navigation/native', () => ({
-  useFocusEffect: (cb: any) => { focusEffectCb = cb; },
+  useFocusEffect: (cb: any) => { focusEffectCb = cb; if (!mockFocusCbs.includes(cb)) mockFocusCbs.push(cb); },
 }));
 
 function jsonRes(url: string) {
@@ -40,6 +41,7 @@ function Harness({ email }: { email?: string }) {
 
 beforeEach(() => {
   focusEffectCb = undefined;
+  mockFocusCbs = [];
   global.fetch = jest.fn((url: string) => jsonRes(url)) as any;
 });
 
@@ -85,15 +87,22 @@ describe('useTeacherDashboardData', () => {
     expect((global.fetch as jest.Mock).mock.calls.length).toBeGreaterThan(callsBefore);
   });
 
-  test('auto-refreshes every 30 seconds', async () => {
+  test('auto-refreshes every 30 seconds while on view, and stops when left', async () => {
     jest.useFakeTimers({ legacyFakeTimers: false });
     await render(<Harness email="teacher@aivorah.test" />);
     await waitFor(() => expect(screen.getByTestId('loading').props.children).toBe('false'));
-    const callsBefore = (global.fetch as jest.Mock).mock.calls.length;
+    const calls = () => (global.fetch as jest.Mock).mock.calls.length;
+    let leave: (void | (() => void))[] = [];
+    await act(async () => { leave = mockFocusCbs.map((cb) => cb()); });
+    const callsBefore = calls();
 
     await act(async () => { jest.advanceTimersByTime(30 * 1000); });
+    const callsOnView = calls();
+    expect(callsOnView).toBeGreaterThan(callsBefore);
 
-    expect((global.fetch as jest.Mock).mock.calls.length).toBeGreaterThan(callsBefore);
+    leave.forEach((stop) => stop && stop());
+    await act(async () => { jest.advanceTimersByTime(120 * 1000); });
+    expect(calls()).toBe(callsOnView);
     jest.useRealTimers();
   });
 });

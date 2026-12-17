@@ -3,6 +3,7 @@ import { AppState, Platform } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { fetchPosts, fetchFolders, PortfolioPost, PortfolioFolder } from '../api/classPortfolioApi';
 import { useNotification } from '../../../context/NotificationContext';
+import { usePollWhileFocused } from '../../../hooks/usePollWhileFocused';
 
 export const POSTS_POLL_MS = 10000;
 
@@ -55,11 +56,7 @@ export function usePortfolioPosts(grade: string, section: string, email: string)
 
   useFocusEffect(useCallback(() => { void refresh(); }, [refresh]));
 
-  useEffect(() => {
-    if (!email || !grade) return;
-    const t = setInterval(() => void refresh({ silent: true }), POSTS_POLL_MS);
-    return () => clearInterval(t);
-  }, [email, grade, section, refresh]);
+  usePollWhileFocused(() => { if (email && grade) void refresh({ silent: true }); }, POSTS_POLL_MS);
 
   // Browser tabs throttle timers while hidden; catch up as soon as the user returns.
   useEffect(() => {

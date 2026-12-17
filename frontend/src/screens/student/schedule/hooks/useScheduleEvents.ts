@@ -3,6 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import SCHEDULE_SERVER_URL from '../../../../config/scheduleServerUrl';
 import { authHeader } from '../../../../services/authHeader';
 import type { ScheduleEvent } from '../types';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 export function useScheduleEvents({
   studentId,
@@ -70,9 +71,8 @@ export function useScheduleEvents({
     // data fetching effect — setState happens inside fetchEvents, not synchronously here
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchEvents();
-    const interval = setInterval(() => fetchEvents(), 30 * 1000);
-    return () => clearInterval(interval);
   }, [fetchEvents]);
+  usePollWhileFocused(fetchEvents, 30 * 1000);
 
   useFocusEffect(useCallback(() => { fetchEvents(); clearUnreadEvents(); }, [fetchEvents, clearUnreadEvents]));
 

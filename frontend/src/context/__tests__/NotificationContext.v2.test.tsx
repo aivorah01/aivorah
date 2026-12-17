@@ -77,7 +77,8 @@ beforeEach(() => {
   })) as any;
   mockApi.fetchNotifications.mockImplementation(async (opts: any = {}) => {
     if (opts.cursor === 'cur-1') return { items: [v2('old1', '2026-09-20T10:00:00Z')], nextCursor: null };
-    if (opts.limit === 50) return { items: unread, nextCursor: null };
+    // More unread rows exist than these (see 'cur-1'), so the scan is cut off too.
+    if (opts.limit === 50) return { items: unread, nextCursor: 'scan-more' };
     return { items: page, nextCursor: 'cur-1' };
   });
   mockApi.fetchUnreadCount.mockImplementation(async () => unread.length);
@@ -107,6 +108,18 @@ test('the bell only asks the server for unread rows (active tray)', async () => 
   await mount();
   const listCalls = mockApi.fetchNotifications.mock.calls.map(c => c[0]);
   expect(listCalls.every((o: any) => o.unreadOnly === true)).toBe(true);
+});
+
+test('a short unread list needs one request per poll, with the right rows and badge', async () => {
+  mockApi.fetchNotifications.mockImplementation(async () => ({ items: unread, nextCursor: null }));
+  await render(<NotificationProvider><Harness /></NotificationProvider>);
+  await waitFor(() => expect(screen.getByTestId('mode')).toHaveTextContent('v2|ready|more:false'));
+  expect(screen.getByTestId('order')).toHaveTextContent('c1,msg_m1,a1');
+  expect(screen.getByTestId('counts')).toHaveTextContent(/a:1\ c:1\ m:1/);
+  mockApi.fetchNotifications.mockClear();
+  await poll();
+  expect(mockApi.fetchNotifications).toHaveBeenCalledTimes(1);
+  expect(mockApi.fetchUnreadCount).not.toHaveBeenCalled();
 });
 
 test('opening one notification removes only that one from the tray and calls the API with its id', async () => {

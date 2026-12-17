@@ -7,6 +7,7 @@ import SERVER_URL from '../../../../config/serverUrl';
 import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 import type { Assignment, QuizQuestion } from '../types';
 import { normalizeCurriculum } from '../../../../utils/curriculum';
+import { usePollWhileFocused } from '../../../../hooks/usePollWhileFocused';
 
 // True only for a brief grace period right after a page load. A refresh that
 // restores the Assignments route focuses it immediately — during this window we
@@ -216,9 +217,8 @@ export function useAssignments(highlightId: string | undefined, navigation: any)
 
   useEffect(() => {
     load();
-    const interval = setInterval(load, 30 * 1000);
-    return () => clearInterval(interval);
   }, [studentId]);
+  usePollWhileFocused(load, 30 * 1000);
 
   // Mark assignments as "seen" only when the screen is actually focused (viewed) —
   // NOT on mount, and NOT during the post-refresh grace period. Otherwise the unread
