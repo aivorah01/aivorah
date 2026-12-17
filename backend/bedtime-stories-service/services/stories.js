@@ -191,7 +191,7 @@ function alignmentToWordTimings(text, alignment) {
 }
 
 async function generateViaElevenLabs(text, narrator) {
-  if (!process.env.ELEVENLABS_API_KEY) throw new Error('No ElevenLabs API key');
+  if (!(process.env.BEDTIME_ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY)) throw new Error('No ElevenLabs API key');
   const voiceId  = narrator === 'grandfather' ? GRANDFATHER_VOICE_ID : GRANDMOTHER_VOICE_ID;
   const settings = EL_VOICE_SETTINGS[narrator] ?? EL_VOICE_SETTINGS.grandmother;
   const modelId  = process.env.ELEVENLABS_MODEL_ID || 'eleven_turbo_v2_5';
@@ -199,7 +199,7 @@ async function generateViaElevenLabs(text, narrator) {
   // Use /with-timestamps to get exact word timings for highlight sync
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'xi-api-key': process.env.ELEVENLABS_API_KEY },
+    headers: { 'Content-Type': 'application/json', 'xi-api-key': (process.env.BEDTIME_ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY) },
     body: JSON.stringify({ text, model_id: modelId, voice_settings: settings }),
   });
   if (!res.ok) {
@@ -214,7 +214,7 @@ async function generateViaElevenLabs(text, narrator) {
 
 // Try ElevenLabs first (with timestamps), fall back to TikTok (no timestamps)
 async function generateAndCacheAudio(text, narrator) {
-  if (process.env.ELEVENLABS_API_KEY) {
+  if ((process.env.BEDTIME_ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY)) {
     try {
       const { buffer, wordTimings } = await generateViaElevenLabs(text, narrator);
       return { buffer, wordTimings, provider: 'elevenlabs' };
@@ -283,7 +283,7 @@ async function getPageAudio(storyId, pageNumber, narrator) {
   }
 
   // ── Generate once, cache forever ─────────────────────────────────────────
-  if (!process.env.ELEVENLABS_API_KEY) return { error: 'no_api_key' };
+  if (!(process.env.BEDTIME_ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY)) return { error: 'no_api_key' };
 
   const { buffer, wordTimings, provider } = await generateAndCacheAudio(page.text, narrator);
   fs.writeFileSync(cacheFile, buffer);

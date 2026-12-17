@@ -233,7 +233,7 @@ async function sendVerification(req, res) {
       data: { ...currentData, verifyToken: token, verifyTokenExpiry: expiry, accountStatus: 'pending_verification' },
     }, { onConflict: 'user_email' });
 
-    const serverBase = `${req.protocol}://${req.get('host')}`;
+    const serverBase = `${req.protocol}://${req.get('host')}${req.servicePrefix || ''}`;
     const appBase = frontendOrigin || 'https://aivorah.ai';
     const redirect = encodeURIComponent(appBase + '/verify-success');
     const encodedEmail = encodeURIComponent(email.toLowerCase());

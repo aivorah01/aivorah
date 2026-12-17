@@ -1,5 +1,7 @@
 # Runbook: move the backend from Render to Google Cloud Run
 
+> **Updated 2026-12-17:** the backend is now one Cloud Run server, `aivorah-backend`. Deploy it with `backend/deploy.ps1` (see [backend/README.md](../../../backend/README.md)). The 20-service steps below are kept for reference.
+
 Use this to run all 20 `aivorah-*-service` backends on Google Cloud Run instead of Render. Nothing else moves. The frontend stays on Vercel, the database on Supabase and auth on Firebase.
 
 **Why:** on 2026-12-12 Render suspended every service. Each one answered `503 Service Suspended`, and Render had already suspended an account for billing on 2026-09-18. With Cloud Run, the backend no longer depends on one Render account.

@@ -3,9 +3,9 @@
   Deploys Aivorah's backend services to Google Cloud Run.
 
 .DESCRIPTION
-  For each service it clones the repo's default branch from GitHub (aivorah01),
-  so local feature branches and unsaved edits are never deployed. It reads that
-  service's environment variables from <EnvDir>\<service>.env and deploys with
+  Works on the combined repo (frontend/ backend/ database/). It fetches GitHub's
+  latest main and exports backend/<name>-service from it, so local branches and
+  unsaved edits are never deployed. It reads that service's environment variables from <EnvDir>\<service>.env and deploys with
   "gcloud run deploy --source". Then it checks <url>/health.
   Full walkthrough: ..\move-to-cloud-run.md
 
@@ -35,7 +35,6 @@ param(
   [string[]]$Services,
   [string]$Branch,
   [string]$EnvDir = (Join-Path $HOME 'aivorah-cloud-run-env'),
-  [string]$GitHubOwner = 'aivorah01',
   [switch]$Setup,
   [switch]$CheckOnly
 )
@@ -61,7 +60,7 @@ $AllServices = @(
   @{ Name = 'help-center' }
   @{ Name = 'leaderboard' }
   @{ Name = 'learning-paths'; Memory = '1Gi'; Timeout = 900; NoThrottle = $true }
-  @{ Name = 'messages'; Repo = 'aivorah-messages-service_v1'; MaxInstances = 1; Timeout = 3600; SessionAffinity = $true }
+  @{ Name = 'messages'; MaxInstances = 1; Timeout = 3600; SessionAffinity = $true }
   @{ Name = 'parental-controls' }
   @{ Name = 'platform-admin' }
   @{ Name = 'profile' }
@@ -163,6 +162,17 @@ $ServiceLinks = [ordered]@{
   WORLD_AND_YOU_SERVICE_URL  = Get-ServiceUrl 'world-and-you'
 }
 
+$repoRoot = (& git -C $PSScriptRoot rev-parse --show-toplevel)
+if ($LASTEXITCODE -ne 0 -or -not $repoRoot) { throw 'Run this script from inside a clone of the aivorah repo.' }
+$repoRoot = $repoRoot.Trim()
+if (-not $CheckOnly) {
+  $ref = if ($Branch) { $Branch } else { 'main' }
+  & git -C $repoRoot fetch --quiet origin $ref
+  if ($LASTEXITCODE -ne 0) { throw "Could not fetch '$ref' from GitHub (check your GitHub sign-in)." }
+  $commit = (& git -C $repoRoot rev-parse --short FETCH_HEAD).Trim()
+  Write-Host "Source: GitHub $ref ($commit)"
+}
+
 $results = @()
 $work = Join-Path ([IO.Path]::GetTempPath()) 'aivorah-cloud-run'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
@@ -185,24 +195,24 @@ foreach ($svc in $selected) {
       throw "No environment file at $envFile. Copy this service's variables from Render (service -> Environment) into it first."
     }
 
-    $repo = if ($svc.Repo) { $svc.Repo } else { $name }
-    $remote = "https://github.com/$GitHubOwner/$repo.git"
-    $ref = $Branch
-    if (-not $ref) {
-      $head = (& git ls-remote --symref $remote HEAD) | Select-String '^ref: refs/heads/(\S+)\s+HEAD' | Select-Object -First 1
-      if ($LASTEXITCODE -ne 0 -or -not $head) { throw "Could not reach $remote (check your GitHub sign-in)." }
-      $ref = $head.Matches[0].Groups[1].Value
-    }
+    $folder = "backend/$($svc.Name)-service"
     $src = Join-Path $work $name
     if (Test-Path -LiteralPath $src) { Remove-Item -LiteralPath $src -Recurse -Force }
-    & git clone --quiet --depth 1 --branch $ref $remote $src
-    if ($LASTEXITCODE -ne 0) { throw "git clone of $remote ($ref) failed." }
-    $commit = (& git -C $src rev-parse --short HEAD).Trim()
-    Write-Host "  source: $repo @ $ref ($commit)"
+    New-Item -ItemType Directory -Force -Path $src | Out-Null
+    # Only committed files of this one folder; autocrlf off keeps Linux line endings.
+    $zip = Join-Path $work "$name.zip"
+    & git -C $repoRoot -c core.autocrlf=false archive --format=zip --output $zip "${commit}:$folder"
+    if ($LASTEXITCODE -ne 0) { throw "Could not export $folder from $ref." }
+    Expand-Archive -LiteralPath $zip -DestinationPath $src -Force
+    Remove-Item -LiteralPath $zip -Force
+    if (-not (Test-Path -LiteralPath (Join-Path $src 'package.json'))) { throw "$folder has no package.json." }
+    Write-Host "  source: $folder ($commit)"
 
     $vars = Read-DotEnv $envFile
     foreach ($k in $ReservedEnv) { if ($vars.Contains($k)) { $vars.Remove($k) } }
     foreach ($k in $ServiceLinks.Keys) { $vars[$k] = $ServiceLinks[$k] }
+    # Replaces Render's RENDER_EXTERNAL_URL: assignments puts its own address in quiz pages.
+    if (-not $vars.Contains('PUBLIC_URL')) { $vars['PUBLIC_URL'] = $url }
     $example = Join-Path $src '.env.example'
     if (Test-Path -LiteralPath $example) {
       $expected = Get-Content -LiteralPath $example | Where-Object { $_ -match '^\s*([A-Z0-9_]+)\s*=' } | ForEach-Object { $Matches[1] }

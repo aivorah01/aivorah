@@ -625,7 +625,7 @@ router.get('/topic-by-name/resources', async (req, res) => {
         const query = new URLSearchParams({ grade, subject: place.book.subject, chapter: String(place.chapter.chapter) });
         explanation.payload = {
           ...explanation.payload,
-          bookUrl: `${proto}://${req.get('host')}/icse/book?${query}`,
+          bookUrl: `${proto}://${req.get('host')}${req.servicePrefix || ''}/icse/book?${query}`,
           bookTitle: `${place.book.subject} · ICSE study book`,
           pdfPage: place.index,
         };

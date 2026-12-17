@@ -31,6 +31,14 @@ app.use('/icse', require('./routes/icseBook'));
 
 require('./services/jobHandlers');
 
+// Also called by the combined server (../server.js).
+function startBackground() {
+  const { runWorkerOnce } = require('./services/jobQueue');
+  setInterval(() => {
+    runWorkerOnce(5).catch(err => console.error('[jobQueue] drain tick failed:', err.message));
+  }, 4000);
+}
+
 const PORT = process.env.PORT || 3014;
 // Only start listening when run directly (`node index.js`) — not when
 // required by tests, so Supertest can exercise `app` in-memory.
@@ -38,10 +46,8 @@ if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Aivorah Learning Paths service running on http://localhost:${PORT}`);
   });
-  const { runWorkerOnce } = require('./services/jobQueue');
-  setInterval(() => {
-    runWorkerOnce(5).catch(err => console.error('[jobQueue] drain tick failed:', err.message));
-  }, 4000);
+  startBackground();
 }
 
+app.startBackground = startBackground;
 module.exports = app;

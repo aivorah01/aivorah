@@ -27,17 +27,17 @@ test('without a project number every service keeps its Render address', () => {
   expect(isOwnCloudRunUrl('https://aivorah-auth-service-123.asia-south1.run.app/user/sync')).toBe(false);
 });
 
-test('with a project number services move to their Cloud Run address (Mumbai by default)', () => {
+test('with a project number services move to their path on the one Cloud Run server (Mumbai by default)', () => {
   const { liveServiceUrl } = load<CloudRun>('../cloudRun', { EXPO_PUBLIC_GCP_PROJECT_NUMBER: '123456789012' });
   expect(liveServiceUrl('aivorah-auth-service', 'https://aivorah-auth-service-1.onrender.com'))
-    .toBe('https://aivorah-auth-service-123456789012.asia-south1.run.app');
+    .toBe('https://aivorah-backend-123456789012.asia-south1.run.app/auth');
 });
 
 test('the region can be changed', () => {
   const { liveServiceUrl } = load<CloudRun>('../cloudRun', {
     EXPO_PUBLIC_GCP_PROJECT_NUMBER: '42', EXPO_PUBLIC_GCP_REGION: 'us-central1',
   });
-  expect(liveServiceUrl('aivorah-profile-service', 'x')).toBe('https://aivorah-profile-service-42.us-central1.run.app');
+  expect(liveServiceUrl('aivorah-profile-service', 'x')).toBe('https://aivorah-backend-42.us-central1.run.app/profile');
 });
 
 test('a malformed project number is ignored rather than producing broken addresses', () => {
@@ -45,14 +45,14 @@ test('a malformed project number is ignored rather than producing broken address
   expect(USE_CLOUD_RUN).toBe(false);
 });
 
-test('only our own project\'s services count as ours', () => {
+test('only our own project\'s server counts as ours', () => {
   const { isOwnCloudRunUrl } = load<CloudRun>('../cloudRun', { EXPO_PUBLIC_GCP_PROJECT_NUMBER: '42' });
-  expect(isOwnCloudRunUrl('https://aivorah-auth-service-42.asia-south1.run.app/user/sync')).toBe(true);
-  expect(isOwnCloudRunUrl('https://aivorah-auth-service-42.asia-south1.run.app')).toBe(true);
-  expect(isOwnCloudRunUrl('https://aivorah-auth-service-99.asia-south1.run.app/user/sync')).toBe(false);
-  expect(isOwnCloudRunUrl('https://aivorah-auth-service-42.us-central1.run.app/x')).toBe(false);
-  expect(isOwnCloudRunUrl('https://aivorah-auth-service-42.asia-south1.run.app.evil.com/x')).toBe(false);
-  expect(isOwnCloudRunUrl('https://evil.com/?u=https://aivorah-auth-service-42.asia-south1.run.app')).toBe(false);
+  expect(isOwnCloudRunUrl('https://aivorah-backend-42.asia-south1.run.app/user/sync')).toBe(true);
+  expect(isOwnCloudRunUrl('https://aivorah-backend-42.asia-south1.run.app')).toBe(true);
+  expect(isOwnCloudRunUrl('https://aivorah-backend-99.asia-south1.run.app/user/sync')).toBe(false);
+  expect(isOwnCloudRunUrl('https://aivorah-backend-42.us-central1.run.app/x')).toBe(false);
+  expect(isOwnCloudRunUrl('https://aivorah-backend-42.asia-south1.run.app.evil.com/x')).toBe(false);
+  expect(isOwnCloudRunUrl('https://evil.com/?u=https://aivorah-backend-42.asia-south1.run.app')).toBe(false);
 });
 
 test('every service config and the sign-in token follow the switch', () => {
@@ -67,7 +67,7 @@ test('every service config and the sign-in token follow the switch', () => {
     ...roles!.SCHOOL_ADMIN_SERVICES, ...roles!.PLATFORM_ADMIN_SERVICES];
   expect(all.length).toBeGreaterThan(10);
   for (const url of all) {
-    expect(url).toMatch(/^https:\/\/aivorah-[a-z-]+-service-42\.asia-south1\.run\.app$/);
+    expect(url).toMatch(/^https:\/\/aivorah-backend-42\.asia-south1\.run\.app\/[a-z-]+$/);
     expect(authFetch!.isOwnServiceUrl(`${url}/health`)).toBe(true);
   }
 });

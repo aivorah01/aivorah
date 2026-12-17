@@ -51,7 +51,7 @@ router.get('/:id/audio/:pageNumber', async (req, res) => {
 // ── POST /stories/prewarm — pre-generate all pages for both voices ────────────
 // Call once after deployment. Safe to call multiple times (skips cached pages).
 router.post('/prewarm', async (req, res) => {
-  if (!process.env.ELEVENLABS_API_KEY) {
+  if (!(process.env.BEDTIME_ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY)) {
     return res.status(503).json({ error: 'ElevenLabs API key not configured' });
   }
   // Send immediate response; prewarm runs in background

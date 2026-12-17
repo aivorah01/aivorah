@@ -1,0 +1,11 @@
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/firebase-service-account.json
+**/.git
+**/.cache
+**/coverage
+**/*.log
+# The old app; it has its own deploy.
+ai-mentor

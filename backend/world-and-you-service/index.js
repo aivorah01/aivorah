@@ -47,4 +47,5 @@ function startPrewarm() {
   if (typeof timer.unref === 'function') timer.unref();
 }
 
+app.startBackground = startPrewarm; // also called by the combined server (../server.js)
 module.exports = app;

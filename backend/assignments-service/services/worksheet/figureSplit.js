@@ -84,7 +84,7 @@ function parseFigures(raw) {
 async function detectFigures(picture, questions) {
   const prompt = figurePrompt(questions);
   const errors = [];
-  if (process.env.GEMINI_API_KEY) {
+  if ((process.env.ASSIGNMENTS_GEMINI_API_KEY || process.env.GEMINI_API_KEY)) {
     try {
       const { geminiModel, geminiGenerate, geminiImageParts, withTimeout } = require('../quizVision');
       const model = geminiModel({ responseMimeType: 'application/json', temperature: 0 });

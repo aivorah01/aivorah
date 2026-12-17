@@ -27,11 +27,8 @@ if (process.env.POC_FALLBACK_ENABLED === 'true') {
 
 require('./services/jobHandlers'); // register the worksheet_extract handler
 
-const PORT = process.env.PORT || 3015;
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Aivorah Assignments service running on http://localhost:${PORT}`);
-  });
+// Also called by the combined server (../server.js).
+function startBackground() {
   // Local drain loop (db driver) — see ai-mentor/server/index.js's own copy
   // of this for the full rationale: without this, a job enqueued via
   // extract-questions-async would sit "pending" forever with nothing
@@ -42,4 +39,13 @@ if (require.main === module) {
   }, 4000);
 }
 
+const PORT = process.env.PORT || 3015;
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Aivorah Assignments service running on http://localhost:${PORT}`);
+  });
+  startBackground();
+}
+
+app.startBackground = startBackground;
 module.exports = app;

@@ -49,14 +49,20 @@ app.use('/resources', require('./routes/resources'));
 // routes/classPortfolio.js for its own classAccess-based gating).
 app.use('/class-portfolio', require('./routes/classPortfolio'));
 
-const PORT = process.env.PORT || 3018;
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Aivorah School Admin service running on http://localhost:${PORT}`);
-  });
+// Also called by the combined server (../server.js).
+function startBackground() {
   // Scheduled announcements reach the bell when their start time arrives.
   const { sweepDueAnnouncements } = require('./services/announcementNotifications');
   setInterval(() => { void sweepDueAnnouncements({ force: true }); }, 60 * 1000).unref();
 }
 
+const PORT = process.env.PORT || 3018;
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Aivorah School Admin service running on http://localhost:${PORT}`);
+  });
+  startBackground();
+}
+
+app.startBackground = startBackground;
 module.exports = app;

@@ -98,7 +98,7 @@ async function completeJson(prompt) {
   });
   return c.choices[0]?.message?.content || '{}';
 }
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GEMINI_API_KEY = (process.env.ASSIGNMENTS_GEMINI_API_KEY || process.env.GEMINI_API_KEY);
 const genAI = GEMINI_API_KEY ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,

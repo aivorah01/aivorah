@@ -7,14 +7,14 @@
 // tracked increment, not a permanent omission.
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GEMINI_API_KEY = (process.env.ASSIGNMENTS_GEMINI_API_KEY || process.env.GEMINI_API_KEY);
 // Comma-separated, tried in order: newer Google projects can't use gemini-2.5-flash,
 // and single models are often "high demand" (503) on the free tier.
 // GEMINI_EXTRA_MODELS (default: Google's rolling "latest" aliases) are tried
 // after the configured ones: on the free tier the main flash model is often
 // "high demand" (503) for minutes while the lite/alias models still answer.
 const GEMINI_MODELS = [...new Set([
-  ...(process.env.GEMINI_MODEL || 'gemini-2.5-flash').split(','),
+  ...(process.env.ASSIGNMENTS_GEMINI_MODEL || process.env.GEMINI_MODEL || 'gemini-2.5-flash').split(','),
   ...(process.env.GEMINI_EXTRA_MODELS ?? 'gemini-flash-latest,gemini-flash-lite-latest').split(','),
 ].map(m => m.trim()).filter(Boolean))];
 

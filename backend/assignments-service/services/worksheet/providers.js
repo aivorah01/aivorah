@@ -143,10 +143,10 @@ async function checkProviders({ force = false } = {}) {
   if (!force && healthCache && Date.now() - healthCache.at < HEALTH_TTL_MS) return healthCache.result;
   const results = await Promise.all([
     probe('gemini', async () => {
-      if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY not configured');
+      if (!(process.env.ASSIGNMENTS_GEMINI_API_KEY || process.env.GEMINI_API_KEY)) throw new Error('GEMINI_API_KEY not configured');
       const { GoogleGenerativeAI } = require('@google/generative-ai');
       const { GEMINI_MODELS, shortProviderError } = require('../quizVision');
-      const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+      const genAI = new GoogleGenerativeAI((process.env.ASSIGNMENTS_GEMINI_API_KEY || process.env.GEMINI_API_KEY));
       const errors = [];
       for (const model of GEMINI_MODELS) {
         const started = Date.now();
