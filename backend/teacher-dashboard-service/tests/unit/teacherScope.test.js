@@ -15,7 +15,7 @@ jest.mock('../../services/supabase', () => {
   };
   return { from: jest.fn((t) => make(t)) };
 });
-const { scopeLinks } = require('../../services/teacherScope');
+const { scopeLinks, teacherClassRole } = require('../../services/teacherScope');
 
 const STUDENTS = [
   { id: 'home', school_id: 's1', grade: 'Grade 3', section: 'A' },
@@ -65,4 +65,33 @@ test('a teacher whose class has no links at all still sees the class', async () 
 test('archived students are left out, linked or not', async () => {
   people = STUDENTS.map((s) => (['home', 'assigned'].includes(s.id) ? { ...s, status: 'archived' } : s));
   expect((await scopeLinks('t1', [{ student_id: 'home' }])).map((l) => l.student_id)).toEqual(['timetable']);
+});
+
+describe('teacherClassRole (one class: Home Class or Teaching Class)', () => {
+  beforeEach(() => {
+    rows.teacher_class_assignments = { data: [
+      { grade: 'Grade 5', section: 'B', subject: 'Mathematics' },
+      { grade: 'Grade 5', section: 'A', subject: 'Science' },
+    ] };
+    rows.class_timetables = { data: null };
+  });
+
+  test('Home Class teacher → home, allowed', async () => {
+    expect(await teacherClassRole('t1', 'Grade 3', 'A')).toEqual({ home: true, subjects: [], allowed: true });
+  });
+
+  test('Teaching Class → only the subjects assigned in THAT section', async () => {
+    expect(await teacherClassRole('t1', 'Grade 5', 'B')).toEqual({ home: false, subjects: ['Mathematics'], allowed: true });
+  });
+
+  test('timetable periods in the class count as subjects taught there', async () => {
+    rows.class_timetables = { data: { id: 'tt6' } };
+    rows.timetable_slots = { data: [{ subject_name: 'English' }] };
+    expect(await teacherClassRole('t1', 'Grade 6', 'A')).toEqual({ home: false, subjects: ['English'], allowed: true });
+  });
+
+  test('no role in the class → not allowed', async () => {
+    expect((await teacherClassRole('t1', 'Grade 9', 'C')).allowed).toBe(false);
+    expect((await teacherClassRole('free', 'Grade 5', 'B')).allowed).toBe(false);
+  });
 });

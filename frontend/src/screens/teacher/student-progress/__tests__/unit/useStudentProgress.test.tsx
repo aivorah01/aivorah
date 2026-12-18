@@ -31,6 +31,28 @@ beforeEach(() => {
 });
 
 describe('useStudentProgress', () => {
+  test('a class view asks the server for that class only (it decides the subjects)', async () => {
+    global.fetch = jest.fn().mockResolvedValue(jsonRes({ students: [], topics: [] })) as any;
+    const scope = { grade: 'Grade 8', section: 'A' };
+    function ClassHarness() { useStudentProgress('t@school.test', undefined, scope); return null; }
+
+    await render(<ClassHarness />);
+
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    const url = String((global.fetch as jest.Mock).mock.calls[0][0]);
+    expect(url).toContain('/heatmap?');
+    expect(url).toContain('scope=class');
+    expect(url).toContain('grade=Grade+8');
+    expect(url).toContain('section=A');
+  });
+
+  test('outside a class no class scope is sent', async () => {
+    global.fetch = jest.fn().mockResolvedValue(jsonRes({ students: [], topics: [] })) as any;
+    await render(<Harness teacherEmail="t@school.test" />);
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    expect(String((global.fetch as jest.Mock).mock.calls[0][0])).not.toContain('scope=class');
+  });
+
   test('loads real heatmap data on mount', async () => {
     global.fetch = jest.fn().mockResolvedValue(jsonRes({
       students: [{ id: 's1', name: 'Aarav', grade: 'Grade 4', curriculum: 'IB PYP', section: 'A', class: null, photoUrl: null, scopedSubjects: ['Mathematics'], topicStatus: {} }],

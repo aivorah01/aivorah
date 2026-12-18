@@ -83,16 +83,10 @@ export default function TeacherDashboardScreen({ navigation }: any) {
     return renderChallengeModal(tileIndex, ctx);
   }
 
-  if (loading) {
-    return (
-      <ScreenLayout>
-        <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center' }]}>
-          <ActivityIndicator color={colors.accentYellow} size="large" />
-        </View>
-      </ScreenLayout>
-    );
-  }
-
+  // While the student/insight calls load, only the cards that need them wait:
+  // My Teaching Week has its own request and is shown (and starts loading)
+  // straight away. It keeps its place in the tree, so it is not reloaded when
+  // the rest of the dashboard arrives.
   return (
     <ScreenLayout>
       <View style={styles.screen}>
@@ -114,7 +108,11 @@ export default function TeacherDashboardScreen({ navigation }: any) {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); fetchStudents(); }} tintColor={colors.accentYellow} />}
         >
           {/* ── Top row (the board): Student Overview · Class Progress · AI Teaching Insights ── */}
-          <View style={styles.topRowWrap}>
+          {loading ? (
+            <View testID="dashboard-loading" style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: 48 }}>
+              <ActivityIndicator color={colors.accentYellow} size="large" />
+            </View>
+          ) : <View style={styles.topRowWrap}>
             <View pointerEvents="none" style={styles.topShapes}>
               <WelcomeShapes isDark={isDark} />
             </View>
@@ -163,7 +161,7 @@ export default function TeacherDashboardScreen({ navigation }: any) {
                 styles={styles}
               />
             </View>
-          </View>
+          </View>}
 
           {/* Week at a Glance — below the top three cards. */}
           <WeekAtAGlanceCard role="teacher" navigation={navigation} />
@@ -171,7 +169,7 @@ export default function TeacherDashboardScreen({ navigation }: any) {
           {/* AI Suggested Action — web-only on Android/iOS. Contains the
               "Create First Assignment" call-to-action; native teacher flow
               starts from the Assignments screen instead. */}
-          {Platform.OS === 'web' && (
+          {!loading && Platform.OS === 'web' && (
             <AISuggestedActionCard
               title={aiActionTitle}
               body={aiActionBody}
@@ -182,7 +180,7 @@ export default function TeacherDashboardScreen({ navigation }: any) {
             />
           )}
 
-          <View onLayout={(e) => setColumnsY(e.nativeEvent.layout.y)}>
+          {!loading && <View onLayout={(e) => setColumnsY(e.nativeEvent.layout.y)}>
             <InsightsColumns
               gold={gold}
               learningPathTiles={learningPathTiles}
@@ -191,7 +189,7 @@ export default function TeacherDashboardScreen({ navigation }: any) {
               onTilePress={(tileIndex) => setInsightModal({ tileIndex })}
               styles={styles}
             />
-          </View>
+          </View>}
 
           {/* Recent Activity has been moved to the Student Overview card */}
 

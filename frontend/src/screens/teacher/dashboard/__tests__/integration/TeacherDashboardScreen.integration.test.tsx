@@ -43,6 +43,9 @@ jest.mock('../../../../student/learning-paths/practice-followup/services/practic
   followupApi: { teacherSupport: () => mockTeacherSupport() },
 }));
 
+// My Teaching Week sends the signed-in user's token; no Firebase user here.
+jest.mock('../../../../../services/authHeader', () => ({ authHeader: async () => ({ Authorization: 'Bearer test' }) }));
+
 const navigation = { openDrawer: jest.fn(), navigate: jest.fn() };
 
 function jsonRes(url: string) {
@@ -76,6 +79,24 @@ beforeEach(() => {
 });
 
 describe('TeacherDashboardScreen', () => {
+  test('My Teaching Week starts loading while the student/insight calls are still pending', async () => {
+    // No call answers: the week request must still go out before the others finish.
+    global.fetch = jest.fn(() => new Promise(() => {})) as any;
+    await render(<TeacherDashboardScreen navigation={navigation} />);
+
+    expect(screen.getByTestId('dashboard-loading')).toBeTruthy();
+    await waitFor(() => expect(screen.getByTestId('wag-card')).toBeTruthy());
+    await waitFor(() => expect((global.fetch as jest.Mock).mock.calls.some(([u]) => String(u).includes('week-at-a-glance'))).toBe(true));
+  });
+
+  test('sends each dashboard call once on first load', async () => {
+    await render(<TeacherDashboardScreen navigation={navigation} />);
+    await waitFor(() => expect(screen.getByText('Total Students')).toBeTruthy());
+    const calls = (global.fetch as jest.Mock).mock.calls.map(([u]) => String(u));
+    expect(calls.filter((u) => u.includes('/insights'))).toHaveLength(1);
+    expect(calls.filter((u) => u.includes('/recent-activity/'))).toHaveLength(1);
+  });
+
   test('shows a loading spinner before data arrives, then the dashboard header and real class size', async () => {
     await render(<TeacherDashboardScreen navigation={navigation} />);
 

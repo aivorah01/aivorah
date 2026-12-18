@@ -11,11 +11,18 @@ import type { HeatmapData, RosterStudent, SubjectSummary, TopicAttempt } from '.
 // the Teacher Student Progress work-order for the "dummy load logic" finding.
 export async function fetchStudentProgressHeatmap(
   teacherEmail: string,
-  filters: { subject?: string; grade?: string } = {}
+  filters: { subject?: string; grade?: string } = {},
+  classScope?: { grade: string; section: string }
 ): Promise<HeatmapData> {
   const params = new URLSearchParams();
   if (filters.subject) params.set('subject', filters.subject);
-  if (filters.grade) params.set('grade', filters.grade);
+  if (classScope) {
+    // One class (My Classes → Student Progress): the server keeps only that
+    // class's students and the subjects the teacher may see there.
+    params.set('scope', 'class');
+    params.set('grade', classScope.grade);
+    params.set('section', classScope.section);
+  } else if (filters.grade) params.set('grade', filters.grade);
   const qs = params.toString();
   const url = `${TEACHER_DASHBOARD_SERVER_URL}/student/by-teacher/${encodeURIComponent(teacherEmail)}/heatmap${qs ? `?${qs}` : ''}`;
   const res = await fetch(url);

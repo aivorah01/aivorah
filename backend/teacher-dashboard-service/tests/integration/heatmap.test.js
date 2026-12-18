@@ -2,7 +2,12 @@ const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
 // The class scoping of teacher_student links has its own unit test.
-jest.mock('../../services/teacherScope', () => ({ scopeLinks: async (_teacherId, links) => links || [] }));
+const mockClassRole = jest.fn();
+jest.mock('../../services/teacherScope', () => ({
+  scopeLinks: async (_teacherId, links) => links || [],
+  teacherClassRole: (...args) => mockClassRole(...args),
+  classKey: (g, s) => `${String(g || '').trim().toLowerCase()}|${String(s || '').trim().toLowerCase()}`,
+}));
 
 const mockTopics = jest.fn();
 jest.mock('../../services/syllabusTopics', () => ({ fetchSyllabusTopics: (...args) => mockTopics(...args) }));
@@ -24,6 +29,7 @@ function linkRow(studentId, userOverrides = {}, subject = 'General') {
 beforeEach(() => {
   mockSb.reset();
   mockTopics.mockReset().mockResolvedValue([]);
+  mockClassRole.mockReset().mockResolvedValue({ home: false, subjects: [], allowed: false });
   mockSb.setTable('users', { data: null, error: null }); // teacher lookup (maybeSingle)
   mockSb.setTable('user_preferences', { data: null, error: null });
   mockSb.setTable('topic_attempts', { data: [], error: null });
@@ -213,5 +219,51 @@ describe('GET /student/by-teacher/:teacherId/heatmap', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.students[0].topicStatus['Algebra Basics'].status).toBe('mastered');
+  });
+
+  // My Classes → a class → Student Progress (?scope=class&grade=&section=).
+  describe('class view', () => {
+    const S3 = '44444444-4444-4444-4444-444444444444';
+    const attempts = [
+      { student_id: S1, topic: 'Fractions', subject: 'Mathematics', grade: 'Grade 4', score: 85, passed: true, attempt_number: 1, created_at: '2026-08-20T00:00:00Z' },
+      { student_id: S1, topic: 'Plants', subject: 'Science', grade: 'Grade 4', score: 85, passed: true, attempt_number: 1, created_at: '2026-08-20T00:00:00Z' },
+    ];
+    const url = `/student/by-teacher/${TEACHER_UUID}/heatmap?scope=class&grade=Grade%204&section=A`;
+
+    beforeEach(() => {
+      mockSb.setTable('teacher_student', {
+        data: [linkRow(S1, { grade: 'Grade 4', section: 'A' }), linkRow(S3, { grade: 'Grade 4', section: 'B', name: 'Other class' })],
+        error: null,
+      });
+      mockSb.setTable('topic_attempts', { data: attempts, error: null });
+      // The teacher's grade-wide mapping says Mathematics only.
+      mockSb.setTable('users', { data: { email: 't@school.test' }, error: null });
+      mockSb.setTable('user_preferences', { data: { data: { teaches: [{ grade: 'Grade 4', curriculum: 'IB PYP', subjects: ['Mathematics'] }] } }, error: null });
+    });
+
+    test('a teacher with no role in the class is refused', async () => {
+      const res = await request(app).get(url);
+      expect(res.status).toBe(403);
+    });
+
+    test('Home Class: only that class\'s students, and every subject (not just the ones they teach)', async () => {
+      mockClassRole.mockResolvedValue({ home: true, subjects: [], allowed: true });
+      const res = await request(app).get(url);
+      expect(res.status).toBe(200);
+      expect(mockClassRole).toHaveBeenCalledWith(TEACHER_UUID, 'Grade 4', 'A');
+      expect(res.body.students.map(s => s.id)).toEqual([S1]);
+      expect(Object.keys(res.body.students[0].topicStatus).sort()).toEqual(['Fractions', 'Plants']);
+      expect(res.body.students[0].scopedSubjects).toEqual([]);
+    });
+
+    test('Teaching Class: only the subjects assigned in that class', async () => {
+      mockClassRole.mockResolvedValue({ home: false, subjects: ['Science'], allowed: true });
+      const res = await request(app).get(url);
+      expect(res.status).toBe(200);
+      expect(res.body.students.map(s => s.id)).toEqual([S1]);
+      expect(Object.keys(res.body.students[0].topicStatus)).toEqual(['Plants']);
+      expect(res.body.students[0].scopedSubjects).toEqual(['Science']);
+      expect(res.body.topics.map(t => t.subject)).toEqual(['Science']);
+    });
   });
 });

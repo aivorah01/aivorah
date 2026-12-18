@@ -1,7 +1,7 @@
 const express  = require('express');
 const router   = express.Router();
 const supabase = require('../services/supabase');
-const { scopeLinks } = require('../services/teacherScope');
+const { scopeLinks, teacherClassRole, classKey } = require('../services/teacherScope');
 const { fetchSyllabusTopics } = require('../services/syllabusTopics');
 const { computeTopicStatus } = require('../utils/topicStatus');
 const { computeStudentStatus } = require('../utils/studentStatus');
@@ -682,13 +682,26 @@ router.get('/by-teacher/:teacherId/heatmap', async (req, res) => {
     const teacherId = await resolveTeacherId(rawId);
     const subjectFilter = req.query.subject && isRealSubject(req.query.subject) ? req.query.subject : null;
     const gradeFilter   = req.query.grade || null;
+    // ?scope=class&grade=&section= — My Classes → a class → Student Progress:
+    // only that class's students; a Home Class teacher sees every subject, a
+    // Teaching Class teacher only the subjects they teach in that class.
+    const classMode = req.query.scope === 'class';
+    let classRole = null;
+    if (classMode) {
+      if (!gradeFilter) return res.status(400).json({ error: 'grade required for a class view' });
+      classRole = await teacherClassRole(teacherId ?? rawId, gradeFilter, req.query.section);
+      if (!classRole.allowed) return res.status(403).json({ error: 'You are not a teacher of this class' });
+    }
 
     const { data: rawLinks, error } = await supabase
       .from('teacher_student')
       .select('student_id, subject, users!teacher_student_student_id_fkey(id, name, grade, section, class, curriculum, photo_url)')
       .eq('teacher_id', teacherId ?? rawId);
     if (error) return res.status(500).json({ error: error.message });
-    const links = await scopeLinks(teacherId ?? rawId, rawLinks);
+    const scopedLinks = await scopeLinks(teacherId ?? rawId, rawLinks);
+    const links = classMode
+      ? scopedLinks.filter(l => classKey(l.users?.grade, l.users?.section) === classKey(gradeFilter, req.query.section))
+      : scopedLinks;
 
     // Which real subjects does this teacher teach? (Staff Subject Mapping first,
     // teacher_student.subject as fallback) — same source of truth as the main
@@ -718,6 +731,15 @@ router.get('/by-teacher/:teacherId/heatmap', async (req, res) => {
         teacherSubjectsByStudent[l.student_id] = new Set([l.subject]);
       }
     });
+    // A class view uses the teacher's role in THAT class instead of their
+    // grade-wide subject list: Home Class → no subject limit; Teaching Class →
+    // only the subjects assigned to them in this class.
+    if (classRole) {
+      links.forEach(l => {
+        if (classRole.home) delete teacherSubjectsByStudent[l.student_id];
+        else teacherSubjectsByStudent[l.student_id] = new Set(classRole.subjects);
+      });
+    }
 
     // Deduplicate to one row per student, honoring the optional grade filter.
     const seen = new Set();

@@ -85,4 +85,43 @@ async function scopeLinks(teacherId, links) {
   ];
 }
 
-module.exports = { scopeLinks, allowedClasses };
+/**
+ * The teacher's role in one class (My Classes → a class → Student Progress):
+ *   home      → Home Class teacher (academic_structure classTeacherEmail): every subject
+ *   subjects  → Teaching Class: only the subjects assigned to them in THIS class
+ *               (teacher_class_assignments, plus their published timetable periods)
+ * Same rules as school-admin-service services/classAccess.js teacherClassRole.
+ */
+async function teacherClassRole(teacherId, grade, section) {
+  const none = { home: false, subjects: [], allowed: false };
+  const g = String(grade || '').trim();
+  const s = String(section || '').trim();
+  if (!teacherId || !g) return none;
+  const { data: teacher } = await supabase.from('users').select('id, email, school_id').eq('id', teacherId).maybeSingle();
+  if (!teacher || !teacher.school_id) return none;
+
+  const [{ data: school }, { data: assigned }, { data: timetable }] = await Promise.all([
+    supabase.from('schools').select('academic_structure').eq('id', teacher.school_id).maybeSingle(),
+    supabase.from('teacher_class_assignments').select('grade, section, subject')
+      .eq('school_id', teacher.school_id).eq('teacher_id', teacher.id).eq('status', 'active'),
+    supabase.from('class_timetables').select('id').eq('school_id', teacher.school_id).eq('grade', g).eq('section', s).maybeSingle(),
+  ]);
+  const gradeEntry = (school?.academic_structure?.grades || []).find((x) => key(x?.name) === key(g));
+  if (gradeEntry?.archived) return none;
+  const sectionEntry = (gradeEntry?.sections || []).find((x) => key(x?.name) === key(s));
+  if (sectionEntry?.archived) return none;
+  const home = !!sectionEntry && !!key(teacher.email) && key(sectionEntry.classTeacherEmail) === key(teacher.email);
+
+  const subjects = new Map();
+  const addSubject = (name) => { const v = String(name || '').trim(); if (v && !subjects.has(v.toLowerCase())) subjects.set(v.toLowerCase(), v); };
+  for (const a of assigned || []) if (classKey(a.grade, a.section) === classKey(g, s)) addSubject(a.subject);
+  if (timetable?.id) {
+    const { data: slots } = await supabase.from('timetable_slots').select('subject_name')
+      .eq('timetable_id', timetable.id).eq('teacher_id', teacher.id);
+    for (const sl of slots || []) addSubject(sl.subject_name);
+  }
+  const list = [...subjects.values()].sort((a, b) => a.localeCompare(b));
+  return { home, subjects: list, allowed: home || list.length > 0 };
+}
+
+module.exports = { scopeLinks, allowedClasses, teacherClassRole, classKey };

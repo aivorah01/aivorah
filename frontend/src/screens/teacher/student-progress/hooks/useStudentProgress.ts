@@ -20,13 +20,15 @@ export function useStudentProgress(teacherEmail: string | undefined, studentId?:
   const [error, setError] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number | null>(null);
   const [filters, setFilters] = useState<ClassFilters>({});
+  const scopeGrade = classScope?.grade;
+  const scopeSection = classScope?.section;
 
   const load = useCallback(async (isRefresh = false) => {
     if (!teacherEmail) { setLoading(false); return; }
     if (isRefresh) setRefreshing(true); else setLoading(true);
     setError(false);
     try {
-      const result = await fetchStudentProgressHeatmap(teacherEmail, {});
+      const result = await fetchStudentProgressHeatmap(teacherEmail, {}, scopeGrade ? { grade: scopeGrade, section: scopeSection ?? '' } : undefined);
       setData(result && Array.isArray(result.students)
         ? { ...result, students: result.students.map((s) => ({ ...s, curriculum: normalizeCurriculum(s.curriculum) ?? null })) }
         : EMPTY);
@@ -38,7 +40,7 @@ export function useStudentProgress(teacherEmail: string | undefined, studentId?:
       setLoading(false);
       setRefreshing(false);
     }
-  }, [teacherEmail]);
+  }, [teacherEmail, scopeGrade, scopeSection]);
 
   useEffect(() => {
     // data-fetching effect — setState happens inside load(), not synchronously here

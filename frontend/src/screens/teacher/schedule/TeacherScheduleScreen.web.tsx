@@ -19,6 +19,7 @@ import EventDetailModal from './components/EventDetailModal';
 import { useEventForm } from './hooks/useEventForm';
 import { useStudents } from './hooks/useStudents';
 import { deleteEvent } from './services/scheduleService';
+import TeacherCalendarScreen from './TeacherCalendarScreen';
 
 const accent = '#B84312';
 const eventCount = (count: number) => `${count} ${count === 1 ? 'activity' : 'activities'}`;
@@ -102,7 +103,8 @@ export default function TeacherScheduleScreen({ navigation, route }: any) {
   if (linkedItem && linkedKey !== pickedLink) {
     setPickedLink(linkedKey);
     setSelectedDate(linkedItem.date);
-    openItem(linkedItem);
+    // On the Calendar tab the hourly calendar opens the event itself.
+    if (tab !== 'calendar') openItem(linkedItem);
   }
 
   function selectDate(next: string) {
@@ -130,7 +132,9 @@ export default function TeacherScheduleScreen({ navigation, route }: any) {
     <View style={modalStyles.screen}>
       <Header title="Class Schedule" subtitle="Manage teaching sessions, events and deadlines." onMenuPress={() => navigation?.openDrawer?.()} />
       <ScheduleTabsBar value={tab} onChange={setTab} hideTimetable />
-      <ScrollView style={modalStyles.scroll} contentContainerStyle={styles.content}>
+      {/* Calendar: the hourly calendar (time grid, click or drag to add). */}
+      {tab === 'calendar' && <TeacherCalendarScreen embedded navigation={navigation} route={route} />}
+      {tab !== 'calendar' && <ScrollView style={modalStyles.scroll} contentContainerStyle={styles.content}>
         <View style={styles.controls} onLayout={event => setContentWidth(event.nativeEvent.layout.width)}>
           {w.data?.classes?.length ? <label style={{ color: colors.textMain, fontSize: 14, fontWeight: 600 }}>
             Class{' '}
@@ -201,7 +205,7 @@ export default function TeacherScheduleScreen({ navigation, route }: any) {
             </View>
           </View>}
         </View>}
-      </ScrollView>
+      </ScrollView>}
       <EventFormModal {...form} colors={colors} gold={accent} styles={modalStyles} students={students} filteredStudents={filteredStudents} />
       <EventDetailModal {...form} colors={colors} gold={accent} styles={modalStyles} />
       {dateMonth && <AttendanceModal title="Select schedule date" colors={colors} styles={dateStyles} onClose={() => setDateMonth(null)}>

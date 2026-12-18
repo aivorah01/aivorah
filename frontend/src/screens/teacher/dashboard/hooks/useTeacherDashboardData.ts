@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   fetchTeacherStudents,
@@ -22,7 +22,7 @@ export function useTeacherDashboardData(teacherEmail: string | undefined) {
   // just the failing one. This is deliberate (see "one endpoint failing
   // (insights) discards the other two responses too" E2E test) and must be
   // preserved exactly as it was pre-refactor.
-  const fetchStudents = useCallback(async () => {
+  const loadAll = useCallback(async () => {
     try {
       const email = teacherEmail || 'teacher@demo.com';
       const [data, ins, act] = await Promise.all([
@@ -41,13 +41,22 @@ export function useTeacherDashboardData(teacherEmail: string | undefined) {
     }
   }, [teacherEmail]);
 
+  // The mount effect, the first screen focus and the tab-visible listener can
+  // all fire at once; share one request instead of sending each call twice.
+  const inFlight = useRef<Promise<void> | null>(null);
+  const fetchStudents = useCallback(() => {
+    if (!inFlight.current) {
+      inFlight.current = loadAll().finally(() => { inFlight.current = null; });
+    }
+    return inFlight.current;
+  }, [loadAll]);
+
   // Initial fetch + auto-refresh every 30s so Learning Path study time (and
   // any other student stat) stays reasonably current without a manual refresh.
   // (Previously 5s — far more aggressive than every other screen's polling and
   // a real contributor to database connection pressure under load.)
   useEffect(() => {
     // data fetching effect — setState happens inside fetchStudents, not synchronously here
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchStudents();
   }, [fetchStudents]);
   usePollWhileFocused(fetchStudents, 30 * 1000);
