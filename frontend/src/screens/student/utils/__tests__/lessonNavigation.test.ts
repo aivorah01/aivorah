@@ -13,6 +13,11 @@ describe('syllabusLessonParams — same LessonScreen params as the Learning Path
       .toMatchObject({ topicId: undefined, topicName: 'Poem', byNameTopic: 'Poem' });
   });
 
+  test('a Qdrant topic carries its unit, so a name used in several units opens the right one', () => {
+    expect(syllabusLessonParams({ ...base, topic: { id: 'q:1', name: 'Poem', kind: 'qdrant', pdfFile: 'ahsr101.pdf' }, isDbBacked: true }))
+      .toMatchObject({ byNameTopic: 'Poem', byNamePdf: 'ahsr101.pdf' });
+  });
+
   test('a curated (static) topic opens by chapter/topic index only', () => {
     expect(syllabusLessonParams({ ...base, topic: { name: 'Poem' }, isDbBacked: false }))
       .toMatchObject({ topicId: undefined, topicName: undefined, byNameTopic: undefined, chapterIndex: 0, topicIndex: 1 });

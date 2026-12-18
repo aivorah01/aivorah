@@ -27,7 +27,8 @@ const OUT = path.join(ROOT, 'out', 'math-tutor');
 const WRITE = process.argv.includes('--write');
 const GRADES = (arg('--grades') || '8,9,10,6,7,11,12,5,4,3,2,1').split(',').map(Number);
 const LIMIT = Number(arg('--limit') || 0);
-const BOOKS = 'https://aivorah-auth-service-g27s.onrender.com/data/ncert_books/';
+// The Render auth service is retired; books are served by the Cloud Run backend's auth service.
+const BOOKS = process.env.NCERT_BOOKS_URL || 'https://aivorah-backend-345426001727.asia-south1.run.app/auth/data/ncert_books/';
 const MODELS = ['gemini-3-flash-preview', 'gemini-flash-lite-latest'];
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -175,8 +176,9 @@ async function save(u, result, model) {
     n += 1;
     const p = await pdfFor(u);
     if (!p) { console.log(`G${u.grade} ${u.pdf}: PDF missing`); continue; }
-    const text = spawnSync('pdftotext', [p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
-    const pages = Number((spawnSync('pdfinfo', [p], { encoding: 'utf8' }).stdout.match(/Pages:\s+(\d+)/) || [])[1] || 1);
+    const text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
+    // pdfinfo may be missing (e.g. Git for Windows ships only pdftotext); pdftotext ends every page with a form feed.
+    const pages = Number(((spawnSync('pdfinfo', [p], { encoding: 'utf8' }).stdout || '').match(/Pages:\s+(\d+)/) || [])[1]) || Math.max(1, text.split('\f').length - 1);
     const letters = (text.match(/[A-Za-z]/g) || []).length;
     const common = (text.toLowerCase().match(/\b(the|and|of|is|to|in)\b/g) || []).length;
     if (letters > 500 && common / Math.max(1, text.split(/\s+/).length) < 0.02) { console.log(`G${u.grade} ${u.pdf}: skipped (not English text)`); continue; }

@@ -71,8 +71,10 @@ export default function LessonScreen({ navigation, route, embedded = false, prac
   // opened by name) still resolves by that name rather than falling back to the old built-in lessons.
   const byNameTopic = (route?.params?.byNameTopic
     ?? (route?.params?.topicName && !route?.params?.topicId && !route?.params?.teacherContent ? route.params.topicName : undefined)) as string | undefined;
+  // The unit the topic was opened from, when its name repeats in other units.
+  const byNamePdf = route?.params?.byNamePdf as string | undefined;
   const byName = !topicId && byNameTopic
-    ? { curriculum, grade, subject, topic: byNameTopic }
+    ? { curriculum, grade, subject, topic: byNameTopic, ...(byNamePdf ? { pdfFile: byNamePdf } : {}) }
     : undefined;
   // A teacher-published Curriculum Learning Path topic (Groq/Qdrant-grounded
   // content from aivorah-learning-paths-service, see teacher-learning-paths/
@@ -194,7 +196,7 @@ export default function LessonScreen({ navigation, route, embedded = false, prac
 
   usePracticeRedirect(embedded ? 'read' : mode, setMode, topic, navigation, {
     grade, subject, curriculum, topicId, chapterIndex, topicIndex,
-    byNameTopic, chapterTitle: chapter?.title, teacherContent, editKey,
+    byNameTopic, byNamePdf, chapterTitle: chapter?.title, teacherContent, editKey,
     bookQuiz: (rawPayload as any)?.practiceQuiz,
   }, contentReady, practiceLocked);
 

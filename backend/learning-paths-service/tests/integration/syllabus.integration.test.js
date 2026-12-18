@@ -109,7 +109,7 @@ describe('GET /teacher/syllabus/current', () => {
     const res = await request(app).get('/teacher/syllabus/current').query({ grade: 'Grade 8', subject: 'Hindi' });
     const u = res.body.units[0];
     expect(u.title).toBe('अहमदनगर का किला');
-    expect(u.topics).toEqual([{ name: 'अहमदनगर का किला', kind: 'section', page: 1 }, { name: 'अतीत का भार', kind: 'section', page: 2 }]);
+    expect(u.topics).toEqual([{ name: 'अहमदनगर का किला', kind: 'section', page: 1, pdfFile: 'hhbk101.pdf' }, { name: 'अतीत का भार', kind: 'section', page: 2, pdfFile: 'hhbk101.pdf' }]);
     expect(u.pending).toBe(false);
   });
 
@@ -442,6 +442,16 @@ describe('GET /teacher/syllabus/topic-by-name/resources (Bug #8)', () => {
     expect(mockResolveResourcesByTopicName).toHaveBeenCalledWith({
       curriculum: 'NCERT', grade: 'Grade 9', subject: 'English', topic: 'Ability Beyond Disability',
     });
+  });
+
+  test('passes the unit (pdf) on, and ignores a value that is not a PDF file name', async () => {
+    mockResolveResourcesByTopicName.mockResolvedValueOnce([{ resourceType: 'AI_EXPLANATION', status: 'COMING_SOON', payload: null }]);
+    await request(app).get('/teacher/syllabus/topic-by-name/resources').query({ curriculum: 'CBSE', grade: 'Grade 1', subject: 'Hindi', topic: 'Talk', pdf: 'AHSR101.pdf' });
+    expect(mockResolveResourcesByTopicName).toHaveBeenLastCalledWith(expect.objectContaining({ topic: 'Talk', pdfFile: 'ahsr101.pdf' }));
+    expect(mockSectionByTitle).toHaveBeenLastCalledWith('Grade 1', 'Hindi', 'Talk', 'ahsr101.pdf');
+    mockResolveResourcesByTopicName.mockResolvedValueOnce([{ resourceType: 'AI_EXPLANATION', status: 'COMING_SOON', payload: null }]);
+    await request(app).get('/teacher/syllabus/topic-by-name/resources').query({ curriculum: 'CBSE', grade: 'Grade 1', subject: 'Hindi', topic: 'Talk', pdf: '../x' });
+    expect(mockResolveResourcesByTopicName.mock.calls.at(-1)[0].pdfFile).toBeUndefined();
   });
 
   // Regression: the real frontend always sends curriculum="CBSE" (see

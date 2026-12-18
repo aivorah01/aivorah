@@ -13,6 +13,8 @@ export interface TopicByName {
   grade: string;
   subject: string;
   topic: string;
+  // The unit's book file, for a topic name that repeats across units.
+  pdfFile?: string;
 }
 
 // A real teacher-published topic (has a DB id) fetches its resolved
@@ -41,7 +43,7 @@ export function useDbTopic(topicId: string | undefined, topicNameParam: string |
   // Learn tab show an honest "Coming Soon" state instead of silently
   // rendering an empty lesson.
   const [contentReady, setContentReady] = useState(!active);
-  const byNameKey = byName ? `${byName.curriculum}|${byName.grade}|${byName.subject}|${byName.topic}` : undefined;
+  const byNameKey = byName ? `${byName.curriculum}|${byName.grade}|${byName.subject}|${byName.topic}|${byName.pdfFile || ''}` : undefined;
   const override = opts?.override;
   const overrideKey = override ? JSON.stringify(override) : '';
   // Only a different topic shows the loading state; the teacher's newly published edits swap in place.
@@ -61,6 +63,7 @@ export function useDbTopic(topicId: string | undefined, topicNameParam: string |
       ? `${LEARNING_PATHS_SERVER_URL}/teacher/syllabus/topic/${topicId}/resources`
       : `${LEARNING_PATHS_SERVER_URL}/teacher/syllabus/topic-by-name/resources?${new URLSearchParams({
           curriculum: byName!.curriculum, grade: byName!.grade, subject: byName!.subject, topic: byName!.topic,
+          ...(byName!.pdfFile ? { pdf: byName!.pdfFile } : {}),
         }).toString()}`;
     fetch(url)
       .then(r => r.json())

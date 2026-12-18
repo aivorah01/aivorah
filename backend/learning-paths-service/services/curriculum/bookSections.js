@@ -41,20 +41,24 @@ function mathsLearnBlocks(t) {
 }
 
 // The section a student opened by its exact title, with everything the lesson needs; null when it is not a built section.
-async function sectionByTitle(grade, subject, title) {
+// pdfFile (optional): the unit the student opened. The same section title often appears in several
+// units (Class 1 Hindi repeats "बातचीत के लिए"), so that unit's section is used when it has one.
+async function sectionByTitle(grade, subject, title, pdfFile) {
   const g = gradeNo(grade);
   if (!g || !title) return null;
   if (isMaths(subject)) {
     const { data } = await supabase.from('math_tutor_sections').select('pdf_file, section_title, page_from, tutor')
-      .eq('grade', g).eq('section_title', title).limit(1);
-    const r = data?.[0];
+      .eq('grade', g).eq('section_title', title).limit(50);
+    const wantedPdf = String(pdfFile || '').toLowerCase();
+    const r = (wantedPdf && (data || []).find((x) => x.pdf_file === wantedPdf)) || data?.[0];
     if (!r) return null;
     return { pdfFile: r.pdf_file, pdfPage: r.page_from, section: r.section_title, lang: 'en',
       learn: { whatYoullLearn: r.tutor.keyIdea ? [r.tutor.keyIdea] : [], blocks: mathsLearnBlocks(r.tutor) }, listen: [], quiz: [], mathTutor: r.tutor };
   }
   const { data } = await supabase.from('unit_content_sections').select('pdf_file, section_title, page_from, lang, learn, listen, quiz')
-    .eq('grade', g).eq('subject', subject).eq('section_title', title).limit(1);
-  const r = data?.[0];
+    .eq('grade', g).eq('subject', subject).eq('section_title', title).limit(50);
+  const wanted = String(pdfFile || '').toLowerCase();
+  const r = (wanted && (data || []).find((x) => x.pdf_file === wanted)) || data?.[0];
   if (!r) return null;
   return { pdfFile: r.pdf_file, pdfPage: r.page_from, section: r.section_title, lang: r.lang, learn: r.learn, listen: r.listen || [], quiz: r.quiz || [] };
 }

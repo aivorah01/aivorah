@@ -101,7 +101,7 @@ async function resolveAllResources({ topicId, legacyResolvers = {} }) {
  * AI_EXPLANATION and IMAGES are meaningful here (audio/practice/etc. stay
  * COMING_SOON placeholders, same as any topic without those resources).
  */
-async function resolveResourcesByTopicName({ curriculum, grade, subject, topic }) {
+async function resolveResourcesByTopicName({ curriculum, grade, subject, topic, pdfFile }) {
   const { resolveTopicContent } = require('../qdrant');
   const idBase = `qdrant:${curriculum}:${grade}:${subject}:${topic}`;
   const placeholder = (resourceType) => ({
@@ -111,7 +111,7 @@ async function resolveResourcesByTopicName({ curriculum, grade, subject, topic }
 
   let content;
   try {
-    content = await resolveTopicContent(curriculum, grade, subject, topic);
+    content = await resolveTopicContent(curriculum, grade, subject, topic, { pdfFile });
   } catch {
     content = null; // Qdrant hiccup — degrade to placeholders, never a 500.
   }

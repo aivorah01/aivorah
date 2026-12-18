@@ -29,7 +29,8 @@ const GRADES = (arg('--grades') || '8,9,10,6,7,11,12,5,4,3,2,1').split(',').map(
 const SUBJECTS = arg('--subjects') ? arg('--subjects').toLowerCase().split(',') : null;
 const LIMIT = Number(arg('--limit') || 0);
 const SKIP_SAVED = process.argv.includes('--skip-saved');
-const BOOKS = 'https://aivorah-auth-service-g27s.onrender.com/data/ncert_books/';
+// The Render auth service is retired; books are served by the Cloud Run backend's auth service.
+const BOOKS = process.env.NCERT_BOOKS_URL || 'https://aivorah-backend-345426001727.asia-south1.run.app/auth/data/ncert_books/';
 const MODELS = ['gemini-3-flash-preview', 'gemini-flash-lite-latest'];
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -79,6 +80,10 @@ const language = (u) => (/hindi/i.test(u.subject) ? 'Hindi (Devanagari script)' 
 const level = (g) => (g <= 2 ? 'very short sentences and everyday words for a 6-7 year old' : g <= 5 ? 'short sentences and simple words'
   : g <= 8 ? 'clear, friendly and simple language' : 'precise subject terms, explained step by step, suitable for board exams');
 
+// --rich: a fuller lesson (asked for Class 1, where the default came out too short), written to the child.
+const RICH = process.argv.includes('--rich');
+const richRules = () => (RICH ? `
+DEPTH (important): write a FULL lesson, not notes. For EVERY section give at least 10 learn blocks: an overview, at least 4 explanation blocks of 3-5 full sentences each, at least one example block, a vocabulary block with 4 or more words from the book and their meanings, an activity block, a tip or common_mistake block, and key_points at the end. Every listen scene has 4-6 lines. Speak to the child as "you". The book's notes for teachers (e.g. "ask the children") become things the child does or thinks about - never instructions to a teacher.` : '');
 const prompt = (u, pages) => `You are Aivorah, an expert NCERT teacher. The attached PDF is Unit ${u.unitNo} "${u.unitTitle}" (${pages} pages) of the NCERT Grade ${u.grade} ${u.subject} textbook "${u.book}".
 Write everything in ${language(u)}, using ${level(u.grade)}. Use ONLY this book's content - no outside facts, names, dates or numbers. Say "unit", never "chapter".
 This is a full lesson that sits beside the real book, NOT a summary: cover EVERY idea, fact, example, activity, question box and new word in each section, in order, explained so a Grade ${u.grade} student understands it. You may explain more simply or give an extra everyday example to make an idea clear, but never leave content out and never add facts the book does not have.
@@ -113,13 +118,52 @@ Return the unit's SECTIONS as printed (numbered headings, or the main headings /
   | {"kind":"cause_effect","title":"...","pairs":[{"cause":"...","effect":"..."}]} | {"kind":"compare","title":"...","columns":[{"label":"...","points":["..."]}]}
   | {"kind":"web","title":"...","center":"...","nodes":[{"label":"...","note":"..."}]} (labels at most 12 words). The first scene says which book, unit and section this is. For a POEM, first read the poem aloud stanza by stanza (exact lines), then explain it.
 - "quiz": 5 multiple-choice questions on this section: {"question":"...","options":["...","...","...","..."],"correctIndex":0-3,"explanation":"why, citing the book","page":N}. The correct option must be stated in the book. Test understanding of the section's ideas, facts and vocabulary - never trivia about the textbook, its grade, unit numbers or page numbers.
-Output ONLY JSON: {"sections":[{"title":"...","from":1,"to":4,"learn":{...},"figures":[...],"listen":[...],"quiz":[...]}]}`;
+Output ONLY JSON: {"sections":[{"title":"...","from":1,"to":4,"learn":{...},"figures":[...],"listen":[...],"quiz":[...]}]}${richRules()}`;
 
 // Gemini occasionally returns cut-off or malformed JSON for a long unit; ask again (up to 3 tries) before failing.
-async function parseWithRetry(pdfB64, text) {
+// --provider groq: Groq cannot read a PDF, so it gets the book's own text layer page by page instead. Only for
+// books with a usable text layer (the build skips image-only units under this provider).
+const PROVIDER = (arg('--provider') || 'gemini').toLowerCase();
+const GROQ_MODELS = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'];
+const groqKeys = () => [...new Set(['GROQ_API_KEY', 'GROQ_API_KEY_1', 'GROQ_API_KEY_2', 'GROQ_API_KEY_3', 'GROQ_API_KEY_4']
+  .map((k) => (process.env[k] || '').trim()).filter(Boolean))];
+const withBookText = (text, bookText) => {
+  const pages = bookText.split('\f').map((t) => t.trim());
+  const body = pages.map((t, i) => (t ? `=== Page ${i + 1} ===\n${t}` : '')).filter(Boolean).join('\n\n');
+  return `${text.replace('The attached PDF is', 'The book text below (taken from the PDF, page by page) is')}\n\nBOOK TEXT:\n${body}`;
+};
+async function groq(text) {
+  let lastErr = '';
+  const keys = groqKeys();
+  if (!keys.length) throw new Error('no GROQ_API_KEY');
+  for (let round = 0; round < 6; round += 1) {
+    for (const model of GROQ_MODELS) {
+      for (let k = 0; k < keys.length; k += 1) {
+        const slot = `${keys[k].slice(-6)}|${model}`;
+        if ((restedUntil[slot] || 0) > Date.now()) continue;
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${keys[k]}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], response_format: { type: 'json_object' }, temperature: 0.3, max_tokens: 32000 }),
+          signal: AbortSignal.timeout(420000),
+        }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: e.message } }) }));
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) return { model, key: k, text: j.choices?.[0]?.message?.content || '' };
+        const msg = j.error?.message || '';
+        lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
+        if (r.status === 429) restedUntil[slot] = Date.now() + (/per.?day|daily|TPD|RPD/i.test(msg) ? 6 * 3600e3 : 65e3);
+        else if (r.status >= 500 || r.status === 0) await sleep(5000);
+      }
+    }
+    await sleep(20000);
+  }
+  throw new Error(`Groq unavailable (${lastErr})`);
+}
+
+async function parseWithRetry(pdfB64, text, bookText = '') {
   let last;
   for (let i = 0; i < 3; i += 1) {
-    const r = await gemini(pdfB64, text);
+    const r = PROVIDER === 'groq' ? await groq(withBookText(text, bookText)) : await gemini(pdfB64, text);
     try { return { ...r, parsed: parseJsonLoose(r.text) }; } catch (e) { last = e; }
   }
   throw last;
@@ -254,6 +298,9 @@ async function save(u, result, model, lang) {
     section_no: s.no, section_title: s.title, page_from: s.from, page_to: s.to, lang, learn: s.learn, listen: s.listen, quiz: s.quiz, model,
     updated_at: new Date().toISOString(),
   }));
+  // A rebuilt unit replaces the old one: drop sections it no longer has.
+  const del = await supabase.from('unit_content_sections').delete().eq('pdf_file', u.pdf).gt('section_no', rows.length);
+  if (del.error) throw new Error(`save failed: ${del.error.message}`);
   const { error } = await supabase.from('unit_content_sections').upsert(rows, { onConflict: 'pdf_file,section_no' });
   if (error) throw new Error(`save failed: ${error.message}`);
 }
@@ -279,8 +326,9 @@ async function save(u, result, model, lang) {
     n += 1;
     const p = await pdfFor(u);
     if (!p) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: PDF missing`); continue; }
-    const text = spawnSync('pdftotext', [p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
-    const pages = Number((spawnSync('pdfinfo', [p], { encoding: 'utf8' }).stdout.match(/Pages:\s+(\d+)/) || [])[1] || 1);
+    const text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
+    // pdfinfo may be missing (e.g. Git for Windows ships only pdftotext); pdftotext ends every page with a form feed.
+    const pages = Number(((spawnSync('pdfinfo', [p], { encoding: 'utf8' }).stdout || '').match(/Pages:\s+(\d+)/) || [])[1]) || Math.max(1, text.split('\f').length - 1);
     const words = text.toLowerCase().split(/\s+/);
     const englishText = !/hindi|urdu|sanskrit/i.test(u.subject) && (text.match(/\b(the|and|of|is|to|in)\b/gi) || []).length / Math.max(1, words.length) > 0.02;
     const lang = /hindi|sanskrit/i.test(u.subject) ? 'hi' : /urdu/i.test(u.subject) ? 'ur' : 'en';
@@ -288,7 +336,8 @@ async function save(u, result, model, lang) {
       const b64 = fs.readFileSync(p).toString('base64');
       if (b64.length > 19e6) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: skipped (PDF too large for one call)`); continue; }
       const t0 = Date.now();
-      const { model, key, parsed } = await parseWithRetry(b64, prompt(u, pages));
+      if (PROVIDER === 'groq' && text.replace(/\s+/g, '').length < 300) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: skipped (no text layer for Groq)`); continue; }
+      const { model, key, parsed } = await parseWithRetry(b64, prompt(u, pages), text);
       const result = check(u, parsed, text, pages, englishText);
       const pictures = await addBookPictures(u, p, result.sections);
       const rec = { ...u, lang, model, sections: result.sections, notes: result.notes, saved: false };

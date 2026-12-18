@@ -231,6 +231,9 @@ async function topicsByPdfFile(curriculum, grade, subject) {
       topics.set(topicName, {
         id: `qdrant:${curriculum}:${qGrade}:${subject}:${topicName}`,
         name: topicName, kind: 'qdrant', page: '',
+        // The unit this topic belongs to: the same name often repeats across units
+        // (Class 1 Hindi has "बातचीत के लिए" in many), and the lesson must open this one.
+        pdfFile,
       });
     }
   }
@@ -303,7 +306,7 @@ async function boardLessonPoints(grade, subject, topic) {
   return lesson.sort((a, b) => String(a.payload.source_id || '').localeCompare(String(b.payload.source_id || ''), undefined, { numeric: true }));
 }
 
-async function resolveTopicContent(curriculum, grade, subject, topic) {
+async function resolveTopicContent(curriculum, grade, subject, topic, { pdfFile } = {}) {
   if (!curriculum || !grade || !subject || !topic) return null;
   if (isLessonBoard(curriculum)) {
     const points = await boardLessonPoints(grade, subject, topic);
@@ -322,6 +325,12 @@ async function resolveTopicContent(curriculum, grade, subject, topic) {
     ],
   });
   if (!points.length) return null;
+  // A topic name used in several units: keep the requested unit's chunks when it has any.
+  const wanted = String(pdfFile || '').toLowerCase();
+  if (wanted) {
+    const own = points.filter((p) => pdfFileFromPayload(p.payload) === wanted);
+    if (own.length) points.splice(0, points.length, ...own);
+  }
 
   // S04: the bulk NCERT chunker (ingest-all-ncert.js / ocr-ingest.cjs) stores
   // chunk text under `content`, not `text` — a different payload shape than

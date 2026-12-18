@@ -129,6 +129,13 @@ describe('useDbTopic', () => {
       expect(calledUrl).not.toContain('/teacher/syllabus/topic/');
     });
 
+    test("sends the topic's unit (pdf) when it is known", async () => {
+      global.fetch = jest.fn().mockResolvedValue(jsonRes({ resources: [] })) as any;
+      await render(<Harness topicName="Talk" byName={{ ...BY_NAME, topic: 'Talk', pdfFile: 'ahsr101.pdf' }} />);
+      await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+      expect((global.fetch as jest.Mock).mock.calls[0][0]).toContain('pdf=ahsr101.pdf');
+    });
+
     test('with neither topicId nor byName, does not fetch and is never in a loading state', async () => {
       global.fetch = jest.fn() as any;
       await render(<Harness topicName="Something" />);

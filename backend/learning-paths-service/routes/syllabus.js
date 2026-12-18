@@ -228,11 +228,13 @@ router.__resetEnrichState = () => { enrichInflight.clear(); enrichFailedAt.clear
 router.get('/topic-by-name/resources', async (req, res) => {
   try {
     const { curriculum, grade, subject, topic } = req.query;
+    // Optional: the unit's book file, for a topic name that repeats across units.
+    const pdfFile = /^[a-z0-9]+\.pdf$/i.test(String(req.query.pdf || '')) ? String(req.query.pdf).toLowerCase() : undefined;
     if (!curriculum || !grade || !subject || !topic) {
       return res.status(400).json({ error: 'curriculum, grade, subject and topic are required.' });
     }
     const { resolveResourcesByTopicName } = require('../services/curriculum/resourceResolver');
-    const resources = await resolveResourcesByTopicName({ curriculum, grade, subject, topic });
+    const resources = await resolveResourcesByTopicName({ curriculum, grade, subject, topic, pdfFile });
 
     // AI enrichment pilot (Learn tab left-side structured content). Kept
     // OUTSIDE resolveResourcesByTopicName() on purpose — that function's own
@@ -249,7 +251,7 @@ router.get('/topic-by-name/resources', async (req, res) => {
     const board = isLessonBoard(curriculum);
     try {
       const { sectionByTitle } = require('../services/curriculum/bookSections');
-      if (!board) bookSection = await sectionByTitle(grade, subject, topic);
+      if (!board) bookSection = await sectionByTitle(grade, subject, topic, pdfFile);
     } catch (e) {
       console.error('[syllabus/topic-by-name/resources] book section error:', e.message);
     }

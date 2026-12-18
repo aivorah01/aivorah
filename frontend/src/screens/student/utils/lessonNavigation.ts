@@ -5,6 +5,8 @@ export interface SyllabusTopicLike {
   name: string;
   kind?: string;
   baseName?: string;
+  // The unit's book file (Qdrant topics): a topic name can repeat across units.
+  pdfFile?: string;
 }
 
 // LessonScreen params for a syllabus topic — the single definition shared by
@@ -31,6 +33,7 @@ export function syllabusLessonParams(args: {
     topicId: isDbBacked && !isQdrantTopic ? topic?.id : undefined,
     topicName: isDbBacked ? topic?.name : undefined,
     byNameTopic: isQdrantTopic ? (topic?.baseName || topic?.name) : undefined,
+    byNamePdf: isQdrantTopic ? topic?.pdfFile : undefined,
   };
 }
 

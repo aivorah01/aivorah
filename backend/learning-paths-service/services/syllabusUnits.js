@@ -154,7 +154,8 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
       return {
         ...u,
         ...(placeholder ? { title: secs[0].title } : {}),
-        topics: secs.map((x) => ({ name: x.title, kind: 'section', page: x.page })),
+        // pdfFile: section titles repeat across units, so a lesson asks for this unit's section.
+        topics: secs.map((x) => ({ name: x.title, kind: 'section', page: x.page, pdfFile: String(u.pdfFile).toLowerCase() })),
         pending: false,
       };
     });

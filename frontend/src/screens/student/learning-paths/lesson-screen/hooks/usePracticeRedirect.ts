@@ -19,6 +19,7 @@ export function usePracticeRedirect(
     // Grade 11 Accountancy, and shows "This lesson isn't available yet"
     // instead of the real lesson. See BUGS_AND_FIXES.md.
     byNameTopic: string | undefined;
+    byNamePdf?: string;
     chapterTitle: string | undefined;
     // Teacher-published Curriculum Learning Path topic (see LessonScreen's
     // teacherContent branch) — has neither topicId nor byNameTopic, so it
@@ -61,7 +62,7 @@ export function usePracticeRedirect(
       returnParams: {
         subject: params.subject, curriculum: params.curriculum, grade: params.grade,
         chapterIndex: params.chapterIndex, topicIndex: params.topicIndex,
-        topicId: params.topicId, byNameTopic: params.byNameTopic, chapterTitle: params.chapterTitle,
+        topicId: params.topicId, byNameTopic: params.byNameTopic, byNamePdf: params.byNamePdf, chapterTitle: params.chapterTitle,
         topicName: params.byNameTopic || (params.teacherContent ? topic.name : undefined),
         teacherContent: params.teacherContent,
         editKey: params.editKey,

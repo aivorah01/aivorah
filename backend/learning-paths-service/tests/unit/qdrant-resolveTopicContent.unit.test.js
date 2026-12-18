@@ -102,6 +102,30 @@ describe('resolveTopicContent', () => {
     expect(result.sourceReference).toBe('NCERT English Grade 9 | iebe105.pdf');
   });
 
+  describe('a topic name used in several units', () => {
+    const two = () => mockScroll.mockResolvedValueOnce({
+      points: [
+        { payload: { chunk_index: 0, text: 'Unit 15 talk.', source: 'ncert_books/grade1/hindi/ahsr115.pdf' } },
+        { payload: { chunk_index: 0, text: 'Unit 1 talk.', source: 'ncert_books/grade1/hindi/ahsr101.pdf' } },
+      ],
+      next_page_offset: null,
+    });
+
+    test("opens the requested unit's content", async () => {
+      two();
+      const result = await resolveTopicContent('CBSE', 'Grade 1', 'Hindi', 'Talk', { pdfFile: 'AHSR101.pdf' });
+      expect(result.intro).toBe('Unit 1 talk.');
+      expect(result.body).toEqual([]);
+      expect(result.pdfFile).toBe('ahsr101.pdf');
+    });
+
+    test('falls back to every match when the requested unit has none', async () => {
+      two();
+      const result = await resolveTopicContent('CBSE', 'Grade 1', 'Hindi', 'Talk', { pdfFile: 'ahsr109.pdf' });
+      expect([result.intro, ...result.body].sort()).toEqual(['Unit 1 talk.', 'Unit 15 talk.']);
+    });
+  });
+
   // S04: ingest-all-ncert.js / ocr-ingest.cjs (the bulk NCERT chunker used to
   // remediate the Hindi mojibake bug) store chunk text under `content`, not
   // `text` — a pre-existing field-name mismatch with the richer micro-topic

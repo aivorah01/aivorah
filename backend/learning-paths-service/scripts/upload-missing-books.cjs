@@ -31,6 +31,9 @@ async function download(pdfFile) {
       const r = await fetch(`https://ncert.nic.in/textbook/pdf/${pdfFile}`, { signal: AbortSignal.timeout(120000) });
       if (r.ok) return Buffer.from(await r.arrayBuffer());
     } catch { /* retry */ }
+    // ncert.nic.in sends an incomplete certificate chain that Node's fetch rejects; curl completes it.
+    const c = spawnSync('curl', ['-sfL', '--max-time', '180', `https://ncert.nic.in/textbook/pdf/${pdfFile}`], { maxBuffer: 1 << 28 });
+    if (c.status === 0 && c.stdout && c.stdout.subarray(0, 5).toString() === '%PDF-') return c.stdout;
     await new Promise((r) => setTimeout(r, 2000));
   }
   return null;
