@@ -106,7 +106,7 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
           book: ch.book || null,
           title: useLive ? liveTitle : ch.title,
           bookPath: ch.bookPath || null,
-          pdfFile: ch.pdfFile || null,
+          pdfFile: ch.noBook ? null : (ch.pdfFile || null),
           subtopics: (ch.subtopics || []).map(s => s.title),
           // Real DB-linked topics (teacher-uploaded) take priority when they
           // exist; otherwise show the real Qdrant topics for this chapter —

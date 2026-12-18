@@ -1206,5 +1206,21 @@
   "withLessons": 10,
   "hidden": false,
   "rank": 1
+ },
+ "a1art1": {
+  "title": "Arts learning units (Class 1)",
+  "grade": 1,
+  "subject": "Arts",
+  "chapters": 5,
+  "withLessons": 0,
+  "hidden": false
+ },
+ "a1pe1": {
+  "title": "Physical Education and Well Being learning units (Class 1)",
+  "grade": 1,
+  "subject": "Physical Education and Well Being",
+  "chapters": 5,
+  "withLessons": 0,
+  "hidden": false
  }
 }

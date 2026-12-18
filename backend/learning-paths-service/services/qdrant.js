@@ -179,6 +179,12 @@ function pdfFileFromPayload(payload) {
   const m = String(payload.source || payload.source_reference || '').match(PDF_FILENAME_RE);
   return m ? m[1].toLowerCase() : null;
 }
+// The book a student may open for this content. Learning units with no
+// textbook (CBSE Class 1 Arts and PE) carry `no_book: true`: their PDF name
+// only groups chunks into chapters and must not open a "View in Book" pane.
+function bookPdfFromPayload(payload) {
+  return payload && payload.no_book ? null : pdfFileFromPayload(payload);
+}
 
 // Same junk-chunk filter the legacy CBSE reader uses (image-caption chunks
 // used as a "topic" name, and raw PDF-code placeholders like "iemr101" —
@@ -343,7 +349,7 @@ async function resolveTopicContent(curriculum, grade, subject, topic) {
     // No page number is available in this payload shape (unlike the DB
     // path), so the frontend opens the book at page 1 — the same fallback
     // useDbTopic.ts already applies whenever pdfPage is missing.
-    pdfFile: pdfFileFromPayload(points[0].payload),
+    pdfFile: bookPdfFromPayload(points[0].payload),
     images: imageChunks.map(p => ({ url: p.payload.image_url, description: p.payload.text || '' })),
   };
 }
@@ -426,7 +432,7 @@ async function resolveTopicWithContext(curriculum, grade, subject, topic, { cont
     primary: primaryPoints.map((p) => ({ id: p.id, text: p.payload.text.trim(), chunkIndex: p.payload.chunk_index })),
     context: contextPoints.map((p) => ({ id: p.id, text: p.payload.text.trim(), topic: p.payload.topic })),
     sourceReference: primaryPoints[0].payload.source_reference || primaryPoints[0].payload.source || null,
-    pdfFile: primaryPdf,
+    pdfFile: bookPdfFromPayload(primaryPoints[0].payload),
     images: imageChunks.map((p) => ({ url: p.payload.image_url, description: p.payload.text || '' })),
   };
 }

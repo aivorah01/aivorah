@@ -1,0 +1,83 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 1",
+ "subject": "Physical Education and Well Being",
+ "code": "a1pe1",
+ "imageSubject": "Physical_Education",
+ "source": "edurev-platform curriculum-audit/additional-subjects-2026.json",
+ "note": "For Classes 1–2 these are school learning activities, not a prescribed standalone NCERT textbook.",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "a1pe101.pdf",
+   "title": "Body Awareness and Movement",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": [
+    {
+     "title": "Body Parts and Personal Space"
+    },
+    {
+     "title": "Walking and Running"
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "a1pe102.pdf",
+   "title": "Balance and Coordination",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": [
+    {
+     "title": "Balancing and Coordination"
+    },
+    {
+     "title": "Moving with Control"
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "a1pe103.pdf",
+   "title": "Playing Together",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": [
+    {
+     "title": "Taking Turns"
+    },
+    {
+     "title": "Sharing Equipment"
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "a1pe104.pdf",
+   "title": "Healthy Habits",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": [
+    {
+     "title": "Cleanliness and Drinking Water"
+    },
+    {
+     "title": "Rest and Daily Routines"
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "a1pe105.pdf",
+   "title": "Simple Yoga and Breathing",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": [
+    {
+     "title": "Posture and Calm Breathing"
+    }
+   ]
+  }
+ ]
+}

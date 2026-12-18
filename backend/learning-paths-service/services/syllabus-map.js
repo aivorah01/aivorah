@@ -128,7 +128,10 @@ function load() {
         title: hasRealTitle ? ch.title : `Chapter ${chapterNo}`,
         subtopics: Array.isArray(ch.subtopics) ? ch.subtopics : [],
         pdfFile: ch.pdfFile,
-        bookPath: ch.bookPath || null,
+        bookPath: ch.noBook ? null : (ch.bookPath || null),
+        // A learning unit with no textbook (CBSE Class 1 Arts and PE): its
+        // pdfFile only links the unit to its lesson content in Qdrant.
+        noBook: ch.noBook === true,
         book: info.title || doc.book || null,
         // A title still reading "Chapter N" means extraction could not read that
         // PDF (or produced unusable mojibake) — surfaced so validation can flag
