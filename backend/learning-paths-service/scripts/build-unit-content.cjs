@@ -56,7 +56,7 @@ function units() {
     if (SUBJECTS && !SUBJECTS.includes(j.subject.toLowerCase())) continue;
     const grade = Number(String(j.grade).replace(/\D/g, ''));
     for (const c of j.chapters || []) {
-      out.push({ grade, subject: j.subject, code, book: books[code]?.title || code, unitNo: c.chapter, unitTitle: c.title || '', pdf: c.pdfFile, bookPath: c.bookPath });
+      out.push({ grade, subject: j.subject, code, book: books[code]?.title || code, unitNo: c.chapter, unitTitle: c.title || '', pdf: c.pdfFile, bookPath: c.bookPath, noBook: c.noBook === true });
     }
   }
   return out.filter((u) => GRADES.includes(u.grade))
@@ -120,6 +120,33 @@ Return the unit's SECTIONS as printed (numbered headings, or the main headings /
 - "quiz": 5 multiple-choice questions on this section: {"question":"...","options":["...","...","...","..."],"correctIndex":0-3,"explanation":"why, citing the book","page":N}. The correct option must be stated in the book. Test understanding of the section's ideas, facts and vocabulary - never trivia about the textbook, its grade, unit numbers or page numbers.
 Output ONLY JSON: {"sections":[{"title":"...","from":1,"to":4,"learn":{...},"figures":[...],"listen":[...],"quiz":[...]}]}${richRules()}`;
 
+// A learning unit with no textbook (CBSE Class 1 Arts and PE): its topics and short notes come from the study material
+// chunks in data/*-chunks.json (the same ones loaded into Qdrant), and the model writes the Class 1 lesson itself.
+let materialChunks;
+function studyMaterial(u) {
+  if (!materialChunks) {
+    materialChunks = [];
+    for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter((x) => x.endsWith('-chunks.json'))) {
+      const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+      materialChunks.push(...(Array.isArray(j) ? j : j.chunks || []));
+    }
+  }
+  const mine = materialChunks.filter((c) => String(c.source || '').toLowerCase().endsWith(`/${String(u.pdf).toLowerCase()}`))
+    .sort((a, b) => (a.chunk_index || 0) - (b.chunk_index || 0));
+  const topics = [...new Set(mine.map((c) => String(c.topic || '').trim()).filter(Boolean))];
+  return { topics, text: topics.map((t) => mine.filter((c) => c.topic === t).map((c) => c.text || c.content).join('\n')).join('\n\n') };
+}
+
+const noBookPrompt = (u, topics, notes) => {
+  const schema = prompt(u, 1);
+  return `You are Aivorah, a warm and expert Class 1 teacher. NCERT prescribes no textbook for Class 1 ${u.subject}; schools teach it as learning units. Write the lessons for Unit ${u.unitNo} "${u.unitTitle}" for a 6-7 year old: very short sentences, everyday words, speak to the child as "you", and turn every idea into something the child can see, do, say, sing or make (safe and simple, with everyday things, with a grown-up where needed). Follow the CBSE / NCF Foundational Stage aims for ${u.subject}. Say "unit", never "chapter". There is no book: never mention a book, a textbook or page numbers.
+Return EXACTLY these sections, in this order, each "title" copied exactly: ${topics.map((t) => JSON.stringify(t)).join(', ')}. Use "from":1, "to":1 and "page":1 everywhere, and "figures":[].
+The school's short notes for this unit (a guide only: keep what suits a Class 1 child and skip anything too advanced):
+${notes}
+
+${schema.slice(schema.indexOf('For each section:'))}`;
+};
+
 // Gemini occasionally returns cut-off or malformed JSON for a long unit; ask again (up to 3 tries) before failing.
 // --provider groq: Groq cannot read a PDF, so it gets the book's own text layer page by page instead. Only for
 // books with a usable text layer (the build skips image-only units under this provider).
@@ -163,7 +190,7 @@ async function groq(text) {
 async function parseWithRetry(pdfB64, text, bookText = '') {
   let last;
   for (let i = 0; i < 3; i += 1) {
-    const r = PROVIDER === 'groq' ? await groq(withBookText(text, bookText)) : await gemini(pdfB64, text);
+    const r = PROVIDER === 'groq' ? await groq(bookText ? withBookText(text, bookText) : text) : await gemini(pdfB64, text);
     try { return { ...r, parsed: parseJsonLoose(r.text) }; } catch (e) { last = e; }
   }
   throw last;
@@ -180,7 +207,7 @@ async function gemini(pdfB64, text) {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
           method: 'POST',
           headers: { 'x-goog-api-key': KEYS[k], 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: 'application/pdf', data: pdfB64 } }, { text }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 60000 } }),
+          body: JSON.stringify({ contents: [{ parts: [...(pdfB64 ? [{ inline_data: { mime_type: 'application/pdf', data: pdfB64 } }] : []), { text }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 60000 } }),
           signal: AbortSignal.timeout(420000),
         }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: e.message } }) }));
         const j = await r.json().catch(() => ({}));
@@ -324,6 +351,36 @@ async function save(u, result, model, lang) {
       continue;
     }
     n += 1;
+    if (u.noBook) {
+      const { topics, text: notes } = studyMaterial(u);
+      if (!topics.length) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: skipped (no study material)`); continue; }
+      try {
+        const t0 = Date.now();
+        // Section titles are the topic names the Learning Path lists, so a tapped topic opens its own lesson.
+        const want = new Map(topics.map((t) => [norm(t), t]));
+        let model; let key; let result; let ok = false;
+        // The model now and then leaves out Listen or Quiz for a topic; ask again (up to 3 tries) for a complete unit.
+        for (let attempt = 0; attempt < 3 && !ok; attempt += 1) {
+          const r = await parseWithRetry('', noBookPrompt(u, topics, notes));
+          ({ model, key } = r);
+          const parsed = r.parsed;
+          parsed.sections = (parsed.sections || []).filter((x) => want.has(norm(x.title))).map((x) => ({ ...x, title: want.get(norm(x.title)) }));
+          result = check(u, parsed, notes, 1, false);
+          for (const sec of result.sections) sec.no = topics.indexOf(sec.title) + 1;
+          ok = result.sections.length === topics.length && result.sections.every((x) => x.learn && x.listen.length && x.quiz.length);
+        }
+        const missing = topics.filter((t) => !result.sections.some((x) => x.title === t));
+        if (missing.length) result.notes.unshift(`missing: ${missing.join(', ')}`);
+        const rec = { ...u, lang: 'en', model, sections: result.sections, notes: result.notes, saved: false };
+        if (!ok) result.notes.unshift('NOT SAVED: a topic is missing Learn, Listen or Quiz');
+        if (ok && WRITE) { try { await save(u, result, model, 'en'); rec.saved = true; } catch (e) { result.notes.push(e.message); } }
+        if (ok) fs.writeFileSync(done, JSON.stringify(rec));
+        console.log(`G${u.grade} ${u.subject} U${u.unitNo} ${u.unitTitle.slice(0, 30)} [${model} k${key} ${Math.round((Date.now() - t0) / 1000)}s]: ${result.sections.length} of ${topics.length} topics, ${result.sections.reduce((a, x) => a + (x.learn?.blocks.length || 0), 0)} learn blocks, ${result.sections.reduce((a, x) => a + x.listen.length, 0)} scenes, ${result.sections.reduce((a, x) => a + x.quiz.length, 0)} quiz${rec.saved ? ', saved' : ''}${result.notes.length ? ` | ${result.notes.slice(0, 2).join('; ')}` : ''}`);
+      } catch (e) {
+        console.log(`G${u.grade} ${u.subject} ${u.pdf}: FAILED ${String(e.message).slice(0, 160)}`);
+      }
+      continue;
+    }
     const p = await pdfFor(u);
     if (!p) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: PDF missing`); continue; }
     const text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';

@@ -3,6 +3,8 @@
 // can verify: section titles and problems must appear in the PDF text and every board calculation must be correct.
 // Results go to out/math-tutor/<pdf>.json (resumable) and, with --write, to Supabase `math_tutor_sections`.
 // Keys: GEMINI_API_KEY plus one key per line in ~/.config/aivorah/gemini_keys.txt; a key that hits its limit is rested.
+// --provider groq: Groq instead of Gemini (GROQ_API_KEY, GROQ_API_KEY_1..4). Groq cannot read a PDF, so it gets the
+// book's text; an image-only book (e.g. Class 1 Maths) is first read page by page by Groq's image model (lib/pageOcr.cjs).
 // Usage: node scripts/build-math-units.cjs --env-file ../aivorah-students-service/.env [--grades 8,9] [--limit 2] [--write]
 const fs = require('fs');
 const os = require('os');
@@ -11,6 +13,8 @@ const { spawnSync } = require('child_process');
 const dotenv = require('dotenv');
 const { parseJsonLoose } = require('./lib/jsonRepair.cjs');
 const { arithmeticError, grounded } = require('./build-math-tutor.cjs');
+const { groqChat, groqKeys, withBookText } = require('./lib/groqChat.cjs');
+const { ocrPdf } = require('./lib/pageOcr.cjs');
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : null; };
 const ENV_FILE = arg('--env-file');
@@ -30,6 +34,7 @@ const LIMIT = Number(arg('--limit') || 0);
 // The Render auth service is retired; books are served by the Cloud Run backend's auth service.
 const BOOKS = process.env.NCERT_BOOKS_URL || 'https://aivorah-backend-345426001727.asia-south1.run.app/auth/data/ncert_books/';
 const MODELS = ['gemini-3-flash-preview', 'gemini-flash-lite-latest'];
+const PROVIDER = (arg('--provider') || 'gemini').toLowerCase();
 fs.mkdirSync(OUT, { recursive: true });
 
 const keyFile = path.join(os.homedir(), '.config', 'aivorah', 'gemini_keys.txt');
@@ -82,10 +87,10 @@ Use only this book. Output ONLY JSON:
 {"sections":[{"title":"1.1 ...","from":1,"to":5,"keyIdea":"...","intro":"...","examples":[{"title":"...","problem":"...","page":2,"steps":[{"say":"...","show":"..."}],"answer":"...","why":"...","hint":"...","yourTurn":{"question":"...","answer":"..."}}]}]}`;
 
 // Gemini occasionally returns cut-off or malformed JSON for a long unit; ask again (up to 3 tries) before failing.
-async function parseWithRetry(pdfB64, text) {
+async function parseWithRetry(pdfB64, text, bookText = '') {
   let last;
   for (let i = 0; i < 3; i += 1) {
-    const r = await gemini(pdfB64, text);
+    const r = PROVIDER === 'groq' ? await groqChat(withBookText(text, bookText)) : await gemini(pdfB64, text);
     try { return { ...r, parsed: parseJsonLoose(r.text) }; } catch (e) { last = e; }
   }
   throw last;
@@ -161,7 +166,7 @@ async function save(u, result, model) {
 
 (async () => {
   const list = units();
-  console.log(`maths units: ${list.length}; keys: ${KEYS.length}; write: ${WRITE}`);
+  console.log(`maths units: ${list.length}; provider: ${PROVIDER}; keys: ${PROVIDER === 'groq' ? groqKeys().length : KEYS.length}; write: ${WRITE}`);
   let n = 0;
   for (const u of list) {
     if (LIMIT && n >= LIMIT) break;
@@ -176,7 +181,15 @@ async function save(u, result, model) {
     n += 1;
     const p = await pdfFor(u);
     if (!p) { console.log(`G${u.grade} ${u.pdf}: PDF missing`); continue; }
-    const text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
+    let text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
+    if (PROVIDER === 'groq' && text.replace(/\s/g, '').length < 300) {
+      try {
+        const read = await ocrPdf(p, groqKeys(), (m) => process.stdout.write(`\r${u.pdf}${m}   `));
+        if (!read) { console.log(`G${u.grade} ${u.pdf}: skipped (no text layer and pages are not plain images)`); continue; }
+        text = read;
+        process.stdout.write('\n');
+      } catch (e) { console.log(`G${u.grade} ${u.pdf}: page reading failed ${e.message.slice(0, 120)}`); continue; }
+    }
     // pdfinfo may be missing (e.g. Git for Windows ships only pdftotext); pdftotext ends every page with a form feed.
     const pages = Number(((spawnSync('pdfinfo', [p], { encoding: 'utf8' }).stdout || '').match(/Pages:\s+(\d+)/) || [])[1]) || Math.max(1, text.split('\f').length - 1);
     const letters = (text.match(/[A-Za-z]/g) || []).length;
@@ -185,7 +198,7 @@ async function save(u, result, model) {
     try {
       const b64 = fs.readFileSync(p).toString('base64');
       if (b64.length > 19e6) { console.log(`G${u.grade} ${u.pdf}: skipped (PDF too large for one call)`); continue; }
-      const { model, key, parsed } = await parseWithRetry(b64, prompt(u, pages));
+      const { model, key, parsed } = await parseWithRetry(b64, prompt(u, pages), text);
       const result = check(u, parsed, text, pages);
       const exCount = result.sections.reduce((a, s) => a + s.tutor.examples.length, 0);
       const rec = { ...u, model, sections: result.sections, notes: result.notes, saved: false };

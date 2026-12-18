@@ -179,4 +179,15 @@ function subjectsFor(grade) {
   });
 }
 
-module.exports = { chaptersFor, subjectsFor, looksLikeRealTitle };
+/** True for a learning unit with no textbook (CBSE Class 1 Arts and PE): its pdfFile names the unit, not a book. */
+function isNoBookPdf(pdfFile) {
+  load();
+  const want = String(pdfFile || '').toLowerCase();
+  if (!want) return false;
+  for (const list of _byGradeSubject.values()) {
+    if (list.some((c) => c.noBook && String(c.pdfFile).toLowerCase() === want)) return true;
+  }
+  return false;
+}
+
+module.exports = { chaptersFor, subjectsFor, looksLikeRealTitle, isNoBookPdf };

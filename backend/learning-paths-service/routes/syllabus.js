@@ -255,6 +255,8 @@ router.get('/topic-by-name/resources', async (req, res) => {
     } catch (e) {
       console.error('[syllabus/topic-by-name/resources] book section error:', e.message);
     }
+    // A unit with no textbook (CBSE Class 1 Arts and PE) has lessons but no book to open beside them.
+    if (bookSection && require('../services/syllabus-map').isNoBookPdf(bookSection.pdfFile)) bookSection = { ...bookSection, pdfFile: undefined };
     if (bookSection) {
       const base = { intro: bookSection.learn?.whatYoullLearn?.[0] || bookSection.section, body: [], pdfFile: bookSection.pdfFile };
       if (!explanation) {

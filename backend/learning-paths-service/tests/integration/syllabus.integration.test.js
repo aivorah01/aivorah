@@ -20,6 +20,7 @@ jest.mock('../../services/supabase', () => {
 const mockChaptersFor = jest.fn();
 jest.mock('../../services/syllabus-map', () => ({
   chaptersFor: (...args) => mockChaptersFor(...args),
+  isNoBookPdf: (pdf) => /^a1(art|pe)1/i.test(String(pdf || '')),
 }));
 
 const mockResolveAllResources = jest.fn();
@@ -959,6 +960,20 @@ describe('topic-by-name enrichment time budget', () => {
     expect(ex.payload).toMatchObject({ pdfFile: 'hhbk101.pdf', blocks: learn.blocks, lang: 'hi', pdfPage: 1 });
     expect(ex.payload.practiceQuiz).toHaveLength(1);
     expect(mockGetOrGenerateEnrichment).not.toHaveBeenCalled();
+  });
+
+  test('a unit with no textbook (Class 1 Arts) serves its lesson with no book to open', async () => {
+    mockResolveResourcesByTopicName.mockResolvedValue([]);
+    mockGetCachedEnrichment.mockResolvedValue(null);
+    const learn = { whatYoullLearn: ['Clapping a beat'], blocks: [{ type: 'overview', text: 'x' }] };
+    mockSectionByTitle.mockResolvedValue({ pdfFile: 'a1art103.pdf', pdfPage: 1, section: 'Music and Rhythm', lang: 'en', learn, listen: [{ heading: 'h', text: 't', lines: [] }], quiz: [{ question: 'q', options: ['a', 'b', 'c', 'd'], correctIndex: 0 }] });
+
+    const res = await request(app).get('/teacher/syllabus/topic-by-name/resources').query({ curriculum: 'CBSE', grade: 'Grade 1', subject: 'Arts', topic: 'Music and Rhythm', pdf: 'a1art103.pdf' });
+    const ex = res.body.resources.find((r) => r.resourceType === 'AI_EXPLANATION');
+    expect(ex.status).toBe('READY');
+    expect(ex.payload).toMatchObject({ blocks: learn.blocks });
+    expect(ex.payload.pdfFile).toBeUndefined();
+    expect(ex.payload.practiceQuiz).toHaveLength(1);
   });
 
   test('a built Maths section opens with its tutor and Learn built from the same book examples', async () => {
