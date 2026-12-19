@@ -160,7 +160,7 @@ ${schema.slice(schema.indexOf('For each section:'))}`;
 // books with a usable text layer (the build skips image-only units under this provider).
 const PROVIDER = (arg('--provider') || 'gemini').toLowerCase();
 const GROQ_MODELS = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'];
-const groqKeys = () => [...new Set(['GROQ_API_KEY', 'GROQ_API_KEY_1', 'GROQ_API_KEY_2', 'GROQ_API_KEY_3', 'GROQ_API_KEY_4']
+const groqKeys = () => [...new Set(['GROQ_API_KEY', 'GROQ_API_KEY_1', 'GROQ_API_KEY_2', 'GROQ_API_KEY_3', 'GROQ_API_KEY_4', 'GROQ_API_KEY_5']
   .map((k) => (process.env[k] || '').trim()).filter(Boolean))];
 const withBookText = (text, bookText) => {
   const pages = bookText.split('\f').map((t) => t.trim());
@@ -184,7 +184,7 @@ async function groq(text) {
         const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: { Authorization: `Bearer ${keys[k]}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], response_format: { type: 'json_object' }, temperature: 0.3, max_tokens: maxOut }),
+          body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], response_format: { type: 'json_object' }, temperature: 0.3, max_tokens: maxOut, ...(maxOut < 32000 && /gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}) }),
           signal: AbortSignal.timeout(420000),
         }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: e.message } }) }));
         const j = await r.json().catch(() => ({}));
@@ -193,7 +193,9 @@ async function groq(text) {
         lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
         if (process.env.GROQ_DEBUG) console.error(`[groq] ${r.status} ${msg.replace(/org_\w+/, "org").slice(0, 400)} | prompt chars ${text.length}`);
         if (r.status === 429) restedUntil[slot] = Date.now() + groqWait(msg);
-        else if (r.status === 413 && maxOut > 3000) { maxOut = maxOut > 6000 ? 6000 : 3000; k -= 1; }
+        // The reply allowance is what the 8,000 limit leaves after the request (about 3 characters a token, less for Hindi);
+        // the model then reasons briefly, so its hidden reasoning does not use up the reply.
+        else if (r.status === 413 && maxOut === 32000) { maxOut = Math.max(2500, 7800 - Math.ceil(text.length / (/[\u0900-\u097F]/.test(text) ? 1.2 : 3))); k -= 1; }
         else if (r.status >= 500 || r.status === 0) await sleep(5000);
         // A model this key has no access to: stop trying it on this key.
         else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;
