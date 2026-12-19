@@ -199,6 +199,50 @@ async function parseWithRetry(pdfB64, text, bookText = '') {
   throw last;
 }
 
+// Groq refuses a request over its per-minute token limit (8,000 on the free tier), so a long unit's text is sent
+// in parts of whole pages, each answered on its own; page numbers are shifted back to the whole unit and a section
+// that runs across two parts is joined. Hindi/Urdu script costs far more tokens per character, so its parts are smaller.
+async function buildInParts(b64, u, pages, text) {
+  const partChars = /hindi|urdu|sanskrit/i.test(u.subject) ? 3000 : 12000;
+  const pageTexts = text.split('\f').slice(0, pages);
+  if (PROVIDER !== 'groq' || text.length <= partChars || pageTexts.length < 2) return parseWithRetry(b64, prompt(u, pages), text);
+  const parts = [];
+  let cur = { from: 1, texts: [] };
+  pageTexts.forEach((t, i) => {
+    if (cur.texts.length && cur.texts.join('').length + t.length > partChars) { parts.push(cur); cur = { from: i + 1, texts: [] }; }
+    cur.texts.push(t);
+  });
+  parts.push(cur);
+  const sections = [];
+  let last;
+  for (const p of parts) {
+    const n = p.texts.length;
+    const ask = prompt(u, n).replace(`(${n} pages)`, `(pages ${p.from}-${p.from + n - 1} of ${pages}; below they are numbered 1-${n})`);
+    last = await parseWithRetry(b64, ask, p.texts.map((t) => `${t}\f`).join(''));
+    const shift = (v) => (Number.isFinite(Number(v)) ? Number(v) + p.from - 1 : v);
+    for (const sec of last.parsed.sections || []) {
+      sections.push({
+        ...sec, from: shift(sec.from), to: shift(sec.to),
+        figures: (sec.figures || []).map((x) => ({ ...x, page: shift(x.page) })),
+        listen: (sec.listen || []).map((sc) => ({ ...sc, lines: (sc.lines || []).map((l) => ({ ...l, page: shift(l.page) })) })),
+        quiz: (sec.quiz || []).map((q) => ({ ...q, page: shift(q.page) })),
+      });
+    }
+  }
+  const joined = [];
+  for (const sec of sections) {
+    const prev = joined[joined.length - 1];
+    // Compared as written: norm() keeps only a-z and digits, so every Hindi title would look the same.
+    const same = (x, y) => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase() === String(y || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (prev && same(prev.title, sec.title)) {
+      prev.to = sec.to;
+      prev.learn = { whatYoullLearn: prev.learn?.whatYoullLearn || sec.learn?.whatYoullLearn, blocks: [...(prev.learn?.blocks || []), ...(sec.learn?.blocks || [])] };
+      prev.listen = [...prev.listen, ...sec.listen]; prev.quiz = [...prev.quiz, ...sec.quiz]; prev.figures = [...prev.figures, ...sec.figures];
+    } else joined.push(sec);
+  }
+  return { model: last.model, key: last.key, parsed: { sections: joined } };
+}
+
 async function gemini(pdfB64, text) {
   let lastErr = '';
   for (let round = 0; round < 6; round += 1) {
@@ -400,7 +444,7 @@ async function save(u, result, model, lang) {
       // A unit whose sections come back without Listen or Quiz is asked for again (up to 3 tries in all).
       let model; let key; let result;
       for (let attempt = 0; attempt < 3; attempt += 1) {
-        const r = await parseWithRetry(b64, prompt(u, pages), text);
+        const r = await buildInParts(b64, u, pages, text);
         ({ model, key } = r);
         result = check(u, r.parsed, text, pages, englishText);
         if (result.sections.length && result.sections.every((x) => x.listen.length && x.quiz.length)) break;
