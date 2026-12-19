@@ -169,18 +169,22 @@ const withBookText = (text, bookText) => {
 };
 async function groq(text) {
   let lastErr = '';
+  // Groq may count the reply allowance toward its per-minute limit: after a 413 "Request too large", ask for a shorter reply.
+  let maxOut = 32000;
   const keys = groqKeys();
   if (!keys.length) throw new Error('no GROQ_API_KEY');
   // Groq limits are per minute: keep trying for about 10 minutes before giving up.
   for (let round = 0; round < 15; round += 1) {
+    let tried = false;
     for (const model of GROQ_MODELS) {
       for (let k = 0; k < keys.length; k += 1) {
         const slot = `${keys[k].slice(-6)}|${model}`;
         if ((restedUntil[slot] || 0) > Date.now()) continue;
+        tried = true;
         const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: { Authorization: `Bearer ${keys[k]}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], response_format: { type: 'json_object' }, temperature: 0.3, max_tokens: 32000 }),
+          body: JSON.stringify({ model, messages: [{ role: 'user', content: text }], response_format: { type: 'json_object' }, temperature: 0.3, max_tokens: maxOut }),
           signal: AbortSignal.timeout(420000),
         }).catch((e) => ({ ok: false, status: 0, json: async () => ({ error: { message: e.message } }) }));
         const j = await r.json().catch(() => ({}));
@@ -189,10 +193,16 @@ async function groq(text) {
         lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
         if (process.env.GROQ_DEBUG) console.error(`[groq] ${r.status} ${msg.replace(/org_\w+/, "org").slice(0, 400)} | prompt chars ${text.length}`);
         if (r.status === 429) restedUntil[slot] = Date.now() + groqWait(msg);
+        else if (r.status === 413 && maxOut > 3000) { maxOut = maxOut > 6000 ? 6000 : 3000; k -= 1; }
         else if (r.status >= 500 || r.status === 0) await sleep(5000);
         // A model this key has no access to: stop trying it on this key.
         else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;
       }
+    }
+    // Every key is resting (Groq said when each may try again): wait for the first one instead of using up a round.
+    if (!tried) {
+      const next = Math.min(...Object.values(restedUntil).filter((t) => t > Date.now()));
+      if (Number.isFinite(next) && next - Date.now() < 40 * 60e3) { await sleep(next - Date.now() + 1000); round -= 1; continue; }
     }
     await sleep(20000);
   }

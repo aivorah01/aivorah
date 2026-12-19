@@ -28,10 +28,12 @@ async function groqChat(text) {
   let lastErr = '';
   // Groq limits are per minute: keep trying for about 10 minutes before giving up.
   for (let round = 0; round < 15; round += 1) {
+    let tried = false;
     for (const model of GROQ_MODELS) {
       for (let k = 0; k < keys.length; k += 1) {
         const slot = `${keys[k].slice(-6)}|${model}`;
         if ((restedUntil[slot] || 0) > Date.now()) continue;
+        tried = true;
         const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: { Authorization: `Bearer ${keys[k]}`, 'Content-Type': 'application/json' },
@@ -47,6 +49,11 @@ async function groqChat(text) {
         // A model this key has no access to: stop trying it on this key.
         else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;
       }
+    }
+    // Every key is resting (Groq said when each may try again): wait for the first one instead of using up a round.
+    if (!tried) {
+      const next = Math.min(...Object.values(restedUntil).filter((t) => t > Date.now()));
+      if (Number.isFinite(next) && next - Date.now() < 40 * 60e3) { await sleep(next - Date.now() + 1000); round -= 1; continue; }
     }
     await sleep(20000);
   }
