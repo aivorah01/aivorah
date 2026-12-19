@@ -588,6 +588,7 @@
   "hidden": false
  },
  "cesa1": {
+  "title": "Santoor",
   "grade": 3,
   "subject": "English",
   "chapters": 12,
@@ -595,6 +596,7 @@
   "hidden": false
  },
  "ceev1": {
+  "title": "Our Wondrous World",
   "grade": 3,
   "subject": "The World Around Us",
   "chapters": 12,
@@ -606,9 +608,10 @@
   "subject": "The World Around Us",
   "chapters": 12,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "cemm1": {
+  "title": "Maths Mela",
   "grade": 3,
   "subject": "Mathematics",
   "chapters": 14,
@@ -620,9 +623,10 @@
   "subject": "Mathematics",
   "chapters": 14,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "cebu1": {
+  "title": "Bansuri",
   "grade": 3,
   "subject": "Arts",
   "chapters": 20,
@@ -630,6 +634,7 @@
   "hidden": false
  },
  "ceky1": {
+  "title": "Khel Yoga",
   "grade": 3,
   "subject": "Physical Education and Well Being",
   "chapters": 7,

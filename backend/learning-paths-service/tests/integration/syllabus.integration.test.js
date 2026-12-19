@@ -21,6 +21,7 @@ const mockChaptersFor = jest.fn();
 jest.mock('../../services/syllabus-map', () => ({
   chaptersFor: (...args) => mockChaptersFor(...args),
   isNoBookPdf: (pdf) => /^a1(art|pe)1/i.test(String(pdf || '')),
+  bookPathFor: (pdf) => ({ 'ceev101.pdf': 'grade3/evs/ceev101.pdf' })[String(pdf || '').toLowerCase()] || null,
 }));
 
 const mockResolveAllResources = jest.fn();
@@ -1059,5 +1060,20 @@ describe('topic-by-name enrichment time budget', () => {
     expect(mockGetOrGenerateEnrichment).not.toHaveBeenCalled();
     expect(saved.body.resources[0].payload.blocks).toEqual([{ type: 'table' }]);
     expect(fresh.body.resources[0].payload).toEqual({ intro: 'plain text' });
+  });
+});
+
+describe('topic-by-name book path', () => {
+  test("the lesson carries its book's stored path, so the app opens a book kept under another folder", async () => {
+    mockResolveResourcesByTopicName.mockResolvedValueOnce([
+      { resourceType: 'AI_EXPLANATION', status: 'READY', payload: { intro: 'raw intro text', body: [], pdfFile: 'ceev101.pdf' } },
+    ]);
+
+    const res = await request(app).get('/teacher/syllabus/topic-by-name/resources').query({
+      curriculum: 'CBSE', grade: 'Grade 3', subject: 'The World Around Us', topic: 'Family and Friends',
+    });
+
+    const explanation = res.body.resources.find((r) => r.resourceType === 'AI_EXPLANATION');
+    expect(explanation.payload.bookPath).toBe('grade3/evs/ceev101.pdf');
   });
 });

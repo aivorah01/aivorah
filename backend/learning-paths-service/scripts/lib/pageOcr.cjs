@@ -139,4 +139,4 @@ async function ocrPdf(pdfPath, keys, log = () => {}) {
   return text;
 }
 
-module.exports = { pageImages, ocrPdf, OCR_MODEL };
+module.exports = { pageImages, ocrPdf, OCR_MODEL, objects };

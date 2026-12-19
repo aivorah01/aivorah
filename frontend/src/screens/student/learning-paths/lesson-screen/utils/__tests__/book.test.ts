@@ -15,6 +15,7 @@ describe('subjectToBookFolder', () => {
   test('resolves real EVS/Environmental Studies to "evs"', () => {
     expect(subjectToBookFolder('EVS')).toBe('evs');
     expect(subjectToBookFolder('Environmental Studies')).toBe('evs');
+    expect(subjectToBookFolder('The World Around Us')).toBe('evs');
   });
 
   test('resolves the real remaining known subjects', () => {

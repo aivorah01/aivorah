@@ -13,7 +13,8 @@ export function subjectToBookFolder(subject: string): string {
   if (s.includes('political')) return 'political_science';
   if (s.includes('social')) return 'social_science';
   if (s.includes('home')) return 'home_science';
-  if (s.includes('evs') || s.includes('environ')) return 'evs';
+  // Primary EVS ("The World Around Us") books are kept under evs/.
+  if (s.includes('evs') || s.includes('environ') || s.includes('world around')) return 'evs';
   if (s.includes('science')) return 'science';
   if (s.includes('math')) return 'mathematics';
   if (s.includes('english')) return 'english';

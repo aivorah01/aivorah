@@ -267,6 +267,12 @@ router.get('/topic-by-name/resources', async (req, res) => {
         explanation.payload = { ...base, ...(explanation.payload || {}), pdfFile: bookSection.pdfFile };
       }
     }
+    // The book's stored path goes with the lesson, so the app opens the right PDF even when the folder is not the
+    // subject's name (Class 3 "The World Around Us" books are in evs/, Arts in physical_education/).
+    if (explanation?.payload?.pdfFile && !explanation.payload.bookPath && !explanation.payload.bookUrl) {
+      const bookPath = require('../services/syllabus-map').bookPathFor(explanation.payload.pdfFile);
+      if (bookPath) explanation.payload = { ...explanation.payload, bookPath };
+    }
 
     // Section content built ahead of time (Learn, Listen with visuals, quiz) for non-Maths units. When it exists the
     // lesson never waits on a live LLM: only an already-saved topic lesson may take priority over it.

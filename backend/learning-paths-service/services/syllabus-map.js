@@ -190,4 +190,20 @@ function isNoBookPdf(pdfFile) {
   return false;
 }
 
-module.exports = { chaptersFor, subjectsFor, looksLikeRealTitle, isNoBookPdf };
+/**
+ * Where a chapter PDF's book is stored ("grade3/evs/ceev101.pdf"), from the chapter lists; null when unknown or the
+ * unit has no book. Sent with each lesson so the app opens the right file: its own guess from the subject name
+ * misses books kept under another folder (Class 3 "The World Around Us" is in evs/, Arts in physical_education/).
+ */
+function bookPathFor(pdfFile) {
+  load();
+  const want = String(pdfFile || '').toLowerCase();
+  if (!want) return null;
+  for (const list of _byGradeSubject.values()) {
+    const ch = list.find((c) => String(c.pdfFile).toLowerCase() === want);
+    if (ch) return ch.bookPath || null;
+  }
+  return null;
+}
+
+module.exports = { chaptersFor, subjectsFor, looksLikeRealTitle, isNoBookPdf, bookPathFor };
