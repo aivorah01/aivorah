@@ -45,6 +45,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PRIORITY = ['english', 'hindi', 'science', 'social science', 'the world around us', 'sanskrit', 'urdu', 'physics', 'chemistry', 'biology', 'history', 'geography', 'political science', 'economics'];
 const rank = (s) => { const i = PRIORITY.indexOf(String(s).toLowerCase()); return i === -1 ? PRIORITY.length : i; };
 
+// How long Groq asks us to wait after a 429 ("Please try again in 3m13.1s"), plus 2 s; a minute if it does not say.
+// Its daily token limit refills gradually, so waiting exactly this long (not hours) keeps a long build moving.
+function groqWait(message) {
+  const m = String(message || '').match(/try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
+  const ms = m ? ((Number(m[1]) || 0) * 3600 + (Number(m[2]) || 0) * 60 + (Number(m[3]) || 0)) * 1000 : 0;
+  return (ms || 60e3) + 2000;
+}
+
 function units() {
   const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'book-catalog.json'), 'utf8'));
   const books = cat.books || cat;
@@ -179,7 +187,8 @@ async function groq(text) {
         if (r.ok) return { model, key: k, text: j.choices?.[0]?.message?.content || '' };
         const msg = j.error?.message || '';
         lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
-        if (r.status === 429) restedUntil[slot] = Date.now() + (/per.?day|daily|TPD|RPD/i.test(msg) ? 6 * 3600e3 : 65e3);
+        if (process.env.GROQ_DEBUG) console.error(`[groq] ${r.status} ${msg.replace(/org_\w+/, "org").slice(0, 400)} | prompt chars ${text.length}`);
+        if (r.status === 429) restedUntil[slot] = Date.now() + groqWait(msg);
         else if (r.status >= 500 || r.status === 0) await sleep(5000);
         // A model this key has no access to: stop trying it on this key.
         else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;

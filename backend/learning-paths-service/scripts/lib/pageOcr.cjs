@@ -10,6 +10,14 @@ const OCR_DIR = path.join(__dirname, '..', '..', 'out', 'ocr');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Every object of the PDF, by number: its dictionary text and, for a stream, its raw bytes.
+// How long Groq asks us to wait after a 429 ("Please try again in 3m13.1s"), plus 2 s; a minute if it does not say.
+// Its daily token limit refills gradually, so waiting exactly this long (not hours) keeps a long build moving.
+function groqWait(message) {
+  const m = String(message || '').match(/try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
+  const ms = m ? ((Number(m[1]) || 0) * 3600 + (Number(m[2]) || 0) * 60 + (Number(m[3]) || 0)) * 1000 : 0;
+  return (ms || 60e3) + 2000;
+}
+
 function objects(buf) {
   const s = buf.toString('latin1');
   const out = new Map();
@@ -104,7 +112,7 @@ async function readPage(original, keys, restedUntil) {
       lastErr = `${r.status} ${(j.error?.message || '').slice(0, 120)}`;
       // "Request too large": this page will not fit at this size on any key, so shrink it and ask again.
       if (/too large/i.test(lastErr) && level < SIZES.length) { level += 1; jpeg = smaller(original, level); k -= 1; continue; }
-      if (r.status === 429) restedUntil[k] = Date.now() + (/per.?day|TPD|RPD/i.test(lastErr) ? 6 * 3600e3 : 65e3);
+      if (r.status === 429) restedUntil[k] = Date.now() + groqWait(lastErr);
       else if (r.status >= 500 || r.status === 0) await sleep(5000);
       else if (r.status === 400 || r.status === 413) throw new Error(`page OCR refused: ${lastErr}`);
     }

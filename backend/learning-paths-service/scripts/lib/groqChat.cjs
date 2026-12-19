@@ -14,6 +14,14 @@ const withBookText = (text, bookText) => {
   return `${text.replace('The attached PDF is', 'The book text below (taken from the PDF, page by page) is')}\n\nBOOK TEXT:\n${body}`;
 };
 
+// How long Groq asks us to wait after a 429 ("Please try again in 3m13.1s"), plus 2 s; a minute if it does not say.
+// Its daily token limit refills gradually, so waiting exactly this long (not hours) keeps a long build moving.
+function groqWait(message) {
+  const m = String(message || '').match(/try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
+  const ms = m ? ((Number(m[1]) || 0) * 3600 + (Number(m[2]) || 0) * 60 + (Number(m[3]) || 0)) * 1000 : 0;
+  return (ms || 60e3) + 2000;
+}
+
 async function groqChat(text) {
   const keys = groqKeys();
   if (!keys.length) throw new Error('no GROQ_API_KEY');
@@ -34,7 +42,7 @@ async function groqChat(text) {
         if (r.ok) return { model, key: k, text: j.choices?.[0]?.message?.content || '' };
         const msg = j.error?.message || '';
         lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
-        if (r.status === 429) restedUntil[slot] = Date.now() + (/per.?day|daily|TPD|RPD/i.test(msg) ? 6 * 3600e3 : 65e3);
+        if (r.status === 429) restedUntil[slot] = Date.now() + groqWait(msg);
         else if (r.status >= 500 || r.status === 0) await sleep(5000);
         // A model this key has no access to: stop trying it on this key.
         else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;
