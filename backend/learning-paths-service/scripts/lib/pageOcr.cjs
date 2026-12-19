@@ -72,7 +72,19 @@ const PROMPT = 'This is one page of an NCERT Class 1-2 textbook. Write out ALL t
   + 'exactly as printed (keep numbers, signs and question numbers). Where a picture matters for a question or activity, '
   + 'describe it briefly in square brackets, e.g. [5 red apples and 3 green apples]. Output only the page text.';
 
-async function readPage(jpeg, keys, restedUntil) {
+// A large scan can exceed the model's per-request limit: shrink it (ImageMagick, when installed) before sending.
+// size 0 = as is (unless over 300 KB); a page Groq calls "too large" is sent again at 900 and then 700 pixels.
+const SIZES = [1100, 900, 700];
+function smaller(jpeg, level = 0) {
+  if (!level && jpeg.length < 300e3) return jpeg;
+  const px = SIZES[Math.min(level, SIZES.length - 1)];
+  const r = require('child_process').spawnSync('magick', ['jpeg:-', '-resize', `${px}x${px}>`, '-quality', '70', 'jpeg:-'], { input: jpeg, maxBuffer: 1 << 26 });
+  return r.status === 0 && r.stdout && r.stdout.length > 1000 && r.stdout.length < jpeg.length ? r.stdout : jpeg;
+}
+
+async function readPage(original, keys, restedUntil) {
+  let level = 0;
+  let jpeg = smaller(original);
   let lastErr = '';
   for (let round = 0; round < 6; round += 1) {
     for (let k = 0; k < keys.length; k += 1) {
@@ -81,7 +93,7 @@ async function readPage(jpeg, keys, restedUntil) {
         method: 'POST',
         headers: { Authorization: `Bearer ${keys[k]}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: OCR_MODEL, temperature: 0, max_tokens: 4000,
+          model: OCR_MODEL, temperature: 0, max_tokens: level ? 2000 : 4000,
           messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${jpeg.toString('base64')}` } }] }],
         }),
         signal: AbortSignal.timeout(180000),
@@ -90,6 +102,8 @@ async function readPage(jpeg, keys, restedUntil) {
       // Reasoning models may wrap their thinking in <think>…</think>; only the page text is kept.
       if (r.ok) return String(j.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\f/g, ' ').trim();
       lastErr = `${r.status} ${(j.error?.message || '').slice(0, 120)}`;
+      // "Request too large": this page will not fit at this size on any key, so shrink it and ask again.
+      if (/too large/i.test(lastErr) && level < SIZES.length) { level += 1; jpeg = smaller(original, level); k -= 1; continue; }
       if (r.status === 429) restedUntil[k] = Date.now() + (/per.?day|TPD|RPD/i.test(lastErr) ? 6 * 3600e3 : 65e3);
       else if (r.status >= 500 || r.status === 0) await sleep(5000);
       else if (r.status === 400 || r.status === 413) throw new Error(`page OCR refused: ${lastErr}`);
