@@ -55,3 +55,30 @@ describe('CBSE Class 1 Arts and PE', () => {
     expect(lesson.pdfFile).toBeNull();
   });
 });
+
+// Class 2 has the same five Arts and five PE learning units, with their own unit files and chunks.
+describe('CBSE Class 2 Arts and PE', () => {
+  const chunks2 = require('../../data/cbse-class2-arts-pe-chunks.json');
+  const { isNoBookPdf } = require('../../services/syllabus-map');
+
+  test('Class 2 lists Arts and PE beside English, Hindi and Mathematics, and no Urdu', () => {
+    const subjects = subjectsFor('Grade 2').map((s) => s.subject).sort();
+    expect(subjects).toEqual(['Arts', 'English', 'Hindi', 'Mathematics', PE]);
+  });
+
+  test.each(['Arts', PE])('%s: Class 2 units have no book, and every chunk belongs to one of them', (subject) => {
+    const chapters = chaptersFor(2, subject);
+    expect(chapters).toHaveLength(5);
+    expect(chapters.every((c) => c.noBook && c.bookPath === null && /^a2/.test(c.pdfFile) && isNoBookPdf(c.pdfFile))).toBe(true);
+    const files = new Set(chapters.map((c) => c.pdfFile));
+    const own = chunks2.filter((c) => c.subject === subject);
+    expect(own.every((c) => c.grade === 2 && c.no_book === true && /\/class2\//.test(c.source))).toBe(true);
+    expect(new Set(own.map((c) => c.source.split('/').pop()))).toEqual(files);
+  });
+
+  test('a book unit is never taken for a no-book unit', () => {
+    expect(isNoBookPdf('a1art101.pdf')).toBe(true);
+    expect(isNoBookPdf('ahsr101.pdf')).toBe(false);
+    expect(isNoBookPdf('')).toBe(false);
+  });
+});

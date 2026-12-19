@@ -1,0 +1,51 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 2",
+ "subject": "Arts",
+ "code": "a2art1",
+ "imageSubject": "Fine_Arts",
+ "source": "edurev-platform curriculum-audit/additional-subjects-2026.json",
+ "note": "For Classes 1–2 these are school learning activities, not a prescribed standalone NCERT textbook.",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "a2art101.pdf",
+   "title": "Drawing and Colours",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "a2art102.pdf",
+   "title": "Shapes and Patterns in Art",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "a2art103.pdf",
+   "title": "Music and Rhythm",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "a2art104.pdf",
+   "title": "Movement and Dance",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "a2art105.pdf",
+   "title": "Stories and Role Play",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  }
+ ]
+}

@@ -139,9 +139,9 @@ function studyMaterial(u) {
 
 const noBookPrompt = (u, topics, notes) => {
   const schema = prompt(u, 1);
-  return `You are Aivorah, a warm and expert Class 1 teacher. NCERT prescribes no textbook for Class 1 ${u.subject}; schools teach it as learning units. Write the lessons for Unit ${u.unitNo} "${u.unitTitle}" for a 6-7 year old: very short sentences, everyday words, speak to the child as "you", and turn every idea into something the child can see, do, say, sing or make (safe and simple, with everyday things, with a grown-up where needed). Follow the CBSE / NCF Foundational Stage aims for ${u.subject}. Say "unit", never "chapter". There is no book: never mention a book, a textbook or page numbers.
+  return `You are Aivorah, a warm and expert Class ${u.grade} teacher. NCERT prescribes no textbook for Class ${u.grade} ${u.subject}; schools teach it as learning units. Write the lessons for Unit ${u.unitNo} "${u.unitTitle}" for a ${u.grade + 5}-${u.grade + 6} year old: very short sentences, everyday words, speak to the child as "you", and turn every idea into something the child can see, do, say, sing or make (safe and simple, with everyday things, with a grown-up where needed). Follow the CBSE / NCF Foundational Stage aims for ${u.subject}. Say "unit", never "chapter". There is no book: never mention a book, a textbook or page numbers.
 Return EXACTLY these sections, in this order, each "title" copied exactly: ${topics.map((t) => JSON.stringify(t)).join(', ')}. Use "from":1, "to":1 and "page":1 everywhere, and "figures":[].
-The school's short notes for this unit (a guide only: keep what suits a Class 1 child and skip anything too advanced):
+The school's short notes for this unit (a guide only: keep what suits a Class ${u.grade} child and skip anything too advanced):
 ${notes}
 
 ${schema.slice(schema.indexOf('For each section:'))}`;
@@ -163,7 +163,8 @@ async function groq(text) {
   let lastErr = '';
   const keys = groqKeys();
   if (!keys.length) throw new Error('no GROQ_API_KEY');
-  for (let round = 0; round < 6; round += 1) {
+  // Groq limits are per minute: keep trying for about 10 minutes before giving up.
+  for (let round = 0; round < 15; round += 1) {
     for (const model of GROQ_MODELS) {
       for (let k = 0; k < keys.length; k += 1) {
         const slot = `${keys[k].slice(-6)}|${model}`;
@@ -180,6 +181,8 @@ async function groq(text) {
         lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
         if (r.status === 429) restedUntil[slot] = Date.now() + (/per.?day|daily|TPD|RPD/i.test(msg) ? 6 * 3600e3 : 65e3);
         else if (r.status >= 500 || r.status === 0) await sleep(5000);
+        // A model this key has no access to: stop trying it on this key.
+        else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;
       }
     }
     await sleep(20000);
@@ -394,8 +397,14 @@ async function save(u, result, model, lang) {
       if (b64.length > 19e6) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: skipped (PDF too large for one call)`); continue; }
       const t0 = Date.now();
       if (PROVIDER === 'groq' && text.replace(/\s+/g, '').length < 300) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: skipped (no text layer for Groq)`); continue; }
-      const { model, key, parsed } = await parseWithRetry(b64, prompt(u, pages), text);
-      const result = check(u, parsed, text, pages, englishText);
+      // A unit whose sections come back without Listen or Quiz is asked for again (up to 3 tries in all).
+      let model; let key; let result;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const r = await parseWithRetry(b64, prompt(u, pages), text);
+        ({ model, key } = r);
+        result = check(u, r.parsed, text, pages, englishText);
+        if (result.sections.length && result.sections.every((x) => x.listen.length && x.quiz.length)) break;
+      }
       const pictures = await addBookPictures(u, p, result.sections);
       const rec = { ...u, lang, model, sections: result.sections, notes: result.notes, saved: false };
       const visualOk = result.sections.some((s) => s.hasVisual);

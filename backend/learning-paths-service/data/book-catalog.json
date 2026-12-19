@@ -587,13 +587,6 @@
   "withLessons": 0,
   "hidden": false
  },
- "bush1": {
-  "grade": 2,
-  "subject": "Urdu",
-  "chapters": 19,
-  "withLessons": 0,
-  "hidden": false
- },
  "cesa1": {
   "grade": 3,
   "subject": "English",
@@ -1218,6 +1211,22 @@
  "a1pe1": {
   "title": "Physical Education and Well Being learning units (Class 1)",
   "grade": 1,
+  "subject": "Physical Education and Well Being",
+  "chapters": 5,
+  "withLessons": 0,
+  "hidden": false
+ },
+ "a2art1": {
+  "title": "Arts learning units (Class 2)",
+  "grade": 2,
+  "subject": "Arts",
+  "chapters": 5,
+  "withLessons": 0,
+  "hidden": false
+ },
+ "a2pe1": {
+  "title": "Physical Education and Well Being learning units (Class 2)",
+  "grade": 2,
   "subject": "Physical Education and Well Being",
   "chapters": 5,
   "withLessons": 0,

@@ -13,6 +13,7 @@
  *
  *   node scripts/load-cbse-class1-arts-pe.cjs           # dry run: checks only
  *   node scripts/load-cbse-class1-arts-pe.cjs --apply   # embed and upsert
+ *   node scripts/load-cbse-class1-arts-pe.cjs --grade 2 --apply   # Class 2: data/cbse-class2-arts-pe-chunks.json
  *
  * --apply needs QDRANT_URL and QDRANT_API_KEY. It is safe to run again: every
  * point has a fixed id, so a re-run overwrites the same 42 points and
@@ -24,10 +25,13 @@ const path = require('path');
 const COLLECTION = 'aivorah_curriculum_chunks_v1';
 const SUBJECTS = ['Arts', 'Physical Education and Well Being'];
 const MODEL = 'Xenova/all-MiniLM-L6-v2'; // the model chunks_v1 is searched with (384-d)
-const chunks = require(path.join(__dirname, '..', 'data', 'cbse-class1-arts-pe-chunks.json'));
+const GRADE = Number((process.argv[process.argv.indexOf('--grade') + 1] || '').replace(/\D/g, '')) || 1;
+if (![1, 2].includes(GRADE)) throw new Error('--grade must be 1 or 2');
+const raw = require(path.join(__dirname, '..', 'data', `cbse-class${GRADE}-arts-pe-chunks.json`));
+const chunks = Array.isArray(raw) ? raw : raw.chunks;
 
 function pointId(c) {
-  const h = crypto.createHash('sha1').update(`cbse-g1|${c.subject}|${c.topic}|${c.chunk_index}`).digest('hex');
+  const h = crypto.createHash('sha1').update(`cbse-g${GRADE}|${c.subject}|${c.topic}|${c.chunk_index}`).digest('hex');
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
@@ -35,7 +39,7 @@ function check() {
   const problems = [];
   const ids = new Set();
   for (const c of chunks) {
-    if (c.curriculum !== 'NCERT' || c.grade !== 1 || !SUBJECTS.includes(c.subject)) problems.push(`bad scope: ${c.subject}/${c.topic}`);
+    if (c.curriculum !== 'NCERT' || c.grade !== GRADE || !SUBJECTS.includes(c.subject)) problems.push(`bad scope: ${c.subject}/${c.topic}`);
     if (!c.topic || !String(c.text || '').trim() || !/\.pdf$/.test(c.source)) problems.push(`missing field: ${c.subject}/${c.topic}`);
     const id = pointId(c);
     if (ids.has(id)) problems.push(`duplicate chunk: ${c.subject}/${c.topic}/${c.chunk_index}`);
@@ -77,9 +81,9 @@ async function main() {
   await client.upsert(COLLECTION, { wait: true, points });
   const { count } = await client.count(COLLECTION, {
     exact: true,
-    filter: { must: [{ key: 'curriculum', match: { value: 'NCERT' } }, { key: 'grade', match: { value: 1 } }, { key: 'subject', match: { any: SUBJECTS } }] },
+    filter: { must: [{ key: 'curriculum', match: { value: 'NCERT' } }, { key: 'grade', match: { value: GRADE } }, { key: 'subject', match: { any: SUBJECTS } }] },
   });
-  console.log(`Loaded ${points.length} points. ${COLLECTION} now has ${count} Class 1 Arts/PE points.`);
+  console.log(`Loaded ${points.length} points. ${COLLECTION} now has ${count} Class ${GRADE} Arts/PE points.`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });

@@ -18,7 +18,8 @@ async function groqChat(text) {
   const keys = groqKeys();
   if (!keys.length) throw new Error('no GROQ_API_KEY');
   let lastErr = '';
-  for (let round = 0; round < 6; round += 1) {
+  // Groq limits are per minute: keep trying for about 10 minutes before giving up.
+  for (let round = 0; round < 15; round += 1) {
     for (const model of GROQ_MODELS) {
       for (let k = 0; k < keys.length; k += 1) {
         const slot = `${keys[k].slice(-6)}|${model}`;
@@ -35,6 +36,8 @@ async function groqChat(text) {
         lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
         if (r.status === 429) restedUntil[slot] = Date.now() + (/per.?day|daily|TPD|RPD/i.test(msg) ? 6 * 3600e3 : 65e3);
         else if (r.status >= 500 || r.status === 0) await sleep(5000);
+        // A model this key has no access to: stop trying it on this key.
+        else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;
       }
     }
     await sleep(20000);

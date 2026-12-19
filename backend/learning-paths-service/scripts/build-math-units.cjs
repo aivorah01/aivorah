@@ -29,6 +29,10 @@ const ROOT = path.join(__dirname, '..');
 const CACHE = process.env.NCERT_CHAPTER_CACHE || os.tmpdir();
 const OUT = path.join(ROOT, 'out', 'math-tutor');
 const WRITE = process.argv.includes('--write');
+// --skip-saved: leave out units that already have sections in math_tutor_sections (fills only the gaps).
+const SKIP_SAVED = process.argv.includes('--skip-saved');
+// --pdfs a.pdf,b.pdf: build only these units (e.g. to redo a thin one).
+const ONLY = arg('--pdfs') ? new Set(arg('--pdfs').toLowerCase().split(',')) : null;
 const GRADES = (arg('--grades') || '8,9,10,6,7,11,12,5,4,3,2,1').split(',').map(Number);
 const LIMIT = Number(arg('--limit') || 0);
 // The Render auth service is retired; books are served by the Cloud Run backend's auth service.
@@ -165,7 +169,14 @@ async function save(u, result, model) {
 }
 
 (async () => {
-  const list = units();
+  let list = units();
+  if (ONLY) list = list.filter((u) => ONLY.has(String(u.pdf).toLowerCase()));
+  if (SKIP_SAVED) {
+    const { data, error } = await require('../services/supabase').from('math_tutor_sections').select('pdf_file').in('pdf_file', list.map((u) => u.pdf));
+    if (error) throw new Error(`skip-saved lookup failed: ${error.message}`);
+    const saved = new Set((data || []).map((r) => r.pdf_file));
+    list = list.filter((u) => !saved.has(u.pdf));
+  }
   console.log(`maths units: ${list.length}; provider: ${PROVIDER}; keys: ${PROVIDER === 'groq' ? groqKeys().length : KEYS.length}; write: ${WRITE}`);
   let n = 0;
   for (const u of list) {
