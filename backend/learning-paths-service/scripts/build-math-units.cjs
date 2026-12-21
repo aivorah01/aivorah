@@ -103,7 +103,8 @@ async function parseWithRetry(pdfB64, text, bookText = '') {
 // Groq refuses a request over its per-minute token limit ("Request too large"), so a long unit's text is sent in
 // parts of whole pages, each answered on its own; page numbers are shifted back to the whole unit and the
 // sections joined. Gemini reads the PDF itself and is always asked once.
-const PART_CHARS = 14000;
+// Smaller parts (MATH_PART_CHARS) give a short chapter several sections: the model tends to answer one part with one section.
+const PART_CHARS = Number(process.env.MATH_PART_CHARS) || 14000;
 async function buildInParts(b64, u, pages, text) {
   const pageTexts = text.split('\f').slice(0, pages);
   if (PROVIDER !== 'groq' || text.length <= PART_CHARS || pageTexts.length < 2) return parseWithRetry(b64, prompt(u, pages), text);
