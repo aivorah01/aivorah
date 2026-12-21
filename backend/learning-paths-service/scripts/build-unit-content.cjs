@@ -509,7 +509,14 @@ async function save(u, result, model, lang) {
     }
     const p = await pdfFor(u);
     if (!p) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: PDF missing`); continue; }
-    const text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
+    let text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
+    // A scanned book (e.g. Class 3 Khel Yoga) has no text layer: Groq's image model reads it page by page first.
+    if (PROVIDER === 'groq' && text.replace(/\s+/g, '').length < 300) {
+      try {
+        const read = await require('./lib/pageOcr.cjs').ocrPdf(p, groqKeys(), (m) => process.stdout.write(`\r${u.pdf}${m}   `));
+        if (read) { text = read; process.stdout.write('\n'); }
+      } catch (e) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: page reading failed ${String(e.message).slice(0, 120)}`); }
+    }
     // pdfinfo may be missing (e.g. Git for Windows ships only pdftotext); pdftotext ends every page with a form feed.
     const pages = Number(((spawnSync('pdfinfo', [p], { encoding: 'utf8' }).stdout || '').match(/Pages:\s+(\d+)/) || [])[1]) || Math.max(1, text.split('\f').length - 1);
     const words = text.toLowerCase().split(/\s+/);

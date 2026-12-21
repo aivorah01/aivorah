@@ -76,7 +76,7 @@ function pageImages(buf) {
   return imgs.every(Boolean) ? imgs : null;
 }
 
-const PROMPT = 'This is one page of an NCERT Class 1-2 textbook. Write out ALL the printed text on the page, in reading order, '
+const PROMPT = 'This is one page of an NCERT primary-school textbook. Write out ALL the printed text on the page, in reading order, '
   + 'exactly as printed (keep numbers, signs and question numbers). Where a picture matters for a question or activity, '
   + 'describe it briefly in square brackets, e.g. [5 red apples and 3 green apples]. Output only the page text.';
 
