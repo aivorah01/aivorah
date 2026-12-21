@@ -24,3 +24,23 @@ describe('CBSE Class 3 books', () => {
     expect(bookPathFor('')).toBeNull();
   });
 });
+
+describe('CBSE Class 4 books', () => {
+  test('lists each subject once, from its current English-medium NCERT book', () => {
+    const subjects = subjectsFor(4);
+    expect(subjects.map((s) => s.subject).sort()).toEqual(['Arts', 'English', 'Hindi', 'Mathematics', 'Physical Education and Well Being', 'The World Around Us']);
+    const books = Object.fromEntries(subjects.map((s) => [s.subject, s.books]));
+    expect(books).toMatchObject({
+      English: ['Santoor'], 'The World Around Us': ['Our Wondrous World'], Mathematics: ['Maths Mela'], Arts: ['Bansuri'], 'Physical Education and Well Being': ['Khel Yoga'],
+    });
+    // The old Looking Around (deap1) and the Urdu-medium Maths Mela (dumm1) are hidden.
+    expect(chaptersFor(4, 'The World Around Us').every((c) => c.pdfFile.startsWith('deev'))).toBe(true);
+    expect(chaptersFor(4, 'Mathematics').every((c) => c.pdfFile.startsWith('demm'))).toBe(true);
+  });
+
+  test('Maths chapter titles are the book\'s own', () => {
+    const titles = chaptersFor(4, 'Mathematics').map((c) => c.title);
+    expect(titles.slice(0, 5)).toEqual(['Shapes Around Us', 'Hide and Seek', 'Patterns Around Us', 'Thousands Around Us', 'Sharing and Measuring']);
+    expect(titles.every((t) => !t.startsWith(':'))).toBe(true);
+  });
+});

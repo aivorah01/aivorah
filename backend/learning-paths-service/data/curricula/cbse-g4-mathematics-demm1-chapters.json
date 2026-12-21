@@ -8,7 +8,7 @@
   {
    "chapter": 1,
    "pdfFile": "demm101.pdf",
-   "title": ": Shapes Around Us",
+   "title": "Shapes Around Us",
    "kind": "Non-fiction",
    "needsTitleReview": false,
    "bookPath": "grade4/mathematics/demm101.pdf",
@@ -19,7 +19,7 @@
   {
    "chapter": 2,
    "pdfFile": "demm102.pdf",
-   "title": "Start",
+   "title": "Hide and Seek",
    "kind": "Non-fiction",
    "bookPath": "grade4/mathematics/demm102.pdf",
    "pdfFiles": [
@@ -29,7 +29,7 @@
   {
    "chapter": 3,
    "pdfFile": "demm103.pdf",
-   "title": "Two Ways",
+   "title": "Patterns Around Us",
    "kind": "Non-fiction",
    "bookPath": "grade4/mathematics/demm103.pdf",
    "pdfFiles": [
@@ -39,7 +39,7 @@
   {
    "chapter": 4,
    "pdfFile": "demm104.pdf",
-   "title": "Comparing Numbers",
+   "title": "Thousands Around Us",
    "kind": "Non-fiction",
    "bookPath": "grade4/mathematics/demm104.pdf",
    "pdfFiles": [
@@ -49,7 +49,7 @@
   {
    "chapter": 5,
    "pdfFile": "demm105.pdf",
-   "title": "Parts and Wholes",
+   "title": "Sharing and Measuring",
    "kind": "Non-fiction",
    "bookPath": "grade4/mathematics/demm105.pdf",
    "pdfFiles": [
@@ -59,7 +59,7 @@
   {
    "chapter": 6,
    "pdfFile": "demm106.pdf",
-   "title": ": Measuring Length",
+   "title": "Measuring Length",
    "kind": "Non-fiction",
    "needsTitleReview": false,
    "bookPath": "grade4/mathematics/demm106.pdf",
@@ -120,7 +120,7 @@
   {
    "chapter": 12,
    "pdfFile": "demm112.pdf",
-   "title": ": Ticking Clocks and Turning Calendar",
+   "title": "Ticking Clocks and Turning Calendar",
    "kind": "Non-fiction",
    "needsTitleReview": false,
    "bookPath": "grade4/mathematics/demm112.pdf",
@@ -131,7 +131,7 @@
   {
    "chapter": 13,
    "pdfFile": "demm113.pdf",
-   "title": ": The Transport Museum",
+   "title": "The Transport Museum",
    "kind": "Non-fiction",
    "needsTitleReview": false,
    "bookPath": "grade4/mathematics/demm113.pdf",
