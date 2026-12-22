@@ -5,10 +5,20 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 // A print-colour (CMYK) picture in a PDF holds plain ink amounts, unless its /Decode array says they are reversed.
-// ImageMagick reads both kinds (JPEG with an Adobe marker, JPEG 2000) the other way round, so a plain one comes out
-// as a black negative unless it is turned back.
+// ImageMagick reads a JPEG with an Adobe marker the other way round, so a plain one comes out as a black negative
+// unless it is turned back.
 function storedAsInk(dict, colorSpace) {
   return /cmyk/i.test(colorSpace) && !/\/Decode\s*\[\s*1(\.0*)?\s+0/.test(dict);
+}
+
+// ImageMagick takes a JPEG 2000 picture's four inks for red, green, blue and a spare channel, which loses the black
+// (hair came out white), so its channels are put back together as cyan, magenta, yellow and black.
+function convertArgs(pic, raw, png) {
+  const inks = pic.cmyk && pic.ext === 'jp2';
+  const turn = inks ? !pic.negate : pic.negate;
+  return [raw, ...(inks ? ['-separate', '+channel'] : []), ...(turn ? ['-negate'] : []),
+    ...(inks ? ['-set', 'colorspace', 'CMYK', '-combine', '-set', 'colorspace', 'CMYK'] : []),
+    '-colorspace', 'sRGB', '-resize', '1400x1400>', png];
 }
 
 // Each page's pictures read straight from the PDF, for a computer without poppler's pdfimages: JPEG and JPEG 2000
@@ -40,7 +50,7 @@ function pdfImageRows(pdfPath) {
           const filter = (o.dict.match(/\/Filter\s*\[?\s*\/(\w+)/) || [])[1];
           if (filter !== 'DCTDecode' && filter !== 'JPXDecode') continue;
           const cs = (o.dict.match(/\/ColorSpace\s*\/?(\w+)/) || [])[1] || '';
-          rows.push({ page: i + 1, w: Number((o.dict.match(/\/Width\s+(\d+)/) || [])[1]), h: Number((o.dict.match(/\/Height\s+(\d+)/) || [])[1]), color: /gray/i.test(cs) ? 'gray' : 'rgb', data: o.data, ext: filter === 'JPXDecode' ? 'jp2' : 'jpg', negate: storedAsInk(o.dict, cs) });
+          rows.push({ page: i + 1, w: Number((o.dict.match(/\/Width\s+(\d+)/) || [])[1]), h: Number((o.dict.match(/\/Height\s+(\d+)/) || [])[1]), color: /gray/i.test(cs) ? 'gray' : 'rgb', data: o.data, ext: filter === 'JPXDecode' ? 'jp2' : 'jpg', cmyk: /cmyk/i.test(cs), negate: storedAsInk(o.dict, cs) });
         } else if (depth < 3 && !o.data && !/\/Type\s*\/Page/.test(o.dict)) scan(o.dict, depth + 1);
       }
     };
@@ -61,7 +71,7 @@ function pagePictures(pdfPath) {
     for (const r of rows) {
       if (sizes[`${r.w}x${r.h}`] > Math.max(2, pageCount * 0.4)) continue;
       if (r.color === 'gray' || r.w < 400 || r.h < 250) continue;
-      if (!best[r.page] || r.w * r.h > best[r.page].area) best[r.page] = { area: r.w * r.h, data: r.data, ext: r.ext, negate: r.negate };
+      if (!best[r.page] || r.w * r.h > best[r.page].area) best[r.page] = { area: r.w * r.h, data: r.data, ext: r.ext, cmyk: r.cmyk, negate: r.negate };
     }
     return best;
   }
@@ -98,11 +108,11 @@ async function uploadPicture(u, pdfPath, page, idx) {
     // A picture read from the PDF itself: ImageMagick turns it (print colours included) into an ordinary PNG.
     const raw = path.join(tmp, `p.${idx.ext}`);
     fs.writeFileSync(raw, idx.data);
-    spawnSync('magick', [raw, ...(idx.negate ? ['-negate'] : []), '-colorspace', 'sRGB', '-resize', '1400x1400>', png]);
+    spawnSync('magick', convertArgs(idx, raw, png));
   } else spawnSync('pdfimages', ['-png', '-f', String(page), '-l', String(page), pdfPath, path.join(tmp, 'p')]);
   if (!fs.existsSync(png)) return null;
-  const up = await cloudinary.uploader.upload(png, { public_id: `aivorah/book-images/${u.pdf.replace('.pdf', '')}-p${page}`, overwrite: true, invalidate: true });
+  const up = await cloudinary.uploader.upload(png, { public_id: `aivorah/book-images/${u.pdf.replace('.pdf', '')}-p${page}`, overwrite: true, invalidate: true, timeout: 180000 });
   return up.secure_url.replace('/upload/', '/upload/f_auto,q_auto,w_1000/');
 }
 
-module.exports = { storedAsInk, pdfImageRows, pagePictures, uploadPicture };
+module.exports = { storedAsInk, convertArgs, pdfImageRows, pagePictures, uploadPicture };
