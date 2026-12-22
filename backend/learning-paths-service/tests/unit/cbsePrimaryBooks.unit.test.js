@@ -44,3 +44,17 @@ describe('CBSE Class 4 books', () => {
     expect(titles.every((t) => !t.startsWith(':'))).toBe(true);
   });
 });
+
+describe('CBSE Class 5 books', () => {
+  test('lists each subject once, from its current NCERT book', () => {
+    const books = Object.fromEntries(subjectsFor(5).map((s) => [s.subject, s.books]));
+    expect(Object.keys(books).sort()).toEqual(['Arts', 'English', 'Hindi', 'Mathematics', 'Physical Education and Well Being', 'The World Around Us']);
+    expect(books).toMatchObject({
+      English: ['Santoor'], 'The World Around Us': ['Our Wondrous World'], Mathematics: ['Maths Mela'], Arts: ['Bansuri'], 'Physical Education and Well Being': ['Khel Yoga'],
+    });
+    // The old Marigold (eeen1) and Looking Around (eeap1) are hidden.
+    expect(chaptersFor(5, 'English').every((c) => c.pdfFile.startsWith('eesa'))).toBe(true);
+    expect(chaptersFor(5, 'The World Around Us').every((c) => c.pdfFile.startsWith('eeev'))).toBe(true);
+    expect(chaptersFor(5, 'The World Around Us')[8].title).toBe('Rhythms of Nature');
+  });
+});

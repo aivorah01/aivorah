@@ -700,9 +700,10 @@
   "subject": "English",
   "chapters": 10,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "eesa1": {
+  "title": "Santoor",
   "grade": 5,
   "subject": "English",
   "chapters": 10,
@@ -714,9 +715,10 @@
   "subject": "The World Around Us",
   "chapters": 22,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "eeev1": {
+  "title": "Our Wondrous World",
   "grade": 5,
   "subject": "The World Around Us",
   "chapters": 10,
@@ -724,6 +726,7 @@
   "hidden": false
  },
  "eebu1": {
+  "title": "Bansuri",
   "grade": 5,
   "subject": "Arts",
   "chapters": 19,
@@ -731,6 +734,7 @@
   "hidden": false
  },
  "eeky1": {
+  "title": "Khel Yoga",
   "grade": 5,
   "subject": "Physical Education and Well Being",
   "chapters": 3,
