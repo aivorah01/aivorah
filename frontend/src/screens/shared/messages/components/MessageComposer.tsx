@@ -26,23 +26,19 @@ interface Props {
   inputText: string;
   setInputText: (v: string) => void;
   sendMessage: () => void;
+  sendError?: string;
 }
 
 export default function MessageComposer({
   activeConvo, colors, styles, userRole, compact, userEmail, replyTo, setReplyTo, attachment, removeAttachment,
-  uploading, sending, pickFile, setShowEmoji, inputText, setInputText, sendMessage,
+  uploading, sending, pickFile, setShowEmoji, inputText, setInputText, sendMessage, sendError,
 }: Props) {
   const [focused, setFocused] = useState(false);
   const [inputHeight, setInputHeight] = useState(44);
   const teacherComposer = userRole === 'teacher' || userRole === 'super_admin';
   const web = Platform.OS === 'web';
-  if (userRole === 'student') {
-    return (
-      <View style={{ padding: 12, alignItems: 'center', borderTopWidth: 1, borderTopColor: colors.borderColor }}>
-        <Text style={{ fontSize: 12, color: colors.textDim }}>Messages from your teacher or parent appear here.</Text>
-      </View>
-    );
-  }
+  // The server refuses files between two students.
+  const canAttach = web && !(userRole === 'student' && activeConvo.otherRole === 'student');
 
   const input = (
     <TextInput
@@ -107,6 +103,10 @@ export default function MessageComposer({
         </View>
       )}
 
+      {!!sendError && (
+        <Text testID="messages-send-error" accessibilityRole="alert" style={[composerStyles.error, { color: colors.accentRed }]}>{sendError}</Text>
+      )}
+
       <View style={[styles.inputRow, teacherComposer && composerStyles.row, compact && composerStyles.compactRow]}>
         {teacherComposer && web && React.createElement('style', null, `
           [data-teacher-composer] { display: grid; }
@@ -128,7 +128,7 @@ export default function MessageComposer({
           }
           body[data-av-theme="dark"] [data-teacher-composer] textarea:focus-visible { outline-color: #94D9CA !important; }
         `)}
-        {Platform.OS === 'web' && (
+        {canAttach && (
           <TouchableOpacity
             testID="messages-attach-button"
             accessibilityRole="button"
@@ -184,6 +184,7 @@ export default function MessageComposer({
 }
 
 const composerStyles = StyleSheet.create({
+  error: { fontSize: 13, lineHeight: 19, paddingHorizontal: 14, paddingTop: 8 },
   row: { gap: 7 },
   compactRow: { paddingHorizontal: 8, paddingVertical: 8, gap: 6 },
   field: { flex: 1, minWidth: 0 },

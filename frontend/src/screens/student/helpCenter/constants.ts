@@ -11,7 +11,8 @@ export const FAQS = [
   { q: 'Can I use Aivorah on multiple devices?', a: 'Yes! Sign in with the same account on any device — web browser, tablet, or phone. Your progress syncs automatically.' },
   { q: 'How do I change my avatar or profile photo?', a: 'Go to Profile in the sidebar. In the "Choose Avatar Style" section, pick any style and tap "Save Avatar".' },
   { q: 'Is my data private and secure?', a: 'Yes. All data is encrypted and stored securely. We never sell your personal data. You can delete your account at any time from Settings.' },
-  { q: 'How do I contact a human support agent?', a: 'Use the "Submit Ticket" button to send us a message. Our support team typically responds within 24 hours on business days.' },
+  { q: 'How do I message a classmate or my teacher?', a: 'Open Messages in the sidebar and tap "New". You can write to classmates in your section, your teachers, your parents and the school office. Your messages stay in the conversation.' },
+  { q: 'How do I contact a human support agent?', a: 'Tap "Submit a Ticket" on this page. Your ticket and our reply are saved under "My tickets", and you get a notification when we reply.' },
 ];
 
 export const ARTICLE_CONTENT: Record<string, string> = {

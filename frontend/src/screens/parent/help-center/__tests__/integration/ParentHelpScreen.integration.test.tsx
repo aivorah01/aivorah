@@ -1,17 +1,17 @@
 // Integration test for the real, refactored ParentHelpScreen: renders the
 // full screen tree (hooks + components wired together), searches FAQs,
 // opens the chat, and submits a ticket, mocking only the network boundary
-// (helpCenterService) and app-wide context/navigation chrome.
+// (supportApi) and app-wide context/navigation chrome.
 
 import React from 'react';
 import { Platform } from 'react-native';
 import { render, screen, userEvent, waitFor, fireEvent } from '@testing-library/react-native';
 import ParentHelpScreen from '../../ParentHelpScreen';
-import * as helpCenterService from '../../services/helpCenterService';
+import * as supportApi from '../../../../../features/support/supportApi';
 
 Platform.OS = 'web';
 
-jest.mock('../../services/helpCenterService');
+jest.mock('../../../../../features/support/supportApi');
 
 jest.mock('../../../../../context/AuthContext', () => ({
   useAuth: () => ({ user: { email: 'parent@example.com', name: 'Jane Doe' } }),
@@ -60,7 +60,7 @@ describe('ParentHelpScreen', () => {
   });
 
   test('opening the chat and sending a message shows the reply from the service', async () => {
-    (helpCenterService.sendChatMessage as jest.Mock).mockResolvedValueOnce('Here is how you check progress.');
+    (supportApi.sendChatMessage as jest.Mock).mockResolvedValueOnce('Here is how you check progress.');
     const user = userEvent.setup();
     await render(<ParentHelpScreen navigation={navigation} />);
 
@@ -70,11 +70,11 @@ describe('ParentHelpScreen', () => {
     fireEvent(input, 'submitEditing');
 
     await waitFor(() => expect(screen.getByText('Here is how you check progress.')).toBeTruthy());
-    expect(helpCenterService.sendChatMessage).toHaveBeenCalledWith('How do I check progress?', 'Jane');
+    expect(supportApi.sendChatMessage).toHaveBeenCalledWith('How do I check progress?', 'Jane', expect.objectContaining({ history: [] }));
   }, 15000);
 
   test('submitting a support ticket shows the inline success confirmation, not a native alert', async () => {
-    (helpCenterService.submitTicket as jest.Mock).mockResolvedValueOnce(undefined);
+    (supportApi.submitTicket as jest.Mock).mockResolvedValueOnce(undefined);
     const user = userEvent.setup();
     await render(<ParentHelpScreen navigation={navigation} />);
 
@@ -84,11 +84,11 @@ describe('ParentHelpScreen', () => {
     await user.press(screen.getAllByText('Submit Ticket')[1]);
 
     await waitFor(() => expect(screen.getByText('Ticket Submitted!')).toBeTruthy());
-    expect(helpCenterService.submitTicket).toHaveBeenCalledWith('parent@example.com', 'Cannot log in', 'It just spins.');
+    expect(supportApi.submitTicket).toHaveBeenCalledWith('parent@example.com', 'Cannot log in', 'It just spins.');
   });
 
   test('a failed ticket submission shows the inline error instead of hanging or crashing', async () => {
-    (helpCenterService.submitTicket as jest.Mock).mockRejectedValueOnce(new Error('Email service not configured.'));
+    (supportApi.submitTicket as jest.Mock).mockRejectedValueOnce(new Error('Email service not configured.'));
     const user = userEvent.setup();
     await render(<ParentHelpScreen navigation={navigation} />);
 

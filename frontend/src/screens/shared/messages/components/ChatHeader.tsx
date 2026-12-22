@@ -35,8 +35,8 @@ export default function ChatHeader({ activeConvo, colors, styles, onBackToInbox 
             <>
               <View style={[styles.onlineDot, { backgroundColor: colors.textDim }]} />
               <Text style={styles.chatRole}>
-                {activeConvo.lastMessageAt
-                  ? `Last seen ${new Date(activeConvo.lastMessageAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} at ${formatTime(activeConvo.lastMessageAt)}`
+                {activeConvo.lastMessage
+                  ? `${convoRoleLabel(activeConvo)} · Last message ${new Date(activeConvo.lastMessageAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} at ${formatTime(activeConvo.lastMessageAt)}`
                   : convoRoleLabel(activeConvo)}
               </Text>
             </>

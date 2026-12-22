@@ -57,7 +57,8 @@ export function isAivorah(c?: { otherEmail?: string; otherName?: string } | null
   return c?.otherEmail === AIVORAH_EMAIL || c?.otherName === 'Aivorah';
 }
 export function roleLabel(role: string) {
-  return role === 'teacher' || role === 'school_admin' ? 'Staff' : 'Parent';
+  if (role === 'student') return 'Student';
+  return role === 'teacher' || role === 'school_admin' || role === 'super_admin' ? 'Staff' : 'Parent';
 }
 export function convoRoleLabel(c: { otherEmail?: string; otherName?: string; otherRole: string }) {
   return isAivorah(c) ? 'Learning Buddy' : roleLabel(c.otherRole);

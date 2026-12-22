@@ -20,6 +20,9 @@ app.use('/channels', require('./routes/channels'));
 
 app.use('/notifications', require('./routes/notifications'));
 
+// Help Center tickets: saved, answered and closed here.
+app.use('/support', require('./routes/support'));
+
 const PORT = process.env.PORT || 3020;
 
 if (require.main === module) {

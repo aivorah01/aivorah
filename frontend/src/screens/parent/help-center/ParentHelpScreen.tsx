@@ -15,14 +15,19 @@ import Header from '../../../components/common/Header';
 import { useAuth } from '../../../context/AuthContext';
 
 import { useFaqSearch } from './hooks/useFaqSearch';
-import { useSupportChat } from './hooks/useSupportChat';
-import { useSupportTicket } from './hooks/useSupportTicket';
+import { useSupportChat } from '../../../features/support/useSupportChat';
+import { useSupportTicket } from '../../../features/support/useSupportTicket';
+import MyTickets from '../../../features/support/MyTickets';
+import MessagePeopleCard from '../../../features/support/MessagePeopleCard';
+import { FAQS } from './constants';
 
 import { HeroSearch } from './components/HeroSearch';
 import { SupportCards } from './components/SupportCards';
 import { FaqList } from './components/FaqList';
 import { ChatModal } from './components/ChatModal';
 import { TicketModal } from './components/TicketModal';
+
+const GREETING = "Hi! I'm your Aivorah 24/7 Support Assistant. Ask me anything about monitoring your child's learning, assignments, progress, and more!";
 
 export default function ParentHelpScreen({ navigation }: any) {
   const { user } = useAuth();
@@ -31,7 +36,7 @@ export default function ParentHelpScreen({ navigation }: any) {
   const firstName = user?.name?.split(' ')[0] || 'there';
 
   const faq = useFaqSearch();
-  const chat = useSupportChat(firstName);
+  const chat = useSupportChat({ firstName, greeting: GREETING, email: user?.email, role: user?.role, facts: FAQS });
   const ticket = useSupportTicket(user?.email);
 
   return (
@@ -46,6 +51,8 @@ export default function ParentHelpScreen({ navigation }: any) {
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <HeroSearch colors={colors} styles={styles} search={faq.search} setSearch={faq.setSearch} resultCount={faq.filteredFaqs.length} />
           <SupportCards colors={colors} styles={styles} onOpenChat={() => chat.setChatVisible(true)} onOpenTicket={ticket.openTicket} />
+          <MessagePeopleCard colors={colors} text="Your child, their teachers and the school office." onPress={() => navigation.navigate('ParentMessages')} />
+          <MyTickets colors={colors} version={ticket.ticketsVersion} titleStyle={styles.sectionTitle} />
           <FaqList colors={colors} styles={styles} search={faq.search} openFaq={faq.openFaq} toggleFaq={faq.toggleFaq} filteredFaqs={faq.filteredFaqs} />
 
           <View style={styles.versionRow}>

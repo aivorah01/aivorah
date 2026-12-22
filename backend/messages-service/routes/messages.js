@@ -3,9 +3,14 @@ const router     = express.Router();
 const supabase   = require('../services/supabase');
 const { sendPush } = require('../services/push');
 const { pushToUser } = require('../services/realtime');
+const { readIdentity, isVerified, findPeople, needsSignIn, studentPairAllowed, isStudent } = require('../services/messagePolicy');
 const multer     = require('multer');
 const path       = require('path');
 const cloudinary = require('cloudinary').v2;
+
+// Anything that involves a student needs a verified sign-in (services/messagePolicy.js).
+router.use(readIdentity);
+const SIGN_IN = { error: 'Please sign in again to use messages.' };
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -119,7 +124,7 @@ router.get('/unread-count', async (req, res) => {
           id: data.id,
           senderName: data.sender_name || data.sender_email || 'Someone',
           senderEmail: data.sender_email || '',
-          preview: toMessagePreview(data.content),
+          preview: await needsSignIn(req, userEmail, [userEmail, data.sender_email]) ? '' : toMessagePreview(data.content),
           createdAt: data.created_at,
         };
       } else {
@@ -194,7 +199,7 @@ router.get('/notifications-summary', async (req, res) => {
     // 1. Real chat messages (unread) — students have no Messages, so this is 0 for them
     const msgQ = supabase
       .from('messages')
-      .select('id, sender_name, sender_email, content, created_at')
+      .select('id, sender_name, sender_email, sender_role, content, created_at')
       .eq('recipient_email', userEmail)
       .is('read_at', null)
       .order('created_at', { ascending: false })
@@ -309,7 +314,9 @@ router.get('/notifications-summary', async (req, res) => {
       id:          allMsgs[0].id,
       senderName:  allMsgs[0].sender_name || 'Someone',
       senderEmail: allMsgs[0].sender_email || '',
-      preview:     toMessagePreview(allMsgs[0].content),
+      // A child's words are only shown to a verified sign-in.
+      preview:     (userRole === 'student' || allMsgs[0].sender_role === 'student') && !isVerified(req, userEmail)
+        ? '' : toMessagePreview(allMsgs[0].content),
       createdAt:   allMsgs[0].created_at,
     } : null;
 
@@ -596,6 +603,7 @@ router.patch('/read', async (req, res) => {
     const userEmail  = (req.query.userEmail  || '').trim().toLowerCase();
     const otherEmail = (req.query.otherEmail || '').trim().toLowerCase();
     if (!userEmail || !otherEmail) return res.status(400).json({ error: 'userEmail and otherEmail required' });
+    if (await needsSignIn(req, userEmail, [userEmail, otherEmail])) return res.status(401).json(SIGN_IN);
 
     const readAt = new Date().toISOString();
     const { data: updatedRows, error } = await supabase
@@ -637,6 +645,20 @@ router.post('/aivorah-reply', async (req, res) => {
   try {
     const { parentEmail, parentName, message, childName, childGrade, role } = req.body;
     if (!parentEmail || !message) return res.status(400).json({ error: 'parentEmail and message required' });
+    const AIVORAH_EMAIL = 'system@aivorah.com';
+    const me = parentEmail.toLowerCase().trim();
+    const student = isStudent((await findPeople([me])).get(me));
+    if (student && !isVerified(req, me)) return res.status(401).json(SIGN_IN);
+
+    // The chat so far, so follow-up questions make sense. The newest user
+    // message is the one being answered, so it is left out.
+    const { data: recent } = isVerified(req, me)
+      ? await supabase.from('messages').select('sender_email, content')
+        .or(`and(sender_email.eq.${me},recipient_email.eq.${AIVORAH_EMAIL}),and(sender_email.eq.${AIVORAH_EMAIL},recipient_email.eq.${me})`)
+        .order('created_at', { ascending: false }).limit(9)
+      : { data: [] };
+    const history = (Array.isArray(recent) ? recent : []).filter((m, i) => !(i === 0 && m.sender_email === me))
+      .reverse().map((m) => ({ role: m.sender_email === me ? 'user' : 'assistant', content: String(m.content || '').slice(0, 800) }));
 
     const Groq = require('groq-sdk');
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
@@ -646,16 +668,17 @@ router.post('/aivorah-reply', async (req, res) => {
     // is actually asking for.
     const systemPrompt = `You are Aivorah, the AI assistant built into this app, talking to ${parentName || 'a user'}${role ? ` (${role})` : ''}${childName ? `, whose child is ${childName}${childGrade ? ` (Grade ${childGrade})` : ''}` : ''}. The user is already inside the Messages screen chatting with you right now — never tell them to "go to the Messages screen", they're already there.
 ${APP_FEATURES_BRIEF}
-Answer completely, not just the first click: if a feature has multiple sub-options (like the three group types above), name and briefly describe ALL of them so the user can pick the right one, formatted as a numbered list — don't make them ask a follow-up just to learn the options exist. Keep it tight (no filler, no repeating the question back) but don't sacrifice completeness for brevity. If asked about supporting a child's learning, give practical, encouraging advice. If you don't know something specific to this school's data, say so plainly instead of guessing.`;
+Answer completely, not just the first click: if a feature has multiple sub-options (like the three group types above), name and briefly describe ALL of them so the user can pick the right one, formatted as a numbered list — don't make them ask a follow-up just to learn the options exist. Keep it tight (no filler, no repeating the question back) but don't sacrifice completeness for brevity. If asked about supporting a child's learning, give practical, encouraging advice. If you don't know something specific to this school's data, say so plainly instead of guessing.${student ? '\nThis user is a child of 5 to 12. Use short, simple, kind words. Never ask for personal details. If they are sad, scared, hurt or bullied, tell them kindly to talk to a parent or teacher they trust now. Keep every topic safe for a child.' : ''}`;
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.1-8b-instant',
-      messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: message }],
-      max_tokens: 450,
+      model: 'openai/gpt-oss-20b',
+      messages: [{ role: 'system', content: systemPrompt }, ...history, { role: 'user', content: String(message).slice(0, 2000) }],
+      // The model thinks before it answers, and that counts towards the limit.
+      max_tokens: 1200,
+      reasoning_effort: 'low',
     });
     const reply = completion.choices[0]?.message?.content?.trim() || 'I am here to help! Please try again.';
 
-    const AIVORAH_EMAIL = 'system@aivorah.com';
     await supabase.from('messages').insert({
       sender_email:    AIVORAH_EMAIL,
       sender_name:     'Aivorah',
@@ -671,11 +694,22 @@ Answer completely, not just the first click: if a feature has multiple sub-optio
   }
 });
 
+// Editing, deleting or reacting: refused when the message involves a student
+// and the caller is not verified, or is not one of the two people in it.
+async function messageNeedsSignIn(req, id, email) {
+  const { data } = await supabase.from('messages').select('sender_email, recipient_email').eq('id', id).maybeSingle();
+  if (!data?.sender_email) return false;
+  const pair = [data.sender_email, data.recipient_email];
+  if (isVerified(req, email) && pair.includes(req.verifiedEmail)) return false;
+  return [...(await findPeople(pair)).values()].some(isStudent);
+}
+
 router.patch('/:id', async (req, res) => {
   try {
     const { id } = req.params;
     const { senderEmail, content } = req.body;
     if (!senderEmail || !content) return res.status(400).json({ error: 'senderEmail and content required' });
+    if (await messageNeedsSignIn(req, id, senderEmail)) return res.status(401).json(SIGN_IN);
 
     const { data, error } = await supabase
       .from('messages')
@@ -713,10 +747,14 @@ const DEMO_TEACHER_CONTACTS = {
   ],
 };
 
+const { contactsFor } = require('../services/contacts');
+
 // ── GET /messages/contacts?userEmail= ───────────────────
 // Returns list of people this user can message:
-//   parent  → teachers of their children
-//   teacher → parents of their students
+//   parent       → teachers of their children, school admins, their own children
+//   teacher      → their students, those students' parents, school staff
+//   school_admin → everyone at the school: staff, parents, students
+//   student      → classmates, their teachers, their parents, school admins
 
 router.get('/contacts', async (req, res) => {
   try {
@@ -747,7 +785,7 @@ router.get('/contacts', async (req, res) => {
     // Look up the user's id, role, and school
     const { data: me, error: meErr } = await supabase
       .from('users')
-      .select('id, role, name, school, school_id')
+      .select('id, role, name, school, school_id, grade, section')
       .eq('email', userEmail)
       .single();
 
@@ -761,178 +799,9 @@ router.get('/contacts', async (req, res) => {
     const requestedRole = (req.query.role || '').trim().toLowerCase();
     const effectiveRole = (requestedRole === 'teacher' || requestedRole === 'parent') ? requestedRole : me.role;
 
-    if (effectiveRole === 'parent') {
-      // 1. Get parent's children
-      const { data: links } = await supabase
-        .from('parent_children')
-        .select('child_id, users!parent_children_child_id_fkey(id, name)')
-        .eq('parent_email', userEmail);
-
-      if (!links || links.length === 0) return res.json([]);
-
-      const childIds   = links.map(l => l.child_id);
-      const childNames = {};
-      links.forEach(l => { childNames[l.child_id] = l.users?.name || 'Your child'; });
-
-      // 2. Find teachers assigned to those children via teacher_student table
-      const { data: tsLinks } = await supabase
-        .from('teacher_student')
-        .select('teacher_id, student_id')
-        .in('student_id', childIds);
-
-      if (!tsLinks || tsLinks.length === 0) return res.json([]);
-
-      // Map teacher_id → [child names they teach from this parent]
-      const teacherChildMap = {};
-      tsLinks.forEach(ts => {
-        if (!teacherChildMap[ts.teacher_id]) teacherChildMap[ts.teacher_id] = [];
-        const cname = childNames[ts.student_id];
-        if (cname) teacherChildMap[ts.teacher_id].push(cname);
-      });
-
-      const teacherIds = Object.keys(teacherChildMap);
-
-      // 3. Get teacher user details
-      const { data: teachers } = await supabase
-        .from('users')
-        .select('id, name, email')
-        .in('id', teacherIds);
-
-      const contacts = (teachers || []).map(t => ({
-        id:      t.id,
-        name:    t.name || t.email,
-        email:   t.email,
-        role:    'teacher',
-        context: `Teacher of ${[...new Set(teacherChildMap[t.id] || [])].join(', ')}`,
-      }));
-
-      return res.json(contacts);
-    }
-
-    if (effectiveRole === 'teacher') {
-      const contacts = [];
-
-      // 1. Get students this teacher is assigned to via teacher_student table
-      const { data: tsLinks } = await supabase
-        .from('teacher_student')
-        .select('student_id')
-        .eq('teacher_id', me.id);
-      const studentIds = (tsLinks || []).map(ts => ts.student_id);
-
-      if (studentIds.length) {
-        // 2. Get student names
-        const { data: students } = await supabase
-          .from('users')
-          .select('id, name')
-          .in('id', studentIds);
-        const studentNames = {};
-        (students || []).forEach(s => { studentNames[s.id] = s.name; });
-
-        // 3. Get parent links for those students
-        const { data: parentLinks } = await supabase
-          .from('parent_children')
-          .select('parent_email, child_id')
-          .in('child_id', studentIds);
-
-        // Build parent_email → child names
-        const parentChildMap = {};
-        (parentLinks || []).forEach(p => {
-          if (!parentChildMap[p.parent_email]) parentChildMap[p.parent_email] = [];
-          const cname = studentNames[p.child_id];
-          if (cname) parentChildMap[p.parent_email].push(cname);
-        });
-
-        const parentEmails = Object.keys(parentChildMap);
-        if (parentEmails.length) {
-          // 4. Get parent user details
-          const { data: parents } = await supabase
-            .from('users')
-            .select('id, name, email')
-            .in('email', parentEmails);
-
-          contacts.push(...(parents || []).map(p => ({
-            id:      p.id,
-            name:    p.name || p.email,
-            email:   p.email,
-            role:    'parent',
-            context: `Parent of ${[...new Set(parentChildMap[p.email] || [])].join(', ')}`,
-          })));
-        }
-      }
-
-      // 5. Staff directory — other teachers and school admins at the same
-      // school, so a teacher can reach a colleague or their admin directly
-      // instead of only ever messaging parents.
-      if (me.school_id) {
-        const { data: staff } = await supabase
-          .from('users')
-          .select('id, name, email, role')
-          .eq('school_id', me.school_id)
-          .in('role', ['teacher', 'school_admin'])
-          .neq('email', userEmail);
-
-        contacts.push(...(staff || []).map(s => ({
-          id:      s.id,
-          name:    s.name || s.email,
-          email:   s.email,
-          role:    s.role,
-          context: s.role === 'school_admin' ? 'School Administrator' : 'Teacher',
-        })));
-      }
-
-      return res.json(contacts);
-    }
-
-    if (effectiveRole === 'school_admin') {
-      // A school admin's contacts are every other staff member (teachers +
-      // fellow admins) at their own school — the internal-chat counterpart
-      // to the teacher branch above.
-      if (!me.school_id) return res.json([]);
-      const { data: staff } = await supabase
-        .from('users')
-        .select('id, name, email, role')
-        .eq('school_id', me.school_id)
-        .in('role', ['teacher', 'school_admin'])
-        .neq('email', userEmail);
-
-      return res.json((staff || []).map(s => ({
-        id:      s.id,
-        name:    s.name || s.email,
-        email:   s.email,
-        role:    s.role,
-        context: s.role === 'school_admin' ? 'School Administrator' : 'Teacher',
-      })));
-    }
-
-    if (effectiveRole === 'student') {
-      // Students can message their own linked parent(s) — this branch was
-      // previously missing entirely, so it silently fell through to the
-      // empty-contacts response below regardless of whether a parent existed.
-      const { data: parentLinks } = await supabase
-        .from('parent_children')
-        .select('parent_email')
-        .eq('child_id', me.id);
-
-      if (!parentLinks || parentLinks.length === 0) return res.json([]);
-
-      const parentEmails = [...new Set(parentLinks.map(p => p.parent_email))];
-      const { data: parents } = await supabase
-        .from('users')
-        .select('id, name, email')
-        .in('email', parentEmails);
-
-      const contacts = (parents || []).map(p => ({
-        id:      p.id,
-        name:    p.name || p.email,
-        email:   p.email,
-        role:    'parent',
-        context: 'Your parent',
-      }));
-
-      return res.json(contacts);
-    }
-
-    res.json([]);
+    const verified = isVerified(req, userEmail);
+    if (me.role === 'student' && !verified) return res.status(401).json(SIGN_IN);
+    return res.json(await contactsFor({ ...me, email: userEmail }, me.role === 'student' ? 'student' : effectiveRole, verified));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -940,8 +809,8 @@ router.get('/contacts', async (req, res) => {
 
 // ── GET /messages/conversations?userEmail=&role= ─────────
 // Returns unique conversation threads for a user, filtered by their active role.
-// role=teacher → show conversations with parents only
-// role=parent  → show conversations with teachers only
+// role=teacher → parents, students and staff
+// role=parent  → staff and their own children
 router.get('/conversations', async (req, res) => {
   try {
     const userEmail  = (req.query.userEmail || '').trim().toLowerCase();
@@ -974,9 +843,13 @@ router.get('/conversations', async (req, res) => {
       const { data: users } = await supabase
         .from('users')
         .select('email, role, name')
-        .in('email', otherEmails);
+        .in('email', [...otherEmails, userEmail]);
       (users ?? []).forEach(u => { roleMap[u.email] = u.role; if (u.name) nameMap[u.email] = u.name; });
     }
+
+    // Conversations that involve a student are only listed for a verified sign-in.
+    const verified = isVerified(req, userEmail);
+    if (roleMap[userEmail] === 'student' && !verified) return res.status(401).json(SIGN_IN);
 
     // Group into threads — keyed by the other person's email
     const threadMap = {};
@@ -995,8 +868,9 @@ router.get('/conversations', async (req, res) => {
       // list entirely, even though the thread itself still worked fine).
       // Aivorah system reminders use sender_role 'teacher' (system@aivorah.com),
       // so they appear in the parent's (and student's) thread list automatically.
-      if (activeRole === 'teacher' && !['parent', 'teacher', 'school_admin'].includes(otherRole)) return;
-      if (activeRole === 'parent'  && !['teacher', 'school_admin'].includes(otherRole)) return;
+      if (otherRole === 'student' && !verified) return;
+      if (activeRole === 'teacher' && !['parent', 'teacher', 'school_admin', 'student'].includes(otherRole)) return;
+      if (activeRole === 'parent'  && !['teacher', 'school_admin', 'student'].includes(otherRole)) return;
 
       if (!threadMap[otherEmail]) {
         threadMap[otherEmail] = {
@@ -1027,6 +901,7 @@ router.get('/thread', async (req, res) => {
     const userEmail  = (req.query.userEmail  || '').trim().toLowerCase();
     const otherEmail = (req.query.otherEmail || '').trim().toLowerCase();
     if (!userEmail || !otherEmail) return res.status(400).json({ error: 'userEmail and otherEmail required' });
+    if (await needsSignIn(req, userEmail, [userEmail, otherEmail])) return res.status(401).json(SIGN_IN);
 
     const { data, error } = await supabase
       .from('messages')
@@ -1084,6 +959,7 @@ router.post('/:id/react', async (req, res) => {
     const userEmail = (req.body?.userEmail || '').trim().toLowerCase();
     const emoji = req.body?.emoji;
     if (!userEmail || !emoji) return res.status(400).json({ error: 'userEmail and emoji required' });
+    if (await messageNeedsSignIn(req, id, userEmail)) return res.status(401).json(SIGN_IN);
 
     const { data: existing } = await supabase.from('message_reactions').select('id, emoji').eq('message_id', id).eq('user_email', userEmail).maybeSingle();
     if (existing?.emoji === emoji) {
@@ -1144,6 +1020,22 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'senderEmail, recipientEmail, and content or attachment required' });
     }
 
+    // A student in the conversation: check who is sending, and that these two may talk.
+    const people = await findPeople([senderEmail, recipientEmail]);
+    const sender = people.get(senderEmail.toLowerCase().trim());
+    const recipient = people.get(recipientEmail.toLowerCase().trim());
+    const withStudent = isStudent(sender) || isStudent(recipient);
+    if (withStudent) {
+      if (!isVerified(req, senderEmail)) return res.status(401).json(SIGN_IN);
+      const toAivorah = isStudent(sender) && recipientEmail.toLowerCase().trim() === 'system@aivorah.com';
+      if (!toAivorah && !(await studentPairAllowed(sender, recipient))) {
+        return res.status(403).json({ error: 'You can only message people from your own class, school or family.' });
+      }
+      if (attachmentUrl && isStudent(sender) && isStudent(recipient)) {
+        return res.status(403).json({ error: 'Files cannot be sent between students.' });
+      }
+    }
+
     const insertData = {
       sender_email:    senderEmail.toLowerCase().trim(),
       sender_name:     senderName || senderEmail,
@@ -1155,6 +1047,13 @@ router.post('/', async (req, res) => {
       student_id:      studentId || null,
       student_name:    studentName || null,
     };
+
+    if (withStudent) {
+      // Name and role come from the account, never from the request.
+      insertData.sender_name = sender.name || insertData.sender_name;
+      if (sender.role === 'student') insertData.sender_role = 'student';
+      insertData.recipient_name = recipient?.name || insertData.recipient_name;
+    }
 
     // Store attachment metadata in content as JSON prefix if present
     if (attachmentUrl) {
@@ -1182,7 +1081,9 @@ router.post('/', async (req, res) => {
 
     // Live-deliver over WebSocket if the recipient has an open connection,
     // bypassing the frontend's polling interval.
-    pushToUser(insertData.recipient_email, { type: 'message', message: data });
+    // The socket is not verified, so a message involving a student carries no text:
+    // the app then loads it through the signed-in thread request.
+    pushToUser(insertData.recipient_email, withStudent ? { type: 'message' } : { type: 'message', message: data });
 
     res.json(data);
   } catch (err) {
@@ -1268,6 +1169,7 @@ router.delete('/:id', async (req, res) => {
     const { id } = req.params;
     const { senderEmail } = req.body;
     if (!senderEmail) return res.status(400).json({ error: 'senderEmail required' });
+    if (await messageNeedsSignIn(req, id, senderEmail)) return res.status(401).json(SIGN_IN);
 
     const { error } = await supabase
       .from('messages')

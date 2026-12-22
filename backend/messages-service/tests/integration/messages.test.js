@@ -7,6 +7,9 @@ jest.mock('groq-sdk', () => jest.fn().mockImplementation(() => ({
   chat: { completions: { create: jest.fn().mockResolvedValue({ choices: [{ message: { content: 'AI reply text' } }] }) } },
 })));
 
+const mockVerify = jest.fn();
+jest.mock('../../services/firebaseAdmin', () => ({ auth: () => ({ verifyIdToken: mockVerify }) }));
+
 const request = require('supertest');
 const app = require('../../index');
 const cloudinary = require('cloudinary').v2;
@@ -290,7 +293,9 @@ describe('POST /messages (send)', () => {
 
   test('an attachment gets JSON-encoded into content', async () => {
     let inserted;
-    mockSb.supabase.from.mockImplementationOnce((table) => {
+    const realFrom = mockSb.supabase.from.getMockImplementation();
+    mockSb.supabase.from.mockImplementation((table) => {
+      if (table !== 'messages') return realFrom(table);
       const chain = {
         insert: jest.fn((row) => { inserted = row; return chain; }),
         select: jest.fn(() => chain),
@@ -303,6 +308,7 @@ describe('POST /messages (send)', () => {
       attachmentUrl: 'http://x/f.png', attachmentName: 'f.png', attachmentSize: 10, attachmentType: 'image/png',
     });
     expect(res.status).toBe(200);
+    mockSb.supabase.from.mockImplementation(realFrom);
     expect(JSON.parse(inserted.content)).toEqual({
       text: 'see attached',
       attachment: { url: 'http://x/f.png', name: 'f.png', size: 10, type: 'image/png' },
@@ -406,9 +412,10 @@ describe('GET /messages/contacts', () => {
   test('a parent sees the teacher(s) of their linked children', async () => {
     mockSb.setTable('users', [
       { data: { id: 'p1', role: 'parent' }, error: null },
+      { data: [{ id: 'c1', name: 'Kiddo', email: 'c1@x.com' }], error: null },
       { data: [{ id: 't1', name: 'Ms Teacher', email: 't@x.com' }], error: null },
     ]);
-    mockSb.setTable('parent_children', { data: [{ child_id: 'c1', users: { id: 'c1', name: 'Kiddo' } }], error: null });
+    mockSb.setTable('parent_children', { data: [{ child_id: 'c1' }], error: null });
     mockSb.setTable('teacher_student', { data: [{ teacher_id: 't1', student_id: 'c1' }], error: null });
 
     const res = await request(app).get('/messages/contacts?userEmail=p@x.com');
@@ -444,13 +451,14 @@ describe('GET /messages/contacts', () => {
     expect(res.body).toEqual([expect.objectContaining({ email: 't@x.com', context: 'Teacher' })]);
   });
 
-  test('a student sees their linked parent(s)', async () => {
+  test('a student sees their linked parent(s), only when signed in', async () => {
+    mockVerify.mockResolvedValue({ email: 'Student@x.com' });
     mockSb.setTable('users', [
       { data: { id: 's1', role: 'student' }, error: null },
       { data: [{ id: 'p1', name: 'Parent', email: 'p@x.com' }], error: null },
     ]);
     mockSb.setTable('parent_children', { data: [{ parent_email: 'p@x.com' }], error: null });
-    const res = await request(app).get('/messages/contacts?userEmail=student@x.com');
+    const res = await request(app).get('/messages/contacts?userEmail=student@x.com').set('Authorization', 'Bearer ok');
     expect(res.body).toEqual([expect.objectContaining({ email: 'p@x.com', role: 'parent', context: 'Your parent' })]);
   });
 });
@@ -487,16 +495,36 @@ describe('POST /messages/aivorah-reply', () => {
 
   test('gets an AI reply and stores it as a message from Aivorah', async () => {
     let inserted;
-    mockSb.supabase.from.mockImplementationOnce((table) => ({
+    mockSb.setTable('users', { data: [], error: null });
+    const realFrom = mockSb.supabase.from.getMockImplementation();
+    mockSb.supabase.from.mockImplementation((table) => (table !== 'messages' ? realFrom(table) : {
       insert: jest.fn((row) => { inserted = row; return Promise.resolve({ data: null, error: null }); }),
     }));
     const res = await request(app).post('/messages/aivorah-reply').send({
       parentEmail: 'p@x.com', parentName: 'Parent', message: 'How do I message the teacher?', role: 'parent',
     });
+    mockSb.supabase.from.mockImplementation(realFrom);
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ reply: 'AI reply text' });
     expect(inserted).toEqual(expect.objectContaining({
       sender_email: 'system@aivorah.com', recipient_email: 'p@x.com', content: 'AI reply text',
     }));
+  });
+});
+
+describe("a child's words in the bell", () => {
+  const latest = async (role, senderRole, signedIn) => {
+    mockSb.setTable('users', { data: { id: 'u1', role, created_at: '2025-01-01' }, error: null });
+    mockSb.setTable('messages', { data: [{ id: 'm1', sender_name: 'A', sender_email: 'a@x.com', sender_role: senderRole, content: 'secret', created_at: '2026-01-03' }], error: null });
+    mockVerify.mockResolvedValue({ email: 'u@x.com' });
+    const req = request(app).get('/messages/notifications-summary?userEmail=u@x.com');
+    if (signedIn) req.set('Authorization', 'Bearer ok');
+    return (await req).body.latest.preview;
+  };
+  test('are shown only to a verified sign-in', async () => {
+    expect(await latest('student', 'teacher', false)).toBe('');
+    expect(await latest('teacher', 'student', false)).toBe('');
+    expect(await latest('student', 'teacher', true)).toBe('secret');
+    expect(await latest('parent', 'teacher', false)).toBe('secret');
   });
 });

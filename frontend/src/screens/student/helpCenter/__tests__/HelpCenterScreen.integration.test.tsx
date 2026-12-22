@@ -1,9 +1,7 @@
 // Integration test for HelpCenterScreen — the real screen, driven through a
-// mocked global.fetch for the 24/7 chat + ticket submission, and a real
-// Alert.alert spy for validation/result dialogs.
+// mocked global.fetch for the 24/7 chat + ticket submission.
 
 import React from 'react';
-import { Alert } from 'react-native';
 import { render, screen, userEvent, waitFor, fireEvent } from '@testing-library/react-native';
 import HelpCenterScreen from '../HelpCenterScreen';
 
@@ -26,7 +24,6 @@ jest.mock('../../../../context/AuthContext', () => ({
   useAuth: () => ({ user: mockUser }),
 }));
 
-jest.spyOn(Alert, 'alert').mockImplementation(() => {});
 
 function jsonRes(data: any, ok = true) {
   return Promise.resolve({ ok, json: async () => data });
@@ -169,7 +166,7 @@ describe('HelpCenterScreen — 24/7 chat', () => {
     await waitFor(() => expect(screen.getByText('XP is earned by completing lessons!')).toBeTruthy());
     expect(screen.getByText('How does XP work?')).toBeTruthy(); // the user's own message renders too
     expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/help/chat'), expect.objectContaining({
-      body: JSON.stringify({ message: 'How does XP work?', userName: 'A' }),
+      body: expect.stringContaining('"message":"How does XP work?","userName":"A"'),
     }));
   });
 
@@ -186,7 +183,7 @@ describe('HelpCenterScreen — 24/7 chat', () => {
 
     await waitFor(() => expect(screen.getByText('Badges are earned at milestones!')).toBeTruthy());
     expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/help/chat'), expect.objectContaining({
-      body: JSON.stringify({ message: 'About badges', userName: 'A' }),
+      body: expect.stringContaining('"message":"About badges","userName":"A"'),
     }));
   });
 
@@ -211,7 +208,7 @@ describe('HelpCenterScreen — support ticket', () => {
     await user.press(screen.getByText('Submit a Ticket'));
     await user.press(screen.getByText('Submit Ticket'));
 
-    expect(Alert.alert).toHaveBeenCalledWith('Required', 'Please enter a subject.');
+    expect(screen.getByText('Please enter a subject.')).toBeTruthy();
     expect(global.fetch).not.toHaveBeenCalledWith(expect.stringContaining('/help/ticket'), expect.anything());
   });
 
@@ -223,12 +220,12 @@ describe('HelpCenterScreen — support ticket', () => {
     await user.type(screen.getByPlaceholderText('Brief summary of your issue'), 'Cannot log in');
     await user.press(screen.getByText('Submit Ticket'));
 
-    expect(Alert.alert).toHaveBeenCalledWith('Required', 'Please describe your issue.');
+    expect(screen.getByText('Please describe your issue.')).toBeTruthy();
   });
 
   test('a real successful submission posts to /help/ticket and shows the real success alert', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (String(url).includes('/help/ticket')) return jsonRes({ success: true, message: 'Support ticket submitted successfully.' });
+      if (String(url).includes('/help/ticket')) return jsonRes({ success: true, ticketNumber: 12 });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -243,7 +240,7 @@ describe('HelpCenterScreen — support ticket', () => {
       expect.stringContaining('/help/ticket'),
       expect.objectContaining({ body: JSON.stringify({ email: 'a@a.com', subject: 'Cannot log in', message: 'App crashes on login.' }) }),
     ));
-    await waitFor(() => expect(Alert.alert).toHaveBeenCalledWith('Ticket Submitted', "We'll respond to a@a.com within 24 hours.", [{ text: 'OK' }]));
+    expect(await screen.findByText(/^Your ticket is #12\./)).toBeTruthy();
   });
 
   test('a real server-side failure shows the real failure alert with its message', async () => {
@@ -259,7 +256,8 @@ describe('HelpCenterScreen — support ticket', () => {
     await user.type(screen.getByPlaceholderText('Please provide as much detail as possible...'), 'M');
     await user.press(screen.getByText('Submit Ticket'));
 
-    await waitFor(() => expect(Alert.alert).toHaveBeenCalledWith('Submission Failed', 'Failed to submit support ticket. Please try again.'));
+    expect(await screen.findByText('Failed to submit support ticket. Please try again.')).toBeTruthy();
+    expect(screen.getByDisplayValue('M')).toBeTruthy(); // nothing typed is lost
   });
 
   test('cancelling the real ticket modal closes it without submitting', async () => {

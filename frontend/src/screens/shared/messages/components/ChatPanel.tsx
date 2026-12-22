@@ -45,6 +45,7 @@ interface Props {
   inputText: string;
   setInputText: (v: string) => void;
   sendMessage: () => void;
+  sendError?: string;
 }
 
 export default function ChatPanel({
@@ -53,7 +54,7 @@ export default function ChatPanel({
   focusedMsgId, setFocusedMsgId, copiedMsgId, setContextMenu, startEdit, toggleReaction,
   showEmoji, setShowEmoji, emojiCategory, setEmojiCategory,
   replyTo, setReplyTo, attachment, removeAttachment, uploading, sending, pickFile,
-  inputText, setInputText, sendMessage,
+  inputText, setInputText, sendMessage, sendError,
 }: Props) {
   const emojiPicker = showEmoji && (
     <EmojiPicker
@@ -76,11 +77,9 @@ export default function ChatPanel({
         <View style={styles.noConvoState}>
           <Feather name="message-circle" size={48} color={colors.textDim} />
           <Text style={styles.noConvoText}>Select a conversation</Text>
-          {userRole !== 'student' && (
-            <Text style={styles.noConvoSub}>
-              or select <Text style={{ color: colors.accentYellow }}>{userRole === 'teacher' && Platform.OS === 'web' ? 'New Chat' : 'New'}</Text> to start a conversation
-            </Text>
-          )}
+          <Text style={styles.noConvoSub}>
+            or select <Text style={{ color: colors.accentYellow }}>{userRole === 'teacher' && Platform.OS === 'web' ? 'New Chat' : 'New'}</Text> to start a conversation
+          </Text>
         </View>
       ) : (
         <View style={{ flex: 1, minHeight: 0 }}>
@@ -144,7 +143,7 @@ export default function ChatPanel({
             attachment={attachment} removeAttachment={removeAttachment}
             uploading={uploading} sending={sending} pickFile={pickFile}
             showEmoji={showEmoji} setShowEmoji={setShowEmoji}
-            inputText={inputText} setInputText={setInputText} sendMessage={sendMessage}
+            inputText={inputText} setInputText={setInputText} sendMessage={sendMessage} sendError={sendError}
           />
         </View>
       )}

@@ -16,6 +16,7 @@ process.env.AUTH_SERVICE_URL = `${SELF}/auth`;
 process.env.AI_COACH_SERVICE_URL = `${SELF}/ai-coach`;
 process.env.LEARNING_PATHS_SERVICE_URL = `${SELF}/learning-paths`;
 process.env.LEARNING_PATHS_SERVER_URL = `${SELF}/learning-paths`;
+process.env.MESSAGES_SERVICE_URL = `${SELF}/messages`;
 process.env.WORLD_AND_YOU_SERVICE_URL = `${SELF}/world-and-you`;
 
 // current-affairs-service is not here: its API lives in world-and-you.

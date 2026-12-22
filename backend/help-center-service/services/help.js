@@ -17,49 +17,77 @@ const SYSTEM_PROMPT = `You are Aivorah's 24/7 Support Assistant — a friendly, 
 
 Your job is to answer questions about how the Aivorah platform works. You are NOT a subject tutor — do not teach maths, science, or any academic content.
 
-Topics you can help with:
-- XP points: earned by completing lessons (+50 XP), assignments (+75 XP), challenges (+100 XP)
-- Levels: increase as XP accumulates; each level needs progressively more XP
-- Streaks: log in and complete at least one lesson/challenge every day; missing a day resets streak to 0
-- Badges: earned by reaching milestones (e.g. Quick Start = first lesson, Bookworm = 10 topics)
-- Learning Paths: curriculum-aligned topics split into Basic / Intermediate / Advanced
-- AI Coach: conversational AI tutor for academic questions; personalized to student's level
-- Assignments: given by teacher/parent, auto-graded, wrong answers get AI explanation
-- Challenges: competitive exam prep, schools can run quarterly challenges
-- Schedule: auto-populated from assignments + learning paths
-- Progress & Stats: tracks XP, streak, topics explored, study time
-- Profile & Avatar: go to Profile in sidebar to change avatar style
-- Themes: dark/light/auto available in Settings
-- Devices: works on web, tablet, phone — same account syncs everything
-- Data & Privacy: data stored securely via Supabase; never sold
-- Support: submit a ticket for issues not covered here
-
 Rules:
-- Be friendly, concise, and clear
-- If asked about academic subjects (maths, science, etc.) say: "For academic questions, please use the AI Coach from the sidebar!"
-- Always answer in 2-4 sentences max
-- If you don't know something, say "Please submit a support ticket and our team will help you within 24 hours."`;
+- Be friendly, concise and clear. Answer in 2-5 short sentences. Plain text, no markdown.
+- The user is a {ROLE}. Only describe what a {ROLE} can do.
+- The HELP ANSWERS below are the only facts you have about the platform. When one covers the question, give its exact steps and button names.
+- Never invent a menu, button, setting, number or feature. If the HELP ANSWERS do not cover the question, say you are not sure and suggest: "Please submit a support ticket and our team will help you."
+- To ask a person at school (a teacher, classmate, parent or school admin), tell them to open Messages from the sidebar.
+- Tickets are saved: replies appear in Help Center under "My tickets".
+- If asked about academic subjects (maths, science, etc.) say: "For academic questions, please use the AI Coach from the sidebar!" (students), or that this assistant only covers the platform (everyone else).
+- Use the earlier messages to understand follow-up questions.`;
 
-async function getChatReply(message) {
+// What we say when the app sent no help answers (older app versions).
+const DEFAULT_FACTS = [
+  { q: 'Where is AI help for school subjects?', a: 'Students can open AI Coach from the sidebar.' },
+  { q: 'How are XP and levels earned?', a: 'XP is earned by completing lessons (+50 XP), assignments (+75 XP) and challenges (+100 XP). The level rises as XP grows.' },
+  { q: 'How do streaks work?', a: 'Complete at least one lesson or challenge every day. Missing a day resets the streak to 0.' },
+  { q: 'How do I change the avatar or theme?', a: 'The avatar is in Profile. Dark, Light and Auto themes are available.' },
+  { q: 'How do I contact support?', a: 'Open Help Center and submit a ticket.' },
+];
+const ROLE_NAMES = { student: 'student', parent: 'parent', teacher: 'teacher', school_admin: 'school administrator' };
+const clip = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+
+function buildChatMessages(message, { role, history, facts } = {}) {
+  const known = (Array.isArray(facts) ? facts : []).slice(0, 40)
+    .map((f) => ({ q: clip(f?.q, 200), a: clip(f?.a, 700) })).filter((f) => f.q && f.a);
+  const answers = (known.length ? known : DEFAULT_FACTS).map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n\n');
+  const system = SYSTEM_PROMPT.replaceAll('{ROLE}', Object.hasOwn(ROLE_NAMES, role) ? ROLE_NAMES[role] : 'user');
+  const earlier = (Array.isArray(history) ? history : []).slice(-10)
+    .map((m) => ({ role: m?.role === 'ai' ? 'assistant' : 'user', content: clip(m?.text, 1000) })).filter((m) => m.content);
+  return [{ role: 'system', content: `${system}\n\nHELP ANSWERS\n${answers}` }, ...earlier, { role: 'user', content: clip(message, 2000) }];
+}
+
+async function getChatReply(message, context) {
   try {
     const response = await groq.chat.completions.create({
       model: 'openai/gpt-oss-20b',
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: message },
-      ],
-      temperature: 0.3,
-      max_tokens: 256,
+      messages: buildChatMessages(message, context),
+      temperature: 0.2,
+      // The model thinks before it answers, and that counts towards the limit.
+      max_tokens: 900,
+      reasoning_effort: 'low',
     });
-
-    return { reply: response.choices[0].message.content };
+    const reply = response.choices[0]?.message?.content?.trim();
+    if (!reply) throw new Error('empty reply');
+    return { reply };
   } catch (err) {
     console.error('Help chat error:', err.message);
     return { error: 'Support chat unavailable. Please try again.' };
   }
 }
 
-async function sendSupportTicket({ senderEmail, subject, message }) {
+/** Saves the ticket under the signed-in account. { ticket } | { invalid } | {} when it could not be saved. */
+async function saveTicket(authorization, { subject, message }) {
+  if (!authorization || !process.env.MESSAGES_SERVICE_URL) return {};
+  try {
+    const res = await fetch(`${process.env.MESSAGES_SERVICE_URL}/support/tickets`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: authorization },
+      body: JSON.stringify({ subject, message }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ticket) return { ticket: data.ticket };
+    if (res.status === 400) return { invalid: data.error || 'Please check your ticket.' };
+    console.error('Support ticket not saved:', res.status, data.error);
+  } catch (err) {
+    console.error('Support ticket not saved:', err.message);
+  }
+  return {};
+}
+
+async function sendSupportTicket({ senderEmail, subject, message, number }) {
   const { EMAIL_USER, EMAIL_PASS } = process.env;
   if (!resend && (!EMAIL_USER || !EMAIL_PASS)) {
     return { success: false, error: 'Email service not configured. Set RESEND_API_KEY (or EMAIL_USER/EMAIL_PASS).' };
@@ -67,7 +95,7 @@ async function sendSupportTicket({ senderEmail, subject, message }) {
 
   const timestamp = new Date().toISOString();
   const bodyText = [
-    'New support ticket submitted.',
+    number ? `New support ticket #${number}. Reply in the Admin console under Support so the user sees it.` : 'New support ticket submitted.',
     '',
     `Sender Email: ${senderEmail || 'Not provided'}`,
     `Subject: ${subject}`,
@@ -126,4 +154,4 @@ async function sendSupportTicket({ senderEmail, subject, message }) {
   }
 }
 
-module.exports = { getChatReply, sendSupportTicket };
+module.exports = { getChatReply, buildChatMessages, sendSupportTicket, saveTicket };

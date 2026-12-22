@@ -117,11 +117,11 @@ describe('isAivorah / roleLabel / convoRoleLabel', () => {
     expect(isAivorah(undefined)).toBe(false);
   });
 
-  test('roleLabel maps teacher/school_admin to Staff, everything else to Parent', () => {
+  test('roleLabel maps teacher/school_admin to Staff, student to Student, everything else to Parent', () => {
     expect(roleLabel('teacher')).toBe('Staff');
     expect(roleLabel('school_admin')).toBe('Staff');
     expect(roleLabel('parent')).toBe('Parent');
-    expect(roleLabel('student')).toBe('Parent');
+    expect(roleLabel('student')).toBe('Student');
   });
 
   test('convoRoleLabel shows "Learning Buddy" for the Aivorah system contact', () => {

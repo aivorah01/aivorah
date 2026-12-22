@@ -43,7 +43,7 @@ export default function MessagesScreen(_props: any) {
   const userName = user?.name || userEmail;
   const userRole = user?.role || 'teacher';
   const { width, height } = useWindowDimensions();
-  const compact = (userRole === 'teacher' || userRole === 'super_admin') && width < (teacherWeb ? 850 : 768);
+  const compact = width < (teacherWeb ? 850 : 768);
   const [keyboardInset, setKeyboardInset] = useState(0);
 
   const [showContacts, setShowContacts] = useState(false);
@@ -133,7 +133,7 @@ export default function MessagesScreen(_props: any) {
           left: compact ? Math.max(8, Math.min(x + w - 224, width - 232)) : Math.max(12, x + w - 224),
         });
       });
-    } else { setShowContacts(true); loadContacts(); } // parents: direct New chat
+    } else { setShowContacts(true); loadContacts(); } // parents and students: direct New chat
   }
 
   function onSelectContact(contact: Contact) {
@@ -221,6 +221,7 @@ export default function MessagesScreen(_props: any) {
           inputText={thread.inputText}
           setInputText={thread.setInputText}
           sendMessage={thread.sendMessage}
+          sendError={thread.sendError}
         />}
       </SafeAreaView>
 

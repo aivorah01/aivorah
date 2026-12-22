@@ -46,7 +46,7 @@ export default function ConversationList({
   channels, totalUnread, conversations, newBtnRef, onNewPress,
   onOpenChannel, onOpenConversation, onAivorahBannerPress, teacherTabs, onNewChat, onNewGroup, activeChannelId,
 }: Props) {
-  const newButton = !teacherTabs && userRole !== 'student' && (
+  const newButton = !teacherTabs && (
     <TouchableOpacity testID="messages-new-button" ref={newBtnRef}
       style={[styles.newBtn, compact && styles.compactNewBtn]} onPress={onNewPress}
       activeOpacity={0.7} accessibilityRole="button">
@@ -140,11 +140,8 @@ export default function ConversationList({
         <View style={styles.emptyState}>
           <Feather name="message-square" size={32} color={colors.textDim} />
           <Text style={styles.emptyText}>{teacherTabs ? (convoSearch ? 'No conversations match your search' : teacherTabs.value === 'channel' ? 'No group conversations to show' : 'No individual chats to show') : 'No messages yet'}</Text>
-          {!teacherTabs && userRole !== 'student' && (
+          {!teacherTabs && (
             <Text style={styles.emptySubText}>Tap <Text style={{ color: colors.accentYellow }}>New</Text> to start a conversation</Text>
-          )}
-          {userRole === 'student' && (
-            <Text style={styles.emptySubText}>Messages from your teacher or parent will appear here.</Text>
           )}
         </View>
       ) : (
@@ -181,7 +178,7 @@ export default function ConversationList({
           banner previously did nothing in that case). */}
       <TouchableOpacity testID="messages-aivorah-banner" style={styles.aivBanner} activeOpacity={0.8} onPress={onAivorahBannerPress}>
         <View style={styles.aivBannerIcon}><Feather name="cpu" size={22} color={colors.accentYellow} /></View>
-        <Text style={styles.aivBannerText}>Aivorah is here to <Text style={{ color: colors.accentYellow, fontWeight: '700' }}>support</Text>{'\n'}your child&apos;s learning journey.</Text>
+        <Text style={styles.aivBannerText}>Aivorah is here to <Text style={{ color: colors.accentYellow, fontWeight: '700' }}>support</Text>{'\n'}{userRole === 'parent' ? 'your child’s' : userRole === 'student' ? 'your' : 'your students’'} learning journey.</Text>
         <Feather name="chevron-right" size={16} color={colors.accentYellow} />
       </TouchableOpacity>
       {compact && newButton}

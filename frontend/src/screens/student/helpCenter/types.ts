@@ -5,7 +5,7 @@ export interface ChatMsg {
   id: number;
   role: 'user' | 'ai';
   text: string;
-  time: string;
+  time?: string;
 }
 
 export interface HelpTopic {

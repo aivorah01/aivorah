@@ -29,7 +29,11 @@ function makeClient(db) {
       count: null, head: false, values: null, onConflict: null, ignoreDuplicates: false, single: null };
     const p = (v) => { st.params.push(toParam(v)); return `$${st.params.length}`; };
 
-    const parseOr = (expr) => expr.split(',').map((part) => {
+    // Splits on commas that are not inside and(...).
+    const parts = (expr) => expr.split(/,(?![^(]*\))/);
+    const parseOr = (expr) => parts(expr).map((part) => {
+      const group = /^and\((.*)\)$/.exec(part);
+      if (group) return `(${group[1].split(',').map(parseOr).join(' and ')})`;
       const [col, op, ...rest] = part.split('.');
       const val = rest.join('.');
       if (op === 'ilike') return `${ident(col)} ilike ${p(val)}`;

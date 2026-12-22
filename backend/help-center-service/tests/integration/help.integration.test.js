@@ -3,13 +3,15 @@ const request = require('supertest');
 jest.mock('../../services/help', () => ({
   getChatReply: jest.fn(),
   sendSupportTicket: jest.fn(),
+  saveTicket: jest.fn(),
 }));
 
-const { getChatReply, sendSupportTicket } = require('../../services/help');
+const { getChatReply, sendSupportTicket, saveTicket } = require('../../services/help');
 const app = require('../../index');
 
 beforeEach(() => {
   jest.clearAllMocks();
+  saveTicket.mockResolvedValue({});
 });
 
 describe('GET /health', () => {
@@ -37,7 +39,7 @@ describe('POST /help/chat', () => {
     const res = await request(app).post('/help/chat').send({ message: '  Where is my XP?  ' });
 
     expect(res.status).toBe(200);
-    expect(getChatReply).toHaveBeenCalledWith('Where is my XP?');
+    expect(getChatReply).toHaveBeenCalledWith('Where is my XP?', {});
     expect(res.body).toEqual({ reply: 'You can see your XP in Progress!' });
   });
 
@@ -94,5 +96,31 @@ describe('POST /help/ticket', () => {
 
     expect(res.status).toBe(500);
     expect(res.body).toEqual({ success: false, error: 'Failed to submit support ticket. Please try again.' });
+  });
+});
+
+describe('POST /help/ticket for a signed-in user', () => {
+  const body = { email: 'a@a.com', subject: 'Bug', message: 'It broke' };
+
+  test('is saved with the sign-in and still succeeds when the email fails', async () => {
+    saveTicket.mockResolvedValue({ ticket: { number: 12 } });
+    sendSupportTicket.mockResolvedValue({ success: false, error: 'mail down' });
+    const res = await request(app).post('/help/ticket').set('Authorization', 'Bearer t').send(body);
+    expect(saveTicket).toHaveBeenCalledWith('Bearer t', { subject: 'Bug', message: 'It broke' });
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ success: true, ticketNumber: 12 });
+  });
+
+  test('a ticket the store refuses is not emailed either', async () => {
+    saveTicket.mockResolvedValue({ invalid: 'Please keep the subject under 200 characters.' });
+    const res = await request(app).post('/help/ticket').set('Authorization', 'Bearer t').send(body);
+    expect(res.status).toBe(400);
+    expect(sendSupportTicket).not.toHaveBeenCalled();
+  });
+
+  test('neither saved nor emailed is reported as a failure', async () => {
+    sendSupportTicket.mockResolvedValue({ success: false, error: 'mail down' });
+    const res = await request(app).post('/help/ticket').send(body);
+    expect(res.status).toBe(500);
   });
 });

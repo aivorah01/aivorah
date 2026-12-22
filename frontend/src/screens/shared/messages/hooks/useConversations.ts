@@ -26,15 +26,8 @@ export function useConversations(userEmail: string, userRole: string, activeConv
       const res = await fetchConversations(userEmail, userRole);
       const data = await res.json();
       if (Array.isArray(data)) {
-        // Client-side role filter (belt-and-suspenders in case server hasn't restarted):
-        // teacher sees parents + staff (colleagues, school admin); parent sees teachers
-        const filtered = data.filter((c: Conversation) => {
-          if (userRole === 'teacher') return ['parent', 'teacher', 'school_admin'].includes(c.otherRole);
-          if (userRole === 'parent') return c.otherRole === 'teacher';
-          return true;
-        });
         // Always force the active conversation's unread count to 0 — we're looking at it
-        setConversations(filtered.map((c: Conversation) =>
+        setConversations(data.map((c: Conversation) =>
           c.otherEmail === activeEmailRef.current ? { ...c, unreadCount: 0 } : c
         ));
       }

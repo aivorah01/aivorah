@@ -20,10 +20,10 @@ jest.mock('../../../../../context/NotificationContext', () => ({
   useNotification: () => ({ refresh: jest.fn() }),
 }));
 jest.mock('../../../../../components/common/Header', () => () => null);
-jest.mock('../../components/MessageComposer', () => ({ __esModule: true, default: ({ inputText, setInputText, sendMessage }: any) => {
+jest.mock('../../components/MessageComposer', () => ({ __esModule: true, default: ({ inputText, setInputText, sendMessage, sendError }: any) => {
   const { Text, TextInput, TouchableOpacity } = require('react-native');
   return <><TextInput accessibilityLabel="Message" value={inputText} onChangeText={setInputText} />
-    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" onPress={sendMessage}><Text>Send</Text></TouchableOpacity></>;
+    <TouchableOpacity accessibilityRole="button" accessibilityLabel="Send message" onPress={sendMessage}><Text>Send</Text></TouchableOpacity><Text>{sendError}</Text></>;
 } }));
 
 jest.mock('../../../../../context/ThemeContext', () => ({
@@ -209,4 +209,38 @@ describe('MessagesScreen — integration (school_admin)', () => {
       expect(screen.getByText('Teacher B')).toBeTruthy();
     });
   });
+});
+
+describe('MessagesScreen — student', () => {
+  const CLASSMATE = { id: 's2', name: 'Bala', email: 'bala@s.test', role: 'student', context: 'Classmate' };
+
+  test('starts a chat with a classmate without seeing their email, and a message that is not saved is given back', async () => {
+    mockRole = 'student';
+    fetchContacts.mockReturnValue(Promise.resolve({ ok: true, json: async () => [CLASSMATE] }));
+    await render(<MessagesScreen />);
+    await fireEvent.press(await screen.findByTestId('messages-new-button'));
+    expect(await screen.findByText('Bala')).toBeTruthy();
+    expect(screen.queryByText('bala@s.test')).toBeNull();
+    await fireEvent.press(screen.getByTestId('messages-contact-bala@s.test'));
+
+    sendMessageApi.mockResolvedValueOnce({ ok: false, status: 403, json: async () => ({ error: 'You can only message people at your school.' }) });
+    await fireEvent.changeText(await screen.findByLabelText('Message'), 'Hello');
+    await fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
+    expect(await screen.findByText('Your message was not sent. You can only message people at your school.')).toBeTruthy();
+    expect(screen.getByDisplayValue('Hello')).toBeTruthy();
+
+    sendMessageApi.mockResolvedValueOnce({ ok: true, json: async () => ({ id: 'm1' }) });
+    await fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
+    await waitFor(() => expect(screen.queryByDisplayValue('Hello')).toBeNull());
+    expect(screen.queryByText(/was not sent/)).toBeNull();
+  });
+});
+
+test.each(['teacher', 'parent', 'student', 'school_admin'])('a %s keeps every conversation the server returns, whatever the other role', async (role) => {
+  mockRole = role;
+  fetchConversations.mockReturnValue(mockConvosResponse(['student', 'teacher', 'parent', 'school_admin'].map((r) => ({
+    ...CONVO_A, otherEmail: `${r}@x.com`, otherName: `Some ${r}`, otherRole: r,
+  }))));
+  await render(<MessagesScreen />);
+  for (const r of ['student', 'teacher', 'parent', 'school_admin']) expect(await screen.findByText(`Some ${r}`)).toBeTruthy();
 });

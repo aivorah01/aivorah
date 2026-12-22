@@ -1,19 +1,20 @@
 // Integration test for the real, refactored HelpSupportScreen: renders the
 // full screen tree (hooks + components wired together) for both the
 // Teacher and School Admin personas that share this screen, mocking only
-// the network boundary (helpSupportService) and app-wide context/nav chrome.
+// the network boundary (supportApi) and app-wide context/nav chrome.
 
 import React from 'react';
 import { Platform, StyleSheet } from 'react-native';
 import { act, render, screen, userEvent, waitFor, fireEvent, within } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import HelpSupportScreen from '../../HelpSupportScreen';
-import * as helpSupportService from '../../services/helpSupportService';
+import * as supportApi from '../../../../../features/support/supportApi';
 import { teacherDarkColors, teacherLightColors } from '../../../../../theme';
 
 Platform.OS = 'web';
 jest.setTimeout(90_000);
 
-jest.mock('../../services/helpSupportService');
+jest.mock('../../../../../features/support/supportApi');
 
 let mockUser = { email: 'teacher@example.com', name: 'Jane Doe', role: 'teacher' };
 let mockColors = teacherLightColors;
@@ -41,6 +42,8 @@ jest.mock('../../../../../components/common/ScreenLayout', () => {
 });
 
 const navigation = { openDrawer: jest.fn() };
+
+beforeEach(() => AsyncStorage.clear()); // the chat is remembered between visits
 
 describe('HelpSupportScreen — teacher persona', () => {
   beforeEach(() => {
@@ -83,7 +86,7 @@ describe('HelpSupportScreen — teacher persona', () => {
   });
 
   test('opening the chat and sending a message shows the reply from the service', async () => {
-    (helpSupportService.sendChatMessage as jest.Mock).mockResolvedValueOnce('Here is how grading works.');
+    (supportApi.sendChatMessage as jest.Mock).mockResolvedValueOnce('Here is how grading works.');
     await render(<HelpSupportScreen navigation={navigation} />);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Chat with AI' }));
@@ -93,25 +96,25 @@ describe('HelpSupportScreen — teacher persona', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
 
     await waitFor(() => expect(screen.getByText('Here is how grading works.')).toBeTruthy());
-    expect(helpSupportService.sendChatMessage).toHaveBeenCalledWith('How does grading work?', 'Jane');
+    expect(supportApi.sendChatMessage).toHaveBeenCalledWith('How does grading work?', 'Jane', expect.objectContaining({ role: 'teacher' }));
     expect(screen.getByText('Connected on last reply')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Close chat' }));
     expect(screen.queryByLabelText('Ask a question')).toBeNull();
   });
 
   test('sends a suggested question and shows a genuine connection failure', async () => {
-    (helpSupportService.sendChatMessage as jest.Mock).mockRejectedValueOnce(new Error('offline'));
+    (supportApi.sendChatMessage as jest.Mock).mockRejectedValueOnce(new Error('offline'));
     await render(<HelpSupportScreen navigation={navigation} />);
     await fireEvent.press(screen.getByRole('button', { name: 'Chat with AI' }));
     await fireEvent.press(screen.getByRole('button', { name: 'How does AI grading work?' }));
-    expect(helpSupportService.sendChatMessage).toHaveBeenCalledWith('How does AI grading work?', 'Jane');
+    expect(supportApi.sendChatMessage).toHaveBeenCalledWith('How does AI grading work?', 'Jane', expect.objectContaining({ role: 'teacher' }));
     expect(await screen.findByText('Could not reach support. Please try again.')).toBeTruthy();
     expect(screen.getByText('Connection failed')).toBeTruthy();
     expect(screen.getByLabelText('Ask a question')).toBeTruthy();
   });
 
   test('submitting a support ticket shows the inline success confirmation, not a native alert', async () => {
-    (helpSupportService.submitTicket as jest.Mock).mockResolvedValueOnce(undefined);
+    (supportApi.submitTicket as jest.Mock).mockResolvedValueOnce(undefined);
     await render(<HelpSupportScreen navigation={navigation} />);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Submit Ticket' }));
@@ -120,18 +123,18 @@ describe('HelpSupportScreen — teacher persona', () => {
     await fireEvent.press(within(screen.getByTestId('teacher-support-ticket')).getByRole('button', { name: 'Submit Ticket' }));
 
     await waitFor(() => expect(screen.getByText('Ticket Submitted!')).toBeTruthy());
-    expect(helpSupportService.submitTicket).toHaveBeenCalledWith('teacher@example.com', 'Cannot log in', 'It just spins.');
+    expect(supportApi.submitTicket).toHaveBeenCalledWith('teacher@example.com', 'Cannot log in', 'It just spins.');
   });
 
   test('a failed ticket submission shows the inline error instead of hanging or crashing', async () => {
-    (helpSupportService.submitTicket as jest.Mock).mockRejectedValueOnce(new Error('Email service not configured.'));
+    (supportApi.submitTicket as jest.Mock).mockRejectedValueOnce(new Error('Email service not configured.'));
     await render(<HelpSupportScreen navigation={navigation} />);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Submit Ticket' }));
     const submit = within(screen.getByTestId('teacher-support-ticket')).getByRole('button', { name: 'Submit Ticket' });
     await fireEvent.press(submit);
     expect(screen.getByText('Please enter a subject.')).toBeTruthy();
-    expect(helpSupportService.submitTicket).not.toHaveBeenCalled();
+    expect(supportApi.submitTicket).not.toHaveBeenCalled();
     await fireEvent.changeText(screen.getByLabelText('Subject (required)'), 'Cannot log in');
     await fireEvent.press(submit);
     expect(screen.getByText('Please describe your issue.')).toBeTruthy();
@@ -158,7 +161,7 @@ describe('HelpSupportScreen — teacher persona', () => {
 
   test('guards pending ticket submission against repeated presses', async () => {
     let finish: () => void = () => {};
-    (helpSupportService.submitTicket as jest.Mock).mockReturnValueOnce(new Promise<void>((resolve) => { finish = resolve; }));
+    (supportApi.submitTicket as jest.Mock).mockReturnValueOnce(new Promise<void>((resolve) => { finish = resolve; }));
     await render(<HelpSupportScreen navigation={navigation} />);
     await fireEvent.press(screen.getByRole('button', { name: 'Submit Ticket' }));
     await fireEvent.changeText(screen.getByLabelText('Subject (required)'), 'Subject');
@@ -168,7 +171,7 @@ describe('HelpSupportScreen — teacher persona', () => {
     const sending = dialog.getByRole('button', { name: 'Submitting…' });
     expect(sending).toBeDisabled();
     await fireEvent.press(sending);
-    expect(helpSupportService.submitTicket).toHaveBeenCalledTimes(1);
+    expect(supportApi.submitTicket).toHaveBeenCalledTimes(1);
     await act(async () => finish());
     expect(dialog.getByText('Ticket Submitted!')).toBeTruthy();
   });

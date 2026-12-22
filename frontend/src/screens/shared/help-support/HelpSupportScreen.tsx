@@ -17,8 +17,10 @@ import Header from '../../../components/common/Header';
 import { useAuth } from '../../../context/AuthContext';
 
 import { useFaqSearch } from './hooks/useFaqSearch';
-import { useSupportChat } from './hooks/useSupportChat';
-import { useSupportTicket } from './hooks/useSupportTicket';
+import { useSupportChat } from '../../../features/support/useSupportChat';
+import { useSupportTicket } from '../../../features/support/useSupportTicket';
+import MyTickets from '../../../features/support/MyTickets';
+import MessagePeopleCard from '../../../features/support/MessagePeopleCard';
 import { faqsForRole, chatSuggestionsForRole, chatGreetingForRole, chatPlaceholderForRole } from './constants';
 
 import { HeroSearch } from './components/HeroSearch';
@@ -39,8 +41,14 @@ export default function HelpSupportScreen({ navigation }: any) {
   const chatSuggestions = useMemo(() => chatSuggestionsForRole(isSchoolAdmin), [isSchoolAdmin]);
 
   const faq = useFaqSearch(faqs);
-  const chat = useSupportChat(firstName, chatGreetingForRole(isSchoolAdmin));
+  const chat = useSupportChat({ firstName, greeting: chatGreetingForRole(isSchoolAdmin), email: user?.email, role: user?.role, facts: faqs });
   const ticket = useSupportTicket(user?.email);
+
+  const messageCard = (
+    <MessagePeopleCard colors={colors}
+      text={isSchoolAdmin ? 'Teachers, parents and students in your school.' : 'Your students, their parents, other teachers and the school office.'}
+      onPress={() => navigation.navigate(isSchoolAdmin ? 'Messages' : 'TeacherMessages')} />
+  );
 
   return (
     <ScreenLayout>
@@ -52,11 +60,13 @@ export default function HelpSupportScreen({ navigation }: any) {
           onMenuPress={() => navigation.openDrawer()}
         />
         {Platform.OS === 'web' && user?.role === 'teacher' ? (
-          <TeacherHelpCenter colors={colors} email={user.email} faqs={faqs} faq={faq} chat={chat} ticket={ticket} suggestions={chatSuggestions} />
+          <TeacherHelpCenter colors={colors} email={user.email} faqs={faqs} faq={faq} chat={chat} ticket={ticket} suggestions={chatSuggestions} messageCard={messageCard} />
         ) : <>
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <HeroSearch colors={colors} styles={styles} search={faq.search} setSearch={faq.setSearch} resultCount={faq.filteredFaqs.length} />
           <SupportCards colors={colors} styles={styles} onOpenChat={() => chat.setChatVisible(true)} onOpenTicket={ticket.openTicket} />
+          {messageCard}
+          <MyTickets colors={colors} version={ticket.ticketsVersion} titleStyle={styles.sectionTitle} />
           <FaqList colors={colors} styles={styles} search={faq.search} openFaq={faq.openFaq} toggleFaq={faq.toggleFaq} filteredFaqs={faq.filteredFaqs} />
 
           <View style={styles.versionRow}>

@@ -207,7 +207,7 @@ export const makeStyles = (c: AppColors, teacherWeb = false) => StyleSheet.creat
   bubbleMine:   { backgroundColor: teacherWeb ? c.tintPeach : c.accentYellow, borderBottomRightRadius: 4 },
   bubbleTheirs: { backgroundColor: c.cardDark, borderWidth: 1, borderColor: c.borderColor, borderBottomLeftRadius: 4 },
   bubbleText: { fontSize: 14, lineHeight: 20 },
-  bubbleTextMine:   { color: teacherWeb ? c.textMain : '#0B0B0B' },
+  bubbleTextMine:   { color: teacherWeb ? c.textMain : (c.onPrimary || '#0B0B0B') },
   bubbleTextTheirs: { color: c.textMain },
   bubbleTextBold:   { fontWeight: '800', color: c.textHeading },
   replyQuote: { borderLeftWidth: 3, paddingLeft: 8, marginBottom: 6 },

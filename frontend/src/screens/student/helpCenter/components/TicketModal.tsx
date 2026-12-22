@@ -14,12 +14,14 @@ interface TicketModalProps {
   message: string;
   setMessage: (v: string) => void;
   loading: boolean;
+  error: string;
+  success: string;
   onSubmit: () => void;
   colors: AppColors;
 }
 
 export default function TicketModal({
-  visible, onClose, userEmail, subject, setSubject, message, setMessage, loading, onSubmit, colors,
+  visible, onClose, userEmail, subject, setSubject, message, setMessage, loading, error, success, onSubmit, colors,
 }: TicketModalProps) {
   const styles = makeStyles(colors);
   const [subjectFocused, setSubjectFocused] = useState(false);
@@ -35,6 +37,13 @@ export default function TicketModal({
                 <Feather name="x" size={20} color={colors.textMuted} />
               </TouchableOpacity>
             </View>
+            {success ? <>
+              <Text accessibilityLiveRegion="polite" style={[styles.modalTitle, { color: colors.textMain }]}>Ticket submitted!</Text>
+              <Text style={[styles.successText, { color: colors.textMuted }]}>{success}</Text>
+              <TouchableOpacity accessibilityRole="button" style={[styles.modalSaveBtn, styles.doneBtn, { backgroundColor: colors.accentYellow }]} onPress={onClose}>
+                <Text style={styles.modalSaveText}>Done</Text>
+              </TouchableOpacity>
+            </> : <>
             <Text style={[styles.ticketNote, { color: colors.textMuted }]}>Submitting as: <Text style={{ color: colors.accentYellow }}>{userEmail || 'guest'}</Text></Text>
             <Text style={[styles.modalArticlesLabel, { color: colors.textDim }]}>Subject</Text>
             <View style={[styles.ticketInput, { borderColor: colors.borderColor, backgroundColor: colors.bgDark }, subjectFocused && styles.focusedSubject]}>
@@ -47,6 +56,7 @@ export default function TicketModal({
             <View style={[styles.ticketInput, { height: 100, alignItems: 'flex-start', paddingTop: spacing.md, borderColor: colors.borderColor, backgroundColor: colors.bgDark }]}>
               <TextInput style={[styles.ticketTextInput, { color: colors.textMain, textAlignVertical: 'top' }]} value={message} onChangeText={setMessage} placeholder="Please provide as much detail as possible..." placeholderTextColor={colors.textDim} multiline numberOfLines={4} />
             </View>
+            {!!error && <Text accessibilityRole="alert" style={[styles.errorText, { color: colors.accentRed }]}>{error}</Text>}
             <View style={styles.modalBtns}>
               <TouchableOpacity style={[styles.modalCancelBtn, { borderColor: colors.borderColor }]} onPress={onClose}>
                 <Text style={[styles.modalCancelText, { color: colors.textMuted }]}>Cancel</Text>
@@ -55,6 +65,7 @@ export default function TicketModal({
                 {loading ? <ActivityIndicator color={colors.onPrimary} size="small" /> : <Text style={styles.modalSaveText}>Submit Ticket</Text>}
               </TouchableOpacity>
             </View>
+            </>}
           </ScrollView>
         </View>
       </View>
@@ -69,6 +80,9 @@ const makeStyles = (c: AppColors) => StyleSheet.create({
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.sm },
   modalTitle: { fontSize: 17, fontWeight: '700' },
   modalArticlesLabel: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: spacing.md, marginTop: spacing.md },
+  successText: { fontSize: 14, lineHeight: 21, marginTop: spacing.sm },
+  doneBtn: { flexGrow: 0, flexShrink: 0, flexBasis: 46, marginTop: spacing.xl },
+  errorText: { fontSize: 13, marginTop: spacing.md },
   ticketNote: { fontSize: 13, marginBottom: spacing.sm },
   ticketInput: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.lg, minHeight: 46 },
   ticketTextInput: { flex: 1, fontSize: 14, paddingVertical: spacing.md },

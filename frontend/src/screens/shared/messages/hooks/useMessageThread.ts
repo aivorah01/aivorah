@@ -42,6 +42,8 @@ export function useMessageThread({
   const [loadingThread, setLoadingThread] = useState(false);
   const [sending, setSending] = useState(false);
 
+  const [sendError, setSendError] = useState('');
+
   const [editingMsg, setEditingMsg] = useState<Message | null>(null);
   const [editText, setEditText] = useState('');
 
@@ -59,6 +61,14 @@ export function useMessageThread({
   const [emojiCategory, setEmojiCategory] = useState(0);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const [forwardMsg, setForwardMsg] = useState<Message | null>(null);
+
+  // fetch() does not reject on a refusal, so an unsaved message looked sent.
+  const ensureSaved = async (res: Response) => {
+    if (res.ok) return;
+    const data = await res.json().catch(() => ({}));
+    throw new Error(typeof data?.error === 'string' && res.status < 500 ? data.error : 'Please check your connection and try again.');
+  };
+  const showError = (what: string, err: any) => setSendError(`${what} ${err instanceof TypeError || !err?.message ? 'Please check your connection and try again.' : err.message}`);
 
   const loadThread = async (otherEmail: string, markRead = false) => {
     try {
@@ -117,6 +127,7 @@ export function useMessageThread({
   const openConversation = (convo: Conversation) => {
     setActiveChannel(null); // parallel-path mutual exclusion
     setReplyTo(null);
+    setSendError('');
     // Optimistically clear the badge on this conversation immediately
     setConversations(prev => prev.map(c =>
       c.otherEmail === convo.otherEmail ? { ...c, unreadCount: 0 } : c
@@ -136,6 +147,7 @@ export function useMessageThread({
   const startConversation = (contact: Contact) => {
     setActiveChannel(null);
     setReplyTo(null);
+    setSendError('');
     const convo: Conversation = {
       otherEmail: contact.email,
       otherName: contact.name,
@@ -157,11 +169,12 @@ export function useMessageThread({
   const saveEdit = async () => {
     if (!editingMsg || !editText.trim()) return;
     try {
-      await editMessage(editingMsg.id, userEmail, editText.trim());
+      await ensureSaved(await editMessage(editingMsg.id, userEmail, editText.trim()));
+      setSendError('');
       setEditingMsg(null);
       setEditText('');
       if (activeConvo) loadThread(activeConvo.otherEmail);
-    } catch {}
+    } catch (err) { setEditingMsg(null); showError('Your change was not saved.', err); }
   };
 
   const copyMessageText = async (text: string, msgId: string) => {
@@ -186,14 +199,15 @@ export function useMessageThread({
     const text = parseContent(forwardMsg.content).text || '';
     try {
       if (target.kind === 'convo') {
-        await sendMessageApi({
+        await ensureSaved(await sendMessageApi({
           senderEmail: userEmail, senderName: userName, senderRole: userRole,
           recipientEmail: target.email, recipientName: target.name, content: forwardMsg.content,
-        });
+        }));
       } else {
         await sendChannelMessage(userEmail, target.id, text);
       }
-    } catch {}
+      setSendError('');
+    } catch (err) { showError('The message was not forwarded.', err); }
     setForwardMsg(null);
   };
 
@@ -241,40 +255,43 @@ export function useMessageThread({
 
   const deleteMessage = async (msgId: string) => {
     try {
-      await deleteMessageApi(msgId, userEmail);
+      await ensureSaved(await deleteMessageApi(msgId, userEmail));
+      setSendError('');
       if (activeConvo) {
         await loadThread(activeConvo.otherEmail);
         await loadConversations();
       }
-    } catch {}
+    } catch (err) { showError('The message was not deleted.', err); }
   };
 
   const sendMessage = async () => {
     if ((!inputText.trim() && !attachment) || !activeConvo || sending) return;
     setSending(true);
     const text = inputText.trim();
-    const replyToId = replyTo?.id;
+    const replied = replyTo;
+    const convo = activeConvo;
+    setSendError('');
     setInputText('');
     setReplyTo(null);
     setShowEmoji(false);
     const att = attachment;
     setAttachment(null);
     try {
-      await sendMessageApi({
+      await ensureSaved(await sendMessageApi({
         senderEmail: userEmail,
         senderName: userName,
         senderRole: userRole,
         recipientEmail: activeConvo.otherEmail,
         recipientName: activeConvo.otherName,
         content: text,
-        ...(replyToId ? { replyToId } : {}),
+        ...(replied ? { replyToId: replied.id } : {}),
         ...(att ? {
           attachmentUrl: att.url,
           attachmentName: att.name,
           attachmentSize: att.size,
           attachmentType: att.type,
         } : {}),
-      });
+      }));
       await loadThread(activeConvo.otherEmail);
       await loadConversations();
 
@@ -283,13 +300,21 @@ export function useMessageThread({
         triggerAivorahReply(userEmail, userName, text, userRole)
           .then(() => loadThread(activeConvo.otherEmail)).catch(() => {});
       }
-    } catch {}
+    } catch (err) {
+      // Give the message back, unless they already moved to another chat.
+      if (activeConvoRef.current?.otherEmail === convo.otherEmail) {
+        setInputText((now) => now || text);
+        setAttachment((now) => now || att);
+        setReplyTo((now) => now || replied);
+        showError('Your message was not sent.', err);
+      }
+    }
     finally { setSending(false); }
   };
 
   return {
     activeConvo, setActiveConvo, activeChannel, setActiveChannel,
-    messages, inputText, setInputText, loadingThread, sending,
+    messages, inputText, setInputText, loadingThread, sending, sendError,
     editingMsg, setEditingMsg, editText, setEditText,
     uploading, attachment, setAttachment, fileInputRef,
     flatListRef,

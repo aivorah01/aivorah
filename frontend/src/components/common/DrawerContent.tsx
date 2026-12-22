@@ -43,6 +43,7 @@ const STUDENT_NAV_ITEMS = [
       'WordWizard', 'DrawingBuddy', 'AIStoryteller', 'NCERTChapters',
     ] },
   { label: 'AI Coach', icon: 'message-circle', screen: 'AICoach', group: 'MENU' },
+  { label: 'Messages', icon: 'message-square', screen: 'Messages', group: 'MENU' },
   { label: 'Schedule', icon: 'calendar-days', screen: 'Schedule', group: 'MENU' },
   { label: 'Attendance', icon: 'calendar-check', screen: 'StudentAttendance', group: 'MENU' },
   { label: 'Timetable', icon: 'clock', screen: 'Timetable', group: 'MENU' },
@@ -118,6 +119,7 @@ const ADMIN_NAV_ITEMS = [
   { label: 'Bulk Import', icon: 'upload-cloud', screen: 'BulkImport', group: 'MENU' },
   { label: 'LLM Usage', icon: 'cpu', screen: 'LlmUsage', group: 'MENU' },
   { label: 'Current Affairs', icon: 'newspaper', screen: 'CurrentAffairsAdmin', group: 'MENU' },
+  { label: 'Support', icon: 'life-buoy', screen: 'SupportTickets', group: 'MENU' },
 ];
 
 const SUPER_ADMIN_NAV_ITEMS = [
@@ -210,7 +212,7 @@ export default function DrawerContent(props: any) {
   const MOBILE_STUDENT_SCREENS = ['Dashboard', 'Profile', 'LearningPaths', 'AICoach', 'Schedule', 'Assignments', 'Challenges', 'Leaderboard', 'Progress', 'Rewards', 'Messages', 'HelpCenter', 'Settings', 'Subscription'];
   const MOBILE_TEACHER_SCREENS = ['TeacherDashboard', 'TeacherStudents', 'TeacherAttendance', 'TeacherAssignments', 'TeacherSchedule', 'TeacherProgress', 'TeacherMessages', 'TeacherSettings', 'TeacherHelp', 'TeacherStudentReport', 'TeacherPortfolio', 'Resources', 'TeacherClassLearningPaths'];
   const MOBILE_PARENT_SCREENS  = ['ParentDashboard', 'ParentMyKids', 'ParentDailyTasks', 'ParentSchedule', 'ParentProgress', 'ParentMessages', 'ParentControls', 'ParentSettings', 'ParentHelp', 'ParentSubscription'];
-  const MOBILE_SCHOOL_ADMIN_SCREENS = ['SchoolAdminDashboard', 'SchoolAdminStudents', 'SchoolAdminTeachers', 'SchoolAdminParents', 'SchoolAdminAttendance', 'Timetable', 'Resources', 'SchoolAdminSettings', 'TeacherHelp'];
+  const MOBILE_SCHOOL_ADMIN_SCREENS = ['SchoolAdminDashboard', 'SchoolAdminStudents', 'SchoolAdminTeachers', 'SchoolAdminParents', 'SchoolAdminAttendance', 'Timetable', 'Resources', 'Messages', 'SchoolAdminSettings', 'TeacherHelp'];
   // Not for Platform Admin: their menu is ADMIN_NAV_ITEMS even when the underlying role is teacher/parent.
   // Platform Admin is explicitly out of mobile scope this phase.
   const mobileAllow = Platform.OS !== 'web' && !isAdmin

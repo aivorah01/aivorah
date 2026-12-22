@@ -9,14 +9,18 @@ import { useAuth } from '../../../context/AuthContext';
 import { useTheme } from '../../../context/ThemeContext';
 import { FAQS, buildTopics } from './constants';
 import type { HelpTopic } from './types';
-import { useHelpChat } from './hooks/useHelpChat';
-import { useSupportTicket } from './hooks/useSupportTicket';
+import { useSupportChat } from '../../../features/support/useSupportChat';
+import { useSupportTicket } from '../../../features/support/useSupportTicket';
+import MyTickets from '../../../features/support/MyTickets';
+import MessagePeopleCard from '../../../features/support/MessagePeopleCard';
 import SupportCards from './components/SupportCards';
 import TopicsList from './components/TopicsList';
 import FaqList from './components/FaqList';
 import ChatModal from './components/ChatModal';
 import TopicModal from './components/TopicModal';
 import TicketModal from './components/TicketModal';
+
+const GREETING = "Hi! I'm your Aivorah 24/7 Support Assistant. Ask me anything about how the platform works — XP, streaks, badges, learning paths, and more!";
 
 export default function HelpCenterScreen({ navigation }: any) {
   const { user } = useAuth();
@@ -31,7 +35,7 @@ export default function HelpCenterScreen({ navigation }: any) {
   const [activeTopic, setActiveTopic] = useState<HelpTopic | null>(null);
   const [activeArticle, setActiveArticle] = useState<string | null>(null);
 
-  const chat = useHelpChat(firstName);
+  const chat = useSupportChat({ firstName, greeting: GREETING, email: user?.email, role: user?.role, facts: FAQS });
   const ticket = useSupportTicket(user?.email);
 
   const filteredTopics = useMemo(() =>
@@ -98,8 +102,11 @@ export default function HelpCenterScreen({ navigation }: any) {
                 colors={colors}
                 isDark={isDark}
                 onOpenChat={() => chat.setChatVisible(true)}
-                onOpenTicket={() => ticket.setTicketVisible(true)}
+                onOpenTicket={ticket.openTicket}
               />
+              <MessagePeopleCard colors={colors} text="Your classmates, teachers, parents and the school office." onPress={() => navigation.navigate('Messages')} />
+
+              <MyTickets colors={colors} version={ticket.ticketsVersion} titleStyle={styles.sectionTitle} />
 
               <Text style={styles.sectionTitle}>Browse Topics</Text>
               <TopicsList topics={filteredTopics} search={search} colors={colors} isDark={isDark} onSelectTopic={setActiveTopic} />
@@ -141,13 +148,15 @@ export default function HelpCenterScreen({ navigation }: any) {
 
         <TicketModal
           visible={ticket.ticketVisible}
-          onClose={() => ticket.setTicketVisible(false)}
+          onClose={ticket.closeTicket}
           userEmail={user?.email}
           subject={ticket.ticketSubject}
           setSubject={ticket.setTicketSubject}
           message={ticket.ticketMessage}
           setMessage={ticket.setTicketMessage}
           loading={ticket.ticketLoading}
+          error={ticket.ticketError}
+          success={ticket.ticketSuccess}
           onSubmit={ticket.handleSubmitTicket}
           colors={colors}
         />

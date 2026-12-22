@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Modal, FlatList, TextInput, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, Modal, FlatList, TextInput, TouchableOpacity } from 'react-native';
 import ActivityIndicator from '../../../../components/common/AivorahLoader';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
@@ -22,7 +22,7 @@ interface Props {
 export default function ContactsModal({ visible, onClose, colors, styles, userRole, loadingContacts, contacts, onSelectContact, error, onRetry }: Props) {
   const [query, setQuery] = useState('');
   const close = () => { setQuery(''); onClose(); };
-  const matches = contacts.filter(contact => [contact.name, contact.role, contact.email, contact.context]
+  const matches = contacts.filter(contact => [contact.name, contact.role, userRole === 'student' ? '' : contact.email, contact.context]
     .some(value => value?.toLowerCase().includes(query.trim().toLowerCase())));
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={close}>
@@ -30,7 +30,7 @@ export default function ContactsModal({ visible, onClose, colors, styles, userRo
         <View testID="messages-contacts-modal" style={styles.modalBox}>
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>
-              {userRole === 'teacher' ? (Platform.OS === 'web' ? 'New Chat' : 'Message a Parent') : 'Message a Teacher'}
+              New Chat
             </Text>
             <TouchableOpacity onPress={close} accessibilityLabel="Close contacts" activeOpacity={0.7}>
               <Feather name="x" size={20} color={colors.textMuted} />
@@ -50,9 +50,9 @@ export default function ContactsModal({ visible, onClose, colors, styles, userRo
               <Feather name="users" size={28} color={colors.textDim} />
               <Text style={styles.emptyText}>No contacts found</Text>
               <Text style={styles.emptySubText}>
-                {userRole === 'teacher'
-                  ? 'Parents will appear here once students are linked'
-                  : 'Teachers will appear here once your child is linked to a teacher'}
+                {userRole === 'student' ? 'Classmates and teachers will appear here once you are added to a class.'
+                  : userRole === 'parent' ? 'Teachers will appear here once your child is linked to a teacher.'
+                  : 'People will appear here once they are added to your school or class.'}
               </Text>
             </View>
           ) : (
@@ -73,7 +73,8 @@ export default function ContactsModal({ visible, onClose, colors, styles, userRo
                     <Text style={styles.contactName}>{item.name}</Text>
                     <Text style={[styles.contactContext, { textTransform: 'capitalize' }]}>{item.role.replace(/_/g, ' ')}</Text>
                     <Text style={styles.contactContext}>{item.context}</Text>
-                    <Text style={styles.contactEmail}>{item.email}</Text>
+                    {/* Children are not shown anyone's email address. */}
+                    {userRole !== 'student' && <Text style={styles.contactEmail}>{item.email}</Text>}
                   </View>
                   <Feather name="chevron-right" size={16} color={colors.textDim} />
                 </TouchableOpacity>

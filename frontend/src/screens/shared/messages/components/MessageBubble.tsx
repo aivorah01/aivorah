@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Platform, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 import type { ContextMenuState, Message } from '../types';
@@ -29,6 +29,8 @@ export default function MessageBubble({
   focusedMsgId, copiedMsgId, setFocusedMsgId, setContextMenu, startEdit, toggleReaction,
 }: Props) {
   const isMine = item.sender_email === userEmail;
+  // Readable on this portal's own-message colour, in light and dark.
+  const mineText = StyleSheet.flatten(styles.bubbleTextMine)?.color ?? '#fff';
   const seen = isMine && item.read_at !== null;
   const showEdit = isMine && focusedMsgId === item.id;
 
@@ -77,9 +79,9 @@ export default function MessageBubble({
             )}
             <View style={[styles.bubble, isMine ? styles.bubbleMine : styles.bubbleTheirs]}>
               {item.reply_to && (
-                <View style={[styles.replyQuote, { borderLeftColor: isMine ? 'rgba(11,11,11,0.35)' : colors.accentYellow }]}>
-                  <Text style={[styles.replyQuoteName, { color: isMine ? 'rgba(11,11,11,0.7)' : colors.accentYellow }]} numberOfLines={1}>{item.reply_to.senderName}</Text>
-                  <Text style={[styles.replyQuoteText, { color: isMine ? 'rgba(11,11,11,0.6)' : colors.textDim }]} numberOfLines={2}>{parseContent(item.reply_to.content).text || 'Attachment'}</Text>
+                <View style={[styles.replyQuote, { borderLeftColor: isMine ? mineText : colors.accentYellow }]}>
+                  <Text style={[styles.replyQuoteName, { color: isMine ? mineText : colors.accentYellow }]} numberOfLines={1}>{item.reply_to.senderName}</Text>
+                  <Text style={[styles.replyQuoteText, { color: isMine ? mineText : colors.textDim }]} numberOfLines={2}>{parseContent(item.reply_to.content).text || 'Attachment'}</Text>
                 </View>
               )}
               {(() => {
@@ -88,7 +90,7 @@ export default function MessageBubble({
                   <>
                     {parsed.attachment && (
                       <TouchableOpacity
-                        style={[styles.attachmentBubble, { borderColor: isMine ? 'rgba(255,255,255,0.3)' : colors.borderColor }]}
+                        style={[styles.attachmentBubble, { borderColor: isMine ? mineText : colors.borderColor }]}
                         onPress={() => {
                           if (Platform.OS === 'web') {
                             // New attachments are absolute Cloudinary URLs; older ones
@@ -100,16 +102,16 @@ export default function MessageBubble({
                         }}
                         activeOpacity={0.7}
                       >
-                        <Feather name={fileIcon(parsed.attachment.type) as any} size={18} color={isMine ? '#fff' : colors.accentYellow} />
+                        <Feather name={fileIcon(parsed.attachment.type) as any} size={18} color={isMine ? mineText : colors.accentYellow} />
                         <View style={{ flex: 1 }}>
-                          <Text style={[styles.attachName, { color: isMine ? '#fff' : colors.textMain }]} numberOfLines={1}>
+                          <Text style={[styles.attachName, { color: isMine ? mineText : colors.textMain }]} numberOfLines={1}>
                             {parsed.attachment.name}
                           </Text>
-                          <Text style={[styles.attachSize, { color: isMine ? 'rgba(255,255,255,0.6)' : colors.textDim }]}>
+                          <Text style={[styles.attachSize, { color: isMine ? mineText : colors.textDim }]}>
                             {formatFileSize(parsed.attachment.size)} · {parsed.attachment.type.toUpperCase()}
                           </Text>
                         </View>
-                        <Feather name="download" size={14} color={isMine ? 'rgba(255,255,255,0.7)' : colors.textDim} />
+                        <Feather name="download" size={14} color={isMine ? mineText : colors.textDim} />
                       </TouchableOpacity>
                     )}
                     {parsed.text ? (

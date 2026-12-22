@@ -4,8 +4,9 @@ import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 import type { Faq, FaqCategory } from '../types';
 import type { useFaqSearch } from '../hooks/useFaqSearch';
-import type { useSupportChat } from '../hooks/useSupportChat';
-import type { useSupportTicket } from '../hooks/useSupportTicket';
+import type { useSupportChat } from '../../../../features/support/useSupportChat';
+import type { useSupportTicket } from '../../../../features/support/useSupportTicket';
+import MyTickets from '../../../../features/support/MyTickets';
 import { HelpField, SupportChatDialog, SupportTicketDialog } from './TeacherHelpDialogs';
 import { makeTeacherHelpStyles } from './teacherHelpStyles';
 
@@ -18,7 +19,7 @@ const categoryIcons: Record<FaqCategory, React.ComponentProps<typeof Feather>['n
   Support: 'help-circle',
 };
 
-export function TeacherHelpCenter({ colors, email, faqs, faq, chat, ticket, suggestions }: {
+export function TeacherHelpCenter({ colors, email, faqs, faq, chat, ticket, suggestions, messageCard }: {
   colors: AppColors;
   email?: string;
   faqs: Faq[];
@@ -26,6 +27,7 @@ export function TeacherHelpCenter({ colors, email, faqs, faq, chat, ticket, sugg
   chat: ReturnType<typeof useSupportChat>;
   ticket: ReturnType<typeof useSupportTicket>;
   suggestions: string[];
+  messageCard: React.ReactNode;
 }) {
   const { width } = useWindowDimensions();
   const compact = width < 720;
@@ -65,6 +67,8 @@ export function TeacherHelpCenter({ colors, email, faqs, faq, chat, ticket, sugg
               description="Tell our support team what happened so they can help."
               action="Submit Ticket" onPress={ticket.openTicket} />
           </View>
+          {messageCard}
+          <MyTickets colors={colors} version={ticket.ticketsVersion} titleStyle={styles.sectionTitle} />
 
           <View style={styles.faqSection}>
             <View style={styles.titleRow}>

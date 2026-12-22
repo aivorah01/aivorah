@@ -23,6 +23,7 @@ jest.mock('../../../../../context/NotificationContext', () => ({
   useNotification: () => ({ refresh: jest.fn() }),
 }));
 
+jest.mock('../../../../../components/common/Header', () => () => null);
 jest.mock('../../../../../context/ThemeContext', () => ({
   useTheme: () => ({
     colors: {

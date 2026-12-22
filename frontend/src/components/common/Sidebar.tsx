@@ -45,6 +45,7 @@ const STUDENT_NAV_ITEMS = [
       'WordWizard', 'DrawingBuddy', 'AIStoryteller', 'NCERTChapters',
     ] },
   { label: 'AI Coach',         icon: 'message-circle',screen: 'AICoach',           group: 'MENU',    premium: false },
+  { label: 'Messages', icon: 'message-square', screen: 'Messages', group: 'MENU', premium: false },
   { label: 'Schedule',         icon: 'calendar-days',     screen: 'Schedule',           group: 'MENU',    premium: false },
   { label: 'Attendance',       icon: 'calendar-check',    screen: 'StudentAttendance',  group: 'MENU',    premium: false },
   { label: 'Timetable', icon: 'clock', screen: 'Timetable', group: 'MENU', premium: false },
@@ -129,6 +130,7 @@ const ADMIN_NAV_ITEMS = [
   { label: 'Bulk Import', icon: 'upload-cloud', screen: 'BulkImport', group: 'MENU' },
   { label: 'LLM Usage', icon: 'cpu', screen: 'LlmUsage', group: 'MENU' },
   { label: 'Current Affairs', icon: 'newspaper', screen: 'CurrentAffairsAdmin', group: 'MENU' },
+  { label: 'Support', icon: 'life-buoy', screen: 'SupportTickets', group: 'MENU' },
 ];
 
 const SUPER_ADMIN_NAV_ITEMS = [

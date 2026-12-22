@@ -4,8 +4,8 @@ import { Feather } from '@expo/vector-icons';
 import { BrandLockup, BrandWordmark } from '../../../../components/common/BrandLogo';
 import MicButton from '../../../../components/common/MicButton';
 import type { AppColors } from '../../../../theme';
-import type { useSupportChat } from '../hooks/useSupportChat';
-import type { useSupportTicket } from '../hooks/useSupportTicket';
+import type { useSupportChat } from '../../../../features/support/useSupportChat';
+import type { useSupportTicket } from '../../../../features/support/useSupportTicket';
 import type { makeTeacherHelpStyles } from './teacherHelpStyles';
 
 type HelpStyles = ReturnType<typeof makeTeacherHelpStyles>;
