@@ -32,7 +32,8 @@ const LIMIT = Number(arg('--limit') || 0);
 const SKIP_SAVED = process.argv.includes('--skip-saved');
 // The Render auth service is retired; books are served by the Cloud Run backend's auth service.
 const BOOKS = process.env.NCERT_BOOKS_URL || 'https://aivorah-backend-345426001727.asia-south1.run.app/auth/data/ncert_books/';
-const MODELS = ['gemini-3-flash-preview', 'gemini-flash-lite-latest'];
+// GEMINI_MODELS=gemini-3-flash-preview keeps a run off the lighter model, whose lessons are short.
+const MODELS = (process.env.GEMINI_MODELS || 'gemini-3-flash-preview,gemini-flash-lite-latest').split(',');
 fs.mkdirSync(OUT, { recursive: true });
 
 const keyFile = path.join(os.homedir(), '.config', 'aivorah', 'gemini_keys.txt');
