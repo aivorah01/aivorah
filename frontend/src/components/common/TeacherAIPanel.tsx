@@ -154,7 +154,16 @@ export default function TeacherAIPanel() {
     }
   }, [messages, loading]);
 
-  const classSummary = students.map(s =>
+  // The model miscounts long lists, so it gets the totals ready-made.
+  const statusCounts = students.reduce<Record<string, number>>((n, s) => {
+    const label = STATUS_META[resolveStudentStatus(s)].label;
+    return { ...n, [label]: (n[label] || 0) + 1 };
+  }, {});
+  const totals = `Exact totals, use these and do not count again: ${students.length} students; ` +
+    `${Object.entries(statusCounts).map(([label, n]) => `${label}: ${n}`).join(', ')}; ` +
+    `${students.filter(s => (s.completedTopics || []).length > 0).length} have finished at least one topic; ` +
+    `${students.filter(s => !s.lastActive).length} have never been active.\n`;
+  const classSummary = (students.length ? totals : '') + students.map(s =>
     `${s.name} (${s.grade}, ${normalizeCurriculum(s.curriculum)}): ${s.progressPct || 0}% progress, ` +
     `${(s.completedTopics || []).length} topics done [${(s.completedTopics || []).join(', ') || 'none'}], ` +
     `${s.currentStreak || 0}-day streak, ${s.assignmentsDone || 0} assignments, ` +
