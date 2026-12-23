@@ -7,6 +7,7 @@
 const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
+jest.mock('../../services/firebaseAdmin', () => ({ auth: () => ({ verifyIdToken: async (token) => ({ email: token }) }) }));
 
 const request = require('supertest');
 const app = require('../../index');
@@ -22,7 +23,7 @@ describe('POST /parent/:parentEmail/children (link an existing student)', () => 
     mockSb.setTable('parent_children', { data: null, error: null });
 
     const res = await request(app)
-      .post('/parent/Parent@Example.com/children')
+      .post('/parent/Parent@Example.com/children').set('Authorization', 'Bearer Parent@Example.com')
       .send({ childEmail: 'kid@example.com' });
 
     expect(res.status).toBe(200);
@@ -39,7 +40,7 @@ describe('POST /parent/:parentEmail/children (link an existing student)', () => 
     mockSb.setTable('users', { data: { id: 't1', name: 'Teacher', email: 'teacher@example.com', grade: null, school: 'X', role: 'teacher' }, error: null });
 
     const res = await request(app)
-      .post('/parent/parent@example.com/children')
+      .post('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com')
       .send({ childEmail: 'teacher@example.com' });
 
     expect(res.status).toBe(404);
@@ -50,7 +51,7 @@ describe('POST /parent/:parentEmail/children (link an existing student)', () => 
     mockSb.setTable('users', { data: { id: 'p2', name: 'Other Parent', email: 'other-parent@example.com', grade: null, school: 'X', role: 'parent' }, error: null });
 
     const res = await request(app)
-      .post('/parent/parent@example.com/children')
+      .post('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com')
       .send({ childEmail: 'other-parent@example.com' });
 
     expect(res.status).toBe(404);
@@ -60,7 +61,7 @@ describe('POST /parent/:parentEmail/children (link an existing student)', () => 
     mockSb.setTable('users', { data: null, error: null });
 
     const res = await request(app)
-      .post('/parent/parent@example.com/children')
+      .post('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com')
       .send({ childEmail: 'nobody@example.com' });
 
     expect(res.status).toBe(404);
@@ -71,7 +72,7 @@ describe('GET /parent/:parentEmail/children', () => {
   test('no linked children -> empty array', async () => {
     mockSb.setTable('parent_children', { data: [], error: null });
 
-    const res = await request(app).get('/parent/parent@example.com/children');
+    const res = await request(app).get('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual([]);
@@ -95,7 +96,7 @@ describe('GET /parent/:parentEmail/children', () => {
     });
     global.fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ totalTopics: 17 }) });
 
-    const res = await request(app).get('/parent/parent@example.com/children');
+    const res = await request(app).get('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body).toHaveLength(1);
@@ -128,7 +129,7 @@ describe('GET /parent/:parentEmail/children', () => {
     mockSb.setTable('student_stats', { data: [], error: null });
     global.fetch.mockRejectedValueOnce(new Error('network error'));
 
-    const res = await request(app).get('/parent/parent@example.com/children');
+    const res = await request(app).get('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body[0].totalTopics).toBe(0);
@@ -142,7 +143,7 @@ describe('GET /parent/:parentEmail/children', () => {
     mockSb.setTable('student_stats', { data: [], error: null });
     global.fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ totalTopics: 0 }) });
 
-    const res = await request(app).get('/parent/parent@example.com/children');
+    const res = await request(app).get('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body[0]).toMatchObject({ grade: 'Grade 3', curriculum: 'IB PYP', profileGrade: '', profileCurriculum: '' });
@@ -156,7 +157,7 @@ describe('GET /parent/:parentEmail/children', () => {
     mockSb.setTable('student_stats', { data: [], error: null });
     global.fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ totalTopics: 0 }) });
 
-    const res = await request(app).get('/parent/parent@example.com/children');
+    const res = await request(app).get('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body[0]).toMatchObject({ curriculum: 'CBSE', profileCurriculum: 'CBSE', profileGrade: 'Grade 8' });
@@ -165,7 +166,7 @@ describe('GET /parent/:parentEmail/children', () => {
   test('supabase error on the parent_children lookup -> 500', async () => {
     mockSb.setTable('parent_children', { data: null, error: { message: 'db down' } });
 
-    const res = await request(app).get('/parent/parent@example.com/children');
+    const res = await request(app).get('/parent/parent@example.com/children').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(500);
   });

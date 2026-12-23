@@ -312,6 +312,9 @@ async function updatePreferences(body) {
 // Legacy preference blobs can still say "NCERT" — never hand that back to the app.
 function normalizePrefsCurricula(rec) {
   if (!rec) return rec;
+  // Never sent from here: parents see a child's first password through students-service.
+  delete rec.initialPassword;
+  delete rec.passwordSavedAt;
   if (rec.curriculum != null) rec.curriculum = normalizeCurriculum(rec.curriculum);
   if (rec.teaches) rec.teaches = normalizeCurriculumEntries(rec.teaches);
   if (rec.children) rec.children = normalizeCurriculumEntries(rec.children);

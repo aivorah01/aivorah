@@ -1,6 +1,7 @@
 const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
+jest.mock('../../services/firebaseAdmin', () => ({ auth: () => ({ verifyIdToken: async (token) => ({ email: token }) }) }));
 
 const request = require('supertest');
 const app = require('../../index');
@@ -48,7 +49,7 @@ describe('"NCERT" is stored and returned as CBSE', () => {
     mockSb.setTable('student_stats', { data: [], error: null });
     global.fetch = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ totalTopics: 5 }) }));
 
-    const res = await request(app).get('/parent/p@real.com/children');
+    const res = await request(app).get('/parent/p@real.com/children').set('Authorization', 'Bearer p@real.com');
     expect(res.status).toBe(200);
     expect(res.body[0].curriculum).toBe('CBSE');
   });

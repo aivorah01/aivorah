@@ -23,6 +23,7 @@ jest.mock('../../services/firebaseAdmin', () => ({
     getUserByEmail: mockGetUserByEmail,
     updateUser: mockUpdateUser,
     generatePasswordResetLink: mockGeneratePasswordResetLink,
+    verifyIdToken: async (token) => ({ email: token }),
   }),
 }));
 
@@ -38,7 +39,7 @@ beforeEach(() => {
 describe('GET /parent/:parentEmail/children/:childId/credentials', () => {
   test('not linked to this parent -> 403', async () => {
     mockSb.setTable('parent_children', { data: null, error: null });
-    const res = await request(app).get('/parent/parent@a.com/children/kid-1/credentials');
+    const res = await request(app).get('/parent/parent@a.com/children/kid-1/credentials').set('Authorization', 'Bearer parent@a.com');
     expect(res.status).toBe(403);
   });
 
@@ -47,7 +48,7 @@ describe('GET /parent/:parentEmail/children/:childId/credentials', () => {
     mockSb.setTable('users', { data: { email: 'kid@aivorah.student', name: 'Kid' }, error: null });
     mockSb.setTable('user_preferences', { data: { data: { studentId: 'STU-1', initialPassword: 'Abc12345', passwordSavedAt: '2026-01-01' } }, error: null });
 
-    const res = await request(app).get('/parent/parent@a.com/children/kid-1/credentials');
+    const res = await request(app).get('/parent/parent@a.com/children/kid-1/credentials').set('Authorization', 'Bearer parent@a.com');
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ loginId: 'kid@aivorah.student', studentId: 'STU-1', initialPassword: 'Abc12345' });
   });
@@ -59,7 +60,7 @@ describe('POST /parent/:parentEmail/children/:childId/resend-credentials', () =>
     mockSb.setTable('users', { data: { email: 'kid@aivorah.student', name: 'Kid' }, error: null });
     mockSb.setTable('user_preferences', { data: { data: {} }, error: null });
 
-    const res = await request(app).post('/parent/parent@a.com/children/kid-1/resend-credentials');
+    const res = await request(app).post('/parent/parent@a.com/children/kid-1/resend-credentials').set('Authorization', 'Bearer parent@a.com');
     expect(res.status).toBe(400);
     expect(mailer.sendCredentialsEmail).not.toHaveBeenCalled();
   });
@@ -69,7 +70,7 @@ describe('POST /parent/:parentEmail/children/:childId/resend-credentials', () =>
     mockSb.setTable('users', { data: { email: 'kid@aivorah.student', name: 'Kid' }, error: null });
     mockSb.setTable('user_preferences', { data: { data: { initialPassword: 'Abc12345', studentId: 'STU-1' } }, error: null });
 
-    const res = await request(app).post('/parent/parent@a.com/children/kid-1/resend-credentials');
+    const res = await request(app).post('/parent/parent@a.com/children/kid-1/resend-credentials').set('Authorization', 'Bearer parent@a.com');
     expect(res.status).toBe(200);
     expect(mailer.sendCredentialsEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'parent@a.com', loginId: 'kid@aivorah.student' }));
   });
@@ -85,7 +86,7 @@ describe('POST /parent/:parentEmail/children/:childId/reset-password', () => {
     mockSb.setTable('users', { data: { email: 'kid@aivorah.student', name: 'Kid' }, error: null });
 
     const freshApp = require('../../index');
-    const res = await request(freshApp).post('/parent/parent@a.com/children/kid-1/reset-password').send({});
+    const res = await request(freshApp).post('/parent/parent@a.com/children/kid-1/reset-password').set('Authorization', 'Bearer parent@a.com').send({});
     expect(res.status).toBe(500);
     jest.dontMock('../../services/firebaseAdmin');
     jest.dontMock('../../services/mailer');
@@ -98,7 +99,7 @@ describe('POST /parent/:parentEmail/children/:childId/reset-password', () => {
     mockGeneratePasswordResetLink.mockResolvedValue('https://real-firebase-link/?oobCode=xyz123&other=1');
 
     const res = await request(app)
-      .post('/parent/parent@a.com/children/kid-1/reset-password')
+      .post('/parent/parent@a.com/children/kid-1/reset-password').set('Authorization', 'Bearer parent@a.com')
       .send({ frontendOrigin: 'https://app.example.com' });
 
     expect(res.status).toBe(200);
@@ -111,7 +112,7 @@ describe('POST /parent/:parentEmail/children/:childId/reset-password', () => {
 
   test('child not linked to this parent -> 403', async () => {
     mockSb.setTable('parent_children', { data: null, error: null });
-    const res = await request(app).post('/parent/parent@a.com/children/kid-1/reset-password').send({});
+    const res = await request(app).post('/parent/parent@a.com/children/kid-1/reset-password').set('Authorization', 'Bearer parent@a.com').send({});
     expect(res.status).toBe(403);
   });
 });
@@ -119,7 +120,7 @@ describe('POST /parent/:parentEmail/children/:childId/reset-password', () => {
 describe('PATCH /parent/:parentEmail/children/:childId', () => {
   test('not linked to this parent -> 403', async () => {
     mockSb.setTable('parent_children', { data: null, error: null });
-    const res = await request(app).patch('/parent/parent@a.com/children/kid-1').send({ name: 'New Name' });
+    const res = await request(app).patch('/parent/parent@a.com/children/kid-1').set('Authorization', 'Bearer parent@a.com').send({ name: 'New Name' });
     expect(res.status).toBe(403);
   });
 
@@ -130,7 +131,7 @@ describe('PATCH /parent/:parentEmail/children/:childId', () => {
       { data: { id: 'kid-1', name: 'Kiddo', email: 'kid@aivorah.student', grade: 'Grade 4', curriculum: 'CBSE', school: '' }, error: null },
     ]);
 
-    const res = await request(app).patch('/parent/parent@a.com/children/kid-1').send({ name: 'Kiddo', grade: 'Grade 4' });
+    const res = await request(app).patch('/parent/parent@a.com/children/kid-1').set('Authorization', 'Bearer parent@a.com').send({ name: 'Kiddo', grade: 'Grade 4' });
     expect(res.status).toBe(200);
     expect(res.body.child.name).toBe('Kiddo');
     expect(mockGetUserByEmail).not.toHaveBeenCalled();
@@ -144,7 +145,7 @@ describe('PATCH /parent/:parentEmail/children/:childId', () => {
       { data: { id: 'someone-else' }, error: null },
     ]);
 
-    const res = await request(app).patch('/parent/parent@a.com/children/kid-1').send({ email: 'taken@real.com' });
+    const res = await request(app).patch('/parent/parent@a.com/children/kid-1').set('Authorization', 'Bearer parent@a.com').send({ email: 'taken@real.com' });
     expect(res.status).toBe(409);
   });
 });
@@ -152,14 +153,14 @@ describe('PATCH /parent/:parentEmail/children/:childId', () => {
 describe('DELETE /parent/:parentEmail/children/:childId', () => {
   test('unlinks the child', async () => {
     mockSb.setTable('parent_children', { error: null });
-    const res = await request(app).delete('/parent/parent@a.com/children/kid-1');
+    const res = await request(app).delete('/parent/parent@a.com/children/kid-1').set('Authorization', 'Bearer parent@a.com');
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
   });
 
   test('supabase error -> 500', async () => {
     mockSb.setTable('parent_children', { error: { message: 'db down' } });
-    const res = await request(app).delete('/parent/parent@a.com/children/kid-1');
+    const res = await request(app).delete('/parent/parent@a.com/children/kid-1').set('Authorization', 'Bearer parent@a.com');
     expect(res.status).toBe(500);
   });
 });

@@ -9,6 +9,9 @@ const { sendCredentialsEmail, sendEmailOtpCode, sendPasswordResetEmail } = requi
 const otpStore = require('../services/otpStore');
 const { normalizeCurriculum } = require('../services/curriculum');
 const firebaseAdmin = require('../services/firebaseAdmin');
+const { requireParentSelf } = require('../middleware/parentAuth');
+
+router.param('parentEmail', requireParentSelf);
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 

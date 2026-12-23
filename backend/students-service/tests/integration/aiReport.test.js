@@ -7,6 +7,7 @@
 const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
+jest.mock('../../services/firebaseAdmin', () => ({ auth: () => ({ verifyIdToken: async (token) => ({ email: token }) }) }));
 
 const mockGroqCreate = jest.fn();
 jest.mock('groq-sdk', () => jest.fn().mockImplementation(() => ({
@@ -42,7 +43,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
   test('parent not linked to child -> 403, no Groq call made', async () => {
     mockSb.setTable('parent_children', { data: null, error: null });
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(403);
     expect(mockGroqCreate).not.toHaveBeenCalled();
@@ -52,7 +53,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
     mockSb.setTable('parent_children', { data: { child_id: 'child-1' }, error: null });
     mockSb.setTable('users', { data: null, error: null });
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(404);
   });
@@ -66,7 +67,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
     mockSb.setTable('challenge_assignments', { data: [], error: null });
     mockSb.setTable('analytics_events', { data: [], error: null });
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body.noData).toBe(true);
@@ -100,7 +101,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
       error: null,
     });
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(mockGroqCreate).toHaveBeenCalledTimes(1);
@@ -123,7 +124,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
       choices: [{ message: { content: `Here you go:\n${JSON.stringify(aiReportJson({ whats_going_well: 'nice work' }))}\nEnjoy!` } }],
     });
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body.report.whats_going_well).toBe('nice work');
@@ -139,7 +140,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
     mockSb.setTable('analytics_events', { data: [], error: null });
     mockGroqCreate.mockRejectedValue(new Error('model_not_found'));
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(500);
     expect(res.body.error).toMatch(/model_not_found/);
@@ -157,7 +158,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
       choices: [{ message: { content: JSON.stringify(aiReportJson({ whats_going_well: 'Shows a strong grasp of numbers.' })) } }],
     });
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body.report.whats_going_well).not.toMatch(/strong grasp/i);
@@ -184,7 +185,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
 
     test('asks Groq for JSON mode, low reasoning and enough tokens so the reply is not cut off', async () => {
       activeChild();
-      await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+      await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
       const args = mockGroqCreate.mock.calls[0][0];
       expect(args.response_format).toEqual({ type: 'json_object' });
@@ -196,7 +197,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
       activeChild();
       mockGroqCreate.mockResolvedValueOnce(truncated).mockResolvedValueOnce(good({ whats_going_well: 'second try' }));
 
-      const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+      const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
       expect(res.status).toBe(200);
       expect(mockGroqCreate).toHaveBeenCalledTimes(2);
@@ -207,7 +208,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
       activeChild();
       mockGroqCreate.mockResolvedValue(truncated);
 
-      const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+      const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
       expect(res.status).toBe(502);
       expect(mockGroqCreate).toHaveBeenCalledTimes(2);
@@ -219,7 +220,7 @@ describe('GET /parent/:parentEmail/children/:childId/ai-report', () => {
       activeChild();
       mockGroqCreate.mockRejectedValue(Object.assign(new Error('429 Rate limit reached for model openai/gpt-oss-120b in organization org_x'), { status: 429 }));
 
-      const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+      const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
       expect(res.status).toBe(503);
       expect(mockGroqCreate).toHaveBeenCalledTimes(1);
@@ -259,7 +260,7 @@ describe('AI report reads practice tests from topic_attempts', () => {
     mockSb.setTable('analytics_events', { data: [], error: null });
     mockSb.setTable('topic_attempts', { data: [{ topic: 'A Concrete Example', subject: 'English', score: 80, total_questions: 6, created_at: '2026-11-18T10:00:00Z' }], error: null });
 
-    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report');
+    const res = await request(app).get('/parent/parent@example.com/children/child-1/ai-report').set('Authorization', 'Bearer parent@example.com');
 
     expect(res.status).toBe(200);
     expect(res.body.noData).toBeUndefined();

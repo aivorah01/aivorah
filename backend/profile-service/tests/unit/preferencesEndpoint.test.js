@@ -67,6 +67,16 @@ describe('updatePreferences', () => {
     expect(rec.children[0].curriculum).toBe('CBSE');
   });
 
+  test('a saved first password is never returned, and stays saved', async () => {
+    const saved = () => ({ bio: 'hi', initialPassword: 'Abc12345', passwordSavedAt: '2026-09-01' });
+    mockGetPreferences.mockImplementation(async () => saved());
+    expect(await fetchPreferences('a@a.com')).toEqual({ bio: 'hi' });
+    expect(await updatePreferences({ email: 'a@a.com', bio: 'hi' })).toEqual({ bio: 'hi' });
+    const patch = mockSetPreferences.mock.calls[0][1];
+    expect(patch).not.toHaveProperty('initialPassword');
+    expect(patch).not.toHaveProperty('passwordSavedAt');
+  });
+
   test('grade/curriculum/location/phone also write through to the real users table', async () => {
     await updatePreferences({ email: 'a@a.com', grade: 'Grade 5', curriculum: 'IB PYP', location: 'Chennai' });
     expect(mockSb.supabase.from).toHaveBeenCalledWith('users');
