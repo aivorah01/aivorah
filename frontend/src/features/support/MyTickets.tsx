@@ -1,8 +1,11 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { AppColors } from '../../theme';
-import { closeMyTicket, listMyTickets, replyToMyTicket, type Ticket } from './supportApi';
+import { usePollWhileFocused } from '../../hooks/usePollWhileFocused';
+import { closeMyTicket, listMyTickets, markMyTicketSeen, replyToMyTicket, type Ticket } from './supportApi';
 import TicketThread from './TicketThread';
+
+const REFRESH_MS = 8000;
 
 /** "My tickets" on every role's Help Center: saved tickets, the team's replies, and answering back. */
 export default function MyTickets({ colors, version = 0, titleStyle }: {
@@ -25,7 +28,22 @@ export default function MyTickets({ colors, version = 0, titleStyle }: {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- loads from the server on open and after a new ticket
   useEffect(() => { void load(); }, [load, version]);
 
-  const replace = (t: Ticket) => setTickets((prev) => (prev || []).map((x) => (x.id === t.id ? t : x)));
+  // Goes up with each reply or close, so a refresh that started before it is dropped.
+  const changes = useRef(0);
+  const replace = (t: Ticket) => {
+    changes.current += 1;
+    setTickets((prev) => (prev || []).map((x) => (x.id === t.id ? t : x)));
+  };
+
+  // New replies and ticks appear without reopening the page.
+  usePollWhileFocused(async () => {
+    if (!tickets?.length) return;
+    const before = changes.current;
+    try {
+      const list = await listMyTickets();
+      if (before === changes.current) setTickets(list);
+    } catch { /* keep what is shown; the next refresh tries again */ }
+  }, REFRESH_MS);
 
   return (
     <View testID="my-tickets" style={styles.section}>
@@ -43,6 +61,7 @@ export default function MyTickets({ colors, version = 0, titleStyle }: {
         <Text style={{ color: colors.textMuted, fontSize: 14 }}>You have no tickets yet. When you submit one, it stays here with our reply.</Text>
       ) : tickets.map((t) => (
         <TicketThread key={t.id} ticket={t} colors={colors}
+          onSeen={() => markMyTicketSeen(t.id)}
           onReply={async (message) => replace(await replyToMyTicket(t.id, message))}
           onStatus={t.status === 'closed' ? undefined : async () => replace(await closeMyTicket(t.id))} />
       ))}

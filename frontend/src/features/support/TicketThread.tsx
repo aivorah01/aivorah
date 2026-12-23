@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { radius } from '../../theme';
 import type { AppColors } from '../../theme';
+import MessageTicks from './MessageTicks';
 import type { Ticket, TicketStatus } from './supportApi';
 
 const STATUS_FOR_USER: Record<TicketStatus, string> = { open: 'Waiting for reply', answered: 'Answered', closed: 'Closed' };
@@ -11,13 +12,15 @@ const STATUS_FOR_TEAM: Record<TicketStatus, string> = { open: 'Open', answered: 
 const when = (iso: string) => new Date(iso).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 /** One ticket: a row that opens into its messages, a reply box and close / reopen. */
-export default function TicketThread({ ticket, colors, team = false, onReply, onStatus }: {
+export default function TicketThread({ ticket, colors, team = false, onReply, onStatus, onSeen }: {
   ticket: Ticket;
   colors: AppColors;
   /** True on the Aivorah team's page. */
   team?: boolean;
   onReply: (message: string) => Promise<void>;
   onStatus?: (status: TicketStatus) => Promise<void>;
+  /** The other side's messages are on screen. */
+  onSeen: () => Promise<unknown>;
 }) {
   const s = makeStyles(colors);
   const [open, setOpen] = useState(false);
@@ -26,6 +29,14 @@ export default function TicketThread({ ticket, colors, team = false, onReply, on
   const [error, setError] = useState('');
   const accent = colors.primary || colors.accentYellow;
   const label = (team ? STATUS_FOR_TEAM : STATUS_FOR_USER)[ticket.status];
+
+  const markSeen = useRef(onSeen);
+  useEffect(() => { markSeen.current = onSeen; });
+  // Runs again after each refresh until the server has saved it, so a failed call is retried.
+  useEffect(() => {
+    const unseen = ticket.messages.some((m) => (m.from === 'team') !== team && !m.seenAt);
+    if (open && unseen) Promise.resolve(markSeen.current()).catch(() => {});
+  }, [open, team, ticket.messages]);
 
   async function act(work: () => Promise<void>, done?: () => void) {
     if (busy) return;
@@ -57,6 +68,7 @@ export default function TicketThread({ ticket, colors, team = false, onReply, on
               <View key={m.id} style={[s.bubble, mine && s.bubbleMine]}>
                 <Text style={s.meta}>{mine ? 'You' : m.from === 'team' ? 'Aivorah support' : ticket.user?.name || 'User'} · {when(m.createdAt)}</Text>
                 <Text style={s.text} selectable>{m.body}</Text>
+                {mine && <View style={s.ticks}><MessageTicks message={m} color={colors.textMuted} /></View>}
               </View>
             );
           })}
@@ -93,6 +105,7 @@ const makeStyles = (c: AppColors) => StyleSheet.create({
   bubble: { alignSelf: 'flex-start', maxWidth: '88%', gap: 3, padding: 11, borderRadius: 12, borderWidth: 1, borderColor: c.borderColor, backgroundColor: c.bgDark },
   bubbleMine: { alignSelf: 'flex-end' },
   text: { fontSize: 14, lineHeight: 21, color: c.textMain },
+  ticks: { alignSelf: 'flex-end' },
   input: { minHeight: 64, borderWidth: 1, borderColor: c.borderColor, borderRadius: 10, padding: 11, fontSize: 16, color: c.textMain, textAlignVertical: 'top' },
   error: { fontSize: 13, color: c.accentRed || '#ef4444' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 10 },

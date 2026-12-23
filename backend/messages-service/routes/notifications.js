@@ -1,9 +1,13 @@
 const express = require('express');
 const { requireUser } = require('../middleware/firebaseAuth');
 const svc = require('../services/notifications');
+const { personOnline } = require('../services/supportTicks');
 
 const router = express.Router();
 router.use(requireUser);
+// The open app calls here every few seconds, so support messages waiting for this
+// person are now delivered. In the background: it never delays or fails the call.
+router.use((req, _res, next) => { void personOnline(req.auth); next(); });
 
 // GET /notifications?limit=&cursor=&unreadOnly=true — newest first, keyset-paginated
 router.get('/', async (req, res) => {

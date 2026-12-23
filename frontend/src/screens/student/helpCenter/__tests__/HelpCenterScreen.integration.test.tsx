@@ -7,6 +7,7 @@ import HelpCenterScreen from '../HelpCenterScreen';
 
 jest.setTimeout(15000);
 
+jest.mock('../../../../hooks/usePollWhileFocused', () => ({ usePollWhileFocused: jest.fn() }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn(), canGoBack: () => false }),
   useRoute: () => ({ key: 'HelpCenter', name: 'HelpCenter' }),
