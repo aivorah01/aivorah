@@ -13,8 +13,10 @@ jest.mock('../../services/libraryService', () => ({
   removeLibraryItem: jest.fn(),
   assignFromLibrary: jest.fn(),
   fetchLibraryItem: jest.fn(),
+  fetchQuizPreviewHtml: jest.fn(),
   editLibraryTemplate: jest.fn(),
 }));
+jest.mock('react-native-webview', () => ({ WebView: () => null }));
 // A plain field: type the date straight in
 jest.mock('../../../../../components/common/DatePicker', () => {
   const { TextInput } = require('react-native');
@@ -53,7 +55,7 @@ test('lists reusable templates without assignment-tracking dates', async () => {
   expect(await screen.findByText('Fractions quiz')).toBeTruthy();
   expect(screen.getByText('My family essay')).toBeTruthy();
   expect(screen.queryByText(/last on/)).toBeNull();
-  expect(screen.getAllByRole('button', { name: 'Assign Again' })).toHaveLength(2);
+  expect(screen.getAllByRole('button', { name: 'Assign' })).toHaveLength(2);
 });
 
 test('search, preview and edit work on just the selected template', async () => {
@@ -71,6 +73,25 @@ test('search, preview and edit work on just the selected template', async () => 
   await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
   expect(await screen.findByText('Revised fractions')).toBeTruthy();
   expect(mocked.editLibraryTemplate).toHaveBeenCalledWith('i1', 'Revised fractions', 'Read carefully');
+});
+
+test('the card stacks its text and buttons, even though the shared card style is a row', async () => {
+  await renderLib({ styles: { card: { flexDirection: 'row', overflow: 'hidden' } } });
+  await screen.findByText('Fractions quiz');
+  expect(StyleSheet.flatten(screen.getAllByTestId('my-library-card')[0].props.style).flexDirection).toBe('column');
+});
+
+test('tapping the card opens the preview: quiz tasks and assignment steps are listed, and it can be assigned from there', async () => {
+  mocked.fetchLibraryItem.mockResolvedValue({ ...ITEMS[0], content: {
+    interactiveQuiz: { tasks: [{ title: 'Task 1', questions: [{ question: 'What is 3 x 4?' }] }] },
+    taskSteps: [{ label: 'Step', instructions: 'Draw a number line', problems: ['Mark 7 on it'] }],
+  } });
+  await renderLib();
+  await screen.findByText('Fractions quiz');
+  await act(async () => { fireEvent.press(screen.getAllByTestId('my-library-card')[0]); });
+  for (const text of [/What is 3 x 4/, /Draw a number line/, /Mark 7 on it/]) expect(await screen.findByText(text)).toBeTruthy();
+  await act(async () => { fireEvent.press(screen.getByTestId('my-library-preview-assign')); });
+  expect(await screen.findByTestId('due-date')).toBeTruthy();
 });
 
 test('the grade / subject chips filter it', async () => {

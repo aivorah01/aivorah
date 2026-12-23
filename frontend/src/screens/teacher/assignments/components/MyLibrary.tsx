@@ -1,6 +1,6 @@
 /**
  * My Library - every assignment this teacher has created, private to them
- * (aivorah-assignments-service /assignments/library). Assign sends it again
+ * (aivorah-assignments-service /assignments/library). Tapping a card previews it; Assign sends it again
  * with a new due date to the whole class or one student (e.g. a new joiner);
  * Remove takes it out of the library (the assignments already given stay).
  */
@@ -8,17 +8,30 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, ScrollView, TextInput, Platform, Alert, Linking } from 'react-native';
 import ActivityIndicator from '../../../../components/common/AivorahLoader';
 import { Feather } from '@expo/vector-icons';
+import { WebView } from 'react-native-webview';
 import { fonts, type AppColors } from '../../../../theme';
 import DatePicker from '../../../../components/common/DatePicker';
 import { SUBJECT_COLORS } from '../constants';
 import type { StudentItem } from '../types';
-import { fetchMyLibrary, fetchLibraryItem, editLibraryTemplate, removeLibraryItem, assignFromLibrary, LibraryItem } from '../services/libraryService';
+import { fetchMyLibrary, fetchLibraryItem, fetchQuizPreviewHtml, editLibraryTemplate, removeLibraryItem, assignFromLibrary, LibraryItem } from '../services/libraryService';
 import { sameGrade, normalizeSubject, TeacherScope } from '../utils/teacherScope';
 
 const todayKey = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
+
+// Everything a student is asked to do in a saved template, as plain text lines.
+function previewLines(content: Record<string, any> | undefined): string[] {
+  const list = (value: any): any[] => (Array.isArray(value) ? value : []);
+  const lines = [
+    ...list(content?.questions),
+    ...list(content?.quizQuestions),
+    ...list(content?.taskSteps).flatMap(step => [step?.instructions || step?.label, step?.provocation, ...list(step?.problems), ...list(step?.reflectionPrompts)]),
+    ...list(content?.interactiveQuiz?.tasks).flatMap(task => list(task?.questions).length ? task.questions : [task?.title]),
+  ].map(q => (typeof q === 'string' ? q : q?.question || q?.text || q?.prompt || q?.title));
+  return [...new Set(lines.filter((line): line is string => typeof line === 'string' && !!line.trim()))];
+}
 
 export function MyLibrary({ active, teacherEmail, students, scope, subject, grade, colors, gold, styles, onAssigned }: {
   active: boolean;
@@ -41,7 +54,7 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
   const [subjectSelection, setSubject] = useState('');
   const [gradeSelection, setGrade] = useState('');
   const [gridWidth, setGridWidth] = useState(0);
-  const [detail, setDetail] = useState<{ id: string; mode: 'preview' | 'edit'; item?: LibraryItem; error?: string } | null>(null);
+  const [detail, setDetail] = useState<{ id: string; mode: 'preview' | 'edit'; item?: LibraryItem; html?: string; error?: string } | null>(null);
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
   const [working, setWorking] = useState(false);
@@ -69,7 +82,9 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
     try {
       const full = await fetchLibraryItem(item.id);
       setTitle(full.title); setNote(full.content?.note ?? '');
-      setDetail(current => current?.id === item.id ? { id: item.id, mode, item: full } : current);
+      // An interactive quiz is shown as the student sees it; if that can't load, its questions are listed.
+      const html = mode === 'preview' ? await fetchQuizPreviewHtml(full.content?.interactiveQuiz) : undefined;
+      setDetail(current => current?.id === item.id ? { id: item.id, mode, item: full, html } : current);
     } catch (err) {
       setDetail(current => current?.id === item.id ? { ...current, error: err instanceof Error ? err.message : 'Could not open this template.' } : current);
     }
@@ -120,16 +135,9 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
       <Text style={{ fontSize: 13, color: primary ? '#fff' : colors.textMain, fontWeight: '700' }}>{label}</Text>
     </TouchableOpacity>;
   const content = detail?.item?.content;
-  const previewQuestions = [
-    ...(Array.isArray(content?.questions) ? content.questions : []),
-    ...(Array.isArray(content?.quizQuestions) ? content.quizQuestions : []),
-    ...(Array.isArray(content?.taskSteps) ? content.taskSteps : []),
-    ...(Array.isArray(content?.interactiveQuiz?.tiers)
-      ? content.interactiveQuiz.tiers.flatMap((tier: { questions?: unknown[] }) => Array.isArray(tier.questions) ? tier.questions : []) : []),
-  ].flatMap(question => {
-    const value = typeof question === 'string' ? question : question?.question || question?.text || question?.prompt || question?.title;
-    return typeof value === 'string' && value.trim() ? [value] : [];
-  });
+  const lines = previewLines(content);
+  const attachments = [...new Set([...(Array.isArray(content?.documentUrls) ? content.documentUrls : []), content?.documentUrl])]
+    .filter((url): url is string => typeof url === 'string' && /^https?:\/\//.test(url));
   const select = (label: string, value: string, setValue: (v: string) => void, options: (string | null)[]) => <select
     aria-label={label} value={value} onChange={e => setValue(e.currentTarget.value)}
     style={{ minHeight: 42, minWidth: 150, maxWidth: '100%', borderRadius: 10, border: `1px solid ${colors.borderColor}`, color: colors.textMain, backgroundColor: colors.cardDark, padding: '6px 9px', fontSize: 14 }}>
@@ -159,7 +167,7 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
         {shown.map((it) => {
           const c = SUBJECT_COLORS[it.subject || ''] || gold;
           return (
-            <View key={it.id} testID="my-library-card" style={[styles.card, { width: cardWidth, minWidth: 0, borderRadius: 15, padding: 14, gap: 12 }]}>
+            <TouchableOpacity key={it.id} testID="my-library-card" activeOpacity={0.9} accessible={false} onPress={() => void openDetail(it, 'preview')} style={[styles.card, { width: cardWidth, minWidth: 0, flexDirection: 'column', borderRadius: 15, padding: 14, gap: 12 }]}>
               <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
                 <View style={{ width: 45, height: 45, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: c + '20' }}>
                   <Feather name={it.type === 'quiz' ? 'check-square' : 'file-text'} color={c} size={22} />
@@ -177,22 +185,26 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
               <View style={{ marginTop: 'auto', borderTopWidth: 1, borderColor: colors.borderColor, paddingTop: 10, flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
                 {action('Preview', 'eye', () => void openDetail(it, 'preview'))}
                 {action('Edit', 'edit-2', () => void openDetail(it, 'edit'))}
-                {action('Assign Again', 'repeat', () => setAssigning(it), true, 'my-library-assign')}
+                {action('Assign', 'send', () => setAssigning(it), true, 'my-library-assign')}
               </View>
-            </View>
+            </TouchableOpacity>
           );
         })}
       </View>
       {!!detail && <Modal visible transparent animationType="fade" onRequestClose={() => { if (!working) setDetail(null); }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 14, backgroundColor: 'rgba(0,0,0,0.55)' }}>
-          <View style={{ width: '100%', maxWidth: 640, maxHeight: '90%', backgroundColor: colors.cardDark, borderRadius: 16, padding: 16, gap: 12 }}>
+          <View style={{ width: '100%', maxWidth: detail.html ? 960 : 640, maxHeight: '90%', ...(detail.html ? { height: '90%' } : {}), backgroundColor: colors.cardDark, borderRadius: 16, padding: 16, gap: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <Text style={[styles.cardTitle, { flex: 1 }]}>{detail.mode === 'edit' ? 'Edit template' : detail.item?.title || 'Template preview'}</Text>
+              {detail.mode === 'preview' && !!detail.item && action('Assign', 'send', () => { setAssigning(detail.item!); setDetail(null); }, true, 'my-library-preview-assign')}
               {action('Close', 'x', () => { if (!working) setDetail(null); })}
             </View>
             {!!detail.error && <Text accessibilityRole="alert" style={{ color: colors.accentRed }}>{detail.error}</Text>}
             {!detail.item && !detail.error && <ActivityIndicator color={gold} />}
-            {!!detail.item && <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 10 }}>
+            {!!detail.html && (Platform.OS === 'web'
+              ? <iframe title="Quiz preview" srcDoc={detail.html} sandbox="allow-scripts" style={{ flex: 1, minHeight: 0, width: '100%', border: 'none', borderRadius: 10 }} />
+              : <WebView source={{ html: detail.html }} originWhitelist={['*']} style={{ flex: 1 }} />)}
+            {!!detail.item && !detail.html && <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 10 }}>
               {detail.mode === 'edit' ? <>
                 <Text style={{ color: colors.textMain, fontWeight: '700' }}>Title</Text>
                 <TextInput accessibilityLabel="Template title" value={title} onChangeText={setTitle} maxLength={200} style={{ color: colors.textMain, borderWidth: 1, borderColor: colors.borderColor, padding: 9, borderRadius: 8 }} />
@@ -201,9 +213,9 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
               </> : <>
                 <Text style={{ color: colors.textMuted }}>{[detail.item.subject, detail.item.grade, detail.item.type].filter(Boolean).join(' · ')}</Text>
                 {!!content?.note && <Text style={{ color: colors.textMain }}>{content.note}</Text>}
-                {[...new Set(previewQuestions)].map((body, index) => <Text key={body} style={{ color: colors.textMain }}>{index + 1}. {body}</Text>)}
-                {[...new Set([...(Array.isArray(content?.documentUrls) ? content.documentUrls : []), content?.documentUrl])]
-                  .filter((url): url is string => typeof url === 'string' && /^https?:\/\//.test(url)).map((url, index) =>
+                {lines.map((body, index) => <Text key={body} style={{ color: colors.textMain }}>{index + 1}. {body}</Text>)}
+                {!lines.length && !content?.note && !attachments.length && <Text style={{ color: colors.textMuted }}>This template has no questions or instructions yet.</Text>}
+                {attachments.map((url, index) =>
                     <TouchableOpacity key={url} accessibilityRole="link" onPress={() => Linking.openURL(url).catch(() => setDetail(current => current && { ...current, error: 'Could not open attachment.' }))}>
                       <Text style={{ color: colors.primary, paddingVertical: 6 }}>Open attachment {index + 1}</Text>
                     </TouchableOpacity>)}

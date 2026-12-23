@@ -41,6 +41,17 @@ export async function fetchLibraryItem(id: string): Promise<LibraryItem> {
   return data.item;
 }
 
+// The interactive quiz as the student sees it. undefined when there is none, or it can't be rendered.
+export async function fetchQuizPreviewHtml(quiz: any): Promise<string | undefined> {
+  if (!Array.isArray(quiz?.tasks) || !quiz.tasks.length) return undefined;
+  try {
+    const res = await fetch(`${ASSIGNMENTS_SERVER_URL}/quiz/render-preview`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quiz }),
+    });
+    return res.ok ? await res.text() : undefined;
+  } catch { return undefined; }
+}
+
 export async function removeLibraryItem(id: string): Promise<void> {
   await request(`/${encodeURIComponent(id)}`, { method: 'DELETE' }, 'Could not remove this library item');
 }
