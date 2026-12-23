@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useCallback } from 'react';
 import { hasReadAloudStories } from '../../screens/student/read-aloud/utils/gradeAccess';
+import { hasSkillChecks } from '../../features/assessment/words';
 import {
   View,
   Text,
@@ -56,6 +57,7 @@ const STUDENT_NAV_ITEMS = [
   { label: 'Read Aloud', icon: 'book-audio', screen: 'ReadAloud', group: 'MENU' },
   { label: 'My Classes', icon: 'school', screen: 'MyClasses', group: 'MENU' },
   { label: 'Assignments', icon: 'clipboard-check', screen: 'Assignments', group: 'FOCUS', premium: false },
+  { label: 'Skill Check', icon: 'graduation-cap', screen: 'SkillCheck', group: 'FOCUS' },
   { label: 'Challenges', icon: 'target', screen: 'Challenges', group: 'FOCUS', premium: false },
   { label: 'Leaderboard', icon: 'trophy', screen: 'Leaderboard', group: 'FOCUS' },
   { label: 'Progress', icon: 'chart-no-axes-column', screen: 'Progress', group: 'FOCUS' },
@@ -79,6 +81,7 @@ const PARENT_NAV_ITEMS = [
   { label: 'Assignments',      icon: 'check-square', screen: 'ParentAssignments', group: 'CHILDREN' },
   { label: 'Challenges',       icon: 'target',       screen: 'ParentChallenges',  group: 'CHILDREN' },
   { label: 'Progress',         icon: 'bar-chart-2',  screen: 'ParentProgress',    group: 'CHILDREN' },
+  { label: 'Skill Results', icon: 'graduation-cap', screen: 'ParentSkillResults', group: 'CHILDREN' },
   { label: 'Parental Controls',icon: 'shield',       screen: 'ParentControls',    group: 'SYSTEM' },
   { label: 'Plans & Billing',  icon: 'credit-card',  screen: 'ParentSubscription', group: 'SYSTEM' },
   { label: 'Settings',         icon: 'settings',     screen: 'ParentSettings',    group: 'SYSTEM' },
@@ -101,6 +104,7 @@ const TEACHER_NAV_ITEMS = [
   { label: 'Learning Paths', icon: 'map', screen: 'TeacherClassLearningPaths', group: 'MANAGE' },
   { label: 'Messages', icon: 'message-square', screen: 'TeacherMessages', group: 'MANAGE' },
   { label: 'Professional Development', icon: 'briefcase', screen: 'TeacherLearningPaths', group: 'MANAGE' },
+  { label: 'Skill Results', icon: 'graduation-cap', screen: 'TeacherSkillResults', group: 'MANAGE' },
   { label: 'Announcements', icon: 'volume-2', screen: 'TeacherAnnouncements', group: 'MANAGE' },
   { label: 'Help Center', icon: 'help-circle', screen: 'TeacherHelp', group: 'SYSTEM' },
   { label: 'Settings', icon: 'settings', screen: 'TeacherSettings', group: 'SYSTEM' },
@@ -119,6 +123,7 @@ const ADMIN_NAV_ITEMS = [
   { label: 'Bulk Import', icon: 'upload-cloud', screen: 'BulkImport', group: 'MENU' },
   { label: 'LLM Usage', icon: 'cpu', screen: 'LlmUsage', group: 'MENU' },
   { label: 'Current Affairs', icon: 'newspaper', screen: 'CurrentAffairsAdmin', group: 'MENU' },
+  { label: 'Skill Checks', icon: 'graduation-cap', screen: 'AssessmentAdmin', group: 'MENU' },
   { label: 'Support', icon: 'life-buoy', screen: 'SupportTickets', group: 'MENU' },
 ];
 
@@ -147,6 +152,7 @@ const SCHOOL_ADMIN_NAV_ITEMS: { label: string; icon: string; screen: string; gro
   { label: 'Grades & Sections',  icon: 'list',          screen: 'SchoolAdminGradesSections', group: 'ACADEMIC STRUCTURE' },
   { label: 'Classes',            icon: 'layers',        screen: 'SchoolAdminClasses',       group: 'ACADEMIC STRUCTURE' },
   { label: 'Attendance',         icon: 'clipboard',     screen: 'SchoolAdminAttendance',    group: 'ACADEMIC STRUCTURE' },
+  { label: 'Skill Results', icon: 'graduation-cap', screen: 'SchoolAdminSkillResults', group: 'ACADEMIC STRUCTURE' },
   { label: 'Timetable', icon: 'columns', screen: 'Timetable', group: 'ACADEMIC STRUCTURE' },
   { label: 'Teachers',           icon: 'user',          screen: 'SchoolAdminTeachers',      group: 'PEOPLE' },
   { label: 'Parents',            icon: 'heart',         screen: 'SchoolAdminParents',       group: 'PEOPLE' },
@@ -201,7 +207,7 @@ export default function DrawerContent(props: any) {
   // instead of routing to an error screen. Admin roles are always school-bound,
   // so this only applies to student/teacher/parent.
   const isB2B = !!user?.schoolId;
-  const SCHOOL_ONLY_SCREENS = ['MyClasses', 'TeacherAttendance', 'ParentAttendance', 'StudentAttendance', 'AnnouncementManager', 'Timetable', 'Resources', 'TeacherStudentReport', 'TeacherPortfolio'];
+  const SCHOOL_ONLY_SCREENS = ['MyClasses', 'TeacherAttendance', 'ParentAttendance', 'StudentAttendance', 'AnnouncementManager', 'Timetable', 'Resources', 'TeacherStudentReport', 'TeacherPortfolio', 'TeacherSkillResults'];
   const NAV_ITEMS_BASE = (!isB2B && (isTeacher || isParent || (!isSuperAdmin && !isSchoolAdmin)))
     ? NAV_ITEMS_ROLE.filter((i) => !SCHOOL_ONLY_SCREENS.includes(i.screen))
     : NAV_ITEMS_ROLE;
@@ -223,7 +229,7 @@ export default function DrawerContent(props: any) {
       : null)
     : null;
   const NAV_ITEMS = (mobileAllow ? NAV_ITEMS_BASE.filter((i) => mobileAllow.includes(i.screen)) : NAV_ITEMS_BASE)
-    .filter((i) => i.screen !== 'ReadAloud' || hasReadAloudStories(user?.grade));
+    .filter((i) => (i.screen !== 'ReadAloud' || hasReadAloudStories(user?.grade)) && (i.screen !== 'SkillCheck' || hasSkillChecks(user?.grade)));
   // The logo / brand name takes you to your own dashboard (the first item of
   // your menu). It used to ask "Leave to Home?" and sign you out.
   const homeItem = NAV_ITEMS[0];

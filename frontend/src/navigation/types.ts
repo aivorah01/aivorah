@@ -50,6 +50,7 @@ export type DrawerParamList = {
   BhagavathaStories: undefined;
   StoryReader: { storyId: string; storyTitle: string };
   ReadAloud: undefined;
+  SkillCheck: undefined;
   DailyHabits: undefined;
   Subscription: undefined;
   Messages: undefined;
@@ -82,6 +83,7 @@ export type ParentDrawerParamList = {
   ParentDailyTasks: undefined;
   ParentSubscription: undefined;
   ParentAnnouncements: { openId?: string } | undefined;
+  ParentSkillResults: undefined;
   ParentAttendance: { childId?: string } | undefined;
   MyClasses: undefined;
   ClassDetail: ClassDetailParams;
@@ -117,6 +119,7 @@ export type TeacherDrawerParamList = {
   Timetable: undefined;
   Resources: undefined;
   TeacherStudentReport: { grade?: string; section?: string; studentId?: string } | undefined;
+  TeacherSkillResults: undefined;
   TeacherPortfolio: undefined;
   Channels: undefined;
 };

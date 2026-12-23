@@ -36,6 +36,7 @@ const ClassDetailScreen = screens.lazyScreen(() => import('../features/classes/c
 const TimetableScreen = screens.lazyScreen(() => import('../screens/shared/timetable/TimetableScreen'));
 const ResourcesScreen = screens.lazyScreen(() => import('../screens/shared/resources/ResourcesScreen'));
 const StudentReportScreen = screens.lazyScreen(() => import('../screens/teacher/student-report/StudentReportScreen'));
+const SkillResultsScreen = screens.lazyScreen(() => import('../screens/shared/skill-results/SkillResultsScreen'));
 const TeacherPortfolioScreen = screens.lazyScreen(() => import('../features/classes/components/TeacherPortfolioScreen'));
 const ChannelsScreen = screens.lazyScreen(() => import('../features/channels/components/ChannelsScreen'));
 const HelpSupportScreen = screens.lazyScreen(() => import('../screens/shared/help-support/HelpSupportScreen'));
@@ -96,6 +97,7 @@ function TeacherPortalNavigator() {
       <Drawer.Screen name="Timetable" component={TimetableScreen} />
       <Drawer.Screen name="Resources" component={ResourcesScreen} />
       <Drawer.Screen name="TeacherStudentReport" component={StudentReportScreen} />
+      <Drawer.Screen name="TeacherSkillResults" component={SkillResultsScreen} />
       <Drawer.Screen name="TeacherPortfolio" component={TeacherPortfolioScreen} />
       <Drawer.Screen name="Channels" component={ChannelsScreen} />
     </Drawer.Navigator>

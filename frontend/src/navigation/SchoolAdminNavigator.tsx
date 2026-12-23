@@ -40,10 +40,12 @@ const ChannelsScreen = screens.lazyScreen(() => import('../features/channels/com
 const TeacherSettingsScreen = screens.lazyScreen(() => import('../screens/teacher/settings/TeacherSettingsScreen'));
 const SchoolAdminMessagesScreen = screens.lazyScreen(() => import('@legacy/school-admin/SchoolAdminMessagesScreen'));
 const HelpSupportScreen = screens.lazyScreen(() => import('../screens/shared/help-support/HelpSupportScreen'));
+const SkillResultsScreen = screens.lazyScreen(() => import('../screens/shared/skill-results/SkillResultsScreen'));
 const TimetableScreen = screens.lazyScreen(() => import('../screens/shared/timetable/TimetableScreen'));
 const ResourcesScreen = screens.lazyScreen(() => import('../screens/shared/resources/ResourcesScreen'));
 
 export type SchoolAdminDrawerParamList = {
+  SchoolAdminSkillResults: undefined;
   SchoolAdminDashboard: undefined;
   SchoolAdminPeople: { initialTab?: 'all' | 'student' | 'teacher' | 'parent' } | undefined;
   SchoolAdminStudents: { openAdd?: boolean; initialStatus?: 'all' | 'invited' | 'active' | 'inactive' | 'archived' } | undefined;
@@ -143,6 +145,7 @@ function SchoolAdminPortalNavigator() {
       <Drawer.Screen name="TeacherHelp" component={HelpSupportScreen} />
       <Drawer.Screen name="Channels" component={ChannelsScreen} />
       <Drawer.Screen name="Messages" component={SchoolAdminMessagesScreen} />
+      <Drawer.Screen name="SchoolAdminSkillResults" component={SkillResultsScreen} />
       <Drawer.Screen name="Timetable" component={TimetableScreen} />
       <Drawer.Screen name="Resources" component={ResourcesScreen} />
     </Drawer.Navigator>

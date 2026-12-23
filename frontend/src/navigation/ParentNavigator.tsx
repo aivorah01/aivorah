@@ -31,6 +31,7 @@ const ClassDetailScreen = screens.lazyScreen(() => import('../features/classes/c
 const TimetableScreen = screens.lazyScreen(() => import('../screens/shared/timetable/TimetableScreen'));
 const ResourcesScreen = screens.lazyScreen(() => import('../screens/shared/resources/ResourcesScreen'));
 const ChannelsScreen = screens.lazyScreen(() => import('../features/channels/components/ChannelsScreen'));
+const SkillResultsScreen = screens.lazyScreen(() => import('../screens/shared/skill-results/SkillResultsScreen'));
 const ParentAttendanceScreen = screens.lazyScreen(() => import('../screens/parent/attendance/ParentAttendanceScreen'));
 const ParentControlsScreen = screens.lazyScreen(() => import('../screens/parent/parental-controls/ParentControlsScreen'));
 const ParentLearningScreen = screens.lazyScreen(() => import('../screens/parent/learning/ParentLearningScreen'));
@@ -84,6 +85,7 @@ function ParentPortalNavigator() {
       <Drawer.Screen name="ParentSettings" component={ParentSettingsScreen} />
       <Drawer.Screen name="ParentMessages" component={ParentMessagesScreen} />
       <Drawer.Screen name="ParentAnnouncements" component={AnnouncementsScreen} />
+      <Drawer.Screen name="ParentSkillResults" component={SkillResultsScreen} />
       <Drawer.Screen name="ParentAttendance" component={ParentAttendanceScreen} />
       <Drawer.Screen name="ParentControls" component={ParentControlsScreen} />
       <Drawer.Screen name="ParentLearning" component={ParentLearningScreen} />
