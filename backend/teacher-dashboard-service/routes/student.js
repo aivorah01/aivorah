@@ -24,6 +24,7 @@ function todayISO() {
 const CURRICULUM_NAME_SET = new Set([
   'ib pyp', 'ib_pyp', 'ibpyp', 'ncert', 'cbse', 'cambridge', 'oxford', 'pearson',
   'singapore moe', 'singapore_moe', 'general',
+  'linked by teacher', // added by the teacher themselves: no subject restriction
   'homeroom', // class-teacher link: covers every subject, not one called "Homeroom"
 ]);
 function isRealSubject(subject) {
@@ -73,7 +74,7 @@ router.get('/recent-activity/by-teacher/:teacherId', async (req, res) => {
 
     const { data: rawLinks } = await supabase
       .from('teacher_student')
-      .select('student_id')
+      .select('student_id, subject')
       .eq('teacher_id', teacherId ?? rawId);
     const links = await scopeLinks(teacherId ?? rawId, rawLinks);
     const studentIds = [...new Set((links ?? []).map(l => l.student_id))];
@@ -500,7 +501,7 @@ router.get('/by-teacher/:teacherId/insights', async (req, res) => {
 
     const { data: rawLinks } = await supabase
       .from('teacher_student')
-      .select('student_id')
+      .select('student_id, subject')
       .eq('teacher_id', teacherId ?? rawId);
     const links = await scopeLinks(teacherId ?? rawId, rawLinks);
 
@@ -872,7 +873,7 @@ router.get('/by-teacher/:teacherId/subject-summary', async (req, res) => {
 
     const { data: rawLinks, error } = await supabase
       .from('teacher_student')
-      .select('student_id')
+      .select('student_id, subject')
       .eq('teacher_id', teacherId ?? rawId);
     if (error) return res.status(500).json({ error: error.message });
     const links = await scopeLinks(teacherId ?? rawId, rawLinks);

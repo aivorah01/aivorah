@@ -32,6 +32,23 @@ describe('GET /student/available-to-link', () => {
     expect(res.body[0].id).toBe('s2');
   });
 
+  // An old link (curriculum name) does not put a student on a school teacher's roster,
+  // so they must stay on offer here, or they would be in neither list.
+  test('school teacher: offers students with an old link, not those linked by hand or in their class', async () => {
+    const kid = (id, section) => ({ id, name: id, email: `${id}@real.com`, grade: 'Grade 8', section, curriculum: 'CBSE', role: 'student' });
+    mockSb.setTable('users', [
+      { data: { id: 't', grade: 'Grade 8', curriculum: 'CBSE', school: 'TSRA', school_id: 'sc1' }, error: null },
+      { data: [kid('oldLink', 'B'), kid('byHand', 'B'), kid('inClass', 'A'), { ...kid('gone', 'B'), status: 'archived' }], error: null },
+    ]);
+    mockSb.setTable('teacher_student', { data: [{ student_id: 'oldLink', subject: 'CBSE' }, { student_id: 'byHand', subject: 'Linked by teacher' }], error: null });
+    mockSb.setTable('schools', { data: { academic_structure: { grades: [{ name: 'Grade 8', sections: [{ name: 'A', classTeacherEmail: 'T@school.com' }] }] } }, error: null });
+    mockSb.setTable('teacher_class_assignments', { data: [], error: null });
+    mockSb.setTable('class_timetables', { data: [], error: null });
+
+    const res = await request(app).get('/student/available-to-link?teacherEmail=t@school.com&grades=Grade%208');
+    expect(res.body.map((s) => s.id)).toEqual(['oldLink']);
+  });
+
   test('works even when the teacher has no users-table record (grade defaults kick in)', async () => {
     mockSb.setTable('users', [
       { data: null, error: null }, // teacher lookup -> none

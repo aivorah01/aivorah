@@ -8,6 +8,7 @@ const { getTeacherSchool, resolveCurriculum } = require('../services/teacherScho
 const { isRealEmail, createInvitedFirebaseUser, sendInviteAndVerification } = require('../services/studentInvite');
 const { normalizeCurriculum } = require('../services/curriculum');
 const { notifyPromoted } = require('../services/promotionNotify');
+const { MANUAL_LINK, sameSchool } = require('../services/teacherClasses');
 const multer   = require('multer');
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
@@ -160,7 +161,7 @@ router.post('/:teacherEmail/students/link-created', async (req, res) => {
     await supabase.from('teacher_student').upsert({
       teacher_id: teacher.id,
       student_id: userId,
-      subject: curriculum,
+      subject: MANUAL_LINK,
     }, { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
 
     // 4. Save preferences (credentials + meta)
@@ -270,7 +271,7 @@ router.post('/:teacherEmail/students/invite', async (req, res) => {
 
     await supabase.from('student_stats').upsert({ student_id: userId }, { onConflict: 'student_id', ignoreDuplicates: true });
     await supabase.from('teacher_student').upsert({
-      teacher_id: teacher.id, student_id: userId, subject: curriculum,
+      teacher_id: teacher.id, student_id: userId, subject: MANUAL_LINK,
     }, { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
     await supabase.from('user_preferences').upsert({
       user_email: cleanEmail,
@@ -376,23 +377,29 @@ router.post('/:teacherEmail/students/link-existing', async (req, res) => {
     const cleanStudentEmail = String(studentEmail).toLowerCase().trim();
 
     // Find teacher
-    const { data: teacher } = await supabase.from('users').select('id').eq('email', cleanTeacherEmail).maybeSingle();
+    const { data: teacher } = await supabase.from('users').select('id, school, school_id').eq('email', cleanTeacherEmail).maybeSingle();
     if (!teacher) return res.status(404).json({ error: 'Teacher not found.' });
 
     // Find student
-    const { data: student } = await supabase
+    const { data: found } = await supabase
       .from('users')
-      .select('id, name, email, grade, curriculum')
+      .select('id, name, email, grade, curriculum, school, school_id, status')
       .eq('email', cleanStudentEmail)
       .eq('role', 'student')
       .maybeSingle();
-    if (!student) return res.status(404).json({ error: 'No student found with that email. Make sure they have an Aivorah account.' });
+    if (!found) return res.status(404).json({ error: 'No student found with that email. Make sure they have an Aivorah account.' });
+    const { school, school_id, status, ...student } = found;
+    // The roster never shows these, so say why instead of saving a link nobody sees.
+    if (status === 'archived') return res.status(409).json({ error: `${student.name || 'This student'} is archived. Ask your school admin to restore them first.` });
+    if (teacher.school_id && !sameSchool(teacher, { school, school_id })) {
+      return res.status(403).json({ error: 'This student belongs to a different school.' });
+    }
 
     // Link
     const { error } = await supabase.from('teacher_student').upsert({
       teacher_id: teacher.id,
       student_id: student.id,
-      subject: normalizeCurriculum(student.curriculum) || 'General',
+      subject: MANUAL_LINK,
     }, { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
     if (error) return res.status(500).json({ error: error.message });
 
@@ -735,7 +742,7 @@ router.post('/:teacherEmail/students/bulk-import', upload.single('csv'), async (
         await supabase.from('student_stats').upsert({ student_id: userId }, { onConflict: 'student_id', ignoreDuplicates: true });
 
         await supabase.from('teacher_student').upsert({
-          teacher_id: teacher.id, student_id: userId, subject: curriculum,
+          teacher_id: teacher.id, student_id: userId, subject: MANUAL_LINK,
         }, { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
 
         await supabase.from('user_preferences').upsert({

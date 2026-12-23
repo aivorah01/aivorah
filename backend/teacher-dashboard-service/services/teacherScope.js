@@ -8,6 +8,8 @@
  *   - their Home Class (schools.academic_structure classTeacherEmail),
  *   - their Teaching Classes (teacher_class_assignments, aivorah-db 0041),
  *   - a class whose published timetable has one of their periods.
+ * A student the teacher linked or added themselves (subject MANUAL_LINK, written
+ * by students-service) is shown from any class of the same school.
  * Students of those classes who have no link yet are added, so the dashboard
  * lists the same class as Attendance and My Classes. Archived students are left
  * out, as they are there.
@@ -15,6 +17,8 @@
  * without a school (independent accounts) keep their links as before.
  */
 const supabase = require('./supabase');
+
+const MANUAL_LINK = 'Linked by teacher'; // same value as students-service services/teacherClasses.js
 
 const key = (v) => String(v || '').trim().toLowerCase();
 const classKey = (g, s) => `${key(g)}|${key(s)}`;
@@ -47,6 +51,12 @@ async function allowedClasses(teacher) {
   return classes;
 }
 
+/** A student with no school_id yet counts by school name. */
+function sameSchool(teacher, student) {
+  if (student.school_id) return student.school_id === teacher.school_id;
+  return !!key(student.school) && key(student.school) === key(teacher.school);
+}
+
 const STUDENT_COLUMNS = 'id, name, email, grade, section, class, school, curriculum, photo_url, created_at';
 
 /** Active students of these classes. */
@@ -60,23 +70,26 @@ async function classStudents(schoolId, classes) {
 }
 
 /**
- * links: [{ student_id, ... }] -> the links this teacher may see now, plus
+ * links: [{ student_id, subject, ... }] -> the links this teacher may see now, plus
  * { student_id, subject: null, users } for classmates who have no link.
  */
 async function scopeLinks(teacherId, links) {
   const list = links || [];
   if (!teacherId) return list;
-  const { data: teacher } = await supabase.from('users').select('id, email, school_id').eq('id', teacherId).maybeSingle();
+  const { data: teacher } = await supabase.from('users').select('id, email, school, school_id').eq('id', teacherId).maybeSingle();
   if (!teacher || !teacher.school_id) return list;
   const linked = new Set(list.map((l) => l.student_id));
+  const manual = new Set(list.filter((l) => l.subject === MANUAL_LINK).map((l) => l.student_id));
   const [classes, { data: linkedRows }] = await Promise.all([
     allowedClasses(teacher),
     linked.size
-      ? supabase.from('users').select('id, school_id, grade, section, status').in('id', [...linked])
+      ? supabase.from('users').select('id, school, school_id, grade, section, status').in('id', [...linked])
       : { data: [] },
   ]);
   const ok = new Set((linkedRows || [])
-    .filter((s) => s.school_id === teacher.school_id && s.status !== 'archived' && classes.has(classKey(s.grade, s.section)))
+    .filter((s) => s.status !== 'archived' && (
+      (s.school_id === teacher.school_id && classes.has(classKey(s.grade, s.section)))
+      || (manual.has(s.id) && sameSchool(teacher, s))))
     .map((s) => s.id));
   const students = await classStudents(teacher.school_id, classes);
   return [

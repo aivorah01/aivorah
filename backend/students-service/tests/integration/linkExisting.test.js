@@ -28,6 +28,17 @@ describe('POST /teacher/:teacherEmail/students/link-existing', () => {
     expect(res.status).toBe(404);
   });
 
+  test('refuses a student from another school, and an archived one', async () => {
+    const teacher = { data: { id: 'teacher-uuid', school: 'TSRA', school_id: 'sc1' }, error: null };
+    mockSb.setTable('users', [teacher, { data: { id: 's', name: 'Kid', school: 'Other', school_id: 'sc2' }, error: null }]);
+    const other = await request(app).post('/teacher/t@school.com/students/link-existing').send({ studentEmail: 'kid@real.com' });
+    expect(other.status).toBe(403);
+    mockSb.reset();
+    mockSb.setTable('users', [teacher, { data: { id: 's', name: 'Kid', school_id: 'sc1', status: 'archived' }, error: null }]);
+    const archived = await request(app).post('/teacher/t@school.com/students/link-existing').send({ studentEmail: 'kid@real.com' });
+    expect(archived.status).toBe(409);
+  });
+
   test('links an existing student and returns their record', async () => {
     mockSb.setTable('users', [
       { data: { id: 'teacher-uuid' }, error: null },

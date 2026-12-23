@@ -3,9 +3,10 @@ const router   = express.Router();
 const supabase = require('../services/supabase');
 const { normalizeGrade } = require('../services/gradeMatch');
 const { normalizeCurriculum, curriculumAliases } = require('../services/curriculum');
+const { MANUAL_LINK, teacherClassKeys, classKey } = require('../services/teacherClasses');
 
 // ── GET /student/available-to-link?teacherEmail=xxx ────────
-// Returns students NOT already linked to this teacher.
+// Returns students NOT already on this teacher's roster.
 // If teacher record has grade/curriculum, filters to matching students.
 
 router.get('/available-to-link', async (req, res) => {
@@ -16,18 +17,23 @@ router.get('/available-to-link', async (req, res) => {
     // Resolve teacher record (optional — used for grade/curriculum/school filtering)
     const { data: teacher } = await supabase
       .from('users')
-      .select('id, grade, curriculum, school')
+      .select('id, email, grade, curriculum, school, school_id')
       .eq('email', teacherEmail)
       .maybeSingle();
 
     // Get already-linked student IDs (works even if teacher not in users table)
+    // In a school, an old link alone does not put a student on the roster: they
+    // must be in one of the teacher's classes or have been linked by the teacher.
+    // Anyone else stays on offer here — otherwise they would be in neither list.
     let linkedIds = [];
+    let rosterClasses = new Set();
     if (teacher?.id) {
-      const { data: linked } = await supabase
-        .from('teacher_student')
-        .select('student_id')
-        .eq('teacher_id', teacher.id);
-      linkedIds = (linked || []).map(l => l.student_id);
+      const [{ data: linked }, classes] = await Promise.all([
+        supabase.from('teacher_student').select('student_id, subject').eq('teacher_id', teacher.id),
+        teacher.school_id ? teacherClassKeys({ ...teacher, email: teacherEmail }) : rosterClasses,
+      ]);
+      rosterClasses = classes;
+      linkedIds = (linked || []).filter(l => !teacher.school_id || l.subject === MANUAL_LINK).map(l => l.student_id);
     }
 
     // Grades to filter by — priority: ?grades param → user_preferences teaches → teacher.grade → all pilot grades
@@ -66,7 +72,7 @@ router.get('/available-to-link', async (req, res) => {
     // format disagree, even though every other field matches.
     let query = supabase
       .from('users')
-      .select('id, name, email, grade, curriculum, photo_url, role')
+      .select('id, name, email, grade, section, status, curriculum, photo_url, role')
       .eq('role', 'student'); // whitelist, not a "not teacher" blacklist — a
       // non-teacher, non-student account (e.g. role: 'parent') must never be
       // offered as a linkable "student" (confirmed live: happened for a
@@ -84,7 +90,7 @@ router.get('/available-to-link', async (req, res) => {
       // role: 'student' checked again here, not just in the query above — a
       // whitelist at both the DB and JS layer, so nothing slips through if the
       // Supabase query's own filter is ever bypassed or a caller mocks/stubs it.
-      .filter(s => !linkedIds.includes(s.id) && s.name && s.role === 'student' && normalizedTargetGrades.has(normalizeGrade(s.grade)))
+      .filter(s => !linkedIds.includes(s.id) && !rosterClasses.has(classKey(s.grade, s.section)) && s.status !== 'archived' && s.name && s.role === 'student' && normalizedTargetGrades.has(normalizeGrade(s.grade)))
       .map(s => ({ id: s.id, name: s.name, email: s.email, grade: s.grade, curriculum: normalizeCurriculum(s.curriculum), photoUrl: s.photo_url }));
 
     res.json(available);

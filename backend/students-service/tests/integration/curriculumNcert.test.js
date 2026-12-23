@@ -27,7 +27,7 @@ describe('"NCERT" is stored and returned as CBSE', () => {
     expect(res.status).toBe(200);
     expect(res.body.student.curriculum).toBe('CBSE');
     expect(calls('users', 'upsert')[0][0]).toMatchObject({ curriculum: 'CBSE' });
-    expect(calls('teacher_student', 'upsert')[0][0]).toMatchObject({ subject: 'CBSE' });
+    expect(calls('teacher_student', 'upsert')[0][0]).toMatchObject({ subject: 'Linked by teacher' });
   });
 
   test('available-to-link matches legacy NCERT students for a CBSE teacher and returns CBSE', async () => {

@@ -45,6 +45,18 @@ test('home class, teaching class and timetable class students stay; other sectio
   expect((await scopeLinks('t1', links)).map((l) => l.student_id)).toEqual(['home', 'assigned', 'timetable']);
 });
 
+test('a student the teacher linked themselves shows from any class of the same school', async () => {
+  const subject = 'Linked by teacher';
+  const links = [{ student_id: 'otherSection', subject }, { student_id: 'otherSchool', subject }];
+  const ids = (await scopeLinks('t1', links)).map((l) => l.student_id);
+  expect(ids).toContain('otherSection');
+  expect(ids).not.toContain('otherSchool');
+  // An old automatic link (curriculum name) still does not count.
+  expect((await scopeLinks('t1', [{ student_id: 'otherSection', subject: 'CBSE' }])).map((l) => l.student_id)).not.toContain('otherSection');
+  people = STUDENTS.map((s) => ({ ...s, status: 'archived' }));
+  expect(await scopeLinks('t1', links)).toEqual([]);
+});
+
 test('a teacher without a school keeps their links', async () => {
   const links = [{ student_id: 'otherSchool' }];
   expect(await scopeLinks('free', links)).toEqual(links);
