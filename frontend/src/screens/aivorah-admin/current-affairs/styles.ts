@@ -11,7 +11,7 @@ export function makeStyles(c: AppColors) {
     toolbar: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' },
     toolbarText: { fontSize: 14, color: c.textDim, marginRight: 'auto' as any },
     segment: { flexDirection: 'row', flexWrap: 'wrap', padding: 3, borderRadius: 12, borderWidth: 1, borderColor: c.borderColor, backgroundColor: c.cardDark },
-    segBtn: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 9 },
+    segBtn: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 9, justifyContent: 'center' },
     segBtnOn: { minHeight: 44, backgroundColor: c.textMain },
     segText: { fontSize: 12, fontWeight: '700', color: c.textMuted },
     segTextOn: { color: c.bgDark },
