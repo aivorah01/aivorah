@@ -331,8 +331,31 @@ describe('the admin side', () => {
     const [c] = await q(`select count(*) filter (where verdict <> 'written')::int as total, count(*) filter (where verdict = 'correct')::int as correct from assessment_responses`);
     expect(kpis.answers).toMatchObject(c);
     expect(kpis.explanations.teacherRead).toBe(1);
-    expect(kpis.agreement).toEqual({ compared: 1, same: 1 });
+    expect(kpis.agreement).toEqual({ compared: 1, same: 1, computerHigher: 0, computerLower: 0 });
+    const add = (list, k) => list.reduce((sum, x) => sum + x[k], 0);
+    for (const split of ['byConcept', 'byGrade', 'byPurpose']) {
+      expect({ split, total: add(kpis[split], 'answers'), correct: add(kpis[split], 'correct') }).toEqual({ split, ...c });
+    }
+    expect(kpis.byConcept.find((x) => x.conceptId === ADD).strong).toBeGreaterThan(0);
+    expect(kpis.aiReadings).toEqual({ total: 0, busy: 0, tokens: { input: 0, output: 0 } });
+    expect(kpis.cost).toEqual({ usd: 0 }); // no AI model read anything
     expect(kpis.memoryChecks).toMatchObject({ done: 1, passed: 1 });
+  });
+  test('AI readings: tokens are added up, and the cost is unknown without a price', async () => {
+    const [r] = await q(`select id from assessment_responses where verdict = 'written' limit 1`);
+    const [e] = await q(`insert into assessment_evaluations (response_id, kind, evaluation, meta) select response_id, kind, evaluation, meta || '{"tokens": {"input": 1000, "output": 500}}' from assessment_evaluations where kind = 'advisory' and response_id = $1 limit 1 returning id`, [r.id]);
+    const cost = async () => (await get('/v1/admin/kpis?days=365', who)).body.kpis;
+    expect(await cost()).toMatchObject({ aiReadings: { total: 1, tokens: { input: 1000, output: 500 } }, cost: { usd: null } });
+    process.env.ASSESSMENT_LLM_PRICE = '1/4';
+    expect((await cost()).cost).toEqual({ usd: 0.003 });
+    delete process.env.ASSESSMENT_LLM_PRICE;
+    await q('delete from assessment_evaluations where id = $1', [e.id]);
+  });
+  test('the AI test results: for the platform admin only, and no model is let in by them', async () => {
+    const r = await get('/v1/admin/benchmark', who);
+    follows('Benchmark', r.body);
+    expect(r.body).toMatchObject({ gate: { approved: [] }, reader: ['rules-baseline-1'] });
+    expect((await get('/v1/admin/benchmark', 'asha@alpha.test')).status).toBe(403);
   });
   test('old written words are erased, scores stay; erasing a learner leaves nothing', async () => {
     await daysPass(BALA, 400);
@@ -352,7 +375,7 @@ describe('running it', () => {
   test('health, ready, version, API description, correlation ids', async () => {
     expect((await get('/health')).body.service).toBe('aivorah-assessment-service');
     expect((await get('/ready')).status).toBe(200);
-    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.1.0', contentContract: 'content.v1' });
+    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.2.0', contentContract: 'content.v1' });
     const mine = await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'trace-12345');
     expect(mine.headers['x-correlation-id']).toBe('trace-12345');
     expect((await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'a b"c')).headers['x-correlation-id']).toMatch(/^[0-9a-f-]{36}$/);

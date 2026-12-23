@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Aivorah Assessment Engine",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Reached at /assessment on the Aivorah backend. A change that breaks a caller needs /v2."
   },
   "servers": [
@@ -1427,6 +1427,56 @@
         }
       }
     },
+    "/v1/admin/benchmark": {
+      "get": {
+        "summary": "Results of the AI readers and the mastery rules on made-up cases, and which AI models may be used",
+        "x-roles": [
+          "platform_admin"
+        ],
+        "security": [
+          {
+            "firebase": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Benchmark"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/kpis": {
       "get": {
         "summary": "Counts with what they are counted out of",
@@ -2257,6 +2307,230 @@
                   }
                 }
               }
+            }
+          }
+        }
+      },
+      "Share": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "required": [
+          "count",
+          "outOf",
+          "rate"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "outOf": {
+            "type": "integer"
+          },
+          "rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "Benchmark": {
+        "type": "object",
+        "required": [
+          "benchmark",
+          "provenance",
+          "runs",
+          "mastery",
+          "gate",
+          "reader"
+        ],
+        "properties": {
+          "benchmark": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ranOn",
+                "model",
+                "cases",
+                "notAnswered",
+                "accuracy",
+                "outcomes",
+                "misconceptions",
+                "abstention",
+                "latencyMs",
+                "tokens",
+                "costUsd"
+              ],
+              "properties": {
+                "ranOn": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "cases": {
+                  "type": "integer"
+                },
+                "notAnswered": {
+                  "type": "integer"
+                },
+                "accuracy": {
+                  "$ref": "#/components/schemas/Share"
+                },
+                "outcomes": {
+                  "type": "object",
+                  "required": [
+                    "found",
+                    "namedAnother",
+                    "missed",
+                    "falseAlarm",
+                    "rightlyNone"
+                  ],
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                },
+                "misconceptions": {
+                  "type": "object",
+                  "required": [
+                    "precision",
+                    "recall",
+                    "f1"
+                  ],
+                  "properties": {
+                    "precision": {
+                      "$ref": "#/components/schemas/Share"
+                    },
+                    "recall": {
+                      "$ref": "#/components/schemas/Share"
+                    },
+                    "f1": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "abstention": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Share"
+                  }
+                },
+                "confusion": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "Expected mix-up -> named mix-up -> how often"
+                },
+                "latencyMs": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "tokens": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "costUsd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "null: not known"
+                }
+              }
+            }
+          },
+          "mastery": {
+            "type": "object",
+            "required": [
+              "config",
+              "note",
+              "afterChecks",
+              "memoryCheck"
+            ],
+            "properties": {
+              "config": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "afterChecks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "checks",
+                    "kinds",
+                    "falseMastery",
+                    "falseFailure",
+                    "notEnoughEvidence"
+                  ],
+                  "properties": {
+                    "checks": {
+                      "type": "integer"
+                    },
+                    "kinds": {
+                      "type": "array"
+                    },
+                    "falseMastery": {
+                      "$ref": "#/components/schemas/Share"
+                    },
+                    "falseFailure": {
+                      "$ref": "#/components/schemas/Share"
+                    },
+                    "notEnoughEvidence": {
+                      "$ref": "#/components/schemas/Share"
+                    }
+                  }
+                }
+              },
+              "memoryCheck": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/Share"
+                }
+              }
+            }
+          },
+          "gate": {
+            "type": "object",
+            "required": [
+              "approved",
+              "note"
+            ],
+            "properties": {
+              "approved": {
+                "type": "array"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "reader": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }

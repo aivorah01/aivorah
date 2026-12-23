@@ -3,7 +3,7 @@
 import ASSESSMENT_SERVER_URL from '../../config/assessmentServerUrl';
 import { authHeader } from '../../services/authHeader';
 import type {
-  Bank, CheckResponse, CheckResult, CheckSession, ConceptStatus, InvalidAnswer, Kpis, LearnerDetail, LearnerList, Library, Review, ReviewScore, ReviewStatus,
+  Bank, Benchmark, CheckResponse, CheckResult, CheckSession, ConceptStatus, InvalidAnswer, Kpis, LearnerDetail, LearnerList, Library, Review, ReviewScore, ReviewStatus,
 } from './types';
 
 export class AssessmentError extends Error {
@@ -74,5 +74,6 @@ export const assessmentAdminApi = {
   review: (items: { itemId: string; version: number }[], status: Exclude<ReviewStatus, 'in_review'>) =>
     call<{ changed: number }>('POST', '/admin/items/review', { items, status }),
   library: () => call<Library>('GET', '/admin/library'),
+  benchmark: () => call<Benchmark>('GET', '/admin/benchmark'),
   kpis: (days: number) => call<{ days: number; kpis: Kpis }>('GET', `/admin/kpis?days=${days}`).then((d) => d.kpis),
 };

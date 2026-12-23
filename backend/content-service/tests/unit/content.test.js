@@ -2,7 +2,8 @@ const fs = require('fs');
 const { lessons } = require('../../data/lessons');
 const map = require('../../data/skill-map.json');
 const { checkLesson, checkSnapshot, checkGraph, bump, LESSON_KINDS } = require('../../domain/contracts');
-const { sql, FILE } = require('../../scripts/build-lesson-migration');
+const first = require('../../data/releases/1.0.0.json');
+const { sql, FILE, mapSql, MAP_FILE } = require('../../scripts/build-lesson-migration');
 // Test-only look at the other engines' files: they must fit together.
 const bank = require('../../../assessment-service/data/item-bank');
 const mixUps = require('../../../assessment-service/data/misconceptions.json').misconceptions;
@@ -15,6 +16,18 @@ test('the starter skill map and every lesson pass their own rules', () => {
   for (const l of lessons) expect({ id: l.id, bad: checkLesson(l, map.concepts) }).toEqual({ id: l.id, bad: [] });
   for (const c of map.concepts) expect(lessons.filter((l) => l.conceptId === c.id).map((l) => l.kind).sort()).toEqual([...LESSON_KINDS].sort());
 });
+test('every skill has sub-concepts, and every small part has a learning objective', () => {
+  for (const c of map.concepts) {
+    expect(c.subConcepts.length).toBeGreaterThan(1);
+    expect(c.microSkills.every((m) => m.objectives.length > 0)).toBe(true);
+  }
+});
+test('the newer map keeps every skill and small part of the first one', () => {
+  const plain = (s) => s.concepts.map(({ subConcepts, microSkills, ...c }) => ({ ...c, microSkills: microSkills.map(({ objectives, ...m }) => m) }));
+  expect(plain(map)).toEqual(plain(first));
+  expect(checkSnapshot(first)).toEqual([]); // maps without the new parts stay valid
+});
+test('the Assessment Engine starts with the same skill map', () => expect(require('../../../assessment-service/data/content-snapshot.json')).toEqual(map));
 test('every small part of every skill has a lesson', () => {
   const covered = new Set(lessons.map((l) => l.microSkillId));
   expect(map.concepts.flatMap((c) => c.microSkills.map((m) => m.id)).filter((m) => !covered.has(m))).toEqual([]);
@@ -41,6 +54,8 @@ test('sums in lessons are right', () => {
 test('the migration file is up to date and loads everything as "to check"', () => {
   expect(fs.readFileSync(FILE, 'utf8')).toBe(sql());
   expect(sql()).not.toMatch(/'approved'/);
+  expect(fs.readFileSync(MAP_FILE, 'utf8')).toBe(mapSql());
+  expect(mapSql()).not.toMatch(/approved/);
 });
 
 describe('what is refused', () => {
@@ -51,8 +66,20 @@ describe('what is refused', () => {
     expect(checkSnapshot(s)).toContain('prerequisites form a loop');
   });
   test('duplicate ids, a bad version and missing sources', () => {
-    const s = clone(map); s.concepts.push(clone(s.concepts[0])); s.version = '1'; s.provenance = '';
+    const s = clone(first); s.concepts.push(clone(s.concepts[0])); s.version = '1'; s.provenance = '';
     expect(checkSnapshot(s)).toHaveLength(3);
+  });
+  test.each([
+    ['a sub-concept that leaves a small part out', (c) => { c.subConcepts.pop(); }],
+    ['a small part in two sub-concepts', (c) => { c.subConcepts[0].microSkillIds.push(c.subConcepts[1].microSkillIds[0]); }],
+    ['a sub-concept with another skill\'s id', (c) => { c.subConcepts[0].id = 'math.other.x'; }],
+    ['no objective text', (c) => { c.microSkills[0].objectives[0].text = ' '; }],
+    ['the same objective id twice', (c) => { c.microSkills[0].objectives.push(c.microSkills[0].objectives[0]); }],
+    ['an empty list of objectives', (c) => { c.microSkills[0].objectives = []; }],
+    ['sub-concepts that are not a list', (c) => { c.subConcepts = 'x'; }],
+  ])('a skill with %s', (_name, spoil) => {
+    const s = clone(map); spoil(s.concepts[0]);
+    expect(checkSnapshot(s).length).toBeGreaterThan(0);
   });
   test.each([
     ['a choice whose answer is not there', (l) => { l.steps.find((s) => s.options).answer = 'z'; }],

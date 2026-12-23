@@ -53,7 +53,7 @@ The same lesson is not given twice in a row. After three lessons on one skill th
 All closed to browsers (RLS on, no grants).
 
 ## Release
-1. Apply migrations `0046` to `0049`. They only add tables.
+1. Apply migrations `0046` to `0049`. They only add tables. Then `0050` (skill map 1.1.0) and `0051` (more numbers): no table changes, and the older backend and website keep working with them.
 2. Deploy the backend. `/content/ready`, `/teaching/ready` and `/engines/ready` must say `ready`.
 3. Deploy the frontend.
 4. As the platform admin, open **Skill Lessons**, read the lessons and approve them. Students see a skill once one of its lessons is approved.

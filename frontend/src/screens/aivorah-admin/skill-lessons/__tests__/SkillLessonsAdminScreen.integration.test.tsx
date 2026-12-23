@@ -26,7 +26,7 @@ const json = (data: any, status = 200) => Promise.resolve({ ok: status < 400, st
 beforeEach(() => {
   posts = []; refuse = null;
   overview = {
-    content: { version: '1.0.0', provenance: 'Proposed', reviewStatus: 'in_review', concepts: [{ id: 'pv', title: 'Place value', description: 'd', subject: 'Mathematics', grades: [3, 4], prerequisites: [], microSkills: [{ id: 'm', title: 'Find a digit' }] }] },
+    content: { version: '1.0.0', provenance: 'Proposed', reviewStatus: 'in_review', concepts: [{ id: 'pv', title: 'Place value', description: 'd', subject: 'Mathematics', grades: [3, 4], prerequisites: [], subConcepts: [{ id: 'pv.a', title: 'What a digit is worth', microSkillIds: ['m'] }], microSkills: [{ id: 'm', title: 'Find a digit', objectives: [{ id: 'm.1', text: 'Say what a digit is worth.' }] }] }] },
     lessons: [lesson('l1', 'idea'), lesson('l2', 'worked')], chapters: [], coverage: { concepts: 1, withChapter: 0, microSkills: 1, microSkillsWithLesson: 0, lessons: 2, lessonsApproved: 0 },
   };
   engines = { engines: ['content', 'assessment', 'teaching'].map((e) => ({ id: `id-${e}`, engineId: e, title: `${e} engine`, needs: `${e}.v1`, baseUrl: `self:/${e}`, version: '1.0.0', contract: `${e}.v1`, status: 'active', health: { healthy: e !== 'teaching', checkedAt: '2026-12-23T08:00:00Z', ms: 4 } })), events: { waiting: [] } };
@@ -60,6 +60,8 @@ test('the skill map never claims a whole syllabus, and a chapter needs a source'
   const user = await open();
   await user.press(screen.getByTestId('lessons-tab-skills'));
   expect(screen.getByText(/does not cover a whole syllabus/)).toBeTruthy();
+  expect(screen.getByText('What a digit is worth')).toBeTruthy();
+  expect(screen.getByText('The student can: Say what a digit is worth.')).toBeTruthy();
   await user.press(screen.getByTestId('chapter-add'));
   await user.type(screen.getByTestId('chapter-board'), 'CBSE');
   await user.type(screen.getByTestId('chapter-grade'), '4');
@@ -100,4 +102,12 @@ test('numbers with nothing to compare say so instead of zero', async () => {
   await screen.findByTestId('lesson-numbers');
   expect(screen.getByText('75%')).toBeTruthy();
   expect(screen.getAllByText('None yet')).toHaveLength(2);
+});
+
+test('an older skill map without sub-concepts still lists its small skills', async () => {
+  const [{ subConcepts, microSkills, ...skill }] = overview.content.concepts;
+  overview = { ...overview, content: { ...overview.content, concepts: [{ ...skill, microSkills: [{ id: 'm', title: 'Find a digit' }] }] } };
+  const user = await open();
+  await user.press(screen.getByTestId('lessons-tab-skills'));
+  expect(screen.getByText('Find a digit')).toBeTruthy();
 });

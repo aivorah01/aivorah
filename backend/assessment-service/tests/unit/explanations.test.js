@@ -1,6 +1,6 @@
 const { createEvaluator, check, validateSchema } = require('../../llm/evaluate');
 const { sanitize } = require('../../llm/sanitize');
-const { providersFromEnv, gemini, ProviderError, GEMINI_DEFAULT } = require('../../llm/providers');
+const { costOf, providersFromEnv, gemini, ProviderError, GEMINI_DEFAULT } = require('../../llm/providers');
 const { buildPrompt } = require('../../llm/prompt');
 const { detectInText, rankHypotheses } = require('../../domain/misconceptions');
 const rubrics = require('../../data/rubrics.json');
@@ -72,6 +72,40 @@ describe('an AI model as the reader', () => {
     const { evaluation, meta } = await ask([model(good())]);
     expect(evaluation).toMatchObject({ evaluation_status: 'evaluated', model_id: 'fake:1', prompt_version: 'explanation-rubric-1.0.0' });
     expect(meta).toMatchObject({ fallback: false, attempts: 1 });
+  });
+  test('a busy model: a few at once, a short line, and the rules reader for the rest', async () => {
+    let inside = 0; let most = 0; const open = [];
+    const slow = model(async () => { inside += 1; most = Math.max(most, inside); await new Promise((r) => { open.push(r); }); inside -= 1; return good(); });
+    const evaluate = createEvaluator({ providers: [slow], retryDelayMs: 0, limits: { atOnce: 2, waiting: 3, waitMs: 5000 } });
+    const all = Array.from({ length: 8 }, () => evaluate({ slug: 'multiplication', question: 'Explain.', answerText: TEXT }));
+    const turnedAway = await Promise.all(all.slice(5)); // these did not have to wait
+    expect(turnedAway.map((r) => r.meta)).toEqual(Array(3).fill(expect.objectContaining({ provider: 'rules', fallback: true, problem: 'busy', attempts: 0 })));
+    expect(turnedAway[0].evaluation.evaluation_status).toBe('evaluated');
+    const served = Promise.all(all.slice(0, 5));
+    while (slow.evaluate.mock.calls.length < 5 || open.length) { open.splice(0).forEach((r) => r()); await new Promise((r) => { setTimeout(r, 1); }); }
+    expect((await served).every((r) => r.meta.provider === 'fake' && !r.meta.fallback)).toBe(true);
+    expect(most).toBe(2);
+  });
+  test('waiting in line has a limit, and a busy model does not count as a broken one', async () => {
+    let free; const stuck = model(() => new Promise((r) => { free = () => r(good()); }));
+    const evaluate = createEvaluator({ providers: [stuck], limits: { atOnce: 1, waiting: 5, waitMs: 10 } });
+    const input = { slug: 'multiplication', question: 'Explain.', answerText: TEXT };
+    const first = evaluate(input);
+    for (let i = 0; i < 4; i += 1) expect((await evaluate(input)).meta.problem).toBe('busy');
+    free();
+    expect((await first).meta.fallback).toBe(false);
+    const next = evaluate(input);
+    await new Promise((r) => { setTimeout(r, 1); });
+    free();
+    expect((await next).meta).toMatchObject({ provider: 'fake', fallback: false });
+  });
+  test('tokens of every try are counted, and the price gives the cost', async () => {
+    let n = 0;
+    const m = model((input) => { input.onTokens({ input: 100, output: 20 }); n += 1; return n === 1 ? 'not json' : good(); });
+    const { meta } = await ask([m]);
+    expect(meta.tokens).toEqual({ input: 200, output: 40 });
+    expect(costOf(meta.tokens, '0.5/2')).toBe(0.00018);
+    for (const price of [undefined, '', 'cheap', '1']) expect(costOf(meta.tokens, price)).toBeNull();
   });
   test('LLM-001 timeout: two tries, then the rules reader', async () => {
     const slow = model(() => new Promise(() => {}));

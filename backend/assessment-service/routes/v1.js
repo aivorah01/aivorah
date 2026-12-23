@@ -12,7 +12,10 @@ const catalogue = require('../services/catalogue');
 const { announce } = require('../services/events');
 const { checkItem } = require('../domain/contracts');
 const { byId, catalogue: misconceptions } = require('../domain/misconceptions');
+const { costOf, providersFromEnv } = require('../llm/providers');
 const rubrics = require('../data/rubrics.json');
+const report = require('../data/benchmark-report.json');
+const gate = require('../data/model-gate.json');
 
 const router = express.Router();
 router.use(requireUser, rateLimit({ max: 120 }));
@@ -95,7 +98,7 @@ router.use('/admin', requirePlatformAdmin, admin);
 
 admin.get('/items', wrap(async (_req, res) => {
   const rows = await allRows(() => supabase.from('assessment_items').select('*').order('item_id').order('version'));
-  res.json({ concepts: catalogue.content.concepts.map((c) => ({ id: c.id, title: c.title })), items: rows.map(catalogue.toItem) });
+  res.json({ concepts: catalogue.content.concepts.map((c) => ({ id: c.id, title: c.title, microSkills: c.microSkills })), items: rows.map(catalogue.toItem) });
 }));
 
 const STATUSES = ['approved', 'rejected', 'retired'];
@@ -133,8 +136,12 @@ admin.get('/library', (_req, res) => res.json({
 }));
 admin.get('/kpis', wrap(async (req, res) => {
   const days = Math.min(365, Math.max(1, Number.parseInt(req.query.days, 10) || 30));
-  res.json({ days, kpis: must(await supabase.rpc('assessment_kpis', { p_days: days })) });
+  const kpis = must(await supabase.rpc('assessment_kpis', { p_days: days }));
+  // No AI reading: it cost nothing. AI readings without a known price: the cost is not known.
+  res.json({ days, kpis: { ...kpis, byConcept: kpis.byConcept.map((x) => ({ ...x, title: catalogue.conceptById.get(x.conceptId)?.title || x.conceptId })), cost: { usd: kpis.aiReadings.total ? costOf(kpis.aiReadings.tokens) : 0 } } });
 }));
+// How the readers and the mastery rules did on made-up cases, and which models may be used.
+admin.get('/benchmark', (_req, res) => res.json({ ...report, gate: { approved: gate.approved, note: gate.note }, reader: providersFromEnv().map((p) => p.modelId) }));
 
 // Erases everything the engine holds about one learner.
 admin.delete('/learners/:id/evidence', wrap(async (req, res) => {

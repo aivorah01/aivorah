@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { assessmentAdminApi } from '../../../../features/assessment/api';
-import { ITEM_TYPE } from '../../../../features/assessment/words';
+import { ITEM_TYPE, showDate } from '../../../../features/assessment/words';
 import type { Bank, BankItem, ReviewStatus } from '../../../../features/assessment/types';
 import type { CaStyles } from '../../current-affairs/styles';
 import { Button, Segment } from '../../current-affairs/components/ui';
@@ -33,6 +33,7 @@ export default function QuestionBank({ styles, bank, onChanged }: { styles: CaSt
   const items = ofConcept.filter((i) => i.reviewStatus === status);
   const shown = items.slice(0, limit);
   const chosen = items.filter((i) => picked.has(ref(i)));
+  const microSkills = useMemo(() => new Map((bank.concepts.find((c) => c.id === concept)?.microSkills || []).map((m) => [m.id, m])), [bank, concept]);
   const reset = () => { setLimit(PAGE); setPicked(new Set()); setError(''); };
   const toggle = (i: BankItem) => setPicked((prev) => {
     const next = new Set(prev);
@@ -90,6 +91,8 @@ export default function QuestionBank({ styles, bank, onChanged }: { styles: CaSt
             <Text style={styles.message}>Shown after answering: {i.solution}</Text>
             {!!i.hints.length && <Text style={styles.message}>Hints: {i.hints.join('  |  ')}</Text>}
             <Text style={styles.listMeta}>{ITEM_TYPE[i.type]}, tests {i.dimension}{i.unfamiliar ? ' in a new situation' : ''}, level {i.difficulty}, {i.itemId} version {i.version}</Text>
+            <Text style={styles.listMeta}>Small skill: {microSkills.get(i.microSkillId)?.title || i.microSkillId}</Text>
+            <Text style={styles.listMeta} testID={`source-${i.itemId}`}>Source: {i.provenance}{i.reviewedAt ? `. Last decision on ${showDate(i.reviewedAt)}` : '. Not checked by anyone yet'}</Text>
           </TouchableOpacity>
         );
       })}

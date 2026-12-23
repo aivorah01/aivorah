@@ -31,8 +31,37 @@ function checkGraph(conceptIds, edges) {
   return bad;
 }
 
+/**
+ * Sub-concepts group a skill's small parts; learning objectives say what a
+ * student can do after each part. Maps published before 1.1.0 have neither.
+ */
+function checkDetail(c, seen) {
+  const bad = [];
+  const once = (id, ok) => { problem(bad, ok && !seen.has(id), `concept ${c.id}: bad or repeated id ${id}`); seen.add(id); };
+  const parts = Array.isArray(c.microSkills) ? c.microSkills : [];
+  if (c.subConcepts !== undefined) {
+    const subs = Array.isArray(c.subConcepts) ? c.subConcepts : [];
+    for (const x of subs) {
+      once(x?.id, typeof x?.id === 'string' && x.id.startsWith(`${c.id}.`));
+      problem(bad, isText(x?.title, 80) && Array.isArray(x?.microSkillIds) && x.microSkillIds.length > 0, `concept ${c.id}: a sub-concept needs a title and at least one micro-skill`);
+    }
+    const grouped = subs.flatMap((x) => (Array.isArray(x?.microSkillIds) ? x.microSkillIds : []));
+    problem(bad, grouped.length === parts.length && parts.every((m) => grouped.includes(m.id)), `concept ${c.id}: every micro-skill belongs to exactly one sub-concept`);
+  }
+  for (const m of parts) {
+    if (m.objectives === undefined) continue;
+    problem(bad, Array.isArray(m.objectives) && m.objectives.length > 0, `micro-skill ${m.id}: at least one learning objective`);
+    for (const o of Array.isArray(m.objectives) ? m.objectives : []) {
+      once(o?.id, typeof o?.id === 'string' && o.id.startsWith(`${m.id}.`));
+      problem(bad, isText(o?.text, 200), `micro-skill ${m.id}: a learning objective has no text`);
+    }
+  }
+  return bad;
+}
+
 function checkSnapshot(s) {
   const bad = [];
+  const seen = new Set();
   problem(bad, s?.contract === CONTRACT, `contract must be ${CONTRACT}`);
   problem(bad, /^\d+\.\d+\.\d+$/.test(s?.version || ''), 'version must look like 1.2.3');
   problem(bad, isText(s?.provenance) && isText(s?.reviewStatus), 'provenance and reviewStatus are required');
@@ -44,6 +73,7 @@ function checkSnapshot(s) {
     problem(bad, isText(c.slug) && isText(c.title) && isText(c.subject) && isText(c.description), `concept ${c.id}: slug, title, subject and description are required`);
     problem(bad, Array.isArray(c.grades) && c.grades.length > 0 && c.grades.every((g) => Number.isInteger(g) && g >= 1 && g <= 12), `concept ${c.id}: grades are required`);
     problem(bad, Array.isArray(c.microSkills) && c.microSkills.length > 0 && c.microSkills.every((m) => isText(m.id) && isText(m.title)), `concept ${c.id}: micro-skills are required`);
+    bad.push(...checkDetail(c, seen));
   }
   return [...bad, ...checkGraph(concepts.map((c) => c.id), concepts.flatMap((c) => (c.prerequisites || []).map((p) => ({ conceptId: c.id, prerequisiteId: p }))))];
 }

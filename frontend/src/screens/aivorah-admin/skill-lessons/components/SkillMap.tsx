@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { lessonsAdminApi } from '../../../../features/lessons/api';
-import type { ContentOverview, NewChapter, Review } from '../../../../features/lessons/types';
+import type { ContentOverview, NewChapter, Review, Skill } from '../../../../features/lessons/types';
 import type { CaStyles } from '../../current-affairs/styles';
 import { Button, Field, Segment } from '../../current-affairs/components/ui';
 import { useSave } from '../useSave';
@@ -10,6 +10,11 @@ import { useSave } from '../useSave';
 const STATE: Record<Review, string> = { in_review: 'To check', approved: 'Approved', rejected: 'Rejected', retired: 'Retired' };
 const SOURCE: { value: NewChapter['sourceType']; label: string }[] = [{ value: 'source_extracted', label: 'Copied from the book or syllabus' }, { value: 'proposed', label: 'Our own suggestion' }];
 const EMPTY = { board: '', grade: '', title: '', source: '', sourceType: 'source_extracted' as NewChapter['sourceType'], conceptIds: [] as string[] };
+
+/** The small skills under their sub-concepts. An older map has none, so they are listed plainly. */
+const groupsOf = (x: Skill) => (x.subConcepts?.length
+  ? x.subConcepts.map((g) => ({ id: g.id, title: g.title, parts: x.microSkills.filter((m) => g.microSkillIds.includes(m.id)) }))
+  : [{ id: x.id, title: '', parts: x.microSkills }]);
 
 export default function SkillMap({ styles, data, onChanged }: { styles: CaStyles; data: ContentOverview; onChanged: () => Promise<void> }) {
   const { content, chapters, coverage: c } = data;
@@ -42,12 +47,23 @@ export default function SkillMap({ styles, data, onChanged }: { styles: CaStyles
       {!!error && <Text style={styles.error} accessibilityRole="alert">{error}</Text>}
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Skills</Text>
+        {!!c.objectives && <Text style={styles.cardSub}>{c.concepts} skills, {c.subConcepts} sub-concepts, {c.microSkills} small skills and {c.objectives} learning objectives.</Text>}
         {content.concepts.map((x) => (
           <View key={x.id} style={styles.listRow} testID={`map-${x.id}`}>
             <Text style={styles.listTitle}>{x.title}</Text>
             <Text style={styles.message}>{x.description}</Text>
             <Text style={styles.message}>Comes after: {x.prerequisites.length ? x.prerequisites.map(title).join(', ') : 'nothing, students start here'}</Text>
-            <Text style={styles.message}>Small skills: {x.microSkills.map((m) => m.title).join(', ')}</Text>
+            {groupsOf(x).map((g) => (
+              <View key={g.id} style={{ marginTop: 6, gap: 4 }}>
+                {!!g.title && <Text style={[styles.label, { marginTop: 0 }]}>{g.title}</Text>}
+                {g.parts.map((m) => (
+                  <View key={m.id} style={{ paddingLeft: 12 }}>
+                    <Text style={styles.message}>{m.title}</Text>
+                    {(m.objectives || []).map((o) => <Text key={o.id} style={styles.listMeta} testID={`objective-${o.id}`}>The student can: {o.text}</Text>)}
+                  </View>
+                ))}
+              </View>
+            ))}
             <Text style={styles.listMeta}>{x.subject}, Grades {x.grades.join(', ')}. {x.id}</Text>
           </View>
         ))}

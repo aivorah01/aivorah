@@ -1,6 +1,6 @@
 // The words the pages use for what the engine reports.
 import type { AppColors } from '../../theme';
-import type { Dimension, ItemType, MasteryState, Mastery } from './types';
+import type { Dimension, ItemType, MasteryState, Mastery, Purpose } from './types';
 
 // Starter questions are for Classes 3 to 5 only; other classes stay out of the menu until more exist.
 export const SKILL_CHECK_GRADES = [3, 4, 5];
@@ -41,6 +41,7 @@ export const stateColor = (state: MasteryState, c: AppColors) =>
   state === 'retained_mastery' || state === 'provisional_mastery' ? c.accentGreen
     : state === 'developing' || state === 'retention_not_confirmed' ? c.accentOrange : c.textMuted;
 
+export const PURPOSE: Record<Purpose, string> = { diagnostic: 'First check', check: 'Next check', retention: 'Memory check' };
 export const DIMENSION: Record<Dimension, { label: string; help: string }> = {
   conceptual: { label: 'Understanding', help: 'Knows what the idea means' },
   accuracy: { label: 'Accuracy', help: 'Gets the right answer' },

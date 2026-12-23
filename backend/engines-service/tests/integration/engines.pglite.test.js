@@ -110,7 +110,7 @@ describe('before anything is approved', () => {
     expect((await get('/teaching/v1/path', 'asha@alpha.test')).body.concepts).toEqual([]);
     const o = await get('/content/v1/admin/overview', 'admin@aivorah.ai');
     follows('content', 'Overview', o.body);
-    expect(o.body.coverage).toEqual({ concepts: 5, withChapter: 0, microSkills: 15, microSkillsWithLesson: 0, lessons: 25, lessonsApproved: 0 });
+    expect(o.body.coverage).toEqual({ subConcepts: 11, objectives: 23, concepts: 5, withChapter: 0, microSkills: 15, microSkillsWithLesson: 0, lessons: 25, lessonsApproved: 0 });
   });
   test('only the platform admin can change content or engines', async () => {
     for (const who of ['asha@alpha.test', 'head@alpha.test', 'mum@x.test']) {
@@ -269,14 +269,19 @@ describe('content changes', () => {
     follows('content', 'Content', now);
     const send = (concepts) => post('/content/v1/admin/releases', admin, { provenance: 'Test', concepts });
     expect((await send(now.concepts.filter((c) => c.id !== 'math.fractions.equal-parts'))).body.problems.join()).toMatch(/cannot be removed/);
+    expect(now.version).toBe('1.1.0');
+    expect(now.concepts.every((c) => c.subConcepts.length && c.microSkills.every((m) => m.objectives.length))).toBe(true);
+    expect((await get('/content/v1/admin/overview', admin)).body.coverage).toMatchObject({ microSkills: 15, subConcepts: 11, objectives: 23 });
+    const without = now.concepts.map(({ subConcepts, microSkills, ...c }) => ({ ...c, microSkills: microSkills.map(({ objectives, ...m }) => m) }));
+    expect((await send(without)).body.problems.join()).toMatch(/lose its sub-concepts.*lose its learning objectives/);
     expect((await send(now.concepts.map((c) => (c.id === PV ? { ...c, prerequisites: [ADD] } : c)))).body.problems).toContain('prerequisites form a loop');
-    expect((await send(now.concepts.map((c) => (c.id === ADD ? { ...c, title: 'Adding with carrying' } : c)))).body).toEqual({ version: '1.0.1' });
+    expect((await send(now.concepts.map((c) => (c.id === ADD ? { ...c, title: 'Adding with carrying' } : c)))).body).toEqual({ version: '1.1.1' });
     expect(await catalogue.refreshContent()).toBe(true);
-    expect(catalogue.content.version).toBe('1.0.1');
+    expect(catalogue.content.version).toBe('1.1.1');
     expect(catalogue.conceptById.get(ADD).title).toBe('Adding with carrying');
     down.add('content');
     expect(await catalogue.refreshContent()).toBe(false);
-    expect(catalogue.content.version).toBe('1.0.1'); // the last good one stays
+    expect(catalogue.content.version).toBe('1.1.1'); // the last good one stays
   });
   test('chapters: many skills each, a named source, and a check before they count', async () => {
     const chapter = { board: 'CBSE', grade: 4, subject: 'Mathematics', title: 'Test chapter', source: 'Typed in by a test', sourceType: 'proposed', conceptIds: [PV, ADD] };
@@ -349,7 +354,7 @@ describe('the registry', () => {
     expect((await get('/teaching/v1/path', 'bala@beta.test')).body).toMatchObject({ contentVersion: '1.9.0', concepts: [] });
     expect((await post(`/engines/v1/admin/engines/${old}/activate`, admin)).status).toBe(200);
     readers.forget();
-    expect((await get('/teaching/v1/path', 'bala@beta.test')).body.contentVersion).toBe('1.0.1');
+    expect((await get('/teaching/v1/path', 'bala@beta.test')).body.contentVersion).toBe('1.1.1');
     expect((await q(`select count(*)::int as n from engine_audit where action = 'engine_activated'`))[0].n).toBe(2);
   });
   test('an engine that is off answers with a clear error, and can be turned on again', async () => {

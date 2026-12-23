@@ -127,4 +127,21 @@ test('from the first check to a remembered skill', async ({ browser }) => {
     await other.getByTestId('results-empty').waitFor();
     await expect(other.getByText(student.name)).toHaveCount(0);
   });
+
+  await test.step('the admin sees the objectives, the sources, the split numbers and the AI test results', async () => {
+    const a = await open(browser, admin, '/admin-skill-lessons');
+    await a.getByTestId('lessons-tab-skills').click();
+    await expect(a.getByTestId('objective-pv.meaning.2')).toBeVisible();
+    await a.goto('/admin-skill-checks');
+    await a.getByTestId('bank-status-approved').click();
+    await expect(a.locator('[data-testid^="source-"]').first()).toContainText('Source: Written for the Assessment Engine');
+    await a.getByTestId('assessment-tab-numbers').click();
+    await expect(a.getByText('Grade 3', { exact: true })).toBeVisible();
+    await expect(a.getByText('100% (1 of 1)').first()).toBeVisible(); // strong now
+    await a.getByTestId('assessment-tab-ai').click();
+    await expect(a.getByTestId('ai-compare')).toBeVisible();
+    await expect(a.getByTestId('ai-mastery')).toBeVisible();
+    expect(a.problems).toEqual([]);
+    await a.context().close();
+  });
 });

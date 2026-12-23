@@ -5,16 +5,17 @@ import Header from '../../../components/common/Header';
 import ScreenLayout from '../../../components/common/ScreenLayout';
 import { useTheme } from '../../../context/ThemeContext';
 import { assessmentAdminApi } from '../../../features/assessment/api';
-import type { Bank, Kpis, Library } from '../../../features/assessment/types';
+import type { Bank, Benchmark, Kpis, Library } from '../../../features/assessment/types';
 import { makeStyles } from '../current-affairs/styles';
 import { LoadState, Segment } from '../current-affairs/components/ui';
 import QuestionBank from './components/QuestionBank';
 import Numbers from './components/Numbers';
+import AiTests from './components/AiTests';
 import Rules from './components/Rules';
 import { useLoad } from './useLoad';
 
-type Tab = 'questions' | 'numbers' | 'rules';
-const TABS: { value: Tab; label: string }[] = [{ value: 'questions', label: 'Questions' }, { value: 'numbers', label: 'Numbers' }, { value: 'rules', label: 'Rules' }];
+type Tab = 'questions' | 'numbers' | 'ai' | 'rules';
+const TABS: { value: Tab; label: string }[] = [{ value: 'questions', label: 'Questions' }, { value: 'numbers', label: 'Numbers' }, { value: 'ai', label: 'AI test results' }, { value: 'rules', label: 'Rules' }];
 type Days = '7' | '30' | '90';
 const DAYS: { value: Days; label: string }[] = [{ value: '7', label: '7 days' }, { value: '30', label: '30 days' }, { value: '90', label: '90 days' }];
 
@@ -26,7 +27,8 @@ export default function AssessmentAdminScreen({ navigation }: any) {
   const bank = useLoad<Bank>(assessmentAdminApi.bank, tab === 'questions');
   const kpis = useLoad<Kpis>(useCallback(() => assessmentAdminApi.kpis(Number(days)), [days]), tab === 'numbers');
   const library = useLoad<Library>(assessmentAdminApi.library, tab === 'rules');
-  const now = { questions: bank, numbers: kpis, rules: library }[tab];
+  const benchmark = useLoad<Benchmark>(assessmentAdminApi.benchmark, tab === 'ai');
+  const now = { questions: bank, numbers: kpis, ai: benchmark, rules: library }[tab];
 
   return (
     <ScreenLayout>
@@ -40,6 +42,7 @@ export default function AssessmentAdminScreen({ navigation }: any) {
           <LoadState styles={styles} loading={!now.data && !now.error} error={now.error} onRetry={now.reload} color={colors.accentYellow} />
           {tab === 'questions' && bank.data && <QuestionBank styles={styles} bank={bank.data} onChanged={bank.reload} />}
           {tab === 'numbers' && kpis.data && <Numbers styles={styles} kpis={kpis.data} />}
+          {tab === 'ai' && benchmark.data && <AiTests styles={styles} data={benchmark.data} />}
           {tab === 'rules' && library.data && <Rules styles={styles} library={library.data} />}
         </ScrollView>
       </View>

@@ -62,11 +62,13 @@ async function overview() {
   ]);
   const approved = rows.filter((r) => r.review_status === 'approved');
   const linked = new Set(links.filter((c) => c.reviewStatus === 'approved').flatMap((c) => c.conceptIds));
-  const micro = content.concepts.flatMap((c) => c.microSkills.map((m) => m.id));
+  const parts = content.concepts.flatMap((c) => c.microSkills);
+  const micro = parts.map((m) => m.id);
   return {
     content, lessons: rows.map(full), chapters: links, releases: releases.map((r) => ({ version: r.version, status: r.status, reviewStatus: r.review_status, createdAt: r.created_at })),
     coverage: {
       concepts: content.concepts.length, withChapter: content.concepts.filter((c) => linked.has(c.id)).length,
+      subConcepts: content.concepts.flatMap((c) => c.subConcepts || []).length, objectives: parts.flatMap((m) => m.objectives || []).length,
       microSkills: micro.length, microSkillsWithLesson: micro.filter((m) => approved.some((r) => r.micro_skill_id === m)).length,
       lessons: new Set(rows.map((r) => r.lesson_id)).size, lessonsApproved: approved.length,
     },
@@ -106,6 +108,10 @@ async function publish(actor, body, correlationId) {
     for (const c of now.concepts) {
       if (!has.has(c.id)) problems.push(`concept ${c.id} is in use and cannot be removed`);
       else for (const m of c.microSkills) if (!has.get(c.id).has(m.id)) problems.push(`micro-skill ${m.id} is in use and cannot be removed`);
+      // A map sent by an older tool must not quietly lose what is already there.
+      const after = next.concepts.find((x) => x.id === c.id);
+      if (c.subConcepts && after && !after.subConcepts) problems.push(`concept ${c.id} would lose its sub-concepts`);
+      if (after && c.microSkills.some((m) => m.objectives && after.microSkills.some((x) => x.id === m.id && !x.objectives))) problems.push(`concept ${c.id} would lose its learning objectives`);
     }
   }
   if (problems.length) throw new ApiError(400, 'content_not_valid', 'This skill map cannot be published.', { problems });

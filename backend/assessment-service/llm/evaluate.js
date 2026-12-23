@@ -17,6 +17,28 @@ const NO_SCORES = { conceptual_understanding: null, explanation_reasoning: null,
 // After repeated failures the model is left alone for a minute, so children do not wait for it.
 const BREAKER = { failures: 3, coolDownMs: 60_000 };
 
+// Only so many calls to one model at a time, and only so many children waiting
+// behind them. Anyone else gets the rules reader at once instead of a long wait.
+const LANE = { atOnce: 4, waiting: 12, waitMs: 3000 };
+
+function lane({ atOnce, waiting, waitMs }) {
+  let running = 0;
+  const line = [];
+  return {
+    /** true: go ahead, and call leave() after. false: too busy. */
+    enter() {
+      if (running < atOnce) { running += 1; return Promise.resolve(true); }
+      if (line.length >= waiting) return Promise.resolve(false);
+      return new Promise((resolve) => {
+        const turn = { go: () => { clearTimeout(turn.timer); resolve(true); } };
+        turn.timer = setTimeout(() => { line.splice(line.indexOf(turn), 1); resolve(false); }, waitMs);
+        line.push(turn);
+      });
+    },
+    leave() { const next = line.shift(); if (next) next.go(); else running -= 1; }, // the place goes straight to the next one
+  };
+}
+
 const plain = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}+=/]+/gu, ' ').trim();
 
 const abstain = (reason, modelId, status = 'abstain') => ({
@@ -63,7 +85,8 @@ function disagree(a, b) {
   });
 }
 
-function createEvaluator({ providers = providersFromEnv(), timeoutMs = Number(process.env.ASSESSMENT_LLM_TIMEOUT_MS) || 8000, retryDelayMs = 300, now = Date.now } = {}) {
+function createEvaluator({ providers = providersFromEnv(), timeoutMs = Number(process.env.ASSESSMENT_LLM_TIMEOUT_MS) || 8000, retryDelayMs = 300, now = Date.now, limits = {} } = {}) {
+  const lanes = new Map(); // modelId -> its lane
   const health = new Map(); // modelId -> { failures, until }
 
   async function once(provider, input) {
@@ -76,8 +99,23 @@ function createEvaluator({ providers = providersFromEnv(), timeoutMs = Number(pr
     try { return await Promise.race([run, late]); } finally { clearTimeout(timer); }
   }
 
-  /** At most two tries. Returns { evaluation, attempts } or { failed, attempts }. */
+  /** Waits for a turn with the model. The rules reader needs none. */
   async function ask(provider, input) {
+    if (provider.name === 'rules') return tryTwice(provider, input);
+    if (!lanes.has(provider.modelId)) lanes.set(provider.modelId, lane({ ...LANE, ...limits }));
+    const mine = lanes.get(provider.modelId);
+    const asked = now();
+    if (!(await mine.enter())) return { failed: 'busy', attempts: 0, queuedMs: now() - asked };
+    const queuedMs = now() - asked;
+    const tokens = { input: 0, output: 0 };
+    const onTokens = (used) => { tokens.input += used.input || 0; tokens.output += used.output || 0; };
+    try {
+      return { ...(await tryTwice(provider, { ...input, onTokens })), queuedMs, tokens };
+    } finally { mine.leave(); }
+  }
+
+  /** At most two tries. Returns { evaluation, attempts } or { failed, attempts }. */
+  async function tryTwice(provider, input) {
     const h = health.get(provider.modelId) || { failures: 0, until: 0 };
     if (h.until > now()) return { failed: 'cooling_down', attempts: 0 };
     let failed;
@@ -112,12 +150,15 @@ function createEvaluator({ providers = providersFromEnv(), timeoutMs = Number(pr
     const input = { slug, text, question, rubric, schema };
     const answers = await Promise.all(providers.slice(0, 2).map((p) => ask(p, input)));
     const usable = answers.filter((a) => a.evaluation);
+    const sum = (key) => answers.reduce((n, a) => n + (a.tokens?.[key] || 0), 0);
+    // What the reading cost: time in line and the words the models counted.
+    const used = answers.some((a) => a.tokens) ? { queuedMs: Math.max(...answers.map((a) => a.queuedMs || 0)), tokens: { input: sum('input'), output: sum('output') } } : {};
     if (!usable.length) {
       const { evaluation } = check(await rules().evaluate(input), { text, slug, modelId: rules().modelId });
-      return done(evaluation, { provider: 'rules', fallback: true, attempts: answers[0].attempts, problem: answers[0].failed });
+      return done(evaluation, { provider: 'rules', fallback: true, attempts: answers[0].attempts, problem: answers[0].failed, ...used });
     }
     const [first, second] = usable;
-    const meta = { provider: providers[answers.indexOf(first)].name, attempts: first.attempts, problem: first.problem || null, secondModel: second?.evaluation.model_id || null };
+    const meta = { provider: providers[answers.indexOf(first)].name, attempts: first.attempts, problem: first.problem || null, secondModel: second?.evaluation.model_id || null, ...used };
     if (second && disagree(first.evaluation, second.evaluation)) {
       return done({ ...first.evaluation, evaluation_status: 'needs_human_review', rubric_scores: { ...NO_SCORES }, confidence: Math.min(first.evaluation.confidence, second.evaluation.confidence, 0.4), abstain_reason: 'models_disagree' }, { ...meta, problem: 'models_disagree' });
     }

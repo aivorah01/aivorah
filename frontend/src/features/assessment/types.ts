@@ -76,9 +76,10 @@ export type BankItem = {
   itemId: string; version: number; conceptId: string; microSkillId: string; type: ItemType; dimension: string;
   unfamiliar: boolean; difficulty: number; prompt: string; options: { id: string; text: string }[] | null;
   answer: Record<string, any>; hints: string[]; misconceptions: Record<string, string>; solution: string;
-  provenance: string; reviewStatus: ReviewStatus;
+  provenance: string; reviewStatus: ReviewStatus; reviewedAt: string | null;
 };
-export type Bank = { concepts: { id: string; title: string }[]; items: BankItem[] };
+export type MicroSkill = { id: string; title: string; objectives?: { id: string; text: string }[] };
+export type Bank = { concepts: { id: string; title: string; microSkills: MicroSkill[] }[]; items: BankItem[] };
 export type Library = {
   content: any;
   misconceptions: any;
@@ -93,7 +94,36 @@ export type Kpis = {
   states: Partial<Record<MasteryState, number>>;
   memoryChecks: { due: number; done: number; passed: number };
   explanations: { total: number; notJudged: number; fallback: number; teacherRead: number };
-  agreement: { compared: number; same: number };
+  agreement: { compared: number; same: number; computerHigher: number; computerLower: number };
   misconceptions: { checked: number; confirmed: number };
   readerMs: { p50: number | null; p95: number | null; p99: number | null };
+  aiReadings: { total: number; busy: number; tokens: Tokens };
+  cost: { usd: number | null }; // null: not known
+  byConcept: (Split & { conceptId: string; title: string; withHints: number; judged: number; strong: number })[];
+  byGrade: (Split & { grade: string })[];
+  byPurpose: (Split & { purpose: Purpose })[];
+};
+type Split = { learners: number; answers: number; correct: number };
+export type Tokens = { input: number; output: number };
+
+export type Share = { count: number; outOf: number; rate: number | null };
+export type BenchmarkRun = {
+  ranOn: string; note?: string; model: string; cases: number; notAnswered: number; accuracy: Share;
+  outcomes: { found: number; namedAnother: number; missed: number; falseAlarm: number; rightlyNone: number };
+  misconceptions: { precision: Share; recall: Share; f1: number | null };
+  abstention: { abstained: Share | null; judgedWhenItShouldNot: Share; abstainedWhenItCouldJudge: Share };
+  confusion: Record<string, Record<string, number>> | null;
+  latencyMs: { p50: number; p95: number; p99: number | null } | null; tokens: Tokens | null; costUsd: number | null;
+};
+export type Benchmark = {
+  benchmark: string; provenance: string; runs: BenchmarkRun[]; reader: string[];
+  gate: { approved: { model: string; approvedBy?: string; approvedOn?: string }[]; note: string };
+  mastery: {
+    config: string; note: string;
+    afterChecks: {
+      checks: number; falseMastery: Share; falseFailure: Share; notEnoughEvidence: Share;
+      kinds: { id: string; title: string; hasSkill: boolean; students: number; strong: number; notYet: number; notEnough: number }[];
+    }[];
+    memoryCheck: { stillKnowsButFailed: Share; forgotButPassed: Share };
+  };
 };

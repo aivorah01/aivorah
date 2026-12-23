@@ -1,6 +1,6 @@
 {
   "name": "aivorah-content-service",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Aivorah Content Engine: skill map, order of skills, lessons, chapters and their review",
   "main": "index.js",
   "scripts": {

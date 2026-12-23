@@ -1,5 +1,5 @@
 // Shapes the lesson engines send (docs/openapi.json in teaching-, content- and engines-service).
-import type { MasteryState } from '../assessment/types';
+import type { MasteryState, MicroSkill } from '../assessment/types';
 
 export type LessonKind = 'idea' | 'see_it' | 'worked' | 'less_help' | 'use_it';
 export type NextAction = 'continue_lesson' | 'learn' | 'check' | 'memory_check' | 'prerequisite' | 'wait' | 'done';
@@ -41,13 +41,13 @@ export type FullStep =
   | Exclude<LessonStep, { type: 'practice' }>
   | { type: 'practice'; id: string; answerType: Practice['answerType']; prompt: string; options?: { id: string; text: string }[]; answer: string; hints: string[]; solution: string };
 export type FullLesson = { id: string; version: number; conceptId: string; microSkillId: string; kind: LessonKind; title: string; goal: string; steps: FullStep[]; provenance: string; reviewStatus: Review };
-export type Skill = { id: string; title: string; description: string; subject: string; grades: number[]; prerequisites: string[]; microSkills: { id: string; title: string }[] };
+export type Skill = { id: string; title: string; description: string; subject: string; grades: number[]; prerequisites: string[]; microSkills: MicroSkill[]; subConcepts?: { id: string; title: string; microSkillIds: string[] }[] };
 export type Chapter = { id: string; board: string; grade: number; subject: string; title: string; source: string; sourceType: 'proposed' | 'source_extracted'; reviewStatus: Review; conceptIds: string[] };
 export type NewChapter = Omit<Chapter, 'id' | 'reviewStatus'>;
 export type ContentOverview = {
   content: { version: string; provenance: string; reviewStatus: 'in_review' | 'approved'; concepts: Skill[] };
   lessons: FullLesson[]; chapters: Chapter[];
-  coverage: { concepts: number; withChapter: number; microSkills: number; microSkillsWithLesson: number; lessons: number; lessonsApproved: number };
+  coverage: { concepts: number; withChapter: number; subConcepts?: number; objectives?: number; microSkills: number; microSkillsWithLesson: number; lessons: number; lessonsApproved: number };
 };
 export type Engine = {
   id: string; engineId: string; title: string; needs: string; baseUrl: string; version: string; contract: string; status: 'registered' | 'active' | 'disabled';

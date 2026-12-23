@@ -72,6 +72,7 @@ function ollama(model, env = process.env) {
         model, stream: false, format: input.schema, options: { temperature: 0, seed: 7 }, think: false,
         messages: [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: buildPrompt(input) }],
       }, {}, signal);
+      input.onTokens?.({ input: data.prompt_eval_count, output: data.eval_count });
       return data.message?.content ?? '';
     },
   };
@@ -79,17 +80,16 @@ function ollama(model, env = process.env) {
 
 function gemini(model, env = process.env) {
   const { $schema, title, ...shape } = require('../data/llm-evaluation.schema.json');
-  const tokens = { input: 0, output: 0 };
   return {
-    name: 'gemini', modelId: `gemini:${model}`, tokens,
+    name: 'gemini', modelId: `gemini:${model}`,
     async evaluate(input, signal) {
       const data = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: [{ role: 'user', parts: [{ text: buildPrompt(input) }] }],
         generationConfig: { temperature: 0, responseMimeType: 'application/json', responseJsonSchema: shape },
       }, { 'x-goog-api-key': env.GEMINI_API_KEY }, signal);
-      tokens.input += data.usageMetadata?.promptTokenCount || 0;
-      tokens.output += (data.usageMetadata?.candidatesTokenCount || 0) + (data.usageMetadata?.thoughtsTokenCount || 0);
+      const u = data.usageMetadata || {};
+      input.onTokens?.({ input: u.promptTokenCount, output: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0) });
       // A blocked reply has no text; it then counts as "can't tell".
       return (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
     },
@@ -106,6 +106,7 @@ function hosted(model, env = process.env) {
         model, temperature: 0, response_format: { type: 'json_object' },
         messages: [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: buildPrompt(input) }],
       }, { Authorization: `Bearer ${env.ASSESSMENT_LLM_API_KEY}` }, signal);
+      input.onTokens?.({ input: data.usage?.prompt_tokens, output: data.usage?.completion_tokens });
       return data.choices?.[0]?.message?.content ?? '';
     },
   };
@@ -130,4 +131,14 @@ function providersFromEnv(env = process.env, gate = GATE) {
   return models;
 }
 
-module.exports = { rules, gemini, ollama, hosted, providersFromEnv, ProviderError, GEMINI_DEFAULT };
+/**
+ * What the tokens cost, in US dollars. ASSESSMENT_LLM_PRICE is "input/output" for
+ * a million tokens, copied from the company's price list. Without it the cost is not known.
+ */
+function costOf(tokens, price = process.env.ASSESSMENT_LLM_PRICE) {
+  const m = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/.exec(price || '');
+  if (!m || !tokens) return null;
+  return Math.round(((tokens.input * Number(m[1]) + tokens.output * Number(m[2])) / 1e6) * 1e6) / 1e6;
+}
+
+module.exports = { costOf, rules, gemini, ollama, hosted, providersFromEnv, ProviderError, GEMINI_DEFAULT };

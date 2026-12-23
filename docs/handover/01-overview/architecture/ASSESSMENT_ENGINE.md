@@ -22,6 +22,7 @@ Run and release steps: [`backend/assessment-service/README.md`](../../../../back
 | Answer and evidence are one row | They cannot be saved apart, so no outbox is needed inside this engine |
 | One tenant per school, or per student with no school | A student who changes school does not carry results to the new school |
 | Questions start as `in_review` | They are generated and no curriculum expert has read them |
+| At most 4 calls to an AI model at once and 12 waiting for up to 3 seconds; the rest get the `rules` reader | A slow model must not hold up a class |
 | Repeated taps use `Idempotency-Key` | An answer is counted once, even when the network fails |
 
 ## Data
@@ -43,6 +44,9 @@ No names or emails are stored in these tables. Browsers have no access to them (
 | Right answers, hints | correct (or hinted) marked answers / marked answers |
 | Memory checks passed | passed / done |
 | Computer agrees with teacher | same score / explanations with both scores |
+| Computer scored too high, too low | more than 0.25 above (below) the teacher / explanations with both scores |
+| Called strong, then forgot | memory checks not passed / memory checks done |
+| Cost of AI | tokens x `ASSESSMENT_LLM_PRICE`; 0 without AI readings; "Not known" without a price |
 | Mix-ups confirmed | confirmed by a teacher / checked by a teacher |
 
 Counts are always shown, and "No data yet" is never shown as 0%.
@@ -50,7 +54,7 @@ Counts are always shown, and "No data yet" is never shown as 0%.
 ## Risks and what stops them
 | Risk | Protection | Left over |
 |---|---|---|
-| Reading another student's results | Token on every route; role, school and class come from the database | A parent can link any student by email with no proof (`students-service`), and would then see results here too |
+| Reading another student's results | Token on every route; role, school and class come from the database | Linking a child needs a code sent to the student's email, or the school |
 | Answer keys leaking | Never sent before the answer; tables closed to browsers | The solution is shown after answering, so students can share it |
 | A student's text giving orders to an AI model | Text is cleaned and marked as data; replies must match a schema and quote the answer; no mastery effect | Test again with any new model |
 | Personal data in logs | Logs hold ids and timings only, never answers or names | |

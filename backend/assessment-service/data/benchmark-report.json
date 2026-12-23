@@ -1,0 +1,490 @@
+{
+  "benchmark": "benchmark-1.0.0",
+  "provenance": "Synthetic sentences labelled by the developer, not by teachers. Good for catching regressions, not proof of quality with real children.",
+  "runs": [
+    {
+      "ranOn": "2026-12-23",
+      "model": "rules-baseline-1",
+      "cases": 30,
+      "notAnswered": 0,
+      "problems": {},
+      "accuracy": {
+        "count": 22,
+        "outOf": 30,
+        "rate": 0.733
+      },
+      "outcomes": {
+        "found": 8,
+        "namedAnother": 0,
+        "missed": 7,
+        "falseAlarm": 1,
+        "rightlyNone": 14
+      },
+      "misconceptions": {
+        "precision": {
+          "count": 8,
+          "outOf": 9,
+          "rate": 0.889
+        },
+        "recall": {
+          "count": 8,
+          "outOf": 15,
+          "rate": 0.533
+        },
+        "f1": 0.666
+      },
+      "misconceptionsOnNewSentences": {
+        "precision": {
+          "count": 2,
+          "outOf": 3,
+          "rate": 0.667
+        },
+        "recall": {
+          "count": 2,
+          "outOf": 9,
+          "rate": 0.222
+        },
+        "f1": 0.333
+      },
+      "abstention": {
+        "abstained": {
+          "count": 14,
+          "outOf": 30,
+          "rate": 0.467
+        },
+        "judgedWhenItShouldNot": {
+          "count": 0,
+          "outOf": 5,
+          "rate": 0
+        },
+        "abstainedWhenItCouldJudge": {
+          "count": 9,
+          "outOf": 25,
+          "rate": 0.36
+        }
+      },
+      "confusion": {
+        "none": {
+          "none": 14,
+          "mis.fractions.unequal_parts": 1
+        },
+        "mis.fractions.unequal_parts": {
+          "mis.fractions.unequal_parts": 2
+        },
+        "mis.place_value.face_value": {
+          "mis.place_value.face_value": 1,
+          "none": 1
+        },
+        "mis.multiplication.adds_groups": {
+          "mis.multiplication.adds_groups": 1,
+          "none": 1
+        },
+        "mis.division.unequal_sharing": {
+          "mis.division.unequal_sharing": 1,
+          "none": 1
+        },
+        "mis.addition.digit_concatenation": {
+          "mis.addition.digit_concatenation": 1
+        },
+        "mis.addition.no_regroup": {
+          "none": 1,
+          "mis.addition.no_regroup": 1
+        },
+        "mis.multiplication.groups_vs_size": {
+          "none": 1
+        },
+        "mis.division.remainder_ignored": {
+          "none": 1
+        },
+        "mis.fractions.bigger_denominator": {
+          "mis.fractions.bigger_denominator": 1
+        },
+        "mis.fractions.part_to_part": {
+          "none": 1
+        }
+      },
+      "latencyMs": {
+        "p50": 0,
+        "p95": 1,
+        "p99": 4
+      },
+      "tokens": null,
+      "costUsd": 0
+    },
+    {
+      "ranOn": "2026-12-23",
+      "note": "Run 1. Typed in from the results measured that day. What was not written down then is empty. The free plan has no price, so the cost is not known.",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "cases": 30,
+      "notAnswered": 0,
+      "problems": {},
+      "accuracy": {
+        "count": 27,
+        "outOf": 30,
+        "rate": 0.9
+      },
+      "outcomes": {
+        "found": 12,
+        "namedAnother": 0,
+        "missed": 3,
+        "falseAlarm": 0,
+        "rightlyNone": 15
+      },
+      "misconceptions": {
+        "precision": {
+          "count": 12,
+          "outOf": 12,
+          "rate": 1
+        },
+        "recall": {
+          "count": 12,
+          "outOf": 15,
+          "rate": 0.8
+        },
+        "f1": 0.889
+      },
+      "misconceptionsOnNewSentences": {
+        "precision": null,
+        "recall": {
+          "count": 7,
+          "outOf": 9,
+          "rate": 0.778
+        },
+        "f1": null
+      },
+      "abstention": {
+        "abstained": null,
+        "judgedWhenItShouldNot": {
+          "count": 1,
+          "outOf": 5,
+          "rate": 0.2
+        },
+        "abstainedWhenItCouldJudge": {
+          "count": 0,
+          "outOf": 25,
+          "rate": 0
+        }
+      },
+      "confusion": null,
+      "latencyMs": {
+        "p50": 2700,
+        "p95": 5600,
+        "p99": null
+      },
+      "tokens": {
+        "input": 13409,
+        "output": 5074
+      },
+      "costUsd": null
+    },
+    {
+      "ranOn": "2026-12-23",
+      "note": "Run 2. Typed in from the results measured that day. What was not written down then is empty. The free plan has no price, so the cost is not known.",
+      "model": "gemini:gemini-3.5-flash-lite",
+      "cases": 30,
+      "notAnswered": 4,
+      "problems": {
+        "unavailable": 4
+      },
+      "accuracy": {
+        "count": 24,
+        "outOf": 26,
+        "rate": 0.923
+      },
+      "outcomes": {
+        "found": 12,
+        "namedAnother": 0,
+        "missed": 2,
+        "falseAlarm": 0,
+        "rightlyNone": 12
+      },
+      "misconceptions": {
+        "precision": {
+          "count": 12,
+          "outOf": 12,
+          "rate": 1
+        },
+        "recall": {
+          "count": 12,
+          "outOf": 14,
+          "rate": 0.857
+        },
+        "f1": 0.923
+      },
+      "misconceptionsOnNewSentences": {
+        "precision": null,
+        "recall": {
+          "count": 7,
+          "outOf": 9,
+          "rate": 0.778
+        },
+        "f1": null
+      },
+      "abstention": {
+        "abstained": null,
+        "judgedWhenItShouldNot": {
+          "count": 1,
+          "outOf": 3,
+          "rate": 0.333
+        },
+        "abstainedWhenItCouldJudge": {
+          "count": 0,
+          "outOf": 23,
+          "rate": 0
+        }
+      },
+      "confusion": null,
+      "latencyMs": {
+        "p50": 2300,
+        "p95": 5300,
+        "p99": null
+      },
+      "tokens": {
+        "input": 11657,
+        "output": 4536
+      },
+      "costUsd": null
+    }
+  ],
+  "mastery": {
+    "config": "mastery-config-1.0.0",
+    "seed": 20261223,
+    "note": "Made-up students with a known ability, judged by the real rules. It assumes that a teacher scored every written answer. It shows how the rules behave, not how real children do.",
+    "afterChecks": [
+      {
+        "checks": 2,
+        "kinds": [
+          {
+            "id": "strong",
+            "title": "Strong student",
+            "hasSkill": true,
+            "students": 1000,
+            "strong": 977,
+            "notYet": 23,
+            "notEnough": 0
+          },
+          {
+            "id": "good",
+            "title": "Good student with small slips",
+            "hasSkill": true,
+            "students": 1000,
+            "strong": 815,
+            "notYet": 185,
+            "notEnough": 0
+          },
+          {
+            "id": "nearly",
+            "title": "Nearly there",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 209,
+            "notYet": 790,
+            "notEnough": 1
+          },
+          {
+            "id": "steps_only",
+            "title": "Follows the steps without understanding",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 15,
+            "notYet": 985,
+            "notEnough": 0
+          },
+          {
+            "id": "needs_hints",
+            "title": "Right only with hints",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 8,
+            "notYet": 210,
+            "notEnough": 782
+          },
+          {
+            "id": "guesses",
+            "title": "Guesses",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 0,
+            "notYet": 1000,
+            "notEnough": 0
+          }
+        ],
+        "falseMastery": {
+          "count": 232,
+          "outOf": 4000,
+          "rate": 0.058
+        },
+        "falseFailure": {
+          "count": 208,
+          "outOf": 2000,
+          "rate": 0.104
+        },
+        "notEnoughEvidence": {
+          "count": 783,
+          "outOf": 6000,
+          "rate": 0.131
+        }
+      },
+      {
+        "checks": 3,
+        "kinds": [
+          {
+            "id": "strong",
+            "title": "Strong student",
+            "hasSkill": true,
+            "students": 1000,
+            "strong": 984,
+            "notYet": 16,
+            "notEnough": 0
+          },
+          {
+            "id": "good",
+            "title": "Good student with small slips",
+            "hasSkill": true,
+            "students": 1000,
+            "strong": 867,
+            "notYet": 133,
+            "notEnough": 0
+          },
+          {
+            "id": "nearly",
+            "title": "Nearly there",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 196,
+            "notYet": 804,
+            "notEnough": 0
+          },
+          {
+            "id": "steps_only",
+            "title": "Follows the steps without understanding",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 10,
+            "notYet": 990,
+            "notEnough": 0
+          },
+          {
+            "id": "needs_hints",
+            "title": "Right only with hints",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 3,
+            "notYet": 387,
+            "notEnough": 610
+          },
+          {
+            "id": "guesses",
+            "title": "Guesses",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 0,
+            "notYet": 1000,
+            "notEnough": 0
+          }
+        ],
+        "falseMastery": {
+          "count": 209,
+          "outOf": 4000,
+          "rate": 0.052
+        },
+        "falseFailure": {
+          "count": 149,
+          "outOf": 2000,
+          "rate": 0.075
+        },
+        "notEnoughEvidence": {
+          "count": 610,
+          "outOf": 6000,
+          "rate": 0.102
+        }
+      },
+      {
+        "checks": 4,
+        "kinds": [
+          {
+            "id": "strong",
+            "title": "Strong student",
+            "hasSkill": true,
+            "students": 1000,
+            "strong": 982,
+            "notYet": 18,
+            "notEnough": 0
+          },
+          {
+            "id": "good",
+            "title": "Good student with small slips",
+            "hasSkill": true,
+            "students": 1000,
+            "strong": 874,
+            "notYet": 126,
+            "notEnough": 0
+          },
+          {
+            "id": "nearly",
+            "title": "Nearly there",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 208,
+            "notYet": 792,
+            "notEnough": 0
+          },
+          {
+            "id": "steps_only",
+            "title": "Follows the steps without understanding",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 6,
+            "notYet": 994,
+            "notEnough": 0
+          },
+          {
+            "id": "needs_hints",
+            "title": "Right only with hints",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 2,
+            "notYet": 401,
+            "notEnough": 597
+          },
+          {
+            "id": "guesses",
+            "title": "Guesses",
+            "hasSkill": false,
+            "students": 1000,
+            "strong": 0,
+            "notYet": 1000,
+            "notEnough": 0
+          }
+        ],
+        "falseMastery": {
+          "count": 216,
+          "outOf": 4000,
+          "rate": 0.054
+        },
+        "falseFailure": {
+          "count": 144,
+          "outOf": 2000,
+          "rate": 0.072
+        },
+        "notEnoughEvidence": {
+          "count": 597,
+          "outOf": 6000,
+          "rate": 0.1
+        }
+      }
+    ],
+    "memoryCheck": {
+      "stillKnowsButFailed": {
+        "count": 44,
+        "outOf": 1000,
+        "rate": 0.044
+      },
+      "forgotButPassed": {
+        "count": 87,
+        "outOf": 1000,
+        "rate": 0.087
+      }
+    }
+  }
+}
