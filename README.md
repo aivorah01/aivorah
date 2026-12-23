@@ -9,6 +9,7 @@ aivorah/
 ├── frontend/                 Expo / React Native web app (students, teachers, parents, admins)
 ├── backend/                  One Node service per folder
 │   ├── ai-coach-service/
+│   ├── assessment-service/
 │   ├── assignments-service/
 │   ├── attendance-service/
 │   ├── auth-service/
@@ -41,6 +42,7 @@ aivorah/
 |---|---|---|
 | `frontend/` | aivorah01/aivorah-frontend | master |
 | `backend/ai-coach-service/` | aivorah01/aivorah-ai-coach-service | main |
+| `backend/assessment-service/` | new in this repository | main |
 | `backend/assignments-service/` | aivorah01/aivorah-assignments-service | main |
 | `backend/attendance-service/` | aivorah01/aivorah-attendance-service | main |
 | `backend/auth-service/` | aivorah01/aivorah-auth-service | main |

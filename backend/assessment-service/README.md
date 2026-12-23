@@ -1,0 +1,40 @@
+# Assessment Engine (`/assessment`)
+
+Short maths checks for Grades 3 to 5. It picks questions, marks answers with plain code, keeps the evidence, and works out what a student knows for each skill. Why it is built this way: [ASSESSMENT_ENGINE.md](../../docs/handover/01-overview/architecture/ASSESSMENT_ENGINE.md).
+
+| Folder | What is in it |
+|---|---|
+| `domain/` | Marking, mastery, mix-up detection, question choice. No database, no network |
+| `data/` | Skills, 160 starter questions, rubrics, blueprints, mastery settings |
+| `llm/` | The reader for written explanations. Default `rules`: plain code, no AI, no cost |
+| `services/`, `routes/v1.js`, `middleware/` | Database work, API, sign-in and rate limits |
+| `docs/openapi.json` | The API contract, also served at `/assessment/openapi.json` |
+
+## Run and test
+From `backend/`: `npm install`, then in this folder:
+```
+npm start            # http://localhost:3025 (settings: .env.example)
+npm test             # marking, mastery, reader, content
+npm run test:db      # the whole API against a real Postgres in memory
+npm run benchmark    # how well the reader does on 30 labelled sentences
+npm run load -- 30   # 30 students at once, in memory
+```
+The pages find it through `frontend/src/config/assessmentServerUrl.ts`.
+
+## Settings
+Uses the shared `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, Firebase service account and `ADMIN_EMAILS`. No new setting is required.
+- `ASSESSMENT_LLM_PROVIDER`: `rules` (default), `ollama` or `hosted`. `hosted` also needs `ASSESSMENT_LLM_ALLOW_HOSTED=yes`, because children's words would leave our systems.
+- `ASSESSMENT_TEXT_RETENTION_DAYS`: written answers are erased after this many days (default 365). Scores stay.
+
+## Release
+1. Apply `0044_assessment_engine.sql` and `0045_assessment_starter_items.sql` ([runbook](../../docs/handover/03-runbooks/apply-db-migration.md)). They only add things.
+2. Deploy the backend, then open `/assessment/ready`. It must say `ready`.
+3. Deploy the frontend.
+4. Sign in as the platform admin, open **Skill Checks**, read the questions and approve them. Students see a skill only after enough of its questions are approved.
+
+**Undo:** redeploy the previous backend revision and frontend. The tables can stay; nothing else uses them. To hide the feature without a deploy, choose "Stop using" on the approved questions.
+
+## Change something
+- **A question:** `POST /v1/admin/items` with the same `itemId` adds a new version. Answered versions never change.
+- **Starter questions:** edit `data/item-bank.js`, run `npm run build:items`, and put the result in a **new** migration once 0045 has been applied anywhere.
+- **Mastery settings:** edit `data/mastery-config.json` and raise its `version`. Results are worked out again from the evidence.

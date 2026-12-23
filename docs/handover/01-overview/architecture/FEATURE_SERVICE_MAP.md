@@ -10,6 +10,7 @@ Which backend serves each part of the app, and where the screens live in `aivora
 | Profile, settings, photo | `screens/*/profile/`, `screens/*/settings/`, `screens/shared/account/` | profile |
 | Teacher roster, parent My Kids | `screens/teacher/students/`, `screens/parent/my-kids/` | students |
 | Parent dashboard, learning, AI report | `screens/parent/dashboard/`, `learning/`, `ai-progress-report/` | students, leaderboard |
+| Skill Check, Skill Results, question approval | `features/assessment/`, `screens/student/skill-check/`, `screens/shared/skill-results/`, `screens/aivorah-admin/assessment/` | assessment |
 | Assignments | `screens/teacher/assignments/`, `screens/student/assignments/`, `screens/parent/assignments/` | assignments |
 | Learning paths and lessons | `screens/student/learning-paths/`, `lesson/`, `screens/teacher/learning-paths/`, `curriculum-learning-path/`, `subject-paths/` | learning-paths |
 | AI Coach | `screens/student/ai-coach/`, `components/common/*AIPanel.tsx` | ai-coach |

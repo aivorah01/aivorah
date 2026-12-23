@@ -30,4 +30,5 @@ It uploads this folder from your PC, and reads settings from `%USERPROFILE%\aivo
 ## Good to know
 - It runs as **one instance**, because live chat connections are kept in memory. Move them to a shared store before raising `--max-instances`.
 - `current-affairs-service` is not loaded: its API is in `world-and-you-service`. `ai-mentor` is the old app, with its own deploy.
+- `assessment-service` is new here and never ran on Render. See its README.
 - Add a service: create `<name>-service/` exporting its Express app from `index.js`, then add `<name>` to `SERVICES` in `server.js`.
