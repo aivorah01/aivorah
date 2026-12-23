@@ -14,7 +14,6 @@ import { useNotification } from '../../context/NotificationContext';
 import type { NotifItem } from '../../context/notifItem';
 import { openNotification } from '../../navigation/openNotification';
 import { useAuth } from '../../context/AuthContext';
-import SERVER_URL from '../../config/serverUrl';
 import PROFILE_SERVER_URL from '../../config/profileServerUrl';
 import { getAvatarGradient, getAvatarIcon } from '../../constants/avatarStyles';
 import { isAdminEmail } from '../../constants/adminEmails';
@@ -147,22 +146,6 @@ const [editingName, setEditingName] = useState(false);
   const avatarStyle = (user as any)?.avatarStyle;
   const photoUrl = (user as any)?.photoUrl;
 
-  useEffect(() => {
-    if (!user?.email || !title) return;
-    fetch(`${SERVER_URL}/analytics/track`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        eventType: 'page_view',
-        userEmail: user.email,
-        role: user.role,
-        source: 'header',
-        page: title,
-        meta: { subtitle: subtitle || '', platform: Platform.OS },
-      }),
-    }).catch(() => {});
-  }, [title, subtitle, user?.email, user?.role]);
-
   async function handlePickPhoto() {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') {
@@ -180,7 +163,7 @@ const [editingName, setEditingName] = useState(false);
     const asset = result.assets[0];
     setUploadingPhoto(true);
     try {
-      const res = await fetch(`${SERVER_URL}/user/upload-photo`, {
+      const res = await fetch(`${PROFILE_SERVER_URL}/user/upload-photo`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userEmail: user?.email, base64: asset.base64, mimeType: asset.mimeType ?? 'image/jpeg' }),

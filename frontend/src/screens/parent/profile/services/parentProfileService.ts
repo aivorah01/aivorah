@@ -1,4 +1,3 @@
-import SERVER_URL from '../../../../config/serverUrl';
 import PROFILE_SERVER_URL from '../../../../config/profileServerUrl';
 import AUTH_SERVER_URL from '../../../../config/authServerUrl';
 import STUDENTS_SERVER_URL from '../../../../config/studentsServerUrl';
@@ -25,7 +24,7 @@ export async function saveProfile(payload: { email: string; name: string; locati
 // This is an aggregation across the Children and Student domains, not
 // profile-owned data, so it stays here rather than in the profile service.
 // aivorah-students-service now owns GET /parent/:email/children (ported off
-// the monolith) - /student/:id/weekly below is unrelated and stays on SERVER_URL.
+// the monolith) and /student/:id/weekly below.
 export async function fetchChildrenActivity(parentEmail: string): Promise<{ children: any[]; weeklyActivity: number[] }> {
   const res = await fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children`);
   const data = await res.json();
@@ -35,7 +34,7 @@ export async function fetchChildrenActivity(parentEmail: string): Promise<{ chil
   if (data.length > 0) {
     const results = await Promise.all(
       data.map((c: any) =>
-        fetch(`${SERVER_URL}/student/${c.id}/weekly`)
+        fetch(`${STUDENTS_SERVER_URL}/student/${c.id}/weekly`)
           .then(r => r.json())
           .catch(() => ({ days: [] }))
       )

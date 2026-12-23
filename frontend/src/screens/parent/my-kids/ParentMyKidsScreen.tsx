@@ -326,7 +326,7 @@ export default function ParentMyKidsScreen({ navigation, route }: any) {
             {k.modalTab === 'link' && (
               <View style={{ gap: 10 }}>
                 <Text style={styles.modalDesc}>
-                  If your child already has an Aivorah account, enter their registered email to link it.
+                  If your child already has an Aivorah account, enter their registered email. We will send your child a code, so they can agree to the link.
                 </Text>
 
                 <TextInput
@@ -334,11 +334,31 @@ export default function ParentMyKidsScreen({ navigation, route }: any) {
                   placeholder="child@example.com"
                   placeholderTextColor={colors.textMuted}
                   value={k.childEmail}
-                  onChangeText={t => { k.setChildEmail(t); k.setLinkError(''); }}
+                  onChangeText={k.changeChildEmail}
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoCorrect={false}
                 />
+
+                {k.linkCodeSent && (
+                  <>
+                    <Text style={styles.modalDesc}>
+                      We sent a 6-digit code to {k.childEmail.trim()}. Ask your child for it and enter it here. It works for 30 minutes.
+                    </Text>
+                    <TextInput
+                      style={[styles.input, k.linkError ? { borderColor: colors.accentRed } : {}]}
+                      placeholder="6-digit code"
+                      placeholderTextColor={colors.textMuted}
+                      value={k.linkCode}
+                      onChangeText={t => { k.setLinkCode(t.replace(/\D/g, '').slice(0, 6)); k.setLinkError(''); }}
+                      keyboardType="number-pad"
+                      testID="link-code"
+                    />
+                    <TouchableOpacity onPress={() => k.changeChildEmail(k.childEmail)} accessibilityRole="button">
+                      <Text style={[styles.modalDesc, { color: colors.accentYellow }]}>Send a new code</Text>
+                    </TouchableOpacity>
+                  </>
+                )}
 
                 {k.linkError ? (
                   <View style={styles.errorRow}>
@@ -348,13 +368,13 @@ export default function ParentMyKidsScreen({ navigation, route }: any) {
                 ) : null}
 
                 <TouchableOpacity
-                  style={[styles.linkBtn, (!k.childEmail.trim() || k.linking) && { opacity: 0.5 }]}
+                  style={[styles.linkBtn, (!k.childEmail.trim() || (k.linkCodeSent && k.linkCode.length !== 6) || k.linking) && { opacity: 0.5 }]}
                   onPress={k.addChild}
-                  disabled={!k.childEmail.trim() || k.linking}
+                  disabled={!k.childEmail.trim() || (k.linkCodeSent && k.linkCode.length !== 6) || k.linking}
                   activeOpacity={0.8}>
                   {k.linking
                     ? <ActivityIndicator color="white" size="small" />
-                    : <><Feather name="link" size={15} color="#fff" /><Text style={styles.linkBtnText}>Link Account</Text></>}
+                    : <><Feather name="link" size={15} color="#fff" /><Text style={styles.linkBtnText}>{k.linkCodeSent ? 'Link Account' : 'Send Code'}</Text></>}
                 </TouchableOpacity>
               </View>
             )}

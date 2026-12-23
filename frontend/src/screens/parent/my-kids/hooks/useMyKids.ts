@@ -65,6 +65,8 @@ export function useMyKids() {
   const [createError, setCreateError] = useState('');
 
   const [childEmail, setChildEmail] = useState('');
+  const [linkCode, setLinkCode] = useState('');
+  const [linkCodeSent, setLinkCodeSent] = useState(false); // the student was emailed a code
   const [linking, setLinking] = useState(false);
   const [linkError, setLinkError] = useState('');
 
@@ -187,7 +189,7 @@ export function useMyKids() {
     setModalTab(tab);
     setNewName(''); setNewEmail(''); setNewGrade('');
     setNewCurriculum(''); setNewSchool(''); setCreateError('');
-    setChildEmail(''); setLinkError('');
+    changeChildEmail('');
     setShowModal(true);
   }
 
@@ -428,14 +430,21 @@ export function useMyKids() {
     finally { setSaving(false); }
   }
 
+  // Another email needs its own code.
+  function changeChildEmail(value: string) {
+    setChildEmail(value); setLinkCode(''); setLinkCodeSent(false); setLinkError('');
+  }
+
+  // First press: the student is emailed a code. Second press: the code finishes the link.
   async function addChild() {
-    if (!childEmail.trim()) return;
+    if (!childEmail.trim() || (linkCodeSent && linkCode.trim().length !== 6)) return;
     setLinking(true); setLinkError('');
     try {
-      const res = await linkExistingChild(parentEmail, childEmail.trim());
+      const res = await linkExistingChild(parentEmail, childEmail.trim(), linkCodeSent ? linkCode.trim() : undefined);
       const data = await res.json();
       if (!res.ok) { setLinkError(data.error || 'Could not link child.'); return; }
-      setChildEmail(''); setShowModal(false); setLoading(true); fetchChildren();
+      if (data.codeRequired) { setLinkCodeSent(true); return; }
+      changeChildEmail(''); setShowModal(false); setLoading(true); fetchChildren();
     } catch { setLinkError('Network error. Please try again.'); }
     finally { setLinking(false); }
   }
@@ -510,7 +519,7 @@ export function useMyKids() {
     showModal, setShowModal, modalTab, setModalTab, openModal,
     newName, setNewName, newEmail, setNewEmail, newGrade, setNewGrade,
     newCurriculum, setNewCurriculum, newSchool, setNewSchool, creating, createError, setCreateError,
-    childEmail, setChildEmail, linking, linkError, setLinkError,
+    childEmail, changeChildEmail, linkCode, setLinkCode, linkCodeSent, linking, linkError, setLinkError,
     credsModal, setCredsModal, credsEmail, credsPassword, credsStudentId, credsName,
     removeConfirmChild, setRemoveConfirmChild, removing, removeError, setRemoveError, confirmRemove, removeChild,
     viewCredsChild, setViewCredsChild, viewCreds, setViewCreds, loadingCreds, copiedField,

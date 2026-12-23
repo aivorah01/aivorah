@@ -175,3 +175,10 @@ test('opened from Skill Lessons, it starts that check once', async () => {
   expect(setParams).toHaveBeenCalledWith({ conceptId: undefined });
   expect(calls().filter((c) => c.path === '/sessions')).toHaveLength(1);
 });
+
+test('old results without a check for this class show no start button', async () => {
+  routes['GET /concepts'] = () => json({ concepts: CONCEPTS.map((c: any) => ({ ...c, available: false })) });
+  await open();
+  expect(screen.queryByTestId('start-add')).toBeNull();
+  expect(screen.getAllByText('This is your earlier result. There is no check for your class now.').length).toBe(CONCEPTS.length);
+});

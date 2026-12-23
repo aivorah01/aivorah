@@ -1,4 +1,4 @@
-import SERVER_URL from '../../../../config/serverUrl';
+import PROFILE_SERVER_URL from '../../../../config/profileServerUrl';
 import AUTH_SERVER_URL from '../../../../config/authServerUrl';
 
 // syncProfile hits aivorah-auth-service's /user/sync, the DB the app reads
@@ -16,7 +16,7 @@ export async function syncProfile(patch: { email?: string; name?: string; locati
 }
 
 export async function uploadPhoto(userEmail: string, base64: string, mimeType: string): Promise<string> {
-  const res = await fetch(`${SERVER_URL}/user/upload-photo`, {
+  const res = await fetch(`${PROFILE_SERVER_URL}/user/upload-photo`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ userEmail, base64, mimeType }),

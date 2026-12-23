@@ -370,4 +370,26 @@ async function sendStudentInviteEmail({ to, name, link }) {
   });
 }
 
-module.exports = { sendCredentialsEmail, sendBulkCredentialsEmail, sendOwnAccountCredentialsEmail, sendEmailOtpCode, sendPasswordResetEmail, sendStudentInviteEmail };
+// The student's agreement before a parent can link their account (services/parentLink.js).
+async function sendParentLinkCode({ to, code, name, parentEmail }) {
+  const safe = (v) => String(v || '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  return sendEmail({
+    to,
+    subject: 'A parent wants to link your Aivorah account',
+    html: `
+      <div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px;background:#fff">
+        <h1 style="margin:0 0 16px;color:#7C3AED;font-size:22px">Aivorah</h1>
+        <p style="font-size:15px;color:#333">Hi ${safe(name) || 'there'},</p>
+        <p style="font-size:14px;color:#555;line-height:1.6">
+          <strong>${safe(parentEmail)}</strong> wants to link your account as your parent. They will be able to see your
+          progress and results, and manage your login.
+        </p>
+        <p style="font-size:14px;color:#555;line-height:1.6">If this is your parent, give them this code. It works for 30 minutes.</p>
+        <p style="text-align:center;margin:28px 0;font-size:36px;font-weight:800;color:#7C3AED;letter-spacing:10px">${safe(code)}</p>
+        <p style="font-size:13px;color:#666;line-height:1.6"><strong>If you do not know this person, do not share the code.</strong> Nothing will be linked.</p>
+      </div>
+    `,
+  });
+}
+
+module.exports = { sendParentLinkCode, sendCredentialsEmail, sendBulkCredentialsEmail, sendOwnAccountCredentialsEmail, sendEmailOtpCode, sendPasswordResetEmail, sendStudentInviteEmail };

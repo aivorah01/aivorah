@@ -12,7 +12,8 @@ import { Feather } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { spacing, radius } from '../../theme';
-import SERVER_URL from '../../config/serverUrl';
+import AI_COACH_SERVER_URL from '../../config/aiCoachServerUrl';
+import STUDENTS_SERVER_URL from '../../config/studentsServerUrl';
 import { childStudentStatus, STATUS_META } from '../../utils/studentStatus';
 
 const P = {
@@ -84,7 +85,7 @@ export default function ParentAIPanel() {
   // Load parent's children
   useEffect(() => {
     if (!user?.email) return;
-    fetch(`${SERVER_URL}/parent/${encodeURIComponent(user.email)}/children`)
+    fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(user.email)}/children`)
       .then(r => r.ok ? r.json() : [])
       .then(data => { if (Array.isArray(data)) setChildren(data); })
       .catch(() => {});
@@ -137,7 +138,7 @@ Last lesson: ${selectedChild.lastLesson || 'unknown'}`
     setLoading(true);
 
     try {
-      const res = await fetch(`${SERVER_URL}/ask/parent`, {
+      const res = await fetch(`${AI_COACH_SERVER_URL}/ask/parent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

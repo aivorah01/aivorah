@@ -691,17 +691,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         // Persist locally
         AsyncStorage.setItem(PROFILE_KEY, JSON.stringify(resolvedUser)).catch(() => {});
-        fetch(`${SERVER_URL}/analytics/track`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            eventType: 'app_access',
-            userEmail: baseUser.email,
-            role: resolvedRole,
-            source: 'auth',
-            meta: { provider: 'firebase' },
-          }),
-        }).catch(() => {});
       } else {
         // Firebase confirmed no authenticated user (session expired or never logged in).
         // Clear any optimistically-loaded cached profile.
@@ -881,7 +870,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function saveProfile(fields: { curriculum?: string; grade?: string; school?: string; location?: string }) {
     if (!user?.email) return;
     try {
-      const res = await fetch(`${SERVER_URL}/user/profile`, {
+      const res = await fetch(`${PROFILE_SERVER_URL}/user/profile`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: user.email, ...fields, ...(fields.curriculum ? { curriculum: normalizeCurriculum(fields.curriculum) } : {}) }),
@@ -1344,7 +1333,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Signs in with existing credentials, adds parent role, triggers parent onboarding
   async function addParentRoleToTeacher(email: string, password: string) {
     await signInWithEmailAndPassword(auth, email, password);
-    await fetch(`${SERVER_URL}/user/add-role`, {
+    await fetch(`${PROFILE_SERVER_URL}/user/add-role`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, role: 'parent' }),
@@ -1357,7 +1346,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Google SSO variant — user is already signed in, no password needed
   async function addParentRoleToTeacherSSO(email: string) {
-    await fetch(`${SERVER_URL}/user/add-role`, {
+    await fetch(`${PROFILE_SERVER_URL}/user/add-role`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, role: 'parent' }),

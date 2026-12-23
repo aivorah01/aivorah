@@ -25,6 +25,7 @@ export type NextStep = { code: 'first_check' | 'next_check' | 'memory_check' | '
 export type ConceptStatus = {
   id: string; title: string; description: string; subject: string;
   mastery: Mastery; next: NextStep; openSessionId: string | null;
+  available?: boolean; // false: old results only, a check cannot start
 };
 
 export type CheckItem = {

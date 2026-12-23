@@ -64,11 +64,11 @@ export async function updateChild(parentEmail: string, childId: string, payload:
   });
 }
 
-export async function linkExistingChild(parentEmail: string, childEmail: string) {
+export async function linkExistingChild(parentEmail: string, childEmail: string, code?: string) {
   return fetch(`${PARENT_SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ childEmail }),
+    body: JSON.stringify({ childEmail, ...(code ? { code } : {}) }),
   });
 }
 

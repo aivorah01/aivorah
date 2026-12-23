@@ -113,34 +113,8 @@ describe('POST /parent/:parentEmail/children/create-student', () => {
   });
 });
 
-describe('POST /parent/:parentEmail/children (link existing)', () => {
-  test('missing childEmail -> 400', async () => {
-    const res = await request(app).post('/parent/teacher@school.com/children').send({});
-    expect(res.status).toBe(400);
-  });
-
-  test('a real unknown child email -> 404 with a real helpful message', async () => {
-    mockUsersSingle.mockResolvedValue({ data: null, error: { message: 'not found' } });
-    const res = await request(app).post('/parent/teacher@school.com/children').send({ childEmail: 'ghost@a.com' });
-    expect(res.status).toBe(404);
-    expect(res.body.error).toMatch(/Ask your child to register first/);
-  });
-
-  test('a real successful link returns the real child info', async () => {
-    mockUsersSingle.mockResolvedValue({ data: { id: 'child-1', name: 'Kid', email: 'kid@a.com', grade: 'Grade 3', school: 'Riverdale' }, error: null });
-    const res = await request(app).post('/parent/teacher@school.com/children').send({ childEmail: 'kid@a.com' });
-
-    expect(res.status).toBe(200);
-    expect(res.body.success).toBe(true);
-    expect(res.body.child).toEqual({ id: 'child-1', name: 'Kid', email: 'kid@a.com', grade: 'Grade 3', school: 'Riverdale' });
-    expect(mockParentChildrenInsert).toHaveBeenCalledWith({ parent_email: 'teacher@school.com', child_id: 'child-1' });
-  });
-
-  test('a real already-linked child -> 409', async () => {
-    mockUsersSingle.mockResolvedValue({ data: { id: 'child-1', name: 'Kid', email: 'kid@a.com' }, error: null });
-    mockParentChildrenInsert.mockResolvedValue({ error: { code: '23505' } });
-    const res = await request(app).post('/parent/teacher@school.com/children').send({ childEmail: 'kid@a.com' });
-
-    expect(res.status).toBe(409);
-  });
+test('linking an existing student is not possible here: it had no sign-in check', async () => {
+  const res = await request(app).post('/parent/anyone@a.com/children').send({ childEmail: 'kid@a.com' });
+  expect(res.status).toBe(404);
+  expect(mockParentChildrenInsert).not.toHaveBeenCalled();
 });

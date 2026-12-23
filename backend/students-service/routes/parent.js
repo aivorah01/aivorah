@@ -10,6 +10,7 @@ const otpStore = require('../services/otpStore');
 const { normalizeCurriculum } = require('../services/curriculum');
 const firebaseAdmin = require('../services/firebaseAdmin');
 const { requireParentSelf } = require('../middleware/parentAuth');
+const parentLink = require('../services/parentLink');
 
 router.param('parentEmail', requireParentSelf);
 
@@ -566,6 +567,13 @@ router.post('/:parentEmail/children/link-created', async (req, res) => {
     }
 
     const { data: existingByEmail } = await supabase.from('users').select('id').eq('email', cleanEmail).maybeSingle();
+    if (existingByEmail) {
+      // This route is for a new account. Someone else's account must be linked with a code
+      // (POST /children); only this parent's own child may pass again, after a lost reply.
+      const { data: own } = await supabase
+        .from('parent_children').select('child_id').eq('parent_email', cleanParentEmail).eq('child_id', existingByEmail.id).maybeSingle();
+      if (!own) return res.status(409).json({ error: 'An account with this email already exists. Use "Link Existing" instead.' });
+    }
     const userId = existingByEmail?.id || randomUUID();
 
     const { error: userUpsertErr } = await supabase.from('users').upsert({
@@ -614,12 +622,13 @@ router.post('/:parentEmail/children/link-created', async (req, res) => {
 
 // ── POST /parent/:parentEmail/children ──────────────────────
 // Links an EXISTING student account (age 14+ path) to this parent, instead
-// of creating a new one. Ported from the monolith - see init-auth's
+// of creating a new one. Without `code` it emails the student a code (202);
+// with the right `code` it links. See services/parentLink.js. Ported from the monolith - see init-auth's
 // comment above for why.
 router.post('/:parentEmail/children', async (req, res) => {
   try {
     const { parentEmail } = req.params;
-    const { childEmail } = req.body || {};
+    const { childEmail, code } = req.body || {};
     if (!childEmail) return res.status(400).json({ error: 'childEmail required' });
 
     const cleanParentEmail = String(parentEmail).toLowerCase().trim();
@@ -634,6 +643,20 @@ router.post('/:parentEmail/children', async (req, res) => {
     if (lookupErr || !child || child.role !== 'student') {
       return res.status(404).json({ error: 'No student found with that email. Ask your child to register first.' });
     }
+
+    const { data: already } = await supabase
+      .from('parent_children').select('child_id').eq('parent_email', cleanParentEmail).eq('child_id', child.id).maybeSingle();
+    if (already) return res.status(409).json({ error: 'This child is already linked to your account.' });
+
+    if (!parentLink.hasInbox(child.email)) {
+      return res.status(403).json({ error: 'This login has no email inbox, so we cannot send a code. Please ask the school to link this child to you.' });
+    }
+    if (!code) {
+      await parentLink.sendCode({ parentEmail: cleanParentEmail, child });
+      return res.status(202).json({ codeRequired: true, message: 'We sent a 6-digit code to your child’s email. Enter it here to finish.' });
+    }
+    const wrong = await parentLink.checkCode({ parentEmail: cleanParentEmail, childEmail: child.email, code });
+    if (wrong) return res.status(400).json({ error: wrong });
 
     const { error: linkErr } = await supabase.from('parent_children').insert({ parent_email: cleanParentEmail, child_id: child.id });
     if (linkErr) {

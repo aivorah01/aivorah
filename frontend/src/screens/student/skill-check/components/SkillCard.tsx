@@ -13,7 +13,8 @@ export default function SkillCard({ ui, colors, concept, busy, disabled, onStart
   ui: Ui; colors: AppColors; concept: ConceptStatus; busy: boolean; disabled: boolean; onStart: () => void;
 }) {
   const { mastery, next } = concept;
-  const action = ACTION[next.code];
+  const closed = concept.available === false;
+  const action = closed ? undefined : ACTION[next.code];
   return (
     <View testID={`skill-${concept.id}`} style={[ui.card, { flexGrow: 1, flexBasis: 280, justifyContent: 'space-between' }]}>
       <View style={{ gap: 8 }}>
@@ -23,7 +24,7 @@ export default function SkillCard({ ui, colors, concept, busy, disabled, onStart
       </View>
       {action
         ? <Btn ui={ui} colors={colors} main label={action} busy={busy} disabled={disabled} onPress={onStart} testID={`start-${concept.id}`} />
-        : <Text style={ui.muted}>{next.code === 'wait' ? `Well done! Your memory check opens on ${showDate(next.at)}.` : 'You still remember this well. Nothing more to do here.'}</Text>}
+        : <Text style={ui.muted}>{closed ? 'This is your earlier result. There is no check for your class now.' : next.code === 'wait' ? `Well done! Your memory check opens on ${showDate(next.at)}.` : 'You still remember this well. Nothing more to do here.'}</Text>}
     </View>
   );
 }

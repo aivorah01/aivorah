@@ -12,7 +12,7 @@ jest.mock('@react-navigation/native', () => {
 jest.mock('../../../../components/common/ScreenLayout', () => ({ __esModule: true, default: ({ children }: any) => children }));
 jest.mock('../../../../components/common/Header', () => {
   const { Text: RNText } = jest.requireActual('react-native');
-  return { __esModule: true, default: ({ title, onBack }: any) => <RNText onPress={onBack}>{`Header back: ${title}`}</RNText> };
+  return { __esModule: true, default: ({ title, onBack, renderContent }: any) => <><RNText onPress={onBack}>{`Header back: ${title}`}</RNText>{renderContent?.()}</> };
 });
 jest.mock('../../../../context/ThemeContext', () => ({
   useTheme: () => ({ colors: {

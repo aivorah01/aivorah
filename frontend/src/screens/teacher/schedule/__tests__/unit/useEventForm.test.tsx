@@ -124,7 +124,7 @@ describe('useEventForm', () => {
     await waitFor(() => expect(screen.getByTestId('modalVisible').props.children).toBe('false'));
     expect(createEvent).toHaveBeenCalledWith(expect.objectContaining({
       title: 'My New Event', studentId: 'all', createdBy: 'teacher', creatorEmail: 'teacher@aivorah.test',
-    }));
+    }), undefined);
     expect(screen.getByTestId('eventsMap').props.children).toContain('new1');
   });
 
@@ -160,7 +160,7 @@ describe('useEventForm', () => {
     await user.press(screen.getByTestId('save-event'));
 
     await waitFor(() => expect(screen.getByTestId('modalVisible').props.children).toBe('false'));
-    expect(updateEvent).toHaveBeenCalledWith('ev1', expect.objectContaining({ title: 'My New Event' }));
+    expect(updateEvent).toHaveBeenCalledWith('ev1', expect.objectContaining({ title: 'My New Event' }), undefined);
   });
 
   test('saveEvent (edit path) surfaces a server error and keeps the modal open', async () => {

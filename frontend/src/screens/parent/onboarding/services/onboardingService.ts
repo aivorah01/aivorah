@@ -61,6 +61,7 @@ export async function verifyChildOtp(email: string, otp: string) {
   if (!res.ok || !data?.verified) throw new Error(data?.error || 'Incorrect or expired code.');
 }
 
+// Emails the student a code (202). The parent finishes the link in My Kids with that code.
 export async function linkExistingChild(parentEmail: string, childEmail: string) {
   const res = await fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children`, {
     method: 'POST',

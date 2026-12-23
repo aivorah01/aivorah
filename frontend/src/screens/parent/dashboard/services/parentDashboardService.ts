@@ -1,4 +1,4 @@
-import SERVER_URL from '../../../../config/serverUrl';
+import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 import STUDENTS_SERVER_URL from '../../../../config/studentsServerUrl';
 import type { ChildData } from '../types';
 import { childStudentStatus } from '../../../../utils/studentStatus';
@@ -23,8 +23,8 @@ export function mapChild(c: any): ChildData {
 
 // aivorah-students-service now owns GET /parent/:email/children (ported off
 // the monolith, totalTopics sourced from aivorah-learning-paths-service's
-// Qdrant-backed /curriculum/topic-count instead of embedded here) - the
-// /credentials and /ai-report routes below are still monolith-only.
+// Qdrant-backed /curriculum/topic-count instead of embedded here), and
+// /credentials and /ai-report below.
 export async function fetchChildren(parentEmail: string): Promise<ChildData[] | null> {
   const res = await fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children`);
   const data = await res.json();
@@ -33,22 +33,22 @@ export async function fetchChildren(parentEmail: string): Promise<ChildData[] | 
 }
 
 export async function fetchCredentials(parentEmail: string, childId: string) {
-  const res = await fetch(`${SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children/${childId}/credentials`);
+  const res = await fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children/${childId}/credentials`);
   return res.ok ? res.json() : null;
 }
 
 export async function fetchAIReport(parentEmail: string, childId: string) {
-  const res = await fetch(`${SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children/${childId}/ai-report`);
+  const res = await fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children/${childId}/ai-report`);
   return res.ok ? res.json() : null;
 }
 
 export async function fetchWeeklyActivity(childId: string) {
-  const res = await fetch(`${SERVER_URL}/student/${childId}/weekly`);
+  const res = await fetch(`${STUDENTS_SERVER_URL}/student/${childId}/weekly`);
   return res.json();
 }
 
 export async function fetchAssignments(childId: string) {
-  const res = await fetch(`${SERVER_URL}/assignments?studentId=${childId}`);
+  const res = await fetch(`${ASSIGNMENTS_SERVER_URL}/assignments?studentId=${childId}`);
   return res.json();
 }
 

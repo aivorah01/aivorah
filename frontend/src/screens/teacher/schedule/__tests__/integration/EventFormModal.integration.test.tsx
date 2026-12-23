@@ -84,7 +84,7 @@ describe('EventFormModal + useEventForm integration', () => {
 
     await user.press(screen.getByTestId('teacher-schedule-modal-confirm-button'));
     await waitFor(() => expect(createEvent).toHaveBeenCalledTimes(1));
-    expect(createEvent).toHaveBeenCalledWith(expect.objectContaining({ title: 'Chemistry Lab', studentId: 'all' }));
+    expect(createEvent).toHaveBeenCalledWith(expect.objectContaining({ title: 'Chemistry Lab', studentId: 'all' }), undefined);
   });
 
   test('selecting a tag chip updates newTag, reflected via the active chip style', async () => {
@@ -156,7 +156,7 @@ describe('EventFormModal + useEventForm integration', () => {
     expect(screen.getByText('Aarav Sharma')).toBeTruthy();
 
     await user.press(screen.getByTestId('teacher-schedule-modal-confirm-button'));
-    await waitFor(() => expect(createEvent).toHaveBeenCalledWith(expect.objectContaining({ studentId: 's1' })));
+    await waitFor(() => expect(createEvent).toHaveBeenCalledWith(expect.objectContaining({ studentId: 's1' }), undefined));
   });
 
   test('empty student list shows the "no students linked" empty state', async () => {

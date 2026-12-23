@@ -11,7 +11,8 @@ import { Feather } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { spacing, radius } from '../../theme';
-import SERVER_URL from '../../config/serverUrl';
+import AI_COACH_SERVER_URL from '../../config/aiCoachServerUrl';
+import TEACHER_DASHBOARD_SERVER_URL from '../../config/teacherDashboardServerUrl';
 import { resolveStudentStatus, STATUS_META } from '../../utils/studentStatus';
 import { normalizeCurriculum } from '../../utils/curriculum';
 import { followStudentAccent } from '../../theme/studentAccent';
@@ -133,7 +134,7 @@ export default function TeacherAIPanel() {
 
   useEffect(() => {
     if (!user?.email) return;
-    fetch(`${SERVER_URL}/student/by-teacher/${encodeURIComponent(user.email)}`)
+    fetch(`${TEACHER_DASHBOARD_SERVER_URL}/student/by-teacher/${encodeURIComponent(user.email)}`)
       .then(r => r.ok ? r.json() : [])
       .then(setStudents)
       .catch(() => {});
@@ -253,7 +254,7 @@ export default function TeacherAIPanel() {
         }
       }
 
-      const res = await fetch(`${SERVER_URL}/ask/teacher`, {
+      const res = await fetch(`${AI_COACH_SERVER_URL}/ask/teacher`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

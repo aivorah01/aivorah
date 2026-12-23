@@ -1,12 +1,11 @@
 import { Platform } from 'react-native';
-import SERVER_URL from '../../../../config/serverUrl';
 import type { Question } from './types';
 
 // Play a sound effect (web only)
 export function playSound(name: 'gold' | 'silver' | 'bronze') {
   if (Platform.OS !== 'web') return;
   try {
-    const audio = new Audio(`${SERVER_URL}/sounds/${name}.wav`);
+    const audio = new Audio(`/sounds/${name}.wav`);
     audio.volume = 0.6;
     audio.play().catch(() => {});
   } catch {}

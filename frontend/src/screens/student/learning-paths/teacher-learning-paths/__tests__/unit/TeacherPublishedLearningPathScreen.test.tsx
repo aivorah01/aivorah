@@ -8,7 +8,7 @@ jest.mock('../../../../../../config/firebase', () => ({
 jest.mock('../../../../../../config/learningPathsServerUrl', () => 'https://server.test');
 jest.mock('../../../../../../components/common/Header', () => {
   const { View } = require('react-native');
-  return { __esModule: true, default: () => <View testID="header-stub" /> };
+  return { __esModule: true, default: ({ renderContent }: any) => <View testID="header-stub">{renderContent?.()}</View> };
 });
 jest.mock('../../../../../../components/common/ScreenLayout', () => {
   const { View } = require('react-native');

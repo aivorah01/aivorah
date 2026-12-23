@@ -1866,7 +1866,8 @@
           "title",
           "mastery",
           "next",
-          "openSessionId"
+          "openSessionId",
+          "available"
         ],
         "properties": {
           "id": {
@@ -1908,6 +1909,10 @@
             "items": {
               "type": "object"
             }
+          },
+          "available": {
+            "type": "boolean",
+            "description": "False when the learner has old results but cannot start a check now, for example after moving to another class."
           }
         }
       },

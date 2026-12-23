@@ -1,7 +1,12 @@
 // Create Assignment popup: the options in the client's priority order, Prepare Worksheet first.
 import React from 'react';
 import { render, screen, userEvent } from '@testing-library/react-native';
-import { CreationModeSelector } from '../../components/CreationModeSelector';
+import { Platform } from 'react-native';
+
+// Preparing a worksheet is a website feature; the component reads the platform when it loads.
+jest.replaceProperty(Platform, 'OS', 'web' as any);
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- must load after the platform is set
+const { CreationModeSelector } = require('../../components/CreationModeSelector') as typeof import('../../components/CreationModeSelector');
 
 const colors: any = { textDim: '#999', textMain: '#111' };
 

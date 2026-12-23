@@ -126,8 +126,8 @@ describe('deleteEvent', () => {
     expect(global.fetch).toHaveBeenCalledWith(`${SCHEDULE_SERVER_URL}/schedule/ev1`, { method: 'DELETE', headers: { Authorization: 'Bearer test-token' } });
   });
 
-  test('swallows a network failure without throwing', async () => {
+  test('reports a network failure, so the page never shows an event as deleted when it is not', async () => {
     (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('down'));
-    await expect(deleteEvent('ev1')).resolves.toBeUndefined();
+    await expect(deleteEvent('ev1')).rejects.toThrow('down');
   });
 });

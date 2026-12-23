@@ -249,6 +249,7 @@ async function overview({ learner, tenantKey, detail = false }) {
     return {
       id: c.id, title: c.title, description: c.description, subject: c.subject,
       mastery, next: nextStep(mastery, !!open), openSessionId: open?.id || null,
+      available: inClass.has(c.id) && (ready.has(c.id) || !!open), // false: old results only, a check cannot start
       ...(detail ? { hypotheses: hypotheses(mine.responses), timeline: timeline(mine) } : {}),
     };
   });

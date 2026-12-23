@@ -1,5 +1,5 @@
 import * as settingsService from '../../services/settingsService';
-import SERVER_URL from '../../../../../config/serverUrl';
+import PROFILE_SERVER_URL from '../../../../../config/profileServerUrl';
 import AUTH_SERVER_URL from '../../../../../config/authServerUrl';
 
 global.fetch = jest.fn();
@@ -26,10 +26,10 @@ describe('settingsService', () => {
   });
 
   describe('uploadPhoto', () => {
-    it('POSTs to the monolith and returns the photo URL', async () => {
+    it('POSTs to the profile service and returns the photo URL', async () => {
       (fetch as jest.Mock).mockResolvedValueOnce({ json: jest.fn().mockResolvedValueOnce({ photoUrl: 'https://x/y.jpg' }) });
       const url = await settingsService.uploadPhoto('p@test.com', 'base64data', 'image/jpeg');
-      expect(fetch).toHaveBeenCalledWith(`${SERVER_URL}/user/upload-photo`, expect.any(Object));
+      expect(fetch).toHaveBeenCalledWith(`${PROFILE_SERVER_URL}/user/upload-photo`, expect.any(Object));
       expect(url).toBe('https://x/y.jpg');
     });
 

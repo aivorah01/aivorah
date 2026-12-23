@@ -52,7 +52,7 @@ export function ChildAccountCard({
           <View style={[styles.hintBox, { backgroundColor: teal + '12', borderColor: teal + '30' }]}>
             <Text style={{ fontSize: 13, fontWeight: '700', color: teal, marginBottom: 4 }}>Link {activeChild.name || 'your child'}&apos;s Account</Text>
             <Text style={{ fontSize: 12, color: colors.textMuted, lineHeight: 17 }}>
-              Students 14+ have their own Aivorah account. Ask your child for their registered email, then enter it below to link it to your parent dashboard.
+              Students 14+ have their own Aivorah account. Ask your child for their registered email, then enter it below. We will email your child a 6-digit code. After you finish here, open My Kids, choose Link Existing, and enter the code to link the account.
             </Text>
           </View>
           <View style={styles.fieldRow}>

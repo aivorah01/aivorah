@@ -295,6 +295,16 @@ describe('SEC-001 and SEC-003: who can see what', () => {
     expect((await get(`/v1/learners/${CHITRA}`, 'neha@alpha.test')).body.concepts).toEqual([]);
     await q('update users set school_id = $1 where id = $2', [OTHER, CHITRA]);
   });
+  test('after moving to a class without the skill, old results stay but no check is offered', async () => {
+    const mine = async () => (await get('/v1/concepts', 'asha@alpha.test')).body.concepts;
+    const before = await mine();
+    expect(before.some((c) => c.available)).toBe(true);
+    await q('update users set grade = $1 where id = $2', ['Grade 8', ASHA]);
+    const after = await mine();
+    expect(after.length).toBeGreaterThan(0);
+    expect(after.every((c) => c.available === false)).toBe(true);
+    await q('update users set grade = $1 where id = $2', ['Grade 3', ASHA]);
+  });
   test('the database refuses browsers and rows without a tenant', async () => {
     const tables = await q(`select relname, relrowsecurity from pg_class where relname like 'assessment\\_%' and relkind = 'r'`);
     expect(tables).toHaveLength(6);

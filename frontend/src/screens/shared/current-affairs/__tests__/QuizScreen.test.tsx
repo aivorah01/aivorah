@@ -11,7 +11,7 @@ jest.mock('@react-navigation/native', () => {
 jest.mock('../../../../components/common/ScreenLayout', () => ({ __esModule: true, default: ({ children }: any) => children }));
 jest.mock('../../../../components/common/Header', () => {
   const { Text: RNText } = jest.requireActual('react-native');
-  return { __esModule: true, default: ({ title }: any) => <RNText>{title}</RNText> };
+  return { __esModule: true, default: ({ title, renderContent }: any) => <><RNText>{title}</RNText>{renderContent?.()}</> };
 });
 jest.mock('../../../../context/ThemeContext', () => ({
   useTheme: () => ({ colors: {

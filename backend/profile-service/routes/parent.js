@@ -1,8 +1,7 @@
 /**
  * routes/parent.js
- * Ported from ai-mentor/server/routes/parent.js (2026-08-27) — ONLY the two
- * routes the teacher "Add a parent profile" flow actually calls
- * (create-student, link-by-email). The monolith's parent.js has ~15 routes
+ * Ported from ai-mentor/server/routes/parent.js (2026-08-27) — ONLY the
+ * create-student route of the teacher "Add a parent profile" flow. The monolith's parent.js has ~15 routes
  * total (screen-time, AI reports, credential resets, init-auth, etc.) that
  * belong to the separate parent-persona feature set, not this scope — those
  * stay in the monolith pending their own dedicated extraction.
@@ -156,33 +155,6 @@ router.post('/:parentEmail/children/create-student', async (req, res) => {
   }
 });
 
-// ── POST /parent/:parentEmail/children — link an existing student by email ──
-router.post('/:parentEmail/children', async (req, res) => {
-  try {
-    const { parentEmail } = req.params;
-    const { childEmail } = req.body || {};
-    if (!childEmail) return res.status(400).json({ error: 'childEmail required' });
-
-    const { data: child, error: lookupErr } = await supabase
-      .from('users')
-      .select('id, name, email, grade, school')
-      .eq('email', String(childEmail).toLowerCase().trim())
-      .single();
-    if (lookupErr || !child) {
-      return res.status(404).json({ error: 'No student found with that email. Ask your child to register first.' });
-    }
-
-    const { error: linkErr } = await supabase
-      .from('parent_children').insert({ parent_email: parentEmail, child_id: child.id });
-    if (linkErr) {
-      if (linkErr.code === '23505') return res.status(409).json({ error: 'This child is already linked to your account.' });
-      return res.status(500).json({ error: linkErr.message });
-    }
-
-    res.json({ success: true, child: { id: child.id, name: child.name, email: child.email, grade: child.grade, school: child.school } });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
+// Linking an existing student is only in aivorah-students-service, where the
+// parent must be signed in and the student must agree with a code.
 module.exports = router;
