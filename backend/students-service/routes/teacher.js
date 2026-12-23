@@ -8,7 +8,8 @@ const { getTeacherSchool, resolveCurriculum } = require('../services/teacherScho
 const { isRealEmail, createInvitedFirebaseUser, sendInviteAndVerification } = require('../services/studentInvite');
 const { normalizeCurriculum } = require('../services/curriculum');
 const { notifyPromoted } = require('../services/promotionNotify');
-const { MANUAL_LINK, sameSchool } = require('../services/teacherClasses');
+const { MANUAL_LINK, sameSchool, homeSectionFor } = require('../services/teacherClasses');
+const { syncClassLinks } = require('../../school-admin-service/services/classLinks');
 const multer   = require('multer');
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
@@ -139,6 +140,7 @@ router.post('/:teacherEmail/students/link-created', async (req, res) => {
     // 1. Upsert student in users table
     const { data: existingUser } = await supabase.from('users').select('id').eq('email', cleanEmail).maybeSingle();
     const userId = existingUser?.id || newId;
+    const section = existingUser ? null : await homeSectionFor(schoolId, cleanTeacherEmail, grade);
 
     const { error: userErr } = await supabase.from('users').upsert({
       id: userId,
@@ -146,6 +148,7 @@ router.post('/:teacherEmail/students/link-created', async (req, res) => {
       email: cleanEmail,
       role: 'student',
       grade,
+      ...(section ? { section } : {}),
       curriculum,
       school,
       school_id: schoolId,
@@ -163,6 +166,8 @@ router.post('/:teacherEmail/students/link-created', async (req, res) => {
       student_id: userId,
       subject: MANUAL_LINK,
     }, { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
+
+    await syncClassLinks(supabase, userId);
 
     // 4. Save preferences (credentials + meta)
     const { data: existingPrefs } = await supabase.from('user_preferences').select('data').eq('user_email', cleanEmail).maybeSingle();
@@ -260,9 +265,10 @@ router.post('/:teacherEmail/students/invite', async (req, res) => {
 
     const userId = randomUUID();
     const studentId = `STU-${Date.now()}`;
+    const section = await homeSectionFor(schoolId, cleanTeacherEmail, grade);
     const { error: userErr } = await supabase.from('users').insert({
       id: userId, name: cleanName, email: cleanEmail, role: 'student',
-      grade, curriculum, school, school_id: schoolId, onboarding_complete: true,
+      grade, section, curriculum, school, school_id: schoolId, onboarding_complete: true,
     });
     if (userErr) {
       await firebaseAdmin.auth().deleteUser(created.uid).catch(() => {});
@@ -273,6 +279,7 @@ router.post('/:teacherEmail/students/invite', async (req, res) => {
     await supabase.from('teacher_student').upsert({
       teacher_id: teacher.id, student_id: userId, subject: MANUAL_LINK,
     }, { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
+    await syncClassLinks(supabase, userId);
     await supabase.from('user_preferences').upsert({
       user_email: cleanEmail,
       data: {
@@ -353,6 +360,7 @@ router.post('/:teacherEmail/students/promote', async (req, res) => {
       const { data: before } = await supabase.from('users').select('id, role, grade, section').in('id', owned);
       const { error } = await supabase.from('users').update(patch).in('id', owned);
       if (error) return res.status(500).json({ error: error.message });
+      await syncClassLinks(supabase, owned);
       await notifyPromoted(before, { grade: targetGrade, section: patch.section }, { actorEmail: cleanTeacherEmail, actorRole: 'teacher' });
     }
 
@@ -664,6 +672,7 @@ router.post('/:teacherEmail/students/bulk-import', upload.single('csv'), async (
     if (nameIdx === -1) return res.status(400).json({ error: 'CSV must have a "Name" column.' });
 
     const results = [];
+    const createdIds = [];
 
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i];
@@ -673,7 +682,7 @@ router.post('/:teacherEmail/students/bulk-import', upload.single('csv'), async (
       const cleanName    = toTitleCase(rawName);
       const emailRaw     = emailIdx >= 0 ? (row[emailIdx]?.trim() || '') : '';
       const grade        = gradeIdx >= 0 && row[gradeIdx]?.trim() ? row[gradeIdx].trim() : defaultGrade;
-      const section      = sectionIdx >= 0 ? (row[sectionIdx]?.trim() || '') : '';
+      const section      = (sectionIdx >= 0 && row[sectionIdx]?.trim()) || await homeSectionFor(ctx.schoolId, cleanTeacherEmail, grade) || '';
       const curriculum   = normalizeCurriculum(resolveCurriculum(ctx.curriculum, grade))
         || (curriculumIdx >= 0 && row[curriculumIdx]?.trim() ? normalizeCurriculum(row[curriculumIdx]) : defaultCurriculum);
       const school       = schoolIdx >= 0 ? (row[schoolIdx]?.trim() || '') : '';
@@ -740,6 +749,7 @@ router.post('/:teacherEmail/students/bulk-import', upload.single('csv'), async (
         if (userErr) throw new Error(userErr.message);
 
         await supabase.from('student_stats').upsert({ student_id: userId }, { onConflict: 'student_id', ignoreDuplicates: true });
+        createdIds.push(userId);
 
         await supabase.from('teacher_student').upsert({
           teacher_id: teacher.id, student_id: userId, subject: MANUAL_LINK,
@@ -857,6 +867,8 @@ router.post('/:teacherEmail/students/bulk-import', upload.single('csv'), async (
       const skipped = results.filter(r => r.status === 'skipped').length;
       return res.json({ success: true, preview: true, summary: { matched, needsConfirmation, skipped, total: results.length }, results });
     }
+
+    await syncClassLinks(supabase, createdIds);
 
     const createdRows = results.filter(r => r.status === 'created');
     // "created" = students onboarded; parents are counted separately so the

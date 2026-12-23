@@ -2,6 +2,7 @@
 // Every write is audit-logged to analytics_events (event_type 'admin_action').
 const { randomUUID } = require('crypto');
 const supabase = require('./supabase');
+const { syncClassLinks } = require('../../school-admin-service/services/classLinks');
 const firebaseAdmin = require('./firebaseAdmin');
 const { getAllowedAdminEmails } = require('../middleware/auth');
 const { sendEmail } = require('./mailer');
@@ -124,6 +125,7 @@ async function updateUser(id, { name, role, school, curriculum, grade, section }
   const { error } = await supabase.from('users').update(patch).eq('id', id);
   if (error) throw error;
   const updated = { ...user, ...patch };
+  if (updated.role === 'student' && ['role', 'school_id', 'grade', 'section'].some((c) => c in patch)) await syncClassLinks(supabase, id);
   await audit(adminEmail, 'user.update', user, { changes: changes.map(([field, from, to]) => ({ field, from, to })) });
 
   if (patch.name || patch.role) await syncDisplayName(updated);
@@ -307,6 +309,8 @@ async function createUser({ name, email, role, school, curriculum, grade, sectio
     await firebaseAdmin.auth().deleteUser(created.uid).catch(() => {});
     throw error;
   }
+
+  if (role === 'student') await syncClassLinks(supabase, id);
 
   await audit(adminEmail, 'user.create', { id, email: cleanEmail }, { role, school: row.school || null });
 

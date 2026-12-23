@@ -42,4 +42,18 @@ function sameSchool(teacher, student) {
   return !!key(student.school) && key(student.school) === key(teacher.school);
 }
 
-module.exports = { MANUAL_LINK, teacherClassKeys, classKey, sameSchool };
+/**
+ * The section for a student a teacher adds without choosing one: the teacher's
+ * own Home Class of that grade, when there is exactly one. Otherwise null.
+ */
+async function homeSectionFor(schoolId, teacherEmail, grade) {
+  if (!schoolId || !key(teacherEmail)) return null;
+  const { data: school } = await supabase.from('schools').select('academic_structure').eq('id', schoolId).maybeSingle();
+  const found = (school?.academic_structure?.grades || [])
+    .filter((g) => !g?.archived && key(g?.name) === key(grade))
+    .flatMap((g) => g.sections || [])
+    .filter((s) => !s?.archived && key(s?.classTeacherEmail) === key(teacherEmail));
+  return found.length === 1 ? found[0].name : null;
+}
+
+module.exports = { homeSectionFor, MANUAL_LINK, teacherClassKeys, classKey, sameSchool };

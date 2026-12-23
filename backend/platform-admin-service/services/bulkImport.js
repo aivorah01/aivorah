@@ -4,11 +4,11 @@
 // a failing row is reported in `errors` and never aborts the batch.
 const { randomUUID } = require('crypto');
 const supabase = require('./supabase');
+const { syncClassLinks } = require('../../school-admin-service/services/classLinks');
 const {
   generateSecurePassword, generateStudentEmail, createFirebaseAccount, toTitleCase, generateAdmissionNumber,
 } = require('./studentAccounts');
 const { generateParentLoginId } = require('./parentAccounts');
-const { buildGradesSectionsView } = require('./academicStructure');
 const { sendCredentialsEmail, sendOwnAccountCredentialsEmail } = require('./mailer');
 const { ensureSchoolCurriculum } = require('./schoolCurriculum');
 
@@ -27,26 +27,6 @@ function resolveCurriculum(baseCurriculum, grade) {
 // Account is already created by the time we email — a mail failure must not turn the row into an error.
 async function safeSend(fn, args) {
   try { await fn(args); } catch (err) { console.warn('[bulkImport] credentials email failed:', err.message); }
-}
-
-async function classTeacherMap(schoolId) {
-  const map = new Map();
-  try {
-    const grades = await buildGradesSectionsView(schoolId);
-    const emails = new Set();
-    grades.forEach((g) => (g.sections || []).forEach((s) => { if (s.classTeacherEmail) emails.add(s.classTeacherEmail); }));
-    if (!emails.size) return map;
-    const { data: teachers } = await supabase.from('users')
-      .select('id, email').in('email', [...emails]).eq('role', 'teacher').eq('school_id', schoolId);
-    const idByEmail = new Map((teachers || []).map((t) => [t.email, t.id]));
-    grades.forEach((g) => (g.sections || []).forEach((s) => {
-      const id = s.classTeacherEmail ? idByEmail.get(s.classTeacherEmail) : null;
-      if (id) map.set(`${g.name}||${s.name}`, id);
-    }));
-  } catch (err) {
-    console.error('[bulkImport] class-teacher preload failed:', err.message);
-  }
-  return map;
 }
 
 async function logImportRun({ schoolId, fileName, runByEmail, importedCount, skippedCount }) {
@@ -74,7 +54,6 @@ async function importStudents({ schoolId, rows, fileName, runByEmail, curriculum
   let studentCount = count || 0;
 
   const created = []; const skipped = []; const errors = []; const credentials = [];
-  const classTeacherIds = await classTeacherMap(schoolId);
 
   for (let i = 0; i < rows.length; i++) {
     const raw = rows[i] || {};
@@ -125,13 +104,6 @@ async function importStudents({ schoolId, rows, fileName, runByEmail, curriculum
       created.push({ id: studentId, name, email, grade, section });
       credentials.push({ name, email, password, role: 'student', grade, section });
 
-      const classTeacherId = grade && section ? classTeacherIds.get(`${grade}||${section}`) : null;
-      if (classTeacherId) {
-        await supabase.from('teacher_student')
-          .upsert({ teacher_id: classTeacherId, student_id: studentId, subject: 'Homeroom' },
-            { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
-      }
-
       let linkedParentEmail = '';
       if (parentName) {
         let parentEmail = parentEmailIn;
@@ -174,6 +146,7 @@ async function importStudents({ schoolId, rows, fileName, runByEmail, curriculum
     }
   }
 
+  await syncClassLinks(supabase, created.map((s) => s.id));
   await logImportRun({ schoolId, fileName, runByEmail, importedCount: created.length, skippedCount: skipped.length + errors.length });
   return { school: schoolName, created: created.length, students: created, skipped, errors, credentials };
 }

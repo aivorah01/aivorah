@@ -2,6 +2,7 @@ const express = require('express');
 const { randomUUID } = require('crypto');
 const router = express.Router();
 const supabase = require('../services/supabase');
+const { syncClassLinks } = require('../../school-admin-service/services/classLinks');
 const { normalizeCurriculum } = require('../services/curriculum');
 const { generateSecurePassword, generateStudentEmail, createFirebaseAccount, toTitleCase } = require('../services/studentAccounts');
 const { importStudents, resolveCurriculum } = require('../services/bulkImport');
@@ -87,6 +88,7 @@ router.post('/bulk-create', async (req, res) => {
     }
 
     const created = [];
+    const createdIds = [];
     const errors = [];
 
     for (const row of rows) {
@@ -121,12 +123,14 @@ router.post('/bulk-create', async (req, res) => {
           data: { loginId: email, initialPassword: password, studentName: name, grade, curriculum, section, school: rowSchool, firebaseUid },
         });
 
+        createdIds.push(userId);
         created.push({ name, email, password, grade, curriculum, section, school: rowSchool });
       } catch (e) {
         errors.push({ name, error: e.message });
       }
     }
 
+    await syncClassLinks(supabase, createdIds);
     res.json({ created, errors, total: created.length });
   } catch (err) {
     res.status(err.status || 500).json({ error: err.message });
