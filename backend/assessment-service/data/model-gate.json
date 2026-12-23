@@ -1,0 +1,5 @@
+{
+  "note": "The release gate for AI models. A model reads children's writing only when it is listed here. Add one after a maths teacher has checked the labels in benchmark-cases.json, the limits are agreed, and `npm run benchmark` meets them.",
+  "exampleEntry": { "model": "gemini:<model name>", "limits": { "minPrecision": null, "minRecall": null, "maxJudgedWhenItShouldNot": null }, "benchmark": "<version>", "approvedBy": "<name>", "approvedOn": "<date>" },
+  "approved": []
+}

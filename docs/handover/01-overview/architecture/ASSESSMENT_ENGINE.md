@@ -16,7 +16,8 @@ Run and release steps: [`backend/assessment-service/README.md`](../../../../back
 | Node service in the existing backend, not FastAPI or Next.js | The live app is Expo, Node on Cloud Run and Supabase. A second stack would need its own hosting, sign-in and deploy |
 | Plain code marks answers | The brief asks for it: same answer, same mark, no cost |
 | AI never sets mastery | A wrong reading must not change a child's result. Teacher scores do |
-| No AI model by default | No model was approved or measured. `rules` keeps children's words inside our systems |
+| No AI model by default | None is approved. `rules` keeps children's words inside our systems. A model needs an entry in `data/model-gate.json` before it is used |
+| Gemini is the AI option, not Qwen3 8B or Phi-4-mini | Asked for on 2026-12-23. It is measured but off: Google's Gemini API terms do not allow apps for people under 18 |
 | Mastery is a pure function of evidence plus a versioned settings file | Results can be explained and worked out again |
 | Answer and evidence are one row | They cannot be saved apart, so no outbox is needed inside this engine |
 | One tenant per school, or per student with no school | A student who changes school does not carry results to the new school |
@@ -59,5 +60,5 @@ Counts are always shown, and "No data yet" is never shown as 0%.
 - Only maths, 5 skills, Grades 3 to 5. The skill list is a proposal, not taken from a CBSE or ICSE document.
 - Mastery limits are starting values from the brief, not validated.
 - The `rules` reader found 8 of 15 mix-ups in the 30 labelled sentences, and 2 of 9 in the 20 sentences it was not tuned on. The labels were written by the developer, not by teachers.
-- Qwen3 8B and Phi-4-mini were not run. An AI reader stays off until limits are agreed and met.
+- Gemini found 12 of 15 mix-ups in the same sentences ([results](LEARNING_ENGINES_REFERENCE.md#ai-benchmark)). An AI reader stays off until limits are agreed and met, and its use with children is allowed in writing.
 - The skill map now comes from the Content Engine; `data/content-snapshot.json` is the copy used until it answers. See [LEARNING_ENGINES.md](LEARNING_ENGINES.md).

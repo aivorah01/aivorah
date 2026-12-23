@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 # Personal AI assistant files (CLAUDE.md itself is shared and committed)
 CLAUDE.local.md
 .claude/settings.local.json
+
+# The website built for the learning engines test
+/learning-engines/.web/

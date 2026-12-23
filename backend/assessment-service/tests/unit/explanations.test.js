@@ -1,6 +1,6 @@
 const { createEvaluator, check, validateSchema } = require('../../llm/evaluate');
 const { sanitize } = require('../../llm/sanitize');
-const { providersFromEnv, ProviderError } = require('../../llm/providers');
+const { providersFromEnv, gemini, ProviderError, GEMINI_DEFAULT } = require('../../llm/providers');
 const { buildPrompt } = require('../../llm/prompt');
 const { detectInText, rankHypotheses } = require('../../domain/misconceptions');
 const rubrics = require('../../data/rubrics.json');
@@ -127,6 +127,9 @@ describe('an AI model as the reader', () => {
 });
 
 describe('privacy', () => {
+  const names = (...args) => providersFromEnv(...args).map((p) => p.modelId);
+  beforeEach(() => jest.spyOn(console, 'warn').mockImplementation(() => {}));
+  afterEach(() => jest.restoreAllMocks());
   test('names, emails, phones and links are removed, length is limited', () => {
     const { text } = sanitize('I am Asha Rao, asha@x.com, +91 98765 43210, see https://x.co/a. <b>4 groups</b>', { names: ['Asha Rao'] });
     expect(text).not.toMatch(/asha|rao|@|98765|x\.co|</i);
@@ -140,13 +143,52 @@ describe('privacy', () => {
     expect(buildPrompt({ slug: 'addition', text, question: 'q', rubric: rubrics.rubrics.addition }).match(/<\/child_writing>/g)).toHaveLength(1);
   });
   test('an outside AI company is used only with explicit permission', () => {
-    const quiet = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    const env = { ASSESSMENT_LLM_PROVIDER: 'hosted', ASSESSMENT_LLM_BASE_URL: 'https://x', ASSESSMENT_LLM_API_KEY: 'k', ASSESSMENT_LLM_MODEL: 'm' };
-    expect(providersFromEnv(env)[0].name).toBe('rules');
-    expect(providersFromEnv({ ...env, ASSESSMENT_LLM_ALLOW_HOSTED: 'yes' })[0].name).toBe('hosted');
-    expect(providersFromEnv({})[0].name).toBe('rules');
-    expect(providersFromEnv({ ASSESSMENT_LLM_PROVIDER: 'ollama', ASSESSMENT_LLM_MODEL: 'qwen3:8b', ASSESSMENT_LLM_SECOND_MODEL: 'phi4-mini' }).map((p) => p.modelId)).toEqual(['ollama:qwen3:8b', 'ollama:phi4-mini']);
-    quiet.mockRestore();
+    const env = { ASSESSMENT_LLM_PROVIDER: 'gemini', GEMINI_API_KEY: 'k' };
+    const open = { approved: [{ model: `gemini:${GEMINI_DEFAULT}` }, { model: 'hosted:m' }] };
+    expect(names(env, open)).toEqual(['rules-baseline-1']);
+    expect(names({ ...env, ASSESSMENT_LLM_ALLOW_HOSTED: 'yes' }, open)).toEqual([`gemini:${GEMINI_DEFAULT}`]);
+    expect(names({ ASSESSMENT_LLM_PROVIDER: 'gemini', ASSESSMENT_LLM_ALLOW_HOSTED: 'yes' }, open)).toEqual(['rules-baseline-1']); // no key
+    const hosted = { ASSESSMENT_LLM_PROVIDER: 'hosted', ASSESSMENT_LLM_BASE_URL: 'https://x', ASSESSMENT_LLM_API_KEY: 'k', ASSESSMENT_LLM_MODEL: 'm' };
+    expect(names(hosted, open)).toEqual(['rules-baseline-1']);
+    expect(names({ ...hosted, ASSESSMENT_LLM_ALLOW_HOSTED: 'yes' }, open)).toEqual(['hosted:m']);
+    expect(names({}, open)).toEqual(['rules-baseline-1']);
+    expect(names({ ASSESSMENT_LLM_PROVIDER: 'constructor' }, open)).toEqual(['rules-baseline-1']);
+  });
+  test('a model nobody approved is never used, and none is approved today', () => {
+    const env = { ASSESSMENT_LLM_PROVIDER: 'gemini', GEMINI_API_KEY: 'k', ASSESSMENT_LLM_ALLOW_HOSTED: 'yes', ASSESSMENT_LLM_MODEL: 'a', ASSESSMENT_LLM_SECOND_MODEL: 'b' };
+    expect(names(env)).toEqual(['rules-baseline-1']);
+    expect(names(env, { approved: [{ model: 'gemini:a' }] })).toEqual(['rules-baseline-1']);
+    expect(names(env, { approved: [{ model: 'gemini:a' }, { model: 'gemini:b' }] })).toEqual(['gemini:a', 'gemini:b']);
+    expect(names({ ASSESSMENT_LLM_PROVIDER: 'ollama', ASSESSMENT_LLM_MODEL: 'x' })).toEqual(['rules-baseline-1']);
+  });
+});
+
+describe('Gemini', () => {
+  const TEXT = 'There are 4 groups with 3 in each, so 3+3+3+3=12.';
+  const reply = { evaluation_status: 'evaluated', rubric_scores: { conceptual_understanding: 1, explanation_reasoning: 1, application: null }, misconception_hypotheses: [], confidence: 0.8, evidence: ['4 groups with 3 in each'], abstain_reason: null, prompt_version: 'x', model_id: 'x' };
+  const says = (body, status = 200) => jest.spyOn(global, 'fetch').mockImplementation(async () => new Response(JSON.stringify(body), { status }));
+  const askGemini = (text = TEXT, names) => read('multiplication', text, { providers: [gemini('test-model', { GEMINI_API_KEY: 'secret-key' })], names });
+  afterEach(() => jest.restoreAllMocks());
+
+  test('sends cleaned words and the agreed format; the key is never in the address', async () => {
+    const sent = says({ candidates: [{ content: { parts: [{ text: 'thinking', thought: true }, { text: JSON.stringify(reply) }] } }], usageMetadata: { promptTokenCount: 5 } });
+    const { evaluation, meta } = await askGemini(`I am Asha. ${TEXT}`, ['Asha']);
+    expect(meta).toMatchObject({ provider: 'gemini', fallback: false });
+    expect(evaluation).toMatchObject({ evaluation_status: 'evaluated', model_id: 'gemini:test-model' });
+    const [url, init] = sent.mock.calls[0];
+    expect(url).not.toContain('secret-key');
+    expect(init.headers['x-goog-api-key']).toBe('secret-key');
+    expect(init.body).not.toMatch(/Asha|secret-key/);
+    expect(JSON.parse(init.body).generationConfig.responseJsonSchema.required).toContain('evidence');
+  });
+  test('a blocked reply abstains', async () => {
+    says({ promptFeedback: { blockReason: 'SAFETY' } });
+    expect((await askGemini()).evaluation).toMatchObject({ evaluation_status: 'abstain', abstain_reason: 'invalid_json' });
+  });
+  test.each([[429, 2, 'unavailable'], [503, 2, 'unavailable'], [402, 1, 'refused'], [403, 1, 'refused']])('HTTP %i: the rules reader takes over', async (status, calls, problem) => {
+    const sent = says({ error: {} }, status);
+    expect((await askGemini()).meta).toMatchObject({ provider: 'rules', fallback: true, problem });
+    expect(sent).toHaveBeenCalledTimes(calls);
   });
 });
 

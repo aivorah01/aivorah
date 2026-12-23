@@ -1,11 +1,18 @@
 // Who reads a written explanation. The default is 'rules': plain code, no AI
 // model, no network, no cost, always the same answer.
 //   ASSESSMENT_LLM_PROVIDER=rules   (default)
+//   ASSESSMENT_LLM_PROVIDER=gemini  Google Gemini, with the server's GEMINI_API_KEY
+//   ASSESSMENT_LLM_PROVIDER=hosted  another outside AI company
 //   ASSESSMENT_LLM_PROVIDER=ollama  a model running on your own server
-//   ASSESSMENT_LLM_PROVIDER=hosted  an outside AI company. Also needs
-//     ASSESSMENT_LLM_ALLOW_HOSTED=yes, set only after a data-policy review.
+// gemini and hosted send children's (cleaned) words to an outside company, so
+// they also need ASSESSMENT_LLM_ALLOW_HOSTED=yes, set only after a data-policy
+// review. Google's Gemini API terms do not allow apps for people under 18.
+// Every model must also be approved in data/model-gate.json.
 const { detectInText } = require('../domain/misconceptions');
 const { SYSTEM_PROMPT, buildPrompt } = require('./prompt');
+const GATE = require('../data/model-gate.json');
+
+const GEMINI_DEFAULT = 'gemini-3.5-flash-lite';
 
 class ProviderError extends Error {
   constructor(kind, message) { super(message); this.kind = kind; } // 'timeout' | 'unavailable' | 'refused'
@@ -70,6 +77,25 @@ function ollama(model, env = process.env) {
   };
 }
 
+function gemini(model, env = process.env) {
+  const { $schema, title, ...shape } = require('../data/llm-evaluation.schema.json');
+  const tokens = { input: 0, output: 0 };
+  return {
+    name: 'gemini', modelId: `gemini:${model}`, tokens,
+    async evaluate(input, signal) {
+      const data = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts: [{ text: buildPrompt(input) }] }],
+        generationConfig: { temperature: 0, responseMimeType: 'application/json', responseJsonSchema: shape },
+      }, { 'x-goog-api-key': env.GEMINI_API_KEY }, signal);
+      tokens.input += data.usageMetadata?.promptTokenCount || 0;
+      tokens.output += (data.usageMetadata?.candidatesTokenCount || 0) + (data.usageMetadata?.thoughtsTokenCount || 0);
+      // A blocked reply has no text; it then counts as "can't tell".
+      return (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+    },
+  };
+}
+
 // Any OpenAI-compatible chat endpoint.
 function hosted(model, env = process.env) {
   const base = (env.ASSESSMENT_LLM_BASE_URL || '').replace(/\/$/, '');
@@ -85,17 +111,23 @@ function hosted(model, env = process.env) {
   };
 }
 
-/** The configured readers, first one leading. A second model is optional and used to check the first. */
-function providersFromEnv(env = process.env) {
+/**
+ * The configured readers, first one leading. A second model is optional and used to check the first.
+ * Anything not allowed, not set up or not approved falls back to the rules reader.
+ */
+function providersFromEnv(env = process.env, gate = GATE) {
   const kind = (env.ASSESSMENT_LLM_PROVIDER || 'rules').trim().toLowerCase();
-  const models = [env.ASSESSMENT_LLM_MODEL, env.ASSESSMENT_LLM_SECOND_MODEL].map((m) => (m || '').trim()).filter(Boolean);
-  if (kind === 'ollama') return (models.length ? models : ['qwen3:8b']).map((m) => ollama(m, env));
-  if (kind === 'hosted') {
-    const ready = env.ASSESSMENT_LLM_ALLOW_HOSTED === 'yes' && env.ASSESSMENT_LLM_BASE_URL && env.ASSESSMENT_LLM_API_KEY && models.length;
-    if (ready) return models.map((m) => hosted(m, env));
-    console.warn('[assessment] hosted AI is not fully configured or not allowed; using the rules reader');
-  }
-  return [rules()];
+  const names = [env.ASSESSMENT_LLM_MODEL, env.ASSESSMENT_LLM_SECOND_MODEL].map((m) => (m || '').trim()).filter(Boolean);
+  const make = { gemini, hosted, ollama }[kind];
+  if (!make) return [rules()];
+  const off = (why) => { console.warn(`[assessment] ${kind} ${why}; using the rules reader`); return [rules()]; };
+  if (kind !== 'ollama' && env.ASSESSMENT_LLM_ALLOW_HOSTED !== 'yes') return off('is an outside company and is not allowed');
+  if (kind === 'gemini' && !names.length) names.push(GEMINI_DEFAULT);
+  if (!names.length || (kind === 'gemini' && !env.GEMINI_API_KEY) || (kind === 'hosted' && !(env.ASSESSMENT_LLM_BASE_URL && env.ASSESSMENT_LLM_API_KEY))) return off('is not fully set up');
+  const models = names.map((m) => make(m, env));
+  const closed = models.find((m) => !gate.approved.some((a) => a.model === m.modelId));
+  if (closed) return off(`model ${closed.modelId} is not approved in data/model-gate.json`);
+  return models;
 }
 
-module.exports = { rules, ollama, hosted, providersFromEnv, ProviderError };
+module.exports = { rules, gemini, ollama, hosted, providersFromEnv, ProviderError, GEMINI_DEFAULT };

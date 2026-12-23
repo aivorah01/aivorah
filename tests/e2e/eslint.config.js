@@ -5,7 +5,7 @@ import playwright from 'eslint-plugin-playwright';
 
 export default [
   {
-    files: ['tests/**/*.js'],
+    files: ['tests/**/*.js', 'learning-engines/**/*.js'],
     ...playwright.configs['flat/recommended'],
   },
 ];

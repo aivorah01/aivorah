@@ -17,13 +17,14 @@ npm start            # http://localhost:3025 (settings: .env.example)
 npm test             # marking, mastery, reader, content
 npm run test:db      # the whole API against a real Postgres in memory
 npm run benchmark    # how well the reader does on 30 labelled sentences
+npm run benchmark -- gemini:gemini-3.5-flash-lite   # the same with Gemini (needs GEMINI_API_KEY)
 npm run load -- 30   # 30 students at once, in memory
 ```
 The pages find it through `frontend/src/config/assessmentServerUrl.ts`.
 
 ## Settings
 Uses the shared `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, Firebase service account and `ADMIN_EMAILS`. No new setting is required.
-- `ASSESSMENT_LLM_PROVIDER`: `rules` (default), `ollama` or `hosted`. `hosted` also needs `ASSESSMENT_LLM_ALLOW_HOSTED=yes`, because children's words would leave our systems.
+- `ASSESSMENT_LLM_PROVIDER`: `rules` (default), `gemini`, `hosted` or `ollama`. `gemini` and `hosted` also need `ASSESSMENT_LLM_ALLOW_HOSTED=yes`, because children's words would leave our systems. Every AI model must be approved in `data/model-gate.json`; none is today. Without all of this the `rules` reader is used.
 - `ASSESSMENT_TEXT_RETENTION_DAYS`: written answers are erased after this many days (default 365). Scores stay.
 
 ## Release

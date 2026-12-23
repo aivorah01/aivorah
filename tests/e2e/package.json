@@ -7,7 +7,9 @@
   "scripts": {
     "test": "playwright test",
     "test:scoped": "node scripts/run-scoped-spec.mjs",
-    "lint": "eslint tests",
+    "learning:build": "node learning-engines/build.cjs",
+    "learning": "playwright test --config learning-engines/playwright.config.js",
+    "lint": "eslint tests learning-engines",
     "format": "prettier --write tests",
     "eval:ai-coach": "node qa/ai-coach-eval/run.js"
   },

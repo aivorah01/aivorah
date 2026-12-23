@@ -47,3 +47,12 @@ See `.env.example`. Main groups:
 | `progress.md` | What each spec covers and its last known status |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules every test must follow.
+
+## Learning engines journey (no accounts needed)
+One browser test of the whole learning story, from the first check to a remembered skill. It runs the real backend and website on this computer with a database in memory, so it touches nothing live.
+```bash
+cd backend && npm ci && cd ../frontend && npm ci && cd ../tests/e2e && npm ci
+npx playwright install chromium   # or set CHROME_PATH to an installed Chrome
+npm run learning:build            # builds the website for this test
+npm run learning
+```

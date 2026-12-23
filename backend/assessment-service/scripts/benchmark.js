@@ -1,23 +1,28 @@
 // Compares readers of written explanations on the same labelled sentences.
-//   npm run benchmark                            the rules reader
-//   npm run benchmark -- qwen3:8b phi4-mini      also these Ollama models (OLLAMA_URL)
-// Prints a JSON report. A model is never approved here: the release gate stays
-// closed until someone writes approved limits into data/model-gate.json.
-const fs = require('fs');
-const path = require('path');
+//   npm run benchmark                                       the rules reader
+//   npm run benchmark -- gemini:gemini-3.5-flash-lite            also a Gemini model (GEMINI_API_KEY)
+//   npm run benchmark -- ollama:<model>                     also an Ollama model (OLLAMA_URL)
+// The sentences are made up, so no child's words are sent. Prints a JSON report.
+// A model is never approved here: a person adds it to data/model-gate.json.
 const { createEvaluator } = require('../llm/evaluate');
-const { rules, ollama } = require('../llm/providers');
+const { rules, gemini, ollama } = require('../llm/providers');
+const gate = require('../data/model-gate.json');
 const { cases, version, provenance } = require('../data/benchmark-cases.json');
 
 const share = (a, b) => ({ count: a, outOf: b, rate: b ? Math.round((a / b) * 1000) / 1000 : null });
 const percentile = (list, p) => [...list].sort((a, b) => a - b)[Math.max(0, Math.ceil(list.length * p) - 1)];
 
+const count = (list) => list.reduce((all, x) => ({ ...all, [x]: (all[x] || 0) + 1 }), {});
+
 async function run(provider) {
-  const evaluate = createEvaluator({ providers: [provider], timeoutMs: 60_000 });
   const rows = [];
   for (const c of cases) {
+    // A new reader each time: here a busy model must be asked again, not left to rest.
+    const evaluate = createEvaluator({ providers: [provider], timeoutMs: Number(process.env.ASSESSMENT_LLM_TIMEOUT_MS) || 60_000, retryDelayMs: 2000 });
     const { evaluation: e, meta } = await evaluate({ slug: c.concept, question: 'Explain how you know.', answerText: c.text });
-    rows.push({ c, judged: e.evaluation_status === 'evaluated', found: e.misconception_hypotheses[0]?.misconception_id || null, fallback: meta.fallback, ms: meta.latencyMs });
+    rows.push({ c, judged: e.evaluation_status === 'evaluated', found: e.misconception_hypotheses[0]?.misconception_id || null, fallback: meta.fallback, ms: meta.latencyMs, problem: meta.problem });
+    // An outside model's free plan allows only a few calls a minute.
+    if (provider.name === 'gemini') await new Promise((r) => { setTimeout(r, Number(process.env.BENCHMARK_PAUSE_MS) || 0); });
   }
   const used = rows.filter((r) => !r.fallback);
   const table = {};
@@ -33,7 +38,7 @@ async function run(provider) {
     return { precision, recall, f1 };
   };
   return {
-    model: provider.modelId, cases: cases.length, notAnswered: rows.length - used.length,
+    model: provider.modelId, cases: cases.length, notAnswered: rows.length - used.length, problems: count(rows.map((r) => r.problem).filter(Boolean)),
     misconceptions: score(used), misconceptionsOnNewSentences: score(used.filter((r) => r.c.source === 'new')),
     abstention: {
       abstained: share(used.filter((r) => !r.judged).length, used.length),
@@ -42,16 +47,23 @@ async function run(provider) {
     },
     confusion: table,
     latencyMs: used.length ? { p50: percentile(used.map((r) => r.ms), 0.5), p95: percentile(used.map((r) => r.ms), 0.95), p99: percentile(used.map((r) => r.ms), 0.99) } : null,
+    tokens: provider.tokens || null,
   };
 }
 
-const GATE = path.join(__dirname, '..', 'data', 'model-gate.json');
+const makers = { gemini, ollama };
+const pick = (arg) => {
+  const [kind, ...name] = arg.split(':');
+  if (!makers[kind] || !name.length) throw new Error(`Write a model as gemini:<name> or ollama:<name>, not "${arg}"`);
+  if (kind === 'gemini' && !process.env.GEMINI_API_KEY) throw new Error('Set GEMINI_API_KEY first');
+  return makers[kind](name.join(':'));
+};
 
 if (require.main === module) {
   (async () => {
     const results = [];
-    for (const p of [rules(), ...process.argv.slice(2).map((m) => ollama(m))]) results.push(await run(p));
-    console.log(JSON.stringify({ benchmark: version, provenance, releaseGate: fs.existsSync(GATE) ? 'compare with data/model-gate.json' : 'closed: no approved limits yet', results }, null, 2));
-  })();
+    for (const p of [rules(), ...process.argv.slice(2).map(pick)]) results.push(await run(p));
+    console.log(JSON.stringify({ benchmark: version, provenance, approvedModels: gate.approved.map((a) => a.model), results }, null, 2));
+  })().catch((err) => { console.error(err.message); process.exitCode = 1; });
 }
 module.exports = { run };
