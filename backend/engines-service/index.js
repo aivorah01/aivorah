@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const { context, errors } = require('./middleware/context');
+const { context, errors, log } = require('./middleware/context');
 const supabase = require('./services/supabase');
 const { version } = require('./package.json');
 const { REQUIRED } = require('./domain/contracts');
@@ -25,6 +25,17 @@ app.get('/openapi.json', (_req, res) => res.json(openapi));
 app.use('/v1', require('./routes/v1'));
 app.use((_req, res) => res.status(404).json({ error: 'Not found', code: 'not_found' }));
 app.use(errors);
+
+const DAY = 24 * 60 * 60 * 1000;
+/** Once a day: forget delivered events older than 30 days. */
+app.startBackground = () => {
+  const purge = async () => {
+    const { data, error } = await supabase.rpc('engine_purge_events', { p_days: 30 });
+    log(error ? 'error' : 'info', { event: 'events_purge', removed: data ?? null, dbCode: error?.code });
+  };
+  setTimeout(purge, 90_000).unref();
+  setInterval(purge, DAY).unref();
+};
 
 const PORT = process.env.PORT || 3028;
 if (require.main === module) app.listen(PORT, () => console.log(`Aivorah Engine registry on http://localhost:${PORT}`));

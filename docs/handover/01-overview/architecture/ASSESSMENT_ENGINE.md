@@ -60,4 +60,4 @@ Counts are always shown, and "No data yet" is never shown as 0%.
 - Mastery limits are starting values from the brief, not validated.
 - The `rules` reader found 8 of 15 mix-ups in the 30 labelled sentences, and 2 of 9 in the 20 sentences it was not tuned on. The labels were written by the developer, not by teachers.
 - Qwen3 8B and Phi-4-mini were not run. An AI reader stays off until limits are agreed and met.
-- The Content and Teaching engines, the adaptive tests (ADAPT) and the engine registry in the brief are not built.
+- The skill map now comes from the Content Engine; `data/content-snapshot.json` is the copy used until it answers. See [LEARNING_ENGINES.md](LEARNING_ENGINES.md).

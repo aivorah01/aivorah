@@ -15,8 +15,10 @@ aivorah/
 │   ├── auth-service/
 │   ├── bedtime-stories-service/
 │   ├── challenges-service/
+│   ├── content-service/
 │   ├── current-affairs-service/
 │   ├── daily-habits-service/
+│   ├── engines-service/
 │   ├── help-center-service/
 │   ├── leaderboard-service/
 │   ├── learning-paths-service/
@@ -28,6 +30,7 @@ aivorah/
 │   ├── school-admin-service/
 │   ├── students-service/
 │   ├── teacher-dashboard-service/
+│   ├── teaching-service/
 │   ├── timetable-resources-service/
 │   ├── world-and-you-service/
 │   └── ai-mentor/            aivorah.ai (Cloud Run)
@@ -48,6 +51,7 @@ aivorah/
 | `backend/auth-service/` | aivorah01/aivorah-auth-service | main |
 | `backend/bedtime-stories-service/` | aivorah01/aivorah-bedtime-stories-service | master |
 | `backend/challenges-service/` | aivorah01/aivorah-challenges-service | main |
+| `backend/content-service/`, `teaching-service/`, `engines-service/` | new in this repository | main |
 | `backend/current-affairs-service/` | aivorah01/aivorah-current-affairs-service | main |
 | `backend/daily-habits-service/` | aivorah01/aivorah-daily-habits-service | master |
 | `backend/help-center-service/` | aivorah01/aivorah-help-center-service | main |

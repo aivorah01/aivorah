@@ -385,4 +385,9 @@ describe('the registry', () => {
     expect((await post('/engines/v1/admin/events/retry', admin)).body).toEqual({ tried: 1, delivered: 1 });
     expect((await post('/engines/v1/events', 'ENGINE', { ...event, type: 'other' })).status).toBe(400);
   });
+  test('delivered events are forgotten after a month; waiting ones stay', async () => {
+    await q(`insert into engine_events (event_id, type, payload, delivered, received_at) values ('old-delivered', 't', '{}', true, now() - interval '31 days'), ('old-waiting', 't', '{}', false, now() - interval '31 days')`);
+    expect((await mockDb.client.rpc('engine_purge_events', { p_days: 30 })).data).toBe(1);
+    expect(await q(`select event_id from engine_events where event_id like 'old-%'`)).toEqual([{ event_id: 'old-waiting' }]);
+  });
 });

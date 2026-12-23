@@ -73,7 +73,7 @@ export default function SkillLessonsScreen({ navigation }: any) {
       {skill.next.lesson && <Text style={ui.muted}>{KIND[skill.next.lesson.kind]}: {skill.next.lesson.title}</Text>}
       {skill.next.askTeacher && <Text style={ui.muted}>You have worked hard on this. Ask your teacher or a parent to do this one with you.</Text>}
       {skill.lessonsDone > 0 && <Text style={ui.muted}>{skill.lessonsDone} lesson{skill.lessonsDone === 1 ? '' : 's'} done</Text>}
-      <View style={ui.row}>{button(skill, main)}</View>
+      {ACTION[skill.next.action] ? <View style={ui.row}>{button(skill, main)}</View> : null}
     </View>
   );
 

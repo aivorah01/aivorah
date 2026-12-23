@@ -2,9 +2,21 @@
 // the lesson and marks the practice; the pages only show it.
 import { CONTENT_SERVER_URL, ENGINES_SERVER_URL, TEACHING_SERVER_URL } from '../../config/learningServerUrls';
 import { callEngine } from '../assessment/api';
-import type { ContentOverview, EngineList, LessonDone, LessonHistory, LessonKpis, LessonPath, LessonSession, NewChapter, Practice, PracticeReply, Review } from './types';
+import type { ContentOverview, EngineList, LessonDone, LessonHistory, LessonKpis, LessonPath, LessonSession, NewChapter, Practice, PracticeReply, Review, Skill } from './types';
 
 const id = encodeURIComponent;
+
+/** Lists each skill after the ones it builds on, as students meet them. */
+function inOrder(skills: Skill[]): Skill[] {
+  const out: Skill[] = [];
+  const add = (s: Skill) => {
+    if (out.includes(s)) return;
+    skills.filter((x) => s.prerequisites.includes(x.id)).forEach(add);
+    out.push(s);
+  };
+  skills.forEach(add); // the server refuses a map that goes in a circle
+  return out;
+}
 
 export const lessonsApi = {
   path: () => callEngine<LessonPath>(TEACHING_SERVER_URL, 'GET', '/path'),
@@ -18,7 +30,8 @@ export const lessonsApi = {
 };
 
 export const lessonsAdminApi = {
-  overview: () => callEngine<ContentOverview>(CONTENT_SERVER_URL, 'GET', '/admin/overview'),
+  overview: () => callEngine<ContentOverview>(CONTENT_SERVER_URL, 'GET', '/admin/overview')
+    .then((d) => ({ ...d, content: { ...d.content, concepts: inOrder(d.content.concepts) } })),
   reviewLessons: (lessons: { id: string; version: number }[], status: Exclude<Review, 'in_review'>) => callEngine<{ changed: number }>(CONTENT_SERVER_URL, 'POST', '/admin/lessons/review', { lessons, status }),
   reviewSkills: (status: 'approved' | 'in_review') => callEngine<{ version: string }>(CONTENT_SERVER_URL, 'POST', '/admin/releases/review', { status }),
   addChapter: (chapter: NewChapter) => callEngine<{ id: string }>(CONTENT_SERVER_URL, 'POST', '/admin/chapters', chapter),

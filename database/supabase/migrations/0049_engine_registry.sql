@@ -8,7 +8,7 @@
 --   engine_audit     who added, switched or turned off an engine.
 --
 -- Additive only. RLS on, no policies: service role only.
--- Undo: drop the three tables and engine_activate; nothing else uses them.
+-- Undo: drop the three tables and the two functions; nothing else uses them.
 
 create table if not exists public.engine_registry (
   id          uuid primary key default gen_random_uuid(),
@@ -74,9 +74,26 @@ begin
   values (p_actor, 'engine_activated', jsonb_build_object('id', p_id, 'engineId', job, 'manifest', p_manifest), p_correlation);
 end;
 $$;
+
+-- Delivered events are only needed for a while: they hold learner ids.
+create or replace function public.engine_purge_events(p_days integer)
+returns integer
+language plpgsql
+set search_path = public
+as $$
+declare
+  removed integer;
+begin
+  if p_days < 7 then raise exception 'keep at least 7 days'; end if;
+  delete from engine_events where delivered and received_at < now() - make_interval(days => p_days);
+  get diagnostics removed = row_count;
+  return removed;
+end;
+$$;
+revoke all on function public.engine_purge_events(integer) from public, anon, authenticated;
 revoke all on function public.engine_activate(uuid, jsonb, uuid, text) from public, anon, authenticated;
 do $$ begin
-  if exists (select 1 from pg_roles where rolname = 'service_role') then grant execute on function public.engine_activate(uuid, jsonb, uuid, text) to service_role; end if;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then grant execute on function public.engine_activate(uuid, jsonb, uuid, text), public.engine_purge_events(integer) to service_role; end if;
 end $$;
 
 -- The three engines that ship with the site.
