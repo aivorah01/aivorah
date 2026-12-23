@@ -25,6 +25,12 @@ const NVIDIA_MODEL   = 'meta/llama-3.3-70b-instruct';
 const MODEL_FAST  = 'openai/gpt-oss-20b';          // fast tier
 const MODEL_POWER = 'openai/gpt-oss-120b';         // best reasoning
 
+// gpt-oss reasons before answering and that counts toward max_tokens. Low effort
+// plus extra room keeps an answer from coming back empty or cut off.
+const thinkingRoom = (model, maxTokens) => (/gpt-oss/.test(model)
+  ? { reasoning_effort: 'low', max_tokens: maxTokens + 1000 }
+  : { max_tokens: maxTokens });
+
 async function callNvidiaNim(messages, maxTokens = 1024) {
   const res = await fetch(NVIDIA_NIM_URL, {
     method: 'POST',
@@ -271,7 +277,7 @@ async function generateAnswer({ question, context, grade, subject, topic, histor
     try {
       const t0 = Date.now();
       const response = await groqClients[i].chat.completions.create({
-        model, messages, temperature: 0.2, max_tokens: maxTokens,
+        model, messages, temperature: 0.2, ...thinkingRoom(model, maxTokens),
       });
       const responseTimeMs = Date.now() - t0;
       const usage = response.usage || {};
@@ -324,7 +330,7 @@ async function generateAnswerStream({ question, context, grade, subject, topic, 
     try {
       const t0 = Date.now();
       const stream = await groqClients[i].chat.completions.create({
-        model, messages, temperature: 0.2, max_tokens: maxTokens, stream: true,
+        model, messages, temperature: 0.2, ...thinkingRoom(model, maxTokens), stream: true,
       });
       let usage = {};
       for await (const chunk of stream) {
@@ -384,7 +390,7 @@ async function generateJSON({ systemPrompt, userPrompt, model = MODEL_POWER, max
     try {
       const t0 = Date.now();
       const response = await groqClients[i].chat.completions.create({
-        model, messages, temperature: 0.2, max_tokens: maxTokens,
+        model, messages, temperature: 0.2, ...thinkingRoom(model, maxTokens),
         response_format: { type: 'json_object' },
       });
       const usage = response.usage || {};

@@ -177,7 +177,10 @@ ${classSummary || 'No class data provided.'}`;
           { role: 'user', content: userContent },
         ],
         temperature: 0.4,
-        max_tokens: 800,
+        // gpt-oss reasons before answering and that counts toward max_tokens:
+        // low effort + headroom stops long reports coming back empty.
+        reasoning_effort: 'low',
+        max_tokens: 2500,
       });
       answer = completion.choices?.[0]?.message?.content || 'Unable to generate response.';
     }
@@ -226,7 +229,8 @@ ${childSummary || 'No child data available yet.'}`;
         { role: 'user', content: question },
       ],
       temperature: 0.5,
-      max_tokens: 600,
+      reasoning_effort: 'low', // see /ask/teacher
+      max_tokens: 2000,
     });
 
     const answer = completion.choices?.[0]?.message?.content || 'Unable to generate response.';

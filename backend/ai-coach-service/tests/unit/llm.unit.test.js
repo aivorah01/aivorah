@@ -166,6 +166,8 @@ describe('generateAnswer', () => {
     const answer = await generateAnswer({ question: 'What is a fraction?', grade: 'Grade 4' });
 
     expect(answer).toBe('A fraction is a part of a whole.');
+    // room for the model's thinking on top of the 900-token answer
+    expect(groqInstances[0].chat.completions.create).toHaveBeenCalledWith(expect.objectContaining({ reasoning_effort: 'low', max_tokens: 1900 }));
     expect(mockLogLLMCall).toHaveBeenCalledWith(expect.objectContaining({ provider: 'groq', promptTokens: 10, completionTokens: 20 }));
   });
 

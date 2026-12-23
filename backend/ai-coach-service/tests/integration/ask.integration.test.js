@@ -219,7 +219,8 @@ describe('POST /ask/teacher', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.answer).toBe('Sai Mohan needs help with Currency Conversion.');
-    expect(mockGroqCreate).toHaveBeenCalledWith(expect.objectContaining({ model: 'openai/gpt-oss-120b' }));
+    expect(mockGroqCreate).toHaveBeenCalledWith(expect.objectContaining({ model: 'openai/gpt-oss-120b', reasoning_effort: 'low' }));
+    expect(mockGroqCreate.mock.calls[0][0].max_tokens).toBeGreaterThanOrEqual(2000); // room for its thinking
   });
 
   test('the real class summary is injected into the system prompt', async () => {
@@ -322,7 +323,8 @@ describe('POST /ask/parent', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.answer).toBe('Your child is doing great with fractions!');
-    expect(mockGroqCreate).toHaveBeenCalledWith(expect.objectContaining({ model: 'openai/gpt-oss-120b' }));
+    expect(mockGroqCreate).toHaveBeenCalledWith(expect.objectContaining({ model: 'openai/gpt-oss-120b', reasoning_effort: 'low' }));
+    expect(mockGroqCreate.mock.calls[0][0].max_tokens).toBeGreaterThanOrEqual(2000); // room for its thinking
   });
 
   test('the real child summary is injected into the system prompt, not the teacher-style class summary', async () => {
