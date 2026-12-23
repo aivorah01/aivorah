@@ -11,6 +11,7 @@ import * as supportApi from '../../../../../features/support/supportApi';
 
 Platform.OS = 'web';
 
+jest.mock('../../../../../hooks/usePollWhileFocused', () => ({ usePollWhileFocused: jest.fn() }));
 jest.mock('../../../../../features/support/supportApi');
 
 jest.mock('../../../../../context/AuthContext', () => ({

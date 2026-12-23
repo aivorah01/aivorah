@@ -3,7 +3,7 @@ import HELP_SERVICE_URL from '../../config/helpServiceUrl';
 import MESSAGES_SERVER_URL from '../../config/messagesServerUrl';
 
 export type TicketStatus = 'open' | 'answered' | 'closed';
-export interface TicketMessage { id: string; from: 'user' | 'team'; body: string; createdAt: string; teamEmail?: string }
+export interface TicketMessage { id: string; from: 'user' | 'team'; body: string; createdAt: string; teamEmail?: string; deliveredAt?: string | null; seenAt?: string | null }
 export interface Ticket {
   id: string;
   number: number;
@@ -64,9 +64,11 @@ const one = (path: string, body: unknown) => call<{ ticket: Ticket }>(path, body
 
 export const listMyTickets = () => call<{ tickets: Ticket[] }>('/tickets').then((d) => d.tickets);
 export const replyToMyTicket = (id: string, message: string) => one(`/tickets/${id}/messages`, { message });
+export const markMyTicketSeen = (id: string) => call<unknown>(`/tickets/${id}/seen`, {});
 export const closeMyTicket = (id: string) => one(`/tickets/${id}/close`, {});
 
 export const listAllTickets = (status?: TicketStatus) =>
   call<{ tickets: Ticket[] }>(`/admin/tickets${status ? `?status=${status}` : ''}`).then((d) => d.tickets);
 export const replyAsTeam = (id: string, message: string) => one(`/admin/tickets/${id}/messages`, { message });
+export const markSeenAsTeam = (id: string) => call<unknown>(`/admin/tickets/${id}/seen`, {});
 export const setTicketStatus = (id: string, status: TicketStatus) => one(`/admin/tickets/${id}/status`, { status });

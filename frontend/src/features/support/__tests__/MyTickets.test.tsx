@@ -1,10 +1,13 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import MyTickets from '../MyTickets';
 import * as api from '../supportApi';
 import { studentLightColors as colors } from '../../../theme';
 
 jest.mock('../supportApi');
+// Runs the page's refresh when the test asks for it.
+let mockRefresh: () => unknown = () => {};
+jest.mock('../../../hooks/usePollWhileFocused', () => ({ usePollWhileFocused: (fn: () => unknown) => { mockRefresh = fn; } }));
 
 const at = '2026-12-22T10:00:00Z';
 const ticket: api.Ticket = {
@@ -39,4 +42,32 @@ test('says when there are none, reloads after a new ticket, and offers a retry o
   await view.rerender(<MyTickets colors={colors} version={1} />);
   await fireEvent.press(await screen.findByText('Try again'));
   expect(await screen.findByLabelText('Ticket 7, Login, Answered')).toBeTruthy();
+});
+
+test('one tick when support is away, two when delivered, green when seen, without reopening the page', async () => {
+  const mine = (extra: object) => [{ ...ticket, messages: [{ ...ticket.messages[0], ...extra }] }];
+  (api.listMyTickets as jest.Mock).mockReset()
+    .mockResolvedValueOnce(mine({ deliveredAt: null, seenAt: null }))
+    .mockResolvedValueOnce(mine({ deliveredAt: at, seenAt: null }))
+    .mockResolvedValueOnce(mine({ deliveredAt: at, seenAt: at }));
+  await render(<MyTickets colors={colors} />);
+  await fireEvent.press(await screen.findByLabelText('Ticket 7, Login, Answered'));
+  expect(screen.getByLabelText('Sent').children).toHaveLength(1);
+  await act(async () => { await mockRefresh(); });
+  expect(screen.getByLabelText('Delivered').children).toHaveLength(2);
+  await act(async () => { await mockRefresh(); });
+  expect(screen.getByLabelText('Seen').children).toHaveLength(2);
+});
+
+test('a reply counts as seen only once the ticket is open, and is not reported twice', async () => {
+  (api.markMyTicketSeen as jest.Mock).mockClear();
+  (api.listMyTickets as jest.Mock).mockReset().mockResolvedValueOnce([ticket])
+    .mockResolvedValue([{ ...ticket, messages: ticket.messages.map((m) => ({ ...m, deliveredAt: at, seenAt: at })) }]);
+  await render(<MyTickets colors={colors} />);
+  const row = await screen.findByLabelText('Ticket 7, Login, Answered');
+  expect(api.markMyTicketSeen).not.toHaveBeenCalled();
+  await fireEvent.press(row);
+  expect(api.markMyTicketSeen).toHaveBeenCalledWith('t1');
+  await act(async () => { await mockRefresh(); });
+  expect(api.markMyTicketSeen).toHaveBeenCalledTimes(1);
 });

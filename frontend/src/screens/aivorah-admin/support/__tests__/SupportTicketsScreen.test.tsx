@@ -1,10 +1,13 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import SupportTicketsScreen from '../SupportTicketsScreen';
 import * as api from '../../../../features/support/supportApi';
 import { lightColors } from '../../../../theme';
 
 jest.mock('../../../../features/support/supportApi');
+// Runs the page's refresh when the test asks for it.
+let mockRefresh: () => unknown = () => {};
+jest.mock('../../../../hooks/usePollWhileFocused', () => ({ usePollWhileFocused: (fn: () => unknown) => { mockRefresh = fn; } }));
 jest.mock('../../../../context/ThemeContext', () => ({ useTheme: () => ({ colors: jest.requireActual('../../../../theme').lightColors }) }));
 jest.mock('../../../../components/common/Header', () => ({ __esModule: true, default: () => null }));
 jest.mock('../../../../components/common/ScreenLayout', () => ({ __esModule: true, default: ({ children }: any) => children }));
@@ -27,6 +30,19 @@ test('the team opens a ticket, replies and sees it answered', async () => {
   await waitFor(() => expect(screen.getByLabelText('Ticket 7, Login, Answered')).toBeTruthy());
   expect(api.replyAsTeam).toHaveBeenCalledWith('t1', 'Fixed');
   expect(screen.getByText('Fixed')).toBeTruthy();
+  expect(api.markSeenAsTeam).toHaveBeenCalledWith('t1');
+  expect(screen.getByLabelText('Sent')).toBeTruthy();
+
+  // The answered ticket stays under "Open" and its ticks keep up; a new open ticket joins, a closed one does not.
+  const seen = { deliveredAt: ticket.createdAt, seenAt: ticket.createdAt };
+  (api.listAllTickets as jest.Mock).mockResolvedValue([
+    { ...ticket, id: 't3', number: 9, status: 'closed' }, { ...ticket, id: 't2', number: 8, subject: 'New' },
+    { ...ticket, status: 'answered', messages: [{ ...ticket.messages[0], ...seen }, { id: 'm2', from: 'team', body: 'Fixed', createdAt: ticket.createdAt, ...seen }] },
+  ]);
+  await act(async () => { await mockRefresh(); });
+  expect(screen.getByLabelText('Seen')).toBeTruthy();
+  expect(screen.getByLabelText('Ticket 8, New, Open')).toBeTruthy();
+  expect(screen.queryByTestId('ticket-9')).toBeNull();
 });
 
 test('a failed load says so and can be retried', async () => {

@@ -151,6 +151,48 @@ const TEAM = 'team@support.test'; // Aivorah team
     expect((await request(app).post(`/support/tickets/${id}/close`).set(as(me))).body.ticket.status).toBe('closed');
   });
 
+  test('support ticks: sent while the other side is away, delivered when their app opens, seen when they open the ticket', async () => {
+    const ticks = require('../../services/supportTicks');
+    const now = jest.spyOn(Date, 'now');
+    const later = () => { const t = Date.now() + ticks.ONLINE_MS + 1; now.mockReturnValue(t); };
+    const ticketFor = async (who, path, id) => (await request(app).get(path).set(as(who))).body.tickets.find((t) => t.id === id);
+    const mine = (id) => ticketFor(PAVAN, '/support/tickets', id);
+    const teams = (id) => ticketFor(TEAM, '/support/admin/tickets', id);
+    try {
+      ticks.__reset();
+      const { id, messages } = (await request(app).post('/support/tickets').set(as(PAVAN)).send({ subject: 'Ticks', message: 'one' })).body.ticket;
+      expect(messages[0]).toMatchObject({ deliveredAt: null, seenAt: null });
+      expect((await mine(id)).messages[0].deliveredAt).toBeNull(); // looking at it yourself changes nothing
+
+      await teams(id); // the team opens its page
+      expect((await mine(id)).messages[0]).toMatchObject({ deliveredAt: expect.any(String), seenAt: null });
+      expect((await request(app).post(`/support/admin/tickets/${id}/seen`).set(as(TEAM))).status).toBe(200);
+      expect((await mine(id)).messages[0].seenAt).toEqual(expect.any(String));
+
+      // The parent is online, so a reply is delivered at once but not seen.
+      const online = (await request(app).post(`/support/admin/tickets/${id}/messages`).set(as(TEAM)).send({ message: 'two' })).body.ticket;
+      expect(online.messages[1]).toMatchObject({ deliveredAt: expect.any(String), seenAt: null });
+
+      later(); // the parent closes the app
+      const away = (await request(app).post(`/support/admin/tickets/${id}/messages`).set(as(TEAM)).send({ message: 'three' })).body.ticket;
+      expect(away.messages[2]).toMatchObject({ deliveredAt: null, seenAt: null });
+
+      await request(app).get('/notifications/unread-count').set(as(PAVAN)); // opens the app, on any page
+      let reply;
+      for (let i = 0; i < 50 && !reply?.deliveredAt; i += 1) reply = (await teams(id)).messages[2];
+      expect(reply).toMatchObject({ deliveredAt: expect.any(String), seenAt: null });
+
+      expect((await request(app).post(`/support/tickets/${id}/seen`).set(as(UMA))).status).toBe(404); // not her ticket
+      expect((await request(app).post(`/support/admin/tickets/${id}/seen`).set(as(PAVAN))).status).toBe(403);
+      expect((await teams(id)).messages[2].seenAt).toBeNull();
+      await request(app).post(`/support/tickets/${id}/seen`).set(as(PAVAN));
+      expect((await teams(id)).messages.every((m) => m.seenAt)).toBe(true);
+    } finally {
+      now.mockRestore();
+      ticks.__reset();
+    }
+  });
+
   test('tickets are private to their owner, and the team pages are for the team only', async () => {
     const { id } = (await request(app).get('/support/tickets').set(as(TARA))).body.tickets[0];
     expect((await request(app).post(`/support/tickets/${id}/messages`).set(as(UMA)).send({ message: 'x' })).status).toBe(404);

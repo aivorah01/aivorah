@@ -14,6 +14,7 @@ import { teacherDarkColors, teacherLightColors } from '../../../../../theme';
 Platform.OS = 'web';
 jest.setTimeout(90_000);
 
+jest.mock('../../../../../hooks/usePollWhileFocused', () => ({ usePollWhileFocused: jest.fn() }));
 jest.mock('../../../../../features/support/supportApi');
 
 let mockUser = { email: 'teacher@example.com', name: 'Jane Doe', role: 'teacher' };
