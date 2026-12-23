@@ -27,6 +27,11 @@ type Props = {
 
 const IS_TEST = typeof process !== 'undefined' && !!process.env?.JEST_WORKER_ID;
 
+// On web the dots move with CSS. Animated would re-render them through React on
+// every frame, and React then keeps restarting a page that is waiting to replace
+// the loader: a big page stayed on the loader for 10 to 40 seconds.
+const CSS_DOTS = Platform.OS === 'web' && !IS_TEST;
+
 const webReduceQuery = () =>
   Platform.OS === 'web' && typeof window !== 'undefined' && window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -62,7 +67,7 @@ export function LoadingDots({ color, dot = 7, style }: { color?: string; dot?: n
       : isDark ? ['#9ADBE9', '#93DDB5', '#F6C29A'] : ['#075D75', '#3E9E72', '#D9784A'];
 
   useEffect(() => {
-    if (reduced || IS_TEST) return;
+    if (reduced || IS_TEST || CSS_DOTS) return;
     const loops = anims.map((v, i) => Animated.loop(Animated.sequence([
       Animated.delay(i * 160),
       Animated.timing(v, { toValue: 1, duration: 380, useNativeDriver: Platform.OS !== 'web' }),
@@ -75,7 +80,9 @@ export function LoadingDots({ color, dot = 7, style }: { color?: string; dot?: n
 
   return (
     <View style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: dot * 0.6, height: Math.max(20, dot * 2.4), minWidth: dot * 4.6 }, style]}>
-      {anims.map((v, i) => (
+      {anims.map((v, i) => (CSS_DOTS && !reduced ? (
+        <View key={i} style={[{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: trio[i] }, cssDot, { animationDelay: `${i * 160}ms` } as any]} />
+      ) : (
         <Animated.View
           key={i}
           style={{
@@ -84,10 +91,26 @@ export function LoadingDots({ color, dot = 7, style }: { color?: string; dot?: n
             transform: reduced || IS_TEST ? undefined : [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1.15] }) }],
           }}
         />
-      ))}
+      )))}
     </View>
   );
 }
+
+// Same rhythm as the Animated loop: up 380 ms, down 380 ms, rest 320 ms.
+const cssDot = CSS_DOTS ? (StyleSheet.create({
+  dot: {
+    animationKeyframes: [{
+      '0%': { opacity: 0.35, transform: 'scale(0.8)' },
+      '35%': { opacity: 1, transform: 'scale(1.15)' },
+      '70%': { opacity: 0.35, transform: 'scale(0.8)' },
+      '100%': { opacity: 0.35, transform: 'scale(0.8)' },
+    }],
+    animationDuration: '1080ms',
+    animationIterationCount: 'infinite',
+    animationFillMode: 'both',
+    animationTimingFunction: 'ease-in-out',
+  },
+} as any) as any).dot : null;
 
 export default function AivorahLoader({
   size = 'small', color, style, animating = true, hidesWhenStopped = true, testID, accessibilityLabel = 'Loading', startupBrand,
