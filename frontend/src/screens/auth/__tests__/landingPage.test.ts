@@ -177,8 +177,10 @@ describe('opening video', () => {
     const intro = body.slice(body.indexOf('id="siteIntro"'), body.indexOf('<header class="hero">'));
     const tutor = body.slice(body.indexOf('<!-- TUTOR DEMO -->'), body.indexOf('<!-- STUDENT -->'));
     expect(intro).toMatch(/<video[^>]+id="introVideo"[^>]+playsinline/);
-    // No buttons or player controls: a muted start gets its sound from the visitor's first touch.
-    expect(intro.slice(0, intro.indexOf('</section>'))).not.toMatch(/<button\b|\scontrols\b/);
+    // No player controls; the only button is the phone welcome screen's "Tap to Enter".
+    const introSection = intro.slice(0, intro.indexOf('</section>'));
+    expect(introSection).not.toMatch(/\scontrols\b/);
+    expect(introSection.match(/<button\b/g)).toHaveLength(1);
     expect(intro).toContain('intro-curtain-left');
     expect(intro).toContain('intro-curtain-right');
     // The intro video plus its decorative blurred copy (portrait screens), both inside the intro.
@@ -192,6 +194,34 @@ describe('opening video', () => {
     for (const file of ['intro.css', 'intro.js', 'ai-tutor-demo.mp4', 'ai-tutor-poster.jpg', 'ai-tutor-final.jpg']) {
       expect(fs.existsSync(path.join(ROOT, 'public/home', file))).toBe(true);
     }
+  });
+});
+
+describe('phone welcome screen', () => {
+  const entry = body.slice(body.indexOf('id="introEntry"'), body.indexOf('</section>', body.indexOf('id="introEntry"')));
+  const entryJs = fs.readFileSync(path.join(ROOT, 'public/home/entry/entry.js'), 'utf8');
+  const entryCss = fs.readFileSync(path.join(ROOT, 'public/home/entry/entry.css'), 'utf8');
+
+  it('shows only the brand and the Tap to Enter button', () => {
+    expect(visibleText(`<div ${entry}`).trim()).toBe('Tap to Enter');
+    expect(entry).toContain('role="img" aria-label="Aivorah"');
+  });
+
+  it('is limited to phones and hidden everywhere else', () => {
+    expect(html).toMatch(/pointer: coarse[^\n]*Math\.min\(window\.screen\.width, window\.screen\.height\) < 600/);
+    expect(entryCss).toMatch(/^\.entry \{ display: none; \}/m);
+  });
+
+  it('unmutes and plays inside the click, before anything asynchronous', () => {
+    const click = entryJs.slice(entryJs.indexOf("addEventListener('click'"), entryJs.indexOf('video.play()'));
+    expect(click).toContain('video.muted = false');
+    expect(click).not.toMatch(/setTimeout|await|\.then|requestAnimationFrame/);
+  });
+
+  it('has every image it uses', () => {
+    const files = [...entryCss.matchAll(/url\('(\/home\/entry\/[^']+)'\)/g)].map(m => m[1]);
+    expect(files.length).toBeGreaterThan(10);
+    for (const file of files) expect(fs.existsSync(path.join(ROOT, 'public', file))).toBe(true);
   });
 });
 

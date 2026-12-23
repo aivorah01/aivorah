@@ -31,9 +31,15 @@ var introSeen = false;
 try { introSeen = window.sessionStorage.getItem('aivorah-intro-seen') === '1'; } catch (e) {}
 if (document.documentElement.classList.contains('motion') && !introSeen) {
   document.documentElement.classList.add('intro-active', 'intro-enabled');
+  // Phones (not tablets, desktops or TVs) see the "Tap to Enter" welcome screen before the video.
+  if (window.matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 600) {
+    document.documentElement.classList.add('entry-active');
+  }
 }
 </script>
 <link rel="stylesheet" href="/home/intro.css" onerror="document.documentElement.classList.remove('intro-active', 'intro-enabled')">
+<link rel="stylesheet" href="/home/entry/entry.css" onerror="document.documentElement.classList.remove('entry-active')">
+<script src="/home/entry/entry.js" defer></script>
 <script src="/home/intro.js" defer onerror="document.documentElement.classList.remove('intro-active', 'intro-enabled')"></script>
 <style>
   /* ── Theme tokens (homepage-scoped) — Website Redesign, Phase 1 palette ── */
@@ -798,6 +804,20 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
   <div class="intro-curtains" aria-hidden="true">
     <div class="intro-curtain intro-curtain-left"></div>
     <div class="intro-curtain intro-curtain-right"></div>
+  </div>
+  <div class="entry" id="introEntry">
+    <div class="entry-scene" aria-hidden="true">
+      <div class="entry-light"></div>
+      <div class="entry-object entry-pencil"><i class="shadow"></i><i class="body"></i></div>
+      <div class="entry-object entry-plane"><i class="shadow"></i><i class="body"></i></div>
+      <div class="entry-object entry-marble"><i class="shadow"></i><i class="body"></i><i class="glint"></i></div>
+      <div class="entry-object entry-books"><i class="shadow"></i><i class="body"></i></div>
+    </div>
+    <div class="entry-center">
+      <div class="entry-logo" aria-hidden="true"><i class="shadow"></i><i class="body"></i></div>
+      <div class="entry-name" role="img" aria-label="Aivorah"><i class="shadow"></i><i class="body"></i><i class="shine"></i></div>
+      <button class="entry-button" id="introEnter" type="button"><span><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M2.6.5 13 7a1.2 1.2 0 0 1 0 2L2.6 15.5A1.2 1.2 0 0 1 .8 14.500V1.500A1.200 1.200 0 0 1 2.600.500Z"/></svg>Tap to Enter</span></button>
+    </div>
   </div>
 </section>
 

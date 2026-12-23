@@ -1,0 +1,194 @@
+/* Welcome screen shown before the intro video on phones ("Tap to Enter"). Phones allow sound only after a tap.
+   Everything is scoped to html.entry-active, which landing.html sets on phones only.
+   Lengths use --u (1% of the screen width, less on short landscape screens), so the scene keeps its proportions. */
+.entry { display: none; }
+
+html.entry-active .site-intro {
+  --u: min(1vw, .92vh);
+  background: #f8e7d6 none !important;
+}
+@supports (height: 1dvh) {
+  html.entry-active .site-intro { --u: min(1vw, .92dvh); }
+}
+/* Nothing of the video is visible until it is really playing. */
+html.entry-active:not(.entry-leaving) .intro-video,
+html.entry-active .intro-final,
+html.entry-active .intro-backdrop { opacity: 0; }
+
+html.entry-active .entry {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: linear-gradient(150deg, #fdeedd 0%, #f9e8d7 45%, #f4dfcb 100%);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Slow light from the upper left */
+.entry-light {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(42% 34% at 30% 26%, rgba(255, 250, 240, .85), rgba(255, 250, 240, 0) 100%),
+    radial-gradient(40% 34% at 76% 74%, rgba(196, 146, 104, .15), rgba(196, 146, 104, 0) 100%);
+  animation: entry-light 12s ease-in-out infinite alternate;
+}
+
+/* ── Objects: each has a body and its own shadow, which move apart as the body lifts ── */
+.entry-object { position: absolute; transition: transform 240ms cubic-bezier(.4, 0, .9, .6) 50ms; }
+.entry-object i,
+.entry-logo i,
+.entry-name i {
+  position: absolute;
+  inset: 0;
+  background: center / 100% 100% no-repeat;
+  will-change: transform;
+}
+
+.entry-pencil { width: calc(65.8 * var(--u)); height: calc(64.1 * var(--u)); left: calc(-23.4 * var(--u)); top: calc(-6.1 * var(--u) + env(safe-area-inset-top, 0px)); }
+.entry-pencil .shadow { background-image: url('/home/entry/pencil-shadow.webp'); animation: entry-pencil-shadow 6s ease-in-out -1.2s infinite; }
+.entry-pencil .body { background-image: url('/home/entry/pencil.webp'); animation: entry-pencil 6s ease-in-out -1.2s infinite; }
+
+.entry-plane { width: calc(45 * var(--u)); height: calc(41.6 * var(--u)); right: calc(-2.8 * var(--u)); top: calc(3 * var(--u) + env(safe-area-inset-top, 0px)); perspective: 600px; }
+.entry-plane .shadow { background-image: url('/home/entry/plane-shadow.webp'); animation: entry-plane-shadow 7s ease-in-out -3.1s infinite; }
+.entry-plane .body { background-image: url('/home/entry/plane.webp'); animation: entry-plane 7s ease-in-out -3.1s infinite; }
+
+.entry-marble { width: calc(39.8 * var(--u)); height: calc(38.1 * var(--u)); left: calc(-5.5 * var(--u)); bottom: calc(-1 * var(--u) + env(safe-area-inset-bottom, 0px)); }
+.entry-marble .shadow { background-image: url('/home/entry/marble-shadow.webp'); animation: entry-marble-shadow 5s ease-in-out -2.2s infinite; }
+.entry-marble .body { background-image: url('/home/entry/marble.webp'); animation: entry-marble 5s ease-in-out -2.2s infinite; }
+.entry-marble .glint {
+  inset: auto;
+  left: calc(50% - 5.4 * var(--u));
+  top: calc(50% - 5.4 * var(--u));
+  width: calc(5 * var(--u));
+  height: calc(3.6 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0));
+  animation: entry-glint 5s ease-in-out -2.2s infinite;
+}
+
+.entry-books { width: calc(45 * var(--u)); height: calc(45 * var(--u)); right: calc(-13.2 * var(--u)); bottom: calc(-13.2 * var(--u)); }
+.entry-books .shadow { background-image: url('/home/entry/books-shadow.webp'); animation: entry-books-shadow 8s ease-in-out -4.5s infinite; }
+.entry-books .body { background-image: url('/home/entry/books.webp'); animation: entry-books 8s ease-in-out -4.5s infinite; }
+
+/* ── Brand and button ── */
+.entry-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.entry-logo,
+.entry-name { position: relative; flex: none; transition: transform 200ms ease-in 90ms, opacity 180ms ease-in 100ms; }
+
+.entry-logo { width: calc(29 * var(--u)); aspect-ratio: 440 / 422; }
+.entry-logo .shadow { inset: -9.95% -9.55%; background-image: url('/home/entry/logo-shadow.webp'); animation: entry-logo-shadow 4.5s ease-in-out infinite; }
+.entry-logo .body { background-image: url('/home/entry/logo.webp'); animation: entry-logo 4.5s ease-in-out infinite; }
+
+.entry-name { width: calc(71 * var(--u)); aspect-ratio: 1040 / 218; margin-top: clamp(8px, calc(3.2 * var(--u)), 16px); }
+.entry-name .shadow { inset: -24.77% -5.19%; transform: translate(calc(.7 * var(--u)), calc(1.3 * var(--u))); background-image: url('/home/entry/wordmark-shadow.webp'); }
+.entry-name .body { background-image: url('/home/entry/wordmark.webp'); }
+/* A soft band of light that crosses the letters, clipped to their shape */
+.entry-name .shine {
+  overflow: hidden;
+  -webkit-mask: url('/home/entry/wordmark.webp') center / 100% 100% no-repeat;
+  mask: url('/home/entry/wordmark.webp') center / 100% 100% no-repeat;
+}
+.entry-name .shine::before {
+  content: '';
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 34%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .42) 50%, rgba(255, 255, 255, 0));
+  transform: translateX(-120%);
+  animation: entry-shine 8s ease-in-out 1s infinite;
+}
+
+.entry-button {
+  position: relative;
+  flex: none;
+  width: clamp(152px, calc(45 * var(--u)), 230px);
+  height: clamp(44px, calc(12 * var(--u)), 50px);
+  margin: clamp(18px, calc(10.5 * var(--u)), 52px) 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 600 clamp(16px, calc(4.4 * var(--u)), 18px)/1 "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 180ms ease-in 100ms;
+}
+.entry-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #a03306;
+  box-shadow: 0 5px 7px -1px rgba(122, 52, 14, .42), 4px 14px 22px -4px rgba(122, 72, 38, .42);
+  animation: entry-button-shadow 4s ease-in-out infinite;
+  transition: opacity 80ms ease-out;
+}
+.entry-button span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ee6a2c 0%, #d95316 30%, #c74509 62%, #b53a05 100%);
+  box-shadow: inset 0 1.5px 1px rgba(255, 214, 184, .6), inset 0 -2px 3px rgba(110, 30, 0, .38), inset 5px 0 6px -4px rgba(255, 190, 150, .5);
+  text-shadow: 0 1px 1px rgba(110, 34, 2, .4);
+  white-space: nowrap;
+  animation: entry-button 4s ease-in-out infinite;
+}
+.entry-button svg { width: .82em; height: .95em; flex: none; fill: currentColor; filter: drop-shadow(0 1px 1px rgba(110, 34, 2, .4)); }
+.entry-button:focus { outline: none; }
+.entry-button:focus-visible { outline: 3px solid #1d5db5; outline-offset: 4px; border-radius: 999px; }
+/* Physical press */
+.entry-button:active span,
+.entry-button.is-pressed span { animation: none; transform: scale(.96) translateY(1px); transition: transform 80ms ease-out; }
+.entry-button:active::before,
+.entry-button.is-pressed::before { animation: none; transform: scale(.93) translateY(-3px); opacity: .55; }
+
+/* ── Into the video: objects drift outward, the brand comes forward, the scene dissolves ── */
+html.entry-leaving .entry { opacity: 0; pointer-events: none; transition: opacity 200ms ease-in-out 150ms; }
+html.entry-leaving .entry-pencil { transform: translate3d(calc(-14 * var(--u)), calc(-10 * var(--u)), 0); }
+html.entry-leaving .entry-plane { transform: translate3d(calc(16 * var(--u)), calc(-12 * var(--u)), 0); }
+html.entry-leaving .entry-marble { transform: translate3d(calc(-14 * var(--u)), calc(10 * var(--u)), 0); }
+html.entry-leaving .entry-books { transform: translate3d(calc(14 * var(--u)), calc(12 * var(--u)), 0); }
+html.entry-leaving .entry-logo,
+html.entry-leaving .entry-name { transform: scale(1.1); opacity: 0; }
+html.entry-leaving .entry-button { opacity: 0; }
+
+/* No work while the tab is in the background */
+html.entry-paused .entry *,
+html.entry-paused .entry *::before { animation-play-state: paused !important; }
+
+@keyframes entry-light { from { transform: translate3d(-3%, -2%, 0); } to { transform: translate3d(5%, 4%, 0); } }
+@keyframes entry-pencil { 0%, 100% { transform: translate3d(0, 4px, 0) rotate(-.6deg); } 50% { transform: translate3d(1px, -4px, 0) rotate(.9deg); } }
+@keyframes entry-pencil-shadow { 0%, 100% { transform: translate3d(-1px, 1px, 0) rotate(-.6deg); opacity: 1; } 50% { transform: translate3d(5px, 5px, 0) rotate(.9deg); opacity: .78; } }
+@keyframes entry-plane {
+  0%, 100% { transform: translate3d(5px, -4px, 0) rotate(-1.6deg) rotateX(0deg); }
+  50% { transform: translate3d(-6px, 5px, 0) rotate(1.8deg) rotateX(9deg); }
+}
+@keyframes entry-plane-shadow { 0%, 100% { transform: translate3d(9px, 5px, 0) scale(1.04); opacity: .72; } 50% { transform: translate3d(-6px, 2px, 0) scale(.97); opacity: 1; } }
+@keyframes entry-marble { 0%, 100% { transform: translate3d(-4px, 0, 0) rotate(-2deg); } 50% { transform: translate3d(5px, 1px, 0) rotate(2deg); } }
+@keyframes entry-marble-shadow { 0%, 100% { transform: translate3d(-4px, 0, 0); } 50% { transform: translate3d(5px, 1px, 0) scale(1.02); } }
+@keyframes entry-glint { 0%, 100% { transform: translate3d(-3px, 1px, 0); opacity: .55; } 50% { transform: translate3d(8px, -1px, 0); opacity: 1; } }
+@keyframes entry-books { 0%, 100% { transform: translate3d(0, 2px, 0) rotate(0deg) scale(1); } 50% { transform: translate3d(-1px, -3px, 0) rotate(-.6deg) scale(1.012); } }
+@keyframes entry-books-shadow { 0%, 100% { transform: translate3d(0, 1px, 0); opacity: 1; } 50% { transform: translate3d(-3px, 4px, 0) scale(1.02); opacity: .8; } }
+@keyframes entry-logo { 0%, 100% { transform: translate3d(0, 2px, 0); } 50% { transform: translate3d(0, -2px, 0); } }
+@keyframes entry-logo-shadow { 0%, 100% { transform: translate3d(3px, 5px, 0); opacity: 1; } 50% { transform: translate3d(5px, 8px, 0) scale(1.02); opacity: .76; } }
+@keyframes entry-shine { 0%, 45% { transform: translateX(-120%); } 85%, 100% { transform: translateX(320%); } }
+@keyframes entry-button { 0%, 100% { transform: translate3d(0, .5px, 0); } 50% { transform: translate3d(0, -1px, 0); } }
+@keyframes entry-button-shadow { 0%, 100% { transform: translate3d(0, 0, 0); opacity: 1; } 50% { transform: translate3d(0, 2px, 0) scale(1.01); opacity: .82; } }

@@ -11,6 +11,8 @@ html.intro-active:not(.intro-revealing) body > :not(.site-intro) { visibility: h
   inset: 0;
   z-index: 10000;
   overflow: hidden;
+  /* Nothing scrolls here, so a swipe counts as a touch and turns the sound on, like a tap does. */
+  touch-action: none;
   /* The whole 16:9 frame is always shown; any space around it is the video's night-sky navy. */
   background: #101e32 url('/home/ai-tutor-poster.jpg') center / contain no-repeat;
 }
