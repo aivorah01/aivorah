@@ -1,0 +1,12 @@
+{
+  "version": "rubrics-1.0.0",
+  "reviewStatus": "in_review",
+  "scale": { "0": "Not shown yet", "0.5": "Partly shown", "1": "Clearly shown" },
+  "rubrics": {
+    "addition": { "id": "rubric.addition", "conceptual_understanding": "Talks about ones and tens, not only digits.", "explanation_reasoning": "Says why ten ones become one ten.", "application": "Uses the idea on this question's own numbers.", "followUp": "What did you do with the ones first, and why?" },
+    "place_value": { "id": "rubric.place_value", "conceptual_understanding": "Links the digit to its place.", "explanation_reasoning": "Says why the place changes what the digit is worth.", "application": "Uses the idea on this question's own number.", "followUp": "Which place is the digit in, and what is it worth there?" },
+    "multiplication": { "id": "rubric.multiplication", "conceptual_understanding": "Shows equal groups.", "explanation_reasoning": "Links the groups to repeated addition or an array.", "application": "Uses the idea on this question's own numbers.", "followUp": "How many groups are there, and how many are in each?" },
+    "division": { "id": "rubric.division", "conceptual_understanding": "Shows that every share is equal.", "explanation_reasoning": "Explains the share and what is left over.", "application": "Uses the idea on this question's own numbers.", "followUp": "How many were there at the start, and how many people shared them?" },
+    "fractions": { "id": "rubric.fractions", "conceptual_understanding": "Says the parts are equal.", "explanation_reasoning": "Links the shaded parts to all the parts.", "application": "Uses the idea on this question's own picture or story.", "followUp": "How many parts are there altogether, and are they the same size?" }
+  }
+}

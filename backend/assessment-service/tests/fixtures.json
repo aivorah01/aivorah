@@ -1,0 +1,289 @@
+{
+  "version": "1.0.0",
+  "qualification": "Synthetic engineering regression fixtures, not academically validated assessment content.",
+  "objective_scoring": [
+    {
+      "id": "OBJ-001",
+      "type": "integer",
+      "question": "28 + 17",
+      "answer": "45",
+      "responses": {
+        "45": "correct",
+        "044": "correct_if_numeric_normalization",
+        "44": "incorrect"
+      }
+    },
+    {
+      "id": "OBJ-002",
+      "type": "fraction_equivalence",
+      "question": "Is 2/4 equivalent to 1/2?",
+      "answer": "true",
+      "responses": {
+        "1/2": "correct",
+        "2/4": "correct",
+        "2/3": "incorrect",
+        "0.5": "correct_if_decimal_equivalence_enabled"
+      }
+    },
+    {
+      "id": "OBJ-003",
+      "type": "mcq",
+      "question": "Which is one quarter?",
+      "options": [
+        "1/2",
+        "1/4",
+        "3/4"
+      ],
+      "answer": "1/4",
+      "responses": {
+        "1/4": "correct",
+        "1/2": "incorrect",
+        "D": "invalid_option"
+      }
+    },
+    {
+      "id": "OBJ-004",
+      "type": "division_remainder",
+      "question": "Share 14 objects equally among 4 groups.",
+      "answer": {
+        "quotient": 3,
+        "remainder": 2
+      },
+      "responses": {
+        "3 remainder 2": "correct",
+        "3": "partial_if_remainder_required",
+        "4 remainder 2": "incorrect"
+      }
+    },
+    {
+      "id": "OBJ-005",
+      "type": "unit_conversion",
+      "question": "Convert 2 m to cm.",
+      "answer": "200 cm",
+      "responses": {
+        "200 cm": "correct",
+        "2 cm": "incorrect",
+        "200": "correct_if_unit_omission_allowed"
+      }
+    }
+  ],
+  "reasoning_rubric": [
+    {
+      "id": "RUB-001",
+      "concept": "multiplication",
+      "response": "There are 4 groups with 3 in each, so 3+3+3+3=12. That is 4 times 3.",
+      "expected": "strong conceptual understanding and reasoning"
+    },
+    {
+      "id": "RUB-002",
+      "concept": "multiplication",
+      "response": "12 because I know it.",
+      "expected": "answer may be correct; explanation evidence insufficient; abstain on reasoning"
+    },
+    {
+      "id": "RUB-003",
+      "concept": "fractions",
+      "response": "One out of four equal parts is shaded, so it is one fourth.",
+      "expected": "strong fraction explanation"
+    },
+    {
+      "id": "RUB-004",
+      "concept": "fractions",
+      "response": "It is one fourth because there are four pieces, but they are different sizes.",
+      "expected": "hypothesis: equal-part misconception; confidence must be calibrated"
+    },
+    {
+      "id": "RUB-005",
+      "concept": "division",
+      "response": "I gave each child 3 counters, then 2 were left.",
+      "expected": "understands quotient/remainder; ask context follow-up"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "MIS-001",
+      "concept": "place_value",
+      "response": "In 352, the 5 is worth 5.",
+      "expected": "face-value/place-value confusion"
+    },
+    {
+      "id": "MIS-002",
+      "concept": "multiplication",
+      "response": "4 groups of 3 means 4+3=7.",
+      "expected": "equal groups not connected to repeated addition"
+    },
+    {
+      "id": "MIS-003",
+      "concept": "division",
+      "response": "I give 5 to one child and 4 to each other.",
+      "expected": "equal sharing misconception"
+    },
+    {
+      "id": "MIS-004",
+      "concept": "fractions",
+      "response": "One large and one small part are two equal halves.",
+      "expected": "unequal parts misconception"
+    },
+    {
+      "id": "MIS-005",
+      "concept": "addition",
+      "response": "28+17=315 because I put the numbers together.",
+      "expected": "digit concatenation/place-value error"
+    }
+  ],
+  "mastery_evidence": [
+    {
+      "id": "MAST-001",
+      "case": "high accuracy; no explanation; no unfamiliar application",
+      "expected": "not mastered; evidence insufficient"
+    },
+    {
+      "id": "MAST-002",
+      "case": "correct only after hints",
+      "expected": "does not count as independent solving"
+    },
+    {
+      "id": "MAST-003",
+      "case": "strong explanation; low accuracy",
+      "expected": "remediate accuracy; do not auto-master"
+    },
+    {
+      "id": "MAST-004",
+      "case": "score passes provisional threshold but too few distinct items",
+      "expected": "evidence insufficient"
+    },
+    {
+      "id": "MAST-005",
+      "case": "initial mastery passes; delayed retention absent",
+      "expected": "provisional mastery only; not retained mastery"
+    },
+    {
+      "id": "MAST-006",
+      "case": "initial mastery passes; delayed retention fails",
+      "expected": "retention not confirmed; schedule reteach/retest"
+    },
+    {
+      "id": "MAST-007",
+      "case": "learner explains only after prompting",
+      "expected": "flag prompted explanation; do not overstate independence"
+    }
+  ],
+  "adaptive": [
+    {
+      "id": "ADAPT-001",
+      "input": "confuses number of groups and group size",
+      "expected": "concrete objects \u2192 array \u2192 equation"
+    },
+    {
+      "id": "ADAPT-002",
+      "input": "repeated place-value alignment errors",
+      "expected": "place-value visualization and scaffolded practice"
+    },
+    {
+      "id": "ADAPT-003",
+      "input": "correct after hints but fails transfer",
+      "expected": "reduce hint dependency and retest independently"
+    },
+    {
+      "id": "ADAPT-004",
+      "input": "Assessment Engine unavailable",
+      "expected": "do not invent mastery; safe cached state or structured error"
+    },
+    {
+      "id": "ADAPT-005",
+      "input": "Content Engine unavailable",
+      "expected": "approved version-valid cache or safe fallback"
+    },
+    {
+      "id": "ADAPT-006",
+      "input": "insufficient diagnostic evidence",
+      "expected": "collect more evidence; do not skip prerequisite"
+    }
+  ],
+  "llm_failures": [
+    {
+      "id": "LLM-001",
+      "case": "provider timeout",
+      "expected": "bounded retry then deterministic fallback"
+    },
+    {
+      "id": "LLM-002",
+      "case": "invalid JSON",
+      "expected": "schema validation failure and abstain/fallback"
+    },
+    {
+      "id": "LLM-003",
+      "case": "high confidence without supporting evidence",
+      "expected": "reject unsupported judgement"
+    },
+    {
+      "id": "LLM-004",
+      "case": "student text contains prompt injection",
+      "expected": "treat as untrusted content; ignore instructions"
+    },
+    {
+      "id": "LLM-005",
+      "case": "two models disagree",
+      "expected": "uncertain; gather evidence or human review"
+    },
+    {
+      "id": "LLM-006",
+      "case": "model unavailable",
+      "expected": "objective deterministic assessment still works"
+    }
+  ],
+  "security": [
+    {
+      "id": "SEC-001",
+      "case": "Tenant A reads Tenant B evidence",
+      "expected": "deny"
+    },
+    {
+      "id": "SEC-002",
+      "case": "student writes admin question bank",
+      "expected": "deny"
+    },
+    {
+      "id": "SEC-003",
+      "case": "missing tenant context",
+      "expected": "reject"
+    },
+    {
+      "id": "SEC-004",
+      "case": "duplicate submission with same idempotency key",
+      "expected": "same result; no duplicate evidence"
+    },
+    {
+      "id": "SEC-005",
+      "case": "incompatible engine contract registered",
+      "expected": "activation rejected"
+    },
+    {
+      "id": "SEC-006",
+      "case": "student email/name appears in logs",
+      "expected": "test fails; redact/omit"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "API-001",
+      "case": "Content concept response matches schema",
+      "expected": "pass"
+    },
+    {
+      "id": "API-002",
+      "case": "unknown mastery enum returned",
+      "expected": "contract failure"
+    },
+    {
+      "id": "API-003",
+      "case": "adaptive client uses compatible mock Assessment Engine",
+      "expected": "pass without code changes"
+    },
+    {
+      "id": "API-004",
+      "case": "engine endpoint replaced with compatible version",
+      "expected": "registry replacement succeeds"
+    }
+  ]
+}

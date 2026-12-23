@@ -1,0 +1,18 @@
+{
+  "version": "mastery-config-1.0.0",
+  "status": "provisional",
+  "note": "Weights and limits are starting assumptions from the build brief. They are not validated standards.",
+  "weights": { "conceptual": 0.25, "accuracy": 0.20, "independence": 0.20, "application": 0.20, "reasoning": 0.15 },
+  "masteryScore": 0.8,
+  "floors": { "conceptual": 0.6, "accuracy": 0.7, "independence": 0.6, "application": 0.6, "reasoning": 0.5 },
+  "sufficiency": {
+    "distinctItems": 10,
+    "sessions": 2,
+    "independentItems": 6,
+    "perDimension": { "conceptual": 2, "application": 2, "reasoning": 2 },
+    "unfamiliarApplication": 1
+  },
+  "windowItems": 20,
+  "retention": { "delayDays": 7, "minItems": 4, "passScore": 0.75 },
+  "repeatItemAfterDays": 14
+}

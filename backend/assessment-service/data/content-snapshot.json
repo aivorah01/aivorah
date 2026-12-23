@@ -1,0 +1,18 @@
+{
+  "contract": "content.v1",
+  "version": "1.0.0",
+  "provenance": "Proposed taxonomy written for the first release of the Assessment Engine. Not extracted from a CBSE or ICSE syllabus document.",
+  "reviewStatus": "in_review",
+  "concepts": [
+    { "id": "math.addition.regrouping", "slug": "addition", "subject": "Mathematics", "grades": [3, 4, 5], "title": "Adding bigger numbers", "description": "Add two-digit numbers, carrying ten ones into the tens.", "prerequisites": ["math.place-value.three-digit"],
+      "microSkills": [ { "id": "add.compute", "title": "Add with carrying" }, { "id": "add.meaning", "title": "Know why we carry" }, { "id": "add.use", "title": "Use addition in stories" } ] },
+    { "id": "math.place-value.three-digit", "slug": "place_value", "subject": "Mathematics", "grades": [3, 4, 5], "title": "Place value", "description": "Know what each digit in a number is worth.", "prerequisites": [],
+      "microSkills": [ { "id": "pv.read", "title": "Find a digit's value" }, { "id": "pv.meaning", "title": "Build and break numbers" }, { "id": "pv.use", "title": "Use place value in stories" } ] },
+    { "id": "math.multiplication.equal-groups", "slug": "multiplication", "subject": "Mathematics", "grades": [3, 4, 5], "title": "Multiplication as equal groups", "description": "Multiply by thinking of equal groups.", "prerequisites": ["math.addition.regrouping"],
+      "microSkills": [ { "id": "mul.compute", "title": "Multiply small numbers" }, { "id": "mul.meaning", "title": "See equal groups" }, { "id": "mul.use", "title": "Use multiplication in stories" } ] },
+    { "id": "math.division.equal-sharing", "slug": "division", "subject": "Mathematics", "grades": [3, 4, 5], "title": "Division as equal sharing", "description": "Share equally and say what is left over.", "prerequisites": ["math.multiplication.equal-groups"],
+      "microSkills": [ { "id": "div.compute", "title": "Divide with a remainder" }, { "id": "div.meaning", "title": "Know what equal sharing means" }, { "id": "div.use", "title": "Use division in stories" } ] },
+    { "id": "math.fractions.equal-parts", "slug": "fractions", "subject": "Mathematics", "grades": [3, 4, 5], "title": "Fractions as equal parts", "description": "Name fractions and find equal ones.", "prerequisites": ["math.division.equal-sharing"],
+      "microSkills": [ { "id": "frac.compute", "title": "Find equal fractions" }, { "id": "frac.meaning", "title": "Know what the parts mean" }, { "id": "frac.use", "title": "Use fractions in stories" } ] }
+  ]
+}

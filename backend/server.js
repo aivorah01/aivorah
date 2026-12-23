@@ -1,4 +1,4 @@
-// The one Aivorah backend server. It runs all 20 services in a single process,
+// The one Aivorah backend server. It runs all 21 services in a single process,
 // each under its own path: /auth/..., /messages/..., /learning-paths/...
 //
 // The path prefix is removed before a service sees the request, so every
@@ -21,7 +21,7 @@ process.env.WORLD_AND_YOU_SERVICE_URL = `${SELF}/world-and-you`;
 
 // current-affairs-service is not here: its API lives in world-and-you.
 const SERVICES = [
-  'ai-coach', 'assignments', 'attendance', 'auth', 'bedtime-stories',
+  'ai-coach', 'assessment', 'assignments', 'attendance', 'auth', 'bedtime-stories',
   'challenges', 'daily-habits', 'help-center', 'leaderboard', 'learning-paths',
   'messages', 'parental-controls', 'platform-admin', 'profile', 'schedule',
   'school-admin', 'students', 'teacher-dashboard', 'timetable-resources', 'world-and-you',
@@ -61,7 +61,7 @@ server.on('upgrade', (req) => {
 });
 
 if (require.main === module) {
-  // One service's forgotten promise must not take the other 19 down.
+  // One service's forgotten promise must not take the other 20 down.
   process.on('unhandledRejection', (err) => console.error('[backend] unhandled rejection:', err));
 
   require('./messages-service/services/realtime').attach(server);

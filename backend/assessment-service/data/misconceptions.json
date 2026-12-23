@@ -1,0 +1,16 @@
+{
+  "version": "misconceptions-1.0.0",
+  "reviewStatus": "in_review",
+  "misconceptions": [
+    { "id": "mis.place_value.face_value", "version": 1, "concept": "place_value", "microSkill": "pv.read", "title": "Reads a digit at face value", "indicator": "Says the 5 in 352 is worth 5 instead of 50.", "followUp": "Which place is that digit in: ones, tens or hundreds?", "remediation": "place-value-blocks" },
+    { "id": "mis.addition.digit_concatenation", "version": 1, "concept": "addition", "microSkill": "add.compute", "title": "Writes column totals side by side", "indicator": "28 + 17 = 315: 3 tens and 15 ones are written next to each other.", "followUp": "How many tens are inside 15 ones?", "remediation": "regroup-with-blocks" },
+    { "id": "mis.addition.no_regroup", "version": 1, "concept": "addition", "microSkill": "add.compute", "title": "Forgets to carry", "indicator": "28 + 17 = 35: the extra ten from the ones is lost.", "followUp": "8 and 7 make 15. Where does the ten go?", "remediation": "regroup-with-blocks" },
+    { "id": "mis.multiplication.adds_groups", "version": 1, "concept": "multiplication", "microSkill": "mul.meaning", "title": "Adds the two numbers instead of multiplying", "indicator": "4 groups of 3 becomes 4 + 3 = 7.", "followUp": "Can you draw 4 groups with 3 dots in each and count the dots?", "remediation": "groups-to-array-to-equation" },
+    { "id": "mis.multiplication.groups_vs_size", "version": 1, "concept": "multiplication", "microSkill": "mul.meaning", "title": "Mixes up number of groups and size of each group", "indicator": "Draws 3 groups of 4 for 4 groups of 3.", "followUp": "How many groups are there? How many are in each one?", "remediation": "groups-to-array-to-equation" },
+    { "id": "mis.division.unequal_sharing", "version": 1, "concept": "division", "microSkill": "div.meaning", "title": "Shares unequally", "indicator": "Gives one person more than the others.", "followUp": "Does every person have the same number?", "remediation": "share-one-by-one" },
+    { "id": "mis.division.remainder_ignored", "version": 1, "concept": "division", "microSkill": "div.compute", "title": "Leaves out what is left over", "indicator": "14 shared among 4 is answered as 3 only, or rounded up to 4.", "followUp": "After sharing, are there any left?", "remediation": "share-one-by-one" },
+    { "id": "mis.fractions.unequal_parts", "version": 1, "concept": "fractions", "microSkill": "frac.meaning", "title": "Counts parts that are not equal", "indicator": "Calls one of four different-sized pieces one fourth.", "followUp": "Are all the parts the same size?", "remediation": "fold-equal-parts" },
+    { "id": "mis.fractions.bigger_denominator", "version": 1, "concept": "fractions", "microSkill": "frac.meaning", "title": "Thinks a bigger bottom number means a bigger fraction", "indicator": "Says 1/8 is more than 1/4 because 8 is more than 4.", "followUp": "If a roti is cut into more pieces, is each piece bigger or smaller?", "remediation": "fold-equal-parts" },
+    { "id": "mis.fractions.part_to_part", "version": 1, "concept": "fractions", "microSkill": "frac.meaning", "title": "Compares shaded with unshaded parts", "indicator": "1 shaded and 3 unshaded is written as 1/3.", "followUp": "How many equal parts are there altogether?", "remediation": "fold-equal-parts" }
+  ]
+}

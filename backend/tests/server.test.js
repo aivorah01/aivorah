@@ -18,8 +18,8 @@ test('the prefix comes off and the query stays', () => {
   assert.equal(matchService('/constructor/x'), null);
 });
 
-test('all 20 services answer /health as themselves', async () => {
-  assert.equal(SERVICES.length, 20);
+test('all 21 services answer /health as themselves', async () => {
+  assert.equal(SERVICES.length, 21);
   for (const name of SERVICES) {
     const r = await fetch(`${base}/${name}/health`);
     assert.equal(r.status, 200, name);

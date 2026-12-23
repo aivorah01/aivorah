@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLMAssessmentEvaluation",
+  "type": "object",
+  "required": [
+    "evaluation_status",
+    "rubric_scores",
+    "misconception_hypotheses",
+    "confidence",
+    "evidence",
+    "prompt_version",
+    "model_id"
+  ],
+  "properties": {
+    "evaluation_status": {
+      "enum": [
+        "evaluated",
+        "abstain",
+        "needs_human_review"
+      ]
+    },
+    "rubric_scores": {
+      "type": "object",
+      "properties": {
+        "conceptual_understanding": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "explanation_reasoning": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "application": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "misconception_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "misconception_id",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "misconception_id": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "abstain_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

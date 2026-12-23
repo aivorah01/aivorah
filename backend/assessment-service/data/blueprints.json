@@ -1,0 +1,8 @@
+{
+  "version": "blueprints-1.0.0",
+  "blueprints": {
+    "diagnostic": { "id": "blueprint.diagnostic", "title": "First check", "hintsAllowed": true, "minItems": 6, "slots": { "accuracy": 2, "conceptual": 2, "application": 1, "applicationUnfamiliar": 1, "reasoning": 1, "explain": 1 } },
+    "check": { "id": "blueprint.check", "title": "Next check", "hintsAllowed": true, "minItems": 6, "slots": { "accuracy": 2, "conceptual": 2, "application": 1, "applicationUnfamiliar": 1, "reasoning": 1, "explain": 1 } },
+    "retention": { "id": "blueprint.retention", "title": "Memory check", "hintsAllowed": false, "minItems": 4, "slots": { "accuracy": 2, "conceptual": 1, "application": 1, "applicationUnfamiliar": 0, "reasoning": 1, "explain": 0 } }
+  }
+}
