@@ -21,8 +21,6 @@ import { useTeacherPreferences } from './hooks/useTeacherPreferences';
 import { useProfilePhoto } from './hooks/useProfilePhoto';
 import { useBrandingLogos } from './hooks/useBrandingLogos';
 import { useProfileFields } from './hooks/useProfileFields';
-import { useEmailChange } from '../../shared/account/hooks/useEmailChange';
-import ChangeEmailModal from '../../shared/account/components/ChangeEmailModal';
 import { usePasswordChange } from './hooks/usePasswordChange';
 import { useDeleteAccount } from './hooks/useDeleteAccount';
 import SectionHeader from './components/SectionHeader';
@@ -39,7 +37,7 @@ const GRADE_GROUPS = [
   { label: 'Senior School', grades: ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'] },
 ];
 
-type ModalType = 'name' | 'email' | 'password' | 'school' | 'curriculum' | 'ssoInfo' | null;
+type ModalType = 'name' | 'password' | 'school' | 'curriculum' | 'ssoInfo' | null;
 
 export default function TeacherSettingsScreen({ navigation }: any) {
   const { user, updateUser, logout, switchRole } = useAuth();
@@ -131,7 +129,7 @@ export default function TeacherSettingsScreen({ navigation }: any) {
     confirmDelete(deletePassword);
   }
 
-  // Extracted 2026-08-27 — see hooks/useProfileFields.ts, useEmailChange.ts,
+  // Extracted 2026-08-27 — see hooks/useProfileFields.ts,
   // usePasswordChange.ts (all unit-tested there). `modalError`/`modalLoading`
   // used to be one shared useState pair every modal handler wrote into —
   // since only one modal is visible at a time (gated by `activeModal`), they
@@ -139,17 +137,14 @@ export default function TeacherSettingsScreen({ navigation }: any) {
   // reading each hook's OWN live state (same non-stale reasoning as the
   // delete-account hook above) instead of a separate mirrored copy.
   const profileFields = useProfileFields(user?.email, updateUser);
-  const emailChange = useEmailChange({ email: user?.email, name: user?.name, isGoogleUser });
   const passwordChangeHook = usePasswordChange();
 
   const modalLoading =
     activeModal === 'name' || activeModal === 'school' || activeModal === 'curriculum' ? profileFields.saving :
-    activeModal === 'email' ? emailChange.loading :
     activeModal === 'password' ? passwordChangeHook.saving :
     false;
   const modalError =
     activeModal === 'name' || activeModal === 'school' || activeModal === 'curriculum' ? profileFields.error :
-    activeModal === 'email' ? emailChange.error :
     activeModal === 'password' ? passwordChangeHook.error :
     '';
   function setModalError(message: string) {
@@ -163,7 +158,6 @@ export default function TeacherSettingsScreen({ navigation }: any) {
     setNewSchool(user?.school || '');
     setEditEntries(teachesToEntries());
     setOpenDropdown(null);
-    emailChange.reset();
     setModalError('');
     setActiveModal(type);
   }
@@ -257,7 +251,7 @@ export default function TeacherSettingsScreen({ navigation }: any) {
                 <View style={styles.divider} />
                 <FieldRow label="Display Name" sub={user?.name || '—'} btnLabel="Change" onPress={() => openModal('name')} styles={styles} testID="teacher-settings-name-change-button" />
                 <View style={styles.divider} />
-                <FieldRow label="Email Address" sub={user?.email || '—'} btnLabel="Change" onPress={() => openModal('email')} styles={styles} />
+                <FieldRow label="Email Address" sub={user?.email || '—'} styles={styles} />
                 <View style={styles.divider} />
                 <FieldRow label="School / Institution" sub={user?.school || 'Not set'} btnLabel="Update" onPress={() => openModal('school')} styles={styles} />
               </View>
@@ -371,18 +365,6 @@ export default function TeacherSettingsScreen({ navigation }: any) {
         {modalError ? <Text testID="teacher-settings-name-error" style={{ color: colors.accentRed, fontSize: 13, marginTop: 8 }}>{modalError}</Text> : null}
         <ModalButtons onCancel={closeModal} onSave={handleSaveName} loading={modalLoading} styles={styles} saveTestID="teacher-settings-name-save-button" />
       </AppModal>
-
-      {/* Change Email Modal — two steps: (1) confirm identity + enter new email,
-          (2) verify the code we email to the NEW address before committing. */}
-      <ChangeEmailModal
-        visible={activeModal === 'email'}
-        onClose={closeModal}
-        onSignOut={() => { closeModal(); logout(); }}
-        userEmail={user?.email}
-        emailChange={emailChange}
-        styles={styles}
-        colors={colors}
-      />
 
       {/* Google SSO Info Modal */}
       <AppModal visible={activeModal === 'ssoInfo' || (activeModal === 'password' && !isPasswordUser)} title="Google Sign-In Account" onClose={closeModal} styles={styles} colors={colors}>
@@ -578,7 +560,7 @@ export default function TeacherSettingsScreen({ navigation }: any) {
 
 // ── Sub-components ──
 
-function FieldRow({ label, sub, btnLabel, onPress, styles, badgeOnly, testID }: { label: string; sub: string; btnLabel: string; onPress: () => void; styles: any; badgeOnly?: boolean; testID?: string }) {
+function FieldRow({ label, sub, btnLabel, onPress, styles, badgeOnly, testID }: { label: string; sub: string; btnLabel?: string; onPress?: () => void; styles: any; badgeOnly?: boolean; testID?: string }) {
   const { colors: fc } = useTheme();
   return (
     <View style={styles.fieldRow}>
@@ -586,7 +568,7 @@ function FieldRow({ label, sub, btnLabel, onPress, styles, badgeOnly, testID }: 
         <Text style={styles.fieldLabel}>{label}</Text>
         <Text style={styles.fieldSub} numberOfLines={1} testID={testID ? `${testID}-value` : undefined}>{sub}</Text>
       </View>
-      {badgeOnly ? (
+      {!onPress ? null : badgeOnly ? (
         <TouchableOpacity testID={testID} style={[styles.changeBtn, { borderColor: styles.comingSoonBadge?.borderColor || fc.primary + '40', backgroundColor: styles.comingSoonBadge?.backgroundColor || fc.primary + '18' }]} onPress={onPress} activeOpacity={0.7}>
           <Text style={styles.changeBtnText}>{btnLabel}</Text>
         </TouchableOpacity>

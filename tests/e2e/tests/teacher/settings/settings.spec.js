@@ -1,13 +1,13 @@
 // Teacher Settings screen (TeacherSettingsScreen.tsx) — profile editing,
 // teaching preferences, notification preferences, branding logos, account
-// management (change email/password, delete account).
+// management (change password, delete account).
 //
 // ── Business rules confirmed by reading the source ──────────────────────
 // - Profile section: edit name, school, curriculum, grades taught.
 // - Teaching preferences: AI auto-grading, share progress toggles.
 // - Notification preferences: parent messages, alerts, weekly report toggles.
 // - Branding logos: upload school logo (school admin only).
-// - Account: change email (with verification), change password, delete account.
+// - Account: change password, delete account.
 // - Connect school banner for B2C accounts.
 //
 // ── Test data strategy ──────────────────────────────────────────────────

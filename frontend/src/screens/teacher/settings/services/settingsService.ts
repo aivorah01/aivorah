@@ -4,7 +4,7 @@
 //   - PROFILE_SERVER_URL (aivorah-profile-service): /user/profile,
 //     /user/preferences, /user/upload-photo, /branding/logo(s)
 //   - AUTH_SERVER_URL (aivorah-auth-service): /user/email-otp/send+verify,
-//     /user/delete-account (email change: screens/shared/account)
+//     /user/delete-account
 import AUTH_SERVER_URL from '../../../../config/authServerUrl';
 import PROFILE_SERVER_URL from '../../../../config/profileServerUrl';
 import { signedInJsonHeaders } from '../../../../services/signedInHeaders';

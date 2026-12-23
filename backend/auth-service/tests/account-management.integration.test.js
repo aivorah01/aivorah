@@ -147,30 +147,17 @@ describe('POST /user/email-otp/verify', () => {
   });
 });
 
-describe('POST /user/change-email', () => {
-  test('a real Google-SSO account is refused with the special error code', async () => {
-    mockGetUserByEmail.mockResolvedValue({ providerData: [{ providerId: 'google.com' }] });
-    const res = await request(app).post('/user/change-email')
-      .send({ currentEmail: 'old@a.com', newEmail: 'new@a.com', otp: '123456' });
-    expect(res.status).toBe(409);
-    expect(res.body.code).toBe('GOOGLE_SSO_EMAIL_IMMUTABLE');
-  });
-
-  test('a real destination email already taken -> 409', async () => {
-    mockUsersMaybeSingle.mockResolvedValue({ data: { id: 'taken' }, error: null });
-    const res = await request(app).post('/user/change-email')
-      .send({ currentEmail: 'old@a.com', newEmail: 'new@a.com', otp: '123456' });
-    expect(res.status).toBe(409);
-  });
-
-  test('a real successful password-account rename updates Firebase Auth too', async () => {
+describe('changing an account email is refused', () => {
+  test.each(['/user/change-email', '/user/change-email-google'])('%s -> 403, nothing changed', async (path) => {
     mockGetOtp.mockResolvedValue({ otp: '123456', expiresAt: Date.now() + 60000 });
-    mockGetUserByEmail.mockResolvedValue({ uid: 'fb-uid-1', providerData: [{ providerId: 'password' }] });
-    const res = await request(app).post('/user/change-email')
-      .send({ currentEmail: 'old@a.com', newEmail: 'new@a.com', otp: '123456' });
-    expect(res.status).toBe(200);
-    expect(res.body.user.email).toBe('new@a.com');
-    expect(mockFbUpdateUser).toHaveBeenCalledWith('fb-uid-1', { email: 'new@a.com', emailVerified: true });
+    mockVerifyIdToken.mockResolvedValue({ uid: 'g1', email: 'new@a.com', firebase: { sign_in_provider: 'google.com' } });
+    const res = await request(app).post(path)
+      .send({ currentEmail: 'old@a.com', newEmail: 'new@a.com', otp: '123456', idToken: 'tok' });
+    expect(res.status).toBe(403);
+    expect(res.body.code).toBe('EMAIL_LOCKED');
+    for (const write of [mockUsersSingle, mockFbUpdateUser, mockFbDeleteUser, mockUpdateUserById]) {
+      expect(write).not.toHaveBeenCalled();
+    }
   });
 });
 

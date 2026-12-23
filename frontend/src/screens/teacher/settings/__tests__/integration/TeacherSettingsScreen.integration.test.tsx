@@ -14,7 +14,6 @@ import TeacherSettingsScreen from '../../TeacherSettingsScreen';
 
 const mockTriggerPoll = jest.fn();
 
-jest.mock('../../../../shared/account/services/googlePicker', () => ({ pickGoogleAccount: jest.fn() }));
 jest.mock('../../../../../context/AuthContext', () => ({
   useAuth: () => ({
     user: { email: 'teacher@school.com', name: 'Ms. Rao', roles: ['teacher'], school: 'Riverdale High', curriculum: 'IB PYP' },
@@ -121,6 +120,12 @@ describe('TeacherSettingsScreen — Notifications integration', () => {
 });
 
 describe('TeacherSettingsScreen — Parent profile removed', () => {
+  test('shows the email with no way to change it', async () => {
+    await render(<TeacherSettingsScreen navigation={navProp()} />);
+    expect(await screen.findByText('Email Address')).toBeTruthy();
+    expect(screen.getAllByText('Change')).toHaveLength(2); // display name and password only
+  });
+
   test('no Parent Profile row, Add button or onboarding modal', async () => {
     await render(<TeacherSettingsScreen navigation={navProp()} />);
     await waitFor(() => expect(screen.getByTestId('teacher-settings-notifications-section')).toBeTruthy());

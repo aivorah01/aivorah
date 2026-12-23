@@ -1,5 +1,5 @@
-// Parent Settings: name/location edits, notification toggles, theme, Change
-// Email validation, Delete Account validation, Sign Out. Change Password is
+// Parent Settings: name/location edits, notification toggles, theme, locked
+// email, Delete Account validation, Sign Out. Change Password is
 // covered by tests/parent/profile/profile.spec.js instead (same underlying
 // flow) - not duplicated here.
 //
@@ -126,28 +126,12 @@ test.describe('Parent Settings', () => {
     await autoOption.locator('xpath=..').click();
   });
 
-  test('Change Email validation: empty, invalid, and same-as-current email are all rejected before any request fires', async ({ page }) => {
-    await page.getByText('Email Address', { exact: true }).filter({ visible: true }).first()
-      .locator('xpath=../..').getByText('Change', { exact: true }).click();
-    await expect(page.getByText('Change Email Address', { exact: true }).last()).toBeVisible({ timeout: 15000 });
-
-    // Empty email.
-    await page.getByText('Send Verification Code', { exact: true }).last().click();
-    await expect(page.getByText('Please enter your new email.', { exact: true })).toBeVisible({ timeout: 5000 });
-
-    // Invalid format.
-    await page.getByPlaceholder('new@example.com').fill('not-an-email');
-    await page.getByText('Send Verification Code', { exact: true }).last().click();
-    await expect(page.getByText('Please enter a valid email address.', { exact: true })).toBeVisible({ timeout: 5000 });
-
-    // Same as current.
-    const currentEmail = accountFor(ACCOUNT).email;
-    await page.getByPlaceholder('new@example.com').fill(currentEmail);
-    await page.getByText('Send Verification Code', { exact: true }).last().click();
-    await expect(page.getByText('That is already your current email.', { exact: true })).toBeVisible({ timeout: 5000 });
-
-    await page.getByText('Cancel', { exact: true }).last().click();
-    await expect(page.getByText('Change Email Address', { exact: true })).toHaveCount(0, { timeout: 10000 });
+  test('Email Address is shown and cannot be changed', async ({ page }) => {
+    const label = page.getByText('Email Address', { exact: true }).filter({ visible: true }).first();
+    await expect(label).toBeVisible({ timeout: 15000 });
+    const row = label.locator('xpath=../..');
+    await expect(row.getByText(accountFor(ACCOUNT).email, { exact: true })).toBeVisible();
+    await expect(row.getByText('Change', { exact: true })).toHaveCount(0);
   });
 
   test('Delete Account modal requires a password and can be cancelled without deleting anything', async ({ page }) => {

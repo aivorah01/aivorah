@@ -1,4 +1,4 @@
-export type ModalType = 'name' | 'email' | 'password' | 'location' | 'ssoInfo' | null;
+export type ModalType = 'name' | 'password' | 'location' | 'ssoInfo' | null;
 
 export interface NotificationPrefs {
   assignmentAlerts: boolean;

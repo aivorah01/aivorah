@@ -30,7 +30,7 @@ export default function EditProfileModal({
           <View style={[s.modalInput, { justifyContent: 'center', opacity: 0.5 }]}>
             <Text style={{ fontSize: 14, color: colors.textMain }}>{email}</Text>
           </View>
-          <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: -8 }}>You can update your email address anytime from Settings</Text>
+          <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: -8 }}>Your email address can’t be changed</Text>
           <Text style={s.modalLabel}>Contact Number</Text>
           <TextInput style={s.modalInput} value={editPhone} onChangeText={setEditPhone}
             placeholder="e.g. +91 98765 43210" placeholderTextColor={colors.textDim} keyboardType="phone-pad" />

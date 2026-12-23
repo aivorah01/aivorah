@@ -81,6 +81,6 @@ describe('EditProfileModal', () => {
     await render(<EditProfileModal {...mockProps} />);
     // But it should be in the document as Text
     expect(await screen.findByText('jane@example.com')).toBeTruthy();
-    expect(await screen.findByText('You can update your email address anytime from Settings')).toBeTruthy();
+    expect(await screen.findByText('Your email address can’t be changed')).toBeTruthy();
   });
 });
