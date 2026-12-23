@@ -1,5 +1,6 @@
 // Who is asking. The Firebase token decides the user; role and school come
 // from the users table, never from the request. Always enforced.
+const crypto = require('crypto');
 const firebaseAdmin = require('../services/firebaseAdmin');
 const supabase = require('../services/supabase');
 const { ApiError, must } = require('../services/errors');
@@ -41,4 +42,10 @@ const requireRole = (...roles) => (req, _res, next) => {
 
 const requirePlatformAdmin = (req, _res, next) => next(req.actor.platformAdmin ? undefined : new ApiError(403, 'not_allowed', 'You do not have access to this.'));
 
-module.exports = { requireUser, requireRole, requirePlatformAdmin, tenantOf };
+// Engines prove themselves with a secret only the server process knows
+// (backend/server.js makes a new one at every start).
+const digest = (v) => crypto.createHash('sha256').update(String(v || '')).digest();
+const isEngine = (req) => !!process.env.ENGINE_SERVICE_TOKEN && crypto.timingSafeEqual(digest(req.get('x-engine-token')), digest(process.env.ENGINE_SERVICE_TOKEN));
+const requireEngine = (req, _res, next) => next(isEngine(req) ? undefined : new ApiError(403, 'engines_only', 'You do not have access to this.'));
+
+module.exports = { requireUser, requireRole, requirePlatformAdmin, requireEngine, tenantOf };

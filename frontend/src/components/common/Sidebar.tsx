@@ -60,6 +60,7 @@ const STUDENT_NAV_ITEMS = [
   { label: 'Daily Habits',     icon: 'sunrise',          screen: 'DailyHabits',        group: 'MENU',    premium: false },
   { label: 'Read Aloud',       icon: 'book-audio',          screen: 'ReadAloud',          group: 'MENU',    premium: false },
   { label: 'Assignments',      icon: 'clipboard-check', screen: 'Assignments',        group: 'FOCUS',   premium: false },
+  { label: 'Skill Lessons', icon: 'lightbulb', screen: 'SkillLessons', group: 'FOCUS', premium: false },
   { label: 'Skill Check', icon: 'graduation-cap', screen: 'SkillCheck', group: 'FOCUS', premium: false },
   { label: 'Challenges',       icon: 'target',       screen: 'Challenges',         group: 'FOCUS',   premium: false },
   { label: 'Leaderboard',      icon: 'trophy',        screen: 'Leaderboard',        group: 'FOCUS',   premium: false },
@@ -134,6 +135,7 @@ const ADMIN_NAV_ITEMS = [
   { label: 'Bulk Import', icon: 'upload-cloud', screen: 'BulkImport', group: 'MENU' },
   { label: 'LLM Usage', icon: 'cpu', screen: 'LlmUsage', group: 'MENU' },
   { label: 'Current Affairs', icon: 'newspaper', screen: 'CurrentAffairsAdmin', group: 'MENU' },
+  { label: 'Skill Lessons', icon: 'lightbulb', screen: 'SkillLessonsAdmin', group: 'MENU' },
   { label: 'Skill Checks', icon: 'graduation-cap', screen: 'AssessmentAdmin', group: 'MENU' },
   { label: 'Support', icon: 'life-buoy', screen: 'SupportTickets', group: 'MENU' },
 ];
@@ -258,7 +260,7 @@ export default function Sidebar({ currentScreen, onNavigate }: SidebarProps) {
   const SCHOOL_ONLY_SCREENS = ['MyClasses', 'TeacherAttendance', 'ParentAttendance', 'StudentAttendance', 'AnnouncementManager', 'Timetable', 'Resources', 'TeacherStudentReport', 'TeacherPortfolio', 'TeacherSkillResults'];
   const NAV_ITEMS = ((!isB2B && (role === 'teacher' || role === 'parent' || role === 'student'))
     ? NAV_ITEMS_ROLE.filter((i) => !SCHOOL_ONLY_SCREENS.includes(i.screen))
-    : NAV_ITEMS_ROLE).filter((i) => (i.screen !== 'ReadAloud' || hasReadAloudStories(user?.grade)) && (i.screen !== 'SkillCheck' || hasSkillChecks(user?.grade)));
+    : NAV_ITEMS_ROLE).filter((i) => (i.screen !== 'ReadAloud' || hasReadAloudStories(user?.grade)) && (!['SkillCheck', 'SkillLessons'].includes(i.screen) || hasSkillChecks(user?.grade)));
   // The logo / brand name takes you to your own dashboard (the first item of
   // your menu). It used to ask "Leave to Home?" and sign you out.
   const homeItem = NAV_ITEMS[0];

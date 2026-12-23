@@ -57,6 +57,7 @@ const STUDENT_NAV_ITEMS = [
   { label: 'Read Aloud', icon: 'book-audio', screen: 'ReadAloud', group: 'MENU' },
   { label: 'My Classes', icon: 'school', screen: 'MyClasses', group: 'MENU' },
   { label: 'Assignments', icon: 'clipboard-check', screen: 'Assignments', group: 'FOCUS', premium: false },
+  { label: 'Skill Lessons', icon: 'lightbulb', screen: 'SkillLessons', group: 'FOCUS' },
   { label: 'Skill Check', icon: 'graduation-cap', screen: 'SkillCheck', group: 'FOCUS' },
   { label: 'Challenges', icon: 'target', screen: 'Challenges', group: 'FOCUS', premium: false },
   { label: 'Leaderboard', icon: 'trophy', screen: 'Leaderboard', group: 'FOCUS' },
@@ -123,6 +124,7 @@ const ADMIN_NAV_ITEMS = [
   { label: 'Bulk Import', icon: 'upload-cloud', screen: 'BulkImport', group: 'MENU' },
   { label: 'LLM Usage', icon: 'cpu', screen: 'LlmUsage', group: 'MENU' },
   { label: 'Current Affairs', icon: 'newspaper', screen: 'CurrentAffairsAdmin', group: 'MENU' },
+  { label: 'Skill Lessons', icon: 'lightbulb', screen: 'SkillLessonsAdmin', group: 'MENU' },
   { label: 'Skill Checks', icon: 'graduation-cap', screen: 'AssessmentAdmin', group: 'MENU' },
   { label: 'Support', icon: 'life-buoy', screen: 'SupportTickets', group: 'MENU' },
 ];
@@ -229,7 +231,7 @@ export default function DrawerContent(props: any) {
       : null)
     : null;
   const NAV_ITEMS = (mobileAllow ? NAV_ITEMS_BASE.filter((i) => mobileAllow.includes(i.screen)) : NAV_ITEMS_BASE)
-    .filter((i) => (i.screen !== 'ReadAloud' || hasReadAloudStories(user?.grade)) && (i.screen !== 'SkillCheck' || hasSkillChecks(user?.grade)));
+    .filter((i) => (i.screen !== 'ReadAloud' || hasReadAloudStories(user?.grade)) && (!['SkillCheck', 'SkillLessons'].includes(i.screen) || hasSkillChecks(user?.grade)));
   // The logo / brand name takes you to your own dashboard (the first item of
   // your menu). It used to ask "Leave to Home?" and sign you out.
   const homeItem = NAV_ITEMS[0];

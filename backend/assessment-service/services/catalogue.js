@@ -1,8 +1,9 @@
-// What can be checked: concepts from the Content contract (a versioned file
-// until a Content Engine exists) and approved questions from the question bank.
+// What can be checked: concepts from the Content Engine (a versioned file is the
+// copy used until it answers) and approved questions from the question bank.
 const supabase = require('./supabase');
 const { must } = require('./errors');
 const { allRows } = require('./access');
+const { log } = require('../middleware/context');
 const { checkContent } = require('../domain/contracts');
 const { validateConfig } = require('../domain/mastery');
 const content = require('../data/content-snapshot.json');
@@ -13,6 +14,32 @@ const problems = checkContent(content);
 if (problems.length) throw new Error(`Content snapshot is not valid: ${problems.join('; ')}`);
 
 const conceptById = new Map(content.concepts.map((c) => [c.id, c]));
+
+/**
+ * Takes over the Content Engine's published skill map. A map that is not valid,
+ * or that drops a skill or micro-skill the questions use, is refused and the
+ * last good one stays in use.
+ */
+async function refreshContent() {
+  if (!process.env.CONTENT_ENGINE_URL) return false;
+  try {
+    const res = await fetch(`${process.env.CONTENT_ENGINE_URL}/v1/content`, { redirect: 'error', signal: AbortSignal.timeout(6000), headers: { 'x-engine-token': process.env.ENGINE_SERVICE_TOKEN || '' } });
+    if (!res.ok) throw new Error(`status_${res.status}`);
+    const next = await res.json();
+    const bad = checkContent(next);
+    const has = new Map(bad.length ? [] : next.concepts.map((c) => [c.id, new Set(c.microSkills.map((m) => m.id))]));
+    if (!bad.length && content.concepts.some((c) => !has.has(c.id) || c.microSkills.some((m) => !has.get(c.id).has(m.id)))) bad.push('a skill in use is missing');
+    if (bad.length) throw new Error(`not_valid: ${bad.join('; ')}`);
+    if (next.version !== content.version) log('info', { event: 'content_updated', from: content.version, to: next.version });
+    Object.assign(content, next); // same object, so every reader sees the new map
+    conceptById.clear();
+    for (const c of content.concepts) conceptById.set(c.id, c);
+    return true;
+  } catch (err) {
+    log('error', { event: 'content_not_updated', why: String(err.message).slice(0, 200) });
+    return false;
+  }
+}
 
 /** "Grade 3", "3" and "Class 3" are all 3. */
 const gradeNumber = (grade) => Number(String(grade || '').match(/\d+/)?.[0]) || null;
@@ -45,4 +72,4 @@ async function itemsByRef(refs) {
   return refs.map((r) => byRef.get(`${r.itemId}@${r.version}`)).filter(Boolean);
 }
 
-module.exports = { content, conceptById, conceptsForGrade, blueprints, config, approvedItems, readyConcepts, itemsByRef, toItem };
+module.exports = { refreshContent, content, conceptById, conceptsForGrade, blueprints, config, approvedItems, readyConcepts, itemsByRef, toItem };

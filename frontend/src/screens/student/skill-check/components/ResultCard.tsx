@@ -17,8 +17,8 @@ function whatNext({ mastery, next }: CheckResult): string {
   }
 }
 
-export default function ResultCard({ ui, colors, result, starting, error, onNext, onBack }: {
-  ui: Ui; colors: AppColors; result: CheckResult; starting: boolean; error: string; onNext: () => void; onBack: () => void;
+export default function ResultCard({ ui, colors, result, starting, error, onNext, onBack, onLessons }: {
+  ui: Ui; colors: AppColors; result: CheckResult; starting: boolean; error: string; onNext: () => void; onBack: () => void; onLessons: () => void;
 }) {
   const { marks, mastery, next } = result;
   const canGoOn = next.code === 'next_check' || next.code === 'first_check';
@@ -30,7 +30,8 @@ export default function ResultCard({ ui, colors, result, starting, error, onNext
         <Text style={ui.text}>{whatNext(result)}</Text>
         {!!error && <Text style={ui.error} accessibilityRole="alert">{error}</Text>}
         <View style={ui.row}>
-          <Btn ui={ui} colors={colors} main label="Back to my skills" onPress={onBack} disabled={starting} testID="result-back" />
+          <Btn ui={ui} colors={colors} main label="See my next lesson" icon="lightbulb" onPress={onLessons} disabled={starting} testID="result-lessons" />
+          <Btn ui={ui} colors={colors} label="Back to my skills" onPress={onBack} disabled={starting} testID="result-back" />
           {canGoOn && <Btn ui={ui} colors={colors} label="Do one more check" onPress={onNext} busy={starting} testID="result-next" />}
         </View>
       </View>

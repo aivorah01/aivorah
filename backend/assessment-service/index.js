@@ -4,7 +4,8 @@ const cors = require('cors');
 const { context, errors, log } = require('./middleware/context');
 const supabase = require('./services/supabase');
 const { version } = require('./package.json');
-const { content, config, blueprints } = require('./services/catalogue');
+const { content, config, blueprints, refreshContent } = require('./services/catalogue');
+const { TYPE } = require('./services/events');
 const openapi = require('./docs/openapi.json');
 
 const app = express();
@@ -20,7 +21,7 @@ app.get('/ready', async (_req, res) => {
   res.status(ok ? 200 : 503).json({ status: ok ? 'ready' : 'not_ready', service: 'aivorah-assessment-service' });
 });
 app.get('/version', (_req, res) => res.json({
-  engine: 'assessment', version, apiContract: openapi.info.version, contentContract: content.contract,
+  engine: 'assessment', version, contract: 'assessment.v1', capabilities: ['checks', 'mastery', 'learner-model'], publishes: [TYPE], accepts: [], apiContract: openapi.info.version, contentContract: content.contract,
   contentVersion: content.version, masteryConfig: config.version, blueprints: blueprints.version,
 }));
 app.get('/openapi.json', (_req, res) => res.json(openapi));
@@ -36,6 +37,9 @@ app.startBackground = () => {
     const { data, error } = await supabase.rpc('assessment_purge_text', { p_days: days });
     log(error ? 'error' : 'info', { event: 'text_purge', removed: data ?? null, dbCode: error?.code });
   };
+  // The Content Engine owns the skill map. The file is the copy used until it answers.
+  setTimeout(refreshContent, 5_000).unref();
+  setInterval(refreshContent, 10 * 60_000).unref();
   setTimeout(purge, 60_000).unref();
   setInterval(purge, DAY).unref();
 };

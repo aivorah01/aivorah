@@ -1,5 +1,5 @@
 /** Skill Checks for the Aivorah team: approve questions, see how it is going, read the settings behind the results. */
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import Header from '../../../components/common/Header';
 import ScreenLayout from '../../../components/common/ScreenLayout';
@@ -11,6 +11,7 @@ import { LoadState, Segment } from '../current-affairs/components/ui';
 import QuestionBank from './components/QuestionBank';
 import Numbers from './components/Numbers';
 import Rules from './components/Rules';
+import { useLoad } from './useLoad';
 
 type Tab = 'questions' | 'numbers' | 'rules';
 const TABS: { value: Tab; label: string }[] = [{ value: 'questions', label: 'Questions' }, { value: 'numbers', label: 'Numbers' }, { value: 'rules', label: 'Rules' }];
@@ -44,22 +45,4 @@ export default function AssessmentAdminScreen({ navigation }: any) {
       </View>
     </ScreenLayout>
   );
-}
-
-/** Loads when the tab is opened; what is on screen stays there while it loads again. */
-function useLoad<T>(get: () => Promise<T>, active: boolean) {
-  const [state, setState] = useState<{ from: () => Promise<T>; data: T | null; error: string } | null>(null);
-  const reload = useCallback(async () => {
-    try {
-      const data = await get();
-      setState({ from: get, data, error: '' });
-    } catch (err: any) {
-      setState({ from: get, data: null, error: err?.message || 'Could not load.' });
-    }
-  }, [get]);
-  const mine = state?.from === get ? state : null;
-  const needed = active && !mine;
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- loads from the server when its tab opens
-  useEffect(() => { if (needed) void reload(); }, [needed, reload]);
-  return { data: mine?.data ?? null, error: mine?.error ?? '', reload };
 }

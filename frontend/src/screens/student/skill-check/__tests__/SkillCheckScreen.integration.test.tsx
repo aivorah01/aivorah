@@ -167,3 +167,11 @@ test('loading error can be retried; an empty list says so', async () => {
   await user.press(screen.getByText('Try again'));
   await waitFor(() => expect(screen.getByTestId('skill-check-empty')).toBeTruthy());
 });
+
+test('opened from Skill Lessons, it starts that check once', async () => {
+  const setParams = jest.fn();
+  await render(<SkillCheckScreen navigation={{ setParams }} route={{ params: { conceptId: 'add' } }} />);
+  expect(await screen.findByText('Question 1 of 3')).toBeTruthy();
+  expect(setParams).toHaveBeenCalledWith({ conceptId: undefined });
+  expect(calls().filter((c) => c.path === '/sessions')).toHaveLength(1);
+});

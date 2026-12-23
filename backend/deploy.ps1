@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Deploys the one Aivorah backend server (all 21 services) to Google Cloud Run.
+  Deploys the one Aivorah backend server (all 24 services) to Google Cloud Run.
 
 .DESCRIPTION
   Uploads this backend/ folder as it is on this PC, builds it with the Dockerfile

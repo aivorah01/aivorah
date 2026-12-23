@@ -15,7 +15,7 @@ import SkillCard from './components/SkillCard';
 import CheckRunner from './components/CheckRunner';
 import ResultCard from './components/ResultCard';
 
-export default function SkillCheckScreen({ navigation }: any) {
+export default function SkillCheckScreen({ navigation, route }: any) {
   const { colors } = useTheme();
   const ui = useMemo(() => makeUi(colors), [colors]);
   const [concepts, setConcepts] = useState<ConceptStatus[] | null>(null);
@@ -59,6 +59,17 @@ export default function SkillCheckScreen({ navigation }: any) {
       setStarting(null);
     }
   };
+  // Opened from Skill Lessons: go straight into that skill's check, once.
+  const asked = route?.params?.conceptId as string | undefined;
+  const startRef = useRef(start);
+  // eslint-disable-next-line react-hooks/refs -- always the newest start, without running the effect again
+  startRef.current = start;
+  useEffect(() => {
+    if (!asked) return;
+    navigation?.setParams?.({ conceptId: undefined });
+    void startRef.current(asked);
+  }, [asked, navigation]);
+
   const backToList = () => {
     setSession(null);
     setResult(null);
@@ -69,7 +80,7 @@ export default function SkillCheckScreen({ navigation }: any) {
   };
 
   const body = () => {
-    if (result) return <ResultCard ui={ui} colors={colors} result={result} starting={!!starting} error={startError} onNext={() => start(result.concept.id)} onBack={backToList} />;
+    if (result) return <ResultCard ui={ui} colors={colors} result={result} starting={!!starting} error={startError} onNext={() => start(result.concept.id)} onBack={backToList} onLessons={() => { backToList(); navigation?.navigate?.('SkillLessons'); }} />;
     if (session) return <CheckRunner key={session.id} ui={ui} colors={colors} session={session} onStep={toTop} onDone={(r) => { setSession(null); setResult(r); toTop(); }} />;
     if (!concepts) return <LoadBox ui={ui} colors={colors} error={error} onRetry={load} />;
     if (!concepts.length) {

@@ -19,11 +19,12 @@ export class AssessmentError extends Error {
 const NETWORK_MESSAGE = "Couldn't reach Aivorah. Check your connection and try again.";
 const GENERAL_MESSAGE = 'Something went wrong. Please try again.';
 
-async function call<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: unknown, key?: string): Promise<T> {
+/** One signed-in call to an engine. The lesson engines use it too. */
+export async function callEngine<T>(server: string, method: 'GET' | 'POST' | 'DELETE', path: string, body?: unknown, key?: string): Promise<T> {
   const auth = await authHeader();
   let res: Response;
   try {
-    res = await fetch(`${ASSESSMENT_SERVER_URL}/v1${path}`, {
+    res = await fetch(`${server}/v1${path}`, {
       method,
       headers: { 'Content-Type': 'application/json', ...auth, ...(key ? { 'Idempotency-Key': key } : {}) },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
@@ -38,6 +39,8 @@ async function call<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: u
   }
   return data as T;
 }
+
+const call = <T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: unknown, key?: string) => callEngine<T>(ASSESSMENT_SERVER_URL, method, path, body, key);
 
 /** Sent again unchanged when a tap is retried, so an answer is never counted twice. */
 export const newKey = () => `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;

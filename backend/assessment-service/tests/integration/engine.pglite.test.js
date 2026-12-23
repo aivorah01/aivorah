@@ -342,7 +342,7 @@ describe('running it', () => {
   test('health, ready, version, API description, correlation ids', async () => {
     expect((await get('/health')).body.service).toBe('aivorah-assessment-service');
     expect((await get('/ready')).status).toBe(200);
-    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.0.0', contentContract: 'content.v1' });
+    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.1.0', contentContract: 'content.v1' });
     const mine = await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'trace-12345');
     expect(mine.headers['x-correlation-id']).toBe('trace-12345');
     expect((await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'a b"c')).headers['x-correlation-id']).toMatch(/^[0-9a-f-]{36}$/);

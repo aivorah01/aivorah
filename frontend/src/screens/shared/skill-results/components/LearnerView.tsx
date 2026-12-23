@@ -4,6 +4,7 @@ import type { AppColors } from '../../../../theme';
 import { skillResultsApi } from '../../../../features/assessment/api';
 import { LoadBox, Parts, Pill, type Ui } from '../../../../features/assessment/ui';
 import { ADULT_STATE, ADULT_STATE_HELP, FLAG, missingText, showDate, stateColor } from '../../../../features/assessment/words';
+import LessonsDone from './LessonsDone';
 import type { LearnerConcept, LearnerDetail } from '../../../../features/assessment/types';
 
 export default function LearnerView({ ui, colors, learnerId, asParent }: { ui: Ui; colors: AppColors; learnerId: string; asParent: boolean }) {
@@ -22,6 +23,7 @@ export default function LearnerView({ ui, colors, learnerId, asParent }: { ui: U
     <View style={{ gap: 16 }} testID="learner-view">
       <Text style={ui.muted}>The limits behind these results are a first version and have not been tested with many students yet. Use them together with what you see yourself.</Text>
       {data.concepts.map((c) => <Skill key={c.id} ui={ui} colors={colors} concept={c} />)}
+      <LessonsDone ui={ui} learnerId={learnerId} asParent={asParent} />
     </View>
   );
 }

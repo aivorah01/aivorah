@@ -42,6 +42,7 @@ const LINKING_SCREENS = {
   PracticeSkill: 'practice-skill',
   ReadAloud: 'read-aloud',
   SkillCheck: 'skill-check',
+  SkillLessons: 'skill-lessons',
   Messages: 'messages',
   Learn5E: 'learn',
   MathHelper: 'math-helper',
@@ -67,6 +68,7 @@ const LINKING_SCREENS = {
   BulkImport: 'admin-bulk-import',
   LlmUsage: 'admin-llm-usage',
   AssessmentAdmin: 'admin-skill-checks',
+  SkillLessonsAdmin: 'admin-skill-lessons',
   ClassDetail: 'my-classes/class',
   // Teacher screens
   TeacherDashboard: 'teacher/dashboard',

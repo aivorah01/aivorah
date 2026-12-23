@@ -19,6 +19,7 @@ test.each([['Grade 3', true], ['5', true], ['Grade 6', false], ['Grade 10', fals
   mockUser = { email: 's@x.com', role: 'student', roles: ['student'], grade };
   await render(<Sidebar currentScreen="Dashboard" onNavigate={jest.fn()} />);
   expect(!!screen.queryByText('Skill Check')).toBe(shown);
+  expect(!!screen.queryByText('Skill Lessons')).toBe(shown);
 });
 
 test.each([

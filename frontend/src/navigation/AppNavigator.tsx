@@ -48,6 +48,7 @@ const MathLessonScreen = screens.lazyScreen(() => import('@legacy/student-legacy
 const BhagavathaStoriesScreen = screens.lazyScreen(() => import('../screens/student/bedtime-stories/BhagavathaStoriesScreen'));
 const StoryReaderScreen = screens.lazyScreen(() => import('../screens/student/bedtime-stories/StoryReaderScreen'));
 const ReadAloudScreen = screens.lazyScreen(() => import('../screens/student/read-aloud/ReadAloudScreen'));
+const SkillLessonsScreen = screens.lazyScreen(() => import('../screens/student/skill-lessons/SkillLessonsScreen'));
 const SkillCheckScreen = screens.lazyScreen(() => import('../screens/student/skill-check/SkillCheckScreen'));
 const DailyHabitsScreen = screens.lazyScreen(() => import('../screens/student/daily-habits/DailyHabitsScreen'));
 const SubscriptionScreen = screens.lazyScreen(() => import('@legacy/student-legacy/SubscriptionScreen'));
@@ -133,6 +134,7 @@ function StudentNavigator() {
       <Drawer.Screen name="StoryReader" component={StoryReaderScreen} />
       <Drawer.Screen name="ReadAloud" component={ReadAloudScreen} />
       <Drawer.Screen name="SkillCheck" component={SkillCheckScreen} />
+      <Drawer.Screen name="SkillLessons" component={SkillLessonsScreen} />
       <Drawer.Screen name="DailyHabits" component={DailyHabitsScreen} />
       <Drawer.Screen name="Subscription" component={SubscriptionScreen} />
       <Drawer.Screen name="Messages" component={MessagesScreen} />

@@ -3,12 +3,13 @@ const express = require('express');
 const supabase = require('../services/supabase');
 const { ApiError, must } = require('../services/errors');
 const { wrap, log } = require('../middleware/context');
-const { requireUser, requireRole, requirePlatformAdmin } = require('../middleware/auth');
+const { requireUser, requireRole, requirePlatformAdmin, requireEngine } = require('../middleware/auth');
 const { rateLimit } = require('../middleware/rateLimit');
 const checks = require('../services/checks');
 const reviews = require('../services/reviews');
 const { visibleLearners, requireLearner, allRows, UUID } = require('../services/access');
 const catalogue = require('../services/catalogue');
+const { announce } = require('../services/events');
 const { checkItem } = require('../domain/contracts');
 const { byId, catalogue: misconceptions } = require('../domain/misconceptions');
 const rubrics = require('../data/rubrics.json');
@@ -23,6 +24,15 @@ const key = (req) => req.get('idempotency-key');
 
 router.get('/concepts', learner, wrap(async (req, res) => {
   res.json({ concepts: await checks.overview({ learner: req.actor, tenantKey: req.actor.tenantKey }) });
+}));
+// For the Teaching Engine, on behalf of the signed-in learner. It includes
+// possible mix-ups, which a learner is never shown, so only an engine may ask.
+router.get('/learner-model', requireEngine, learner, wrap(async (req, res) => {
+  const concepts = await checks.overview({ learner: req.actor, tenantKey: req.actor.tenantKey, detail: true });
+  res.json({
+    contract: 'assessment.v1', masteryConfig: catalogue.config.version,
+    concepts: concepts.map((c) => ({ id: c.id, mastery: c.mastery, next: c.next, hypotheses: c.hypotheses, timeline: c.timeline })),
+  });
 }));
 router.post('/sessions', learner, writes, wrap(async (req, res) => {
   res.status(201).json(await checks.startCheck(req.actor, String(req.body?.conceptId || ''), key(req)));
@@ -40,7 +50,9 @@ router.post('/sessions/:id/follow-up', learner, writes, wrap(async (req, res) =>
   res.json(await checks.tellMore(req.actor, req.params.id, req.body));
 }));
 router.post('/sessions/:id/complete', learner, writes, wrap(async (req, res) => {
-  res.json(await checks.finish(req.actor, req.params.id));
+  const result = await checks.finish(req.actor, req.params.id);
+  announce(req.actor, result, req.correlationId); // does not hold the learner up
+  res.json(result);
 }));
 
 // --------------------------------------- parents, teachers and school admins

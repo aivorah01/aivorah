@@ -50,7 +50,8 @@ export type DrawerParamList = {
   BhagavathaStories: undefined;
   StoryReader: { storyId: string; storyTitle: string };
   ReadAloud: undefined;
-  SkillCheck: undefined;
+  SkillCheck: { conceptId?: string } | undefined;
+  SkillLessons: undefined;
   DailyHabits: undefined;
   Subscription: undefined;
   Messages: undefined;

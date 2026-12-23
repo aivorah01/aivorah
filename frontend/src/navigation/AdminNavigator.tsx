@@ -23,6 +23,7 @@ const BulkImportScreen = screens.lazyScreen(() => import('../screens/aivorah-adm
 const LlmUsageScreen = screens.lazyScreen(() => import('../screens/aivorah-admin/llm-usage/LlmUsageScreen'));
 const CurrentAffairsAdminScreen = screens.lazyScreen(() => import('../screens/aivorah-admin/current-affairs/CurrentAffairsAdminScreen'));
 const SupportTicketsScreen = screens.lazyScreen(() => import('../screens/aivorah-admin/support/SupportTicketsScreen'));
+const SkillLessonsAdminScreen = screens.lazyScreen(() => import('../screens/aivorah-admin/skill-lessons/SkillLessonsAdminScreen'));
 const AssessmentAdminScreen = screens.lazyScreen(() => import('../screens/aivorah-admin/assessment/AssessmentAdminScreen'));
 
 export type AdminDrawerParamList = {
@@ -33,6 +34,7 @@ export type AdminDrawerParamList = {
   LlmUsage: undefined;
   CurrentAffairsAdmin: undefined;
   AssessmentAdmin: undefined;
+  SkillLessonsAdmin: undefined;
   SupportTickets: undefined;
 };
 
@@ -45,6 +47,7 @@ const ROUTE_BY_PATH: Record<string, keyof AdminDrawerParamList> = {
   'admin-bulk-import': 'BulkImport', bulkimport: 'BulkImport',
   'admin-llm-usage': 'LlmUsage', llmusage: 'LlmUsage',
   'admin-current-affairs': 'CurrentAffairsAdmin', currentaffairsadmin: 'CurrentAffairsAdmin',
+  'admin-skill-lessons': 'SkillLessonsAdmin', skilllessonsadmin: 'SkillLessonsAdmin',
   'admin-skill-checks': 'AssessmentAdmin', assessmentadmin: 'AssessmentAdmin',
   'admin-support': 'SupportTickets', supporttickets: 'SupportTickets',
 };
@@ -95,6 +98,7 @@ function CompanyAdminNavigator() {
       <Drawer.Screen name="LlmUsage" component={LlmUsageScreen} />
       <Drawer.Screen name="CurrentAffairsAdmin" component={CurrentAffairsAdminScreen} />
       <Drawer.Screen name="AssessmentAdmin" component={AssessmentAdminScreen} />
+      <Drawer.Screen name="SkillLessonsAdmin" component={SkillLessonsAdminScreen} />
       <Drawer.Screen name="SupportTickets" component={SupportTicketsScreen} />
     </Drawer.Navigator>
   );
