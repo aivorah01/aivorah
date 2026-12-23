@@ -55,7 +55,7 @@ beforeEach(() => {
   mockUser = { role: 'teacher', schoolId: 's' };
   global.fetch = jest.fn((url: string, init: any) => {
     if (init.method === 'POST') return saveStatus === 200 ? json({ id: 'r1', saved: true }) : json({ error: 'Not saved' }, saveStatus);
-    if (url.endsWith('/learners')) return json(LEARNERS);
+    if (/\/learners(\?as=parent)?$/.test(url)) return json(LEARNERS);
     if (url.endsWith('/reviews')) return json({ reviews: [REVIEW] });
     return json(DETAIL);
   }) as any;
@@ -98,10 +98,11 @@ test('teacher: scores a written answer; the suggestion is never chosen for them'
 
 test('parent: one child opens straight away, with no answers to read', async () => {
   mockUser = { role: 'parent' };
-  (global.fetch as jest.Mock).mockImplementation((url: string) => json(url.endsWith('/learners') ? { ...LEARNERS, learners: [LEARNERS.learners[0]] } : DETAIL));
+  (global.fetch as jest.Mock).mockImplementation((url: string) => json(/\/learners(\?as=parent)?$/.test(url) ? { ...LEARNERS, learners: [LEARNERS.learners[0]] } : DETAIL));
   await render(<SkillResultsScreen navigation={{}} />);
   await screen.findByTestId('learner-view');
   expect(screen.getByTestId('page-title').props.children).toBe('Asha');
   expect(screen.queryByTestId('tab-reviews')).toBeNull();
+  expect((global.fetch as jest.Mock).mock.calls.every(([url]) => url.endsWith('?as=parent'))).toBe(true);
   expect((global.fetch as jest.Mock).mock.calls.some(([url]) => url.endsWith('/reviews'))).toBe(false);
 });

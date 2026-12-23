@@ -783,6 +783,18 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "name": "as",
+            "in": "query",
+            "required": false,
+            "description": "parent: a teacher or school admin in their Parent profile sees only their own linked children",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "parent"
+              ]
+            }
           }
         ],
         "responses": {
@@ -843,6 +855,18 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "as",
+            "in": "query",
+            "required": false,
+            "description": "parent: a teacher or school admin in their Parent profile sees only their own linked children",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "parent"
+              ]
             }
           }
         ],

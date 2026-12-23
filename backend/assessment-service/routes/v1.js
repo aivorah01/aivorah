@@ -45,9 +45,15 @@ router.post('/sessions/:id/complete', learner, writes, wrap(async (req, res) => 
 
 // --------------------------------------- parents, teachers and school admins
 const adult = requireRole('parent', 'teacher', 'school_admin');
+// A teacher or school admin can also be a parent. In their Parent profile the
+// page asks with ?as=parent: they then see only their own linked children.
+const profile = (req, _res, next) => {
+  if (req.query.as === 'parent' && ['teacher', 'school_admin'].includes(req.actor.role)) req.actor = { ...req.actor, role: 'parent' };
+  next();
+};
 const teacher = requireRole('teacher');
 
-router.get('/learners', adult, wrap(async (req, res) => {
+router.get('/learners', profile, adult, wrap(async (req, res) => {
   const learners = (await visibleLearners(req.actor)).filter((l) => catalogue.conceptsForGrade(l.grade).length);
   const results = [];
   for (let i = 0; i < learners.length; i += 100) {
@@ -63,7 +69,7 @@ router.get('/learners', adult, wrap(async (req, res) => {
     })),
   });
 }));
-router.get('/learners/:id', adult, wrap(async (req, res) => {
+router.get('/learners/:id', profile, adult, wrap(async (req, res) => {
   const l = await requireLearner(req.actor, req.params.id);
   const concepts = await checks.overview({ learner: l, tenantKey: l.tenantKey, detail: true });
   res.json({ learner: { id: l.id, name: l.name, grade: l.grade, section: l.section }, concepts: concepts.filter((c) => c.mastery.state !== 'not_started') });

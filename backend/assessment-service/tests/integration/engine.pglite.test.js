@@ -267,6 +267,17 @@ describe('SEC-001 and SEC-003: who can see what', () => {
     const child = (await get(`/v1/learners/${ASHA}`, 'mum@x.test')).body;
     expect(child.concepts[0]).toMatchObject({ mastery: { state: 'retained_mastery' }, timeline: [{ purpose: 'retention' }, { purpose: 'check' }, { purpose: 'diagnostic' }] });
   });
+  test('a teacher in their Parent profile sees their own child, not their class', async () => {
+    await q(`insert into parent_children (parent_email, child_id) values ('neha@alpha.test', $1), ('free@x.test', $1)`, [CHITRA]);
+    const names = async (who) => (await get('/v1/learners?as=parent', who)).body.learners.map((l) => l.name);
+    expect(await names('neha@alpha.test')).toEqual(['Chitra Das']);
+    expect(await names('free@x.test')).toEqual(['Chitra Das']);
+    expect(await names('head@alpha.test')).toEqual([]);
+    expect((await get(`/v1/learners/${CHITRA}?as=parent`, 'neha@alpha.test')).status).toBe(200);
+    expect((await get(`/v1/learners/${ASHA}?as=parent`, 'neha@alpha.test')).status).toBe(404);
+    expect((await get('/v1/learners?as=parent', 'asha@alpha.test')).status).toBe(403);
+    await q(`delete from parent_children where parent_email in ('neha@alpha.test', 'free@x.test')`);
+  });
   test('one learner cannot open or answer another learner\'s check', async () => {
     const [{ id: theirs }] = await q('select id from assessment_sessions where learner_id = $1 limit 1', [CHITRA]);
     expect((await get(`/v1/sessions/${theirs}`, 'asha@alpha.test')).status).toBe(404);

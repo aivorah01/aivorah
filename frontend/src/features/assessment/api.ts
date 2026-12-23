@@ -58,8 +58,9 @@ export const skillCheckApi = {
 };
 
 export const skillResultsApi = {
-  learners: () => call<LearnerList>('GET', '/learners'),
-  learner: (learnerId: string) => call<LearnerDetail>('GET', `/learners/${id(learnerId)}`),
+  // asParent: a teacher in their Parent profile sees their own children, not their class.
+  learners: (asParent = false) => call<LearnerList>('GET', `/learners${asParent ? '?as=parent' : ''}`),
+  learner: (learnerId: string, asParent = false) => call<LearnerDetail>('GET', `/learners/${id(learnerId)}${asParent ? '?as=parent' : ''}`),
   reviews: () => call<{ reviews: Review[] }>('GET', '/reviews').then((d) => d.reviews),
   saveReview: (reviewId: string, score: ReviewScore, misconceptionConfirmed: boolean | null) =>
     call<{ id: string; saved: boolean }>('POST', `/reviews/${id(reviewId)}`, { score, misconceptionConfirmed }),

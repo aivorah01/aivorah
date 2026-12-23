@@ -27,6 +27,7 @@ export default function SkillResultsScreen({ navigation }: any) {
   const { colors } = useTheme();
   const ui = useMemo(() => makeUi(colors), [colors]);
   const isTeacher = user?.role === 'teacher';
+  const isParent = user?.role === 'parent';
   const [tab, setTab] = useState<'results' | 'reviews'>('results');
   const [list, setList] = useState<LearnerList | null>(null);
   const [error, setError] = useState('');
@@ -37,8 +38,8 @@ export default function SkillResultsScreen({ navigation }: any) {
 
   const loadList = useCallback(async () => {
     setError('');
-    try { setList(await skillResultsApi.learners()); } catch (err: any) { setError(err?.message || 'Could not load the results.'); }
-  }, []);
+    try { setList(await skillResultsApi.learners(isParent)); } catch (err: any) { setError(err?.message || 'Could not load the results.'); }
+  }, [isParent]);
   const loadReviews = useCallback(async () => {
     setReviewError('');
     try { setReviews(await skillResultsApi.reviews()); } catch (err: any) { setReviewError(err?.message || 'Could not load the answers.'); }
@@ -54,7 +55,7 @@ export default function SkillResultsScreen({ navigation }: any) {
   };
 
   // A parent with one child goes straight to that child.
-  const only = user?.role === 'parent' && list?.learners.length === 1 ? list.learners[0] : null;
+  const only = isParent && list?.learners.length === 1 ? list.learners[0] : null;
   const learner = open || only;
   const waiting = reviews?.length ? ` (${reviews.length})` : '';
 
@@ -76,10 +77,10 @@ export default function SkillResultsScreen({ navigation }: any) {
                   <Btn ui={ui} colors={colors} label={`Answers to read${waiting}`} selected={tab === 'reviews'} onPress={() => setTab('reviews')} testID="tab-reviews" />
                 </View>
               )}
-              {learner ? <LearnerView key={learner.id} ui={ui} colors={colors} learnerId={learner.id} />
+              {learner ? <LearnerView key={learner.id} ui={ui} colors={colors} learnerId={learner.id} asParent={isParent} />
                 : tab === 'reviews' && isTeacher
                   ? (reviews ? <ReviewQueue ui={ui} colors={colors} reviews={reviews} onSave={saveReview} /> : <LoadBox ui={ui} colors={colors} error={reviewError} onRetry={loadReviews} />)
-                  : list ? <LearnerTable ui={ui} colors={colors} list={list} isParent={user?.role === 'parent'} onOpen={show} /> : <LoadBox ui={ui} colors={colors} error={error} onRetry={loadList} />}
+                  : list ? <LearnerTable ui={ui} colors={colors} list={list} isParent={isParent} onOpen={show} /> : <LoadBox ui={ui} colors={colors} error={error} onRetry={loadList} />}
             </ScrollView>
           )}
         />

@@ -6,13 +6,13 @@ import { LoadBox, Parts, Pill, type Ui } from '../../../../features/assessment/u
 import { ADULT_STATE, ADULT_STATE_HELP, FLAG, missingText, showDate, stateColor } from '../../../../features/assessment/words';
 import type { LearnerConcept, LearnerDetail } from '../../../../features/assessment/types';
 
-export default function LearnerView({ ui, colors, learnerId }: { ui: Ui; colors: AppColors; learnerId: string }) {
+export default function LearnerView({ ui, colors, learnerId, asParent }: { ui: Ui; colors: AppColors; learnerId: string; asParent: boolean }) {
   const [data, setData] = useState<LearnerDetail | null>(null);
   const [error, setError] = useState('');
   const load = useCallback(async () => {
     setError('');
-    try { setData(await skillResultsApi.learner(learnerId)); } catch (err: any) { setError(err?.message || 'Could not load this student.'); }
-  }, [learnerId]);
+    try { setData(await skillResultsApi.learner(learnerId, asParent)); } catch (err: any) { setError(err?.message || 'Could not load this student.'); }
+  }, [learnerId, asParent]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- loads from the server when the student opens
   useEffect(() => { void load(); }, [load]);
 
