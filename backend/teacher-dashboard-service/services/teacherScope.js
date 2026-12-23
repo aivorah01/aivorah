@@ -11,7 +11,9 @@
  * A student the teacher linked or added themselves (subject MANUAL_LINK, written
  * by students-service) is shown from any class of the same school.
  * Students of those classes who have no link yet are added, so the dashboard
- * lists the same class as Attendance and My Classes. Archived students are left
+ * lists the same class as Attendance and My Classes. Their link is saved too
+ * (saveClassLinks): messages and class assignments only work for linked
+ * students, and joining a class later does not create one. Archived students are left
  * out, as they are there.
  * Read on every request, so removed access ends on the next one. Teachers
  * without a school (independent accounts) keep their links as before.
@@ -23,22 +25,26 @@ const MANUAL_LINK = 'Linked by teacher'; // same value as students-service servi
 const key = (v) => String(v || '').trim().toLowerCase();
 const classKey = (g, s) => `${key(g)}|${key(s)}`;
 
-/** Map of "grade|section" key -> { grade, section } as stored. */
+/** Map of "grade|section" key -> { grade, section, subjects } as stored; subjects are the link subjects the class gives. */
 async function allowedClasses(teacher) {
   const classes = new Map();
-  const add = (grade, section) => classes.set(classKey(grade, section), { grade, section });
+  const add = (grade, section, subject) => {
+    const k = classKey(grade, section);
+    if (!classes.has(k)) classes.set(k, { grade, section, subjects: new Set() });
+    if (subject) classes.get(k).subjects.add(subject);
+  };
   const [{ data: school }, { data: assigned }, { data: timetables }] = await Promise.all([
     supabase.from('schools').select('academic_structure').eq('id', teacher.school_id).maybeSingle(),
-    supabase.from('teacher_class_assignments').select('grade, section').eq('school_id', teacher.school_id).eq('teacher_id', teacher.id).eq('status', 'active'),
+    supabase.from('teacher_class_assignments').select('grade, section, subject').eq('school_id', teacher.school_id).eq('teacher_id', teacher.id).eq('status', 'active'),
     supabase.from('class_timetables').select('id, grade, section').eq('school_id', teacher.school_id),
   ]);
   for (const g of school?.academic_structure?.grades || []) {
     if (g?.archived) continue;
     for (const s of g?.sections || []) {
-      if (!s?.archived && key(s.classTeacherEmail) && key(s.classTeacherEmail) === key(teacher.email)) add(g.name, s.name);
+      if (!s?.archived && key(s.classTeacherEmail) && key(s.classTeacherEmail) === key(teacher.email)) add(g.name, s.name, 'Homeroom');
     }
   }
-  for (const a of assigned || []) add(a.grade, a.section);
+  for (const a of assigned || []) add(a.grade, a.section, String(a.subject || '').trim());
   if (timetables?.length) {
     const byId = new Map(timetables.map((t) => [t.id, t]));
     const { data: slots } = await supabase.from('timetable_slots').select('timetable_id')
@@ -70,6 +76,20 @@ async function classStudents(schoolId, classes) {
 }
 
 /**
+ * Saves the links the school admin's class screens create (Homeroom, or the
+ * assigned subject) for students who joined the class afterwards. Those screens
+ * also remove them. Classes known only from the timetable give no link.
+ */
+async function saveClassLinks(teacherId, students, classes) {
+  const rows = students.flatMap((s) => [...classes.get(classKey(s.grade, s.section)).subjects]
+    .map((subject) => ({ teacher_id: teacherId, student_id: s.id, subject })));
+  if (!rows.length) return;
+  const { error } = await supabase.from('teacher_student')
+    .upsert(rows, { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
+  if (error) console.error('[teacherScope] saving class links failed:', error.message);
+}
+
+/**
  * links: [{ student_id, subject, ... }] -> the links this teacher may see now, plus
  * { student_id, subject: null, users } for classmates who have no link.
  */
@@ -91,10 +111,11 @@ async function scopeLinks(teacherId, links) {
       (s.school_id === teacher.school_id && classes.has(classKey(s.grade, s.section)))
       || (manual.has(s.id) && sameSchool(teacher, s))))
     .map((s) => s.id));
-  const students = await classStudents(teacher.school_id, classes);
+  const unlinked = (await classStudents(teacher.school_id, classes)).filter((s) => !linked.has(s.id));
+  await saveClassLinks(teacher.id, unlinked, classes);
   return [
     ...list.filter((l) => ok.has(l.student_id)),
-    ...students.filter((s) => !linked.has(s.id)).map((s) => ({ student_id: s.id, subject: null, users: s })),
+    ...unlinked.map((s) => ({ student_id: s.id, subject: null, users: s })),
   ];
 }
 

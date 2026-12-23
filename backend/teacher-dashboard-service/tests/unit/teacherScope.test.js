@@ -1,6 +1,7 @@
 // scopeLinks: a school teacher sees the students who are in the same school and
 // currently in one of the teacher's classes, linked or not.
 const rows = {};
+const mockSaved = [];
 jest.mock('../../services/supabase', () => {
   const make = (table) => {
     const q = { _f: {} };
@@ -9,6 +10,7 @@ jest.mock('../../services/supabase', () => {
     q.in = jest.fn((c, v) => { q._f[c] = v; return q; });
     q.neq = jest.fn((c, v) => { q._f[`not_${c}`] = v; return q; });
     const result = () => (typeof rows[table] === 'function' ? rows[table](q._f) : rows[table]) || { data: [], error: null };
+    q.upsert = jest.fn((r) => { mockSaved.push(...r); return q; });
     q.maybeSingle = jest.fn(async () => result());
     q.then = (resolve) => resolve(result());
     return q;
@@ -32,10 +34,11 @@ const usersMatching = (f) => ({
 });
 beforeEach(() => {
   people = STUDENTS;
+  mockSaved.length = 0;
   rows.users = (f) => (f.id === 't1' ? { data: { id: 't1', email: 'priya@s.test', school_id: 's1' } }
     : f.id === 'free' ? { data: { id: 'free', email: 'f@x', school_id: null } } : usersMatching(f));
   rows.schools = { data: { academic_structure: { grades: [{ name: 'Grade 3', sections: [{ name: 'A', classTeacherEmail: 'Priya@s.test' }] }] } } };
-  rows.teacher_class_assignments = { data: [{ grade: 'Grade 5', section: 'B' }] };
+  rows.teacher_class_assignments = { data: [{ grade: 'Grade 5', section: 'B', subject: 'Mathematics' }] };
   rows.class_timetables = { data: [{ id: 'tt6', grade: 'Grade 6', section: 'A' }] };
   rows.timetable_slots = { data: [{ timetable_id: 'tt6' }] };
 });
@@ -68,6 +71,17 @@ test('a classmate with no link is added, so the list matches Attendance', async 
   expect(out[0]).toEqual(links[0]);
   expect(out.slice(1).map((l) => l.student_id)).toEqual(['assigned', 'timetable']);
   expect(out[1]).toMatchObject({ subject: null, users: { id: 'assigned', grade: 'Grade 5' } });
+});
+
+test('the missing links of a class are saved, so messages and class assignments work', async () => {
+  await scopeLinks('t1', []);
+  expect(mockSaved).toEqual([
+    { teacher_id: 't1', student_id: 'home', subject: 'Homeroom' },
+    { teacher_id: 't1', student_id: 'assigned', subject: 'Mathematics' },
+  ]);
+  mockSaved.length = 0;
+  await scopeLinks('t1', [{ student_id: 'home' }, { student_id: 'assigned' }]);
+  expect(mockSaved).toEqual([]);
 });
 
 test('a teacher whose class has no links at all still sees the class', async () => {
