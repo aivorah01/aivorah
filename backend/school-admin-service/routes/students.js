@@ -10,6 +10,7 @@ const router = express.Router();
 const { randomUUID } = require('crypto');
 const supabase = require('../services/supabase');
 const { notifyPromoted } = require('../services/promotionNotify');
+const { syncClassLinks } = require('../services/classLinks');
 const {
   generateSecurePassword, generateStudentEmail, toTitleCase, generateAdmissionNumber,
 } = require('../services/studentAccounts');
@@ -17,7 +18,7 @@ const { generateParentLoginId } = require('../services/parentAccounts');
 const { provisionAccount } = require('../services/accountProvisioning');
 const { transferVerdict, moveStudentToSchool, closeApprovedRequests } = require('../services/studentTransfer');
 const { sendCredentialsEmail, sendOwnAccountCredentialsEmail } = require('../services/mailer');
-const { sortGradeNames, sortCurriculumNames, buildGradesSectionsView } = require('../services/academicStructure');
+const { sortGradeNames, sortCurriculumNames } = require('../services/academicStructure');
 const { deriveStatusMap, displayStatus } = require('../services/userStatus');
 const { normalizeCurriculum, curriculumAliases } = require('../services/curriculum');
 
@@ -459,6 +460,8 @@ router.post('/students', async (req, res) => {
       }
     }
 
+    await syncClassLinks(supabase, userId);
+
     if (transferred) {
       // No new password: the student keeps signing in as before.
     } else if (studentEmailProvided) {
@@ -553,6 +556,7 @@ router.patch('/students/:id', async (req, res) => {
     if (Object.keys(patch).length) {
       const { error: upErr } = await supabase.from('users').update(patch).eq('id', req.params.id);
       if (upErr) throw upErr;
+      if ('grade' in patch || 'section' in patch) await syncClassLinks(supabase, req.params.id);
     }
 
     if (parentName !== undefined || parentPhone !== undefined) {
@@ -677,6 +681,7 @@ router.post('/students/bulk-grade', async (req, res) => {
         const { error } = await supabase.from('users').update(c ? { ...base, curriculum: c } : base).in('id', ids);
         if (error) throw error;
       }
+      await syncClassLinks(supabase, owned);
       await notifyPromoted(rows, { grade: targetGrade, section: base.section }, { actorEmail: req.adminScope.email, actorRole: 'school_admin' });
     }
     res.json({ promoted: owned.length, skipped, grade: targetGrade, section: section !== undefined ? (String(section || '').trim() || null) : undefined });
@@ -722,30 +727,6 @@ router.post('/students/bulk', async (req, res) => {
     const skipped = [];
     const errors = [];
     const credentials = [];
-
-    const classTeacherIdByGradeSection = new Map();
-    try {
-      const grades = await buildGradesSectionsView(schoolId);
-      const teacherEmails = new Set();
-      for (const g of grades) {
-        for (const s of g.sections || []) {
-          if (s.classTeacherEmail) teacherEmails.add(s.classTeacherEmail);
-        }
-      }
-      if (teacherEmails.size) {
-        const { data: teachers } = await supabase.from('users')
-          .select('id, email').in('email', [...teacherEmails]).eq('role', 'teacher').eq('school_id', schoolId);
-        const teacherIdByEmail = new Map((teachers || []).map((t) => [t.email, t.id]));
-        for (const g of grades) {
-          for (const s of g.sections || []) {
-            const teacherId = s.classTeacherEmail ? teacherIdByEmail.get(s.classTeacherEmail) : null;
-            if (teacherId) classTeacherIdByGradeSection.set(`${g.name}||${s.name}`, teacherId);
-          }
-        }
-      }
-    } catch (linkPreloadErr) {
-      console.error('[POST /school-admin/students/bulk] class-teacher preload failed:', linkPreloadErr.message);
-    }
 
     for (let i = 0; i < rows.length; i++) {
       const raw = rows[i] || {};
@@ -820,14 +801,6 @@ router.post('/students/bulk', async (req, res) => {
           credentials.push({ name, email, password, role: 'student' });
           newStudentCreds = { email, password };
 
-          if (grade && section) {
-            const classTeacherId = classTeacherIdByGradeSection.get(`${grade}||${section}`);
-            if (classTeacherId) {
-              await supabase.from('teacher_student')
-                .upsert({ teacher_id: classTeacherId, student_id: studentUserId, subject: 'Homeroom' },
-                  { onConflict: 'teacher_id,student_id,subject', ignoreDuplicates: true });
-            }
-          }
         }
 
         let resolvedParentEmail = '';
@@ -895,6 +868,8 @@ router.post('/students/bulk', async (req, res) => {
         errors.push({ row: i + 1, error: rowErr.message });
       }
     }
+
+    await syncClassLinks(supabase, created.map((s) => s.id));
 
     await logImportRun({
       schoolId, type: 'students', fileName, runByEmail: req.adminScope.email,

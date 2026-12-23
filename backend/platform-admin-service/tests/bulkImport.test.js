@@ -1,5 +1,5 @@
 // importStudents against a tiny in-memory stand-in for the Supabase query builder.
-const mockDb = { users: [], schools: [], parent_children: [], import_runs: [], student_stats: [], user_preferences: [], teacher_student: [], analytics_events: [] };
+const mockDb = { users: [], schools: [], parent_children: [], import_runs: [], student_stats: [], user_preferences: [], teacher_student: [], teacher_class_assignments: [], analytics_events: [] };
 
 function mockQuery(table) {
   const filters = [];
@@ -29,9 +29,6 @@ jest.mock('../services/studentAccounts', () => ({
   createFirebaseAccount: jest.fn(async () => 'uid'),
   generateSecurePassword: () => 'Pw!12345',
 }));
-jest.mock('../services/academicStructure', () => ({
-  buildGradesSectionsView: jest.fn(async () => [{ name: 'Grade 4', sections: [{ name: 'A', classTeacherEmail: 'ct@s.test' }] }]),
-}));
 jest.mock('../services/mailer', () => ({
   sendCredentialsEmail: jest.fn(async () => { throw new Error('smtp down'); }),
   sendOwnAccountCredentialsEmail: jest.fn(async () => {}),
@@ -42,12 +39,13 @@ const { importStudents, resolveCurriculum } = require('../services/bulkImport');
 
 beforeEach(() => {
   Object.keys(mockDb).forEach((k) => { mockDb[k] = []; });
-  mockDb.schools.push({ id: 'sch1', name: 'TSRA', curriculum: 'IB' });
+  mockDb.schools.push({ id: 'sch1', name: 'TSRA', curriculum: 'IB', academic_structure: { grades: [{ name: 'Grade 4', sections: [{ name: 'A', classTeacherEmail: 'ct@s.test' }] }] } });
+  mockDb.teacher_class_assignments.push({ teacher_id: 'st1', school_id: 'sch1', grade: 'Grade 4', section: 'A', subject: 'Science', status: 'active' });
   mockDb.users.push({ id: 'ct1', email: 'ct@s.test', role: 'teacher', school_id: 'sch1' });
   mockDb.users.push({ id: 'old', email: 'taken@s.test', role: 'student', school_id: 'sch1' });
 });
 
-test('creates students with IB curriculum from grade, links the class teacher, and returns logins', async () => {
+test('creates students with IB curriculum from grade, links the class teacher and subject teachers, and returns logins', async () => {
   const out = await importStudents({
     schoolId: 'sch1', runByEmail: 'admin@aivorah.ai', fileName: 'g4.xlsx',
     rows: [{ studentName: 'asha rao', grade: 'Grade 4', section: 'A' }, { studentName: 'ben', grade: 'Grade 7' }],
@@ -56,7 +54,10 @@ test('creates students with IB curriculum from grade, links the class teacher, a
   const asha = mockDb.users.find((u) => u.name === 'Asha Rao');
   expect(asha).toMatchObject({ role: 'student', school: 'TSRA', school_id: 'sch1', curriculum: 'IB PYP', grade: 'Grade 4', section: 'A' });
   expect(mockDb.users.find((u) => u.name === 'Ben').curriculum).toBe('IB MYP');
-  expect(mockDb.teacher_student).toEqual([expect.objectContaining({ teacher_id: 'ct1', student_id: asha.id, subject: 'Homeroom' })]);
+  expect(mockDb.teacher_student).toEqual([
+    { teacher_id: 'ct1', student_id: asha.id, subject: 'Homeroom' },
+    { teacher_id: 'st1', student_id: asha.id, subject: 'Science' },
+  ]);
   expect(out.credentials.map((c) => c.role)).toEqual(['student', 'student']);
   expect(mockDb.import_runs[0]).toMatchObject({ school_id: 'sch1', imported_count: 2, skipped_count: 0, status: 'Completed', run_by_email: 'admin@aivorah.ai' });
 });

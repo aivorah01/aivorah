@@ -7,7 +7,7 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "test": "jest",
-    "test:db": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/integration/teacherAssignments.pglite.test.js"
+    "test:db": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/integration/teacherAssignments.pglite.test.js tests/integration/classLinks.pglite.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.100.0",

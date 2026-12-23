@@ -143,6 +143,6 @@ describe('approving an archived student\'s request', () => {
     expect(res.status).toBe(200);
     const update = callsOn('users').flatMap((c) => c.update.mock.calls)[0][0];
     expect(update.status).toBeUndefined();
-    expect(callsOn('teacher_student')).toHaveLength(0);
+    expect(callsOn('teacher_student').flatMap((c) => c.delete.mock.calls)).toHaveLength(0);
   });
 });

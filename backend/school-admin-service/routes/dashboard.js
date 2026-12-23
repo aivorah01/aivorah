@@ -11,6 +11,7 @@ const supabase = require('../services/supabase');
 const { sendB2BConversionWelcomeEmail } = require('../services/mailer');
 const { normalizeCurriculum } = require('../services/curriculum');
 const { clearOldSchoolLinks } = require('../services/studentTransfer');
+const { syncClassLinks } = require('../services/classLinks');
 
 function effectiveSchoolId(req) {
   if (req.adminScope.scopeType === 'school') return req.adminScope.schoolId;
@@ -211,6 +212,7 @@ router.post('/access-requests/:id/approve', async (req, res) => {
     if (userRow?.role === 'student' && userRow.id && userRow.school_id && userRow.school_id !== schoolId) {
       await clearOldSchoolLinks(userRow.id);
     }
+    if (userRow?.role === 'student') await syncClassLinks(supabase, userRow.id);
 
     // Also update preferences data with school details
     const { data: prefRow } = await supabase.from('user_preferences').select('data').eq('user_email', reqRow.user_email).maybeSingle();
