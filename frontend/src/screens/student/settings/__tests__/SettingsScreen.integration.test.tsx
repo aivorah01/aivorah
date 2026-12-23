@@ -71,11 +71,6 @@ jest.mock('../hooks/useProfileFields', () => ({ useProfileFields: () => ({
   newLocation: '', setNewLocation: jest.fn(), locationLoading: false, handleSaveLocation: jest.fn(),
   resetForm: mockResetForm,
 }) }));
-jest.mock('../../../shared/account/hooks/useEmailChange', () => ({ useEmailChange: () => ({
-  step: 'form', newEmail: '', setNewEmail: jest.fn(), password: '', setPassword: jest.fn(), otp: '', setOtp: jest.fn(),
-  error: '', info: '', loading: false, doneMessage: '', isGoogleUser: false,
-  reset: mockResetForm, backToForm: jest.fn(), sendOtp: jest.fn(), resendOtp: jest.fn(), verifyOtp: jest.fn(), switchGoogleAccount: jest.fn(),
-}) }));
 jest.mock('../hooks/usePasswordChange', () => ({ usePasswordChange: () => ({
   currentPassword: '', setCurrentPassword: jest.fn(), newPassword: '', setNewPassword: jest.fn(),
   confirmPassword: '', setConfirmPassword: jest.fn(), showCurrent: false, setShowCurrent: jest.fn(),
@@ -125,6 +120,12 @@ describe('SettingsScreen — opening a field modal', () => {
 
     expect(mockResetForm).toHaveBeenCalled();
     expect(screen.getByTestId('settings-modal-name')).toBeTruthy();
+  });
+
+  test('shows the email with no edit button', async () => {
+    await render(<SettingsScreen navigation={navProp()} route={{}} />);
+    expect(screen.getByTestId('settings-field-email-value')).toHaveTextContent('a@a.com');
+    expect(screen.queryByTestId('settings-field-email-edit-button')).toBeNull();
   });
 
   test('pressing the real grade edit button opens the real Grade modal', async () => {

@@ -1,5 +1,5 @@
 // Firebase Admin — used to generate password reset links server-side, and by
-// a few other endpoints (change-email, delete-account) that need to act on a
+// a few other endpoints (delete-account) that need to act on a
 // user's Firebase account directly.
 //
 // Supports two init methods:

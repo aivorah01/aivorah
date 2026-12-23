@@ -9,7 +9,6 @@ Platform.OS = 'web';
 const mockUpdateUser = jest.fn();
 const mockLogout = jest.fn();
 
-jest.mock('../../../../shared/account/services/googlePicker', () => ({ pickGoogleAccount: jest.fn() }));
 jest.mock('../../../../../context/AuthContext', () => ({
   useAuth: () => ({
     user: { email: 'parent@example.com', name: 'Jane Doe', location: 'Salem', authProvider: 'password' },
@@ -81,6 +80,12 @@ describe('ParentSettingsScreen Integration', () => {
     expect((await screen.findAllByText('Jane Doe')).length).toBeGreaterThan(0);
     expect(screen.getAllByText('parent@example.com').length).toBeGreaterThan(0);
     expect(screen.getByText('Salem')).toBeTruthy();
+  });
+
+  it('shows the email with no way to change it', async () => {
+    await renderScreen();
+    expect(await screen.findByText('Email Address')).toBeTruthy();
+    expect(screen.getAllByText('Change')).toHaveLength(2); // display name and password only
   });
 
   it('changing the display name calls updateUser and syncs it', async () => {

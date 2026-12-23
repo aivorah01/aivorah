@@ -44,7 +44,7 @@ export const ARTICLE_CONTENT: Record<string, string> = {
   'Reading the weekly activity chart': 'The bar chart on your Progress screen shows daily activity minutes for the past 7 days.',
   'Subject performance breakdown': 'Scroll down on the Progress screen to see a card for each subject showing completion percentage.',
   'What achievements mean': 'Achievements are permanent records of your best moments on Aivorah.',
-  'Changing your email or password': 'Go to Settings > Account. Tap Change Email or Change Password.',
+  'Changing your password': 'Go to Settings > Account. Tap Change Password. Your email address can’t be changed.',
   'Managing notification preferences': 'Go to Settings > Notifications. Toggle on or off various notification types.',
   'Switching app theme': 'Use the Theme selector at the bottom of the sidebar — choose Dark, Light, or Auto.',
   'Deleting your account': 'Go to Settings > Account > Delete Account. This is permanent and removes all your data.',
@@ -63,7 +63,7 @@ export function buildTopics(colors: AppColors): HelpTopic[] {
     // wrong content, not just a display bug). Left empty rather than
     // inventing copy; the topic modal renders correctly with zero articles.
     { label: 'Billing & Plans',   icon: 'credit-card',   color: colors.accentYellow, desc: 'Subscriptions, upgrades',         screen: 'Subscription',   articles: [] },
-    { label: 'Technical Support', icon: 'tool',          color: colors.accentYellow, desc: 'Bugs, troubleshooting',           screen: 'Profile',        articles: ['Can I use Aivorah on multiple devices?', 'Changing your email or password', 'Managing notification preferences', 'Deleting your account'] },
+    { label: 'Technical Support', icon: 'tool',          color: colors.accentYellow, desc: 'Bugs, troubleshooting',           screen: 'Profile',        articles: ['Can I use Aivorah on multiple devices?', 'Changing your password', 'Managing notification preferences', 'Deleting your account'] },
     { label: 'Assignments',       icon: 'check-circle',  color: colors.accentYellow, desc: 'Submitting work, grading',        screen: 'Assignments',    articles: ['How to submit an assignment', 'Understanding due dates', 'Overdue assignment policy', 'Viewing feedback from your teacher'] },
     { label: 'AI Coach',          icon: 'message-circle', color: colors.accentYellow, desc: 'How to use AI features',         screen: 'AICoach',        articles: ['What the AI Coach can do', 'Asking for help on a topic', 'Getting personalized suggestions', 'AI Coach limitations'] },
   ];

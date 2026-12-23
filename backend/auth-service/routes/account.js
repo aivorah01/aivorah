@@ -4,13 +4,15 @@ const express = require('express');
 const router = express.Router();
 const { requireRecentSelf } = require('../middleware/tokenCheck');
 const {
-  sendEmailOtp, verifyEmailOtp, changeEmail, changeEmailGoogle, deleteAccount,
+  sendEmailOtp, verifyEmailOtp, deleteAccount,
 } = require('../services/accountManagement');
 
 router.post('/email-otp/send', sendEmailOtp);
 router.post('/email-otp/verify', verifyEmailOtp);
-router.post('/change-email', changeEmail);
-router.post('/change-email-google', changeEmailGoogle);
+// An account's email is its identity and never changes. Kept as a clear refusal for open old pages.
+router.post(['/change-email', '/change-email-google'], (_req, res) => res.status(403).json({
+  error: 'The email address of an account cannot be changed.', code: 'EMAIL_LOCKED',
+}));
 router.delete('/delete-account', requireRecentSelf, deleteAccount);
 
 module.exports = router;

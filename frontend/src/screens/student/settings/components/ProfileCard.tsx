@@ -20,7 +20,7 @@ interface ProfileCardProps {
 export default function ProfileCard({ user, levelLabel, photoUrl, uploading, onPickPhoto, onOpenModal, colors, styles }: ProfileCardProps) {
   const fields = [
     { label: 'Display Name', value: user?.name || '—', modal: 'name' as const },
-    { label: 'Email Address', value: user?.email || '—', modal: 'email' as const },
+    { label: 'Email Address', value: user?.email || '—', modal: null },
     { label: 'Grade / Year', value: user?.grade || 'Not set', modal: 'grade' as const },
     { label: 'Curriculum', value: user?.curriculum || 'Not set', modal: 'curriculum' as const },
     { label: 'Location', value: user?.location || 'Not set', modal: 'location' as const },
@@ -60,12 +60,14 @@ export default function ProfileCard({ user, levelLabel, photoUrl, uploading, onP
       {fields.map((f, i) => (
         <View key={f.label}>
           {i > 0 && <View style={styles.rowDivider} />}
-          <View style={styles.infoRow} testID={`settings-field-${f.modal}-row`}>
+          <View style={styles.infoRow} testID={`settings-field-${f.modal || 'email'}-row`}>
             <Text style={styles.infoLabel}>{f.label}</Text>
-            <Text style={styles.infoValue} numberOfLines={1} testID={`settings-field-${f.modal}-value`}>{f.value}</Text>
-            <TouchableOpacity style={styles.editBtn} onPress={() => onOpenModal(f.modal)} activeOpacity={0.7} testID={`settings-field-${f.modal}-edit-button`}>
-              <Text style={styles.editBtnText}>Edit</Text>
-            </TouchableOpacity>
+            <Text style={styles.infoValue} numberOfLines={1} testID={`settings-field-${f.modal || 'email'}-value`}>{f.value}</Text>
+            {f.modal && (
+              <TouchableOpacity style={styles.editBtn} onPress={() => onOpenModal(f.modal)} activeOpacity={0.7} testID={`settings-field-${f.modal}-edit-button`}>
+                <Text style={styles.editBtnText}>Edit</Text>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
       ))}

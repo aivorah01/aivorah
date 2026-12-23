@@ -19,7 +19,6 @@ import { SectionHeader } from './components/shared';
 import { useProfilePhoto } from './hooks/useProfilePhoto';
 import { useNotificationPrefs } from './hooks/useNotificationPrefs';
 import { useProfileFields } from './hooks/useProfileFields';
-import { useEmailChange } from '../../shared/account/hooks/useEmailChange';
 import { usePasswordChange } from './hooks/usePasswordChange';
 import { useRecoveryEmail } from './hooks/useRecoveryEmail';
 import { useDeleteAccount } from './hooks/useDeleteAccount';
@@ -29,7 +28,6 @@ import AppearanceCard from './components/AppearanceCard';
 import SecurityCard from './components/SecurityCard';
 import NotificationsCard from './components/NotificationsCard';
 import NameModal from './components/NameModal';
-import ChangeEmailModal from '../../shared/account/components/ChangeEmailModal';
 import PasswordModal from './components/PasswordModal';
 import SSOInfoModal from './components/SSOInfoModal';
 import RecoveryModal from './components/RecoveryModal';
@@ -62,7 +60,6 @@ export default function SettingsScreen({ navigation, route }: any) {
 
   const photo = useProfilePhoto(user?.email, (user as any)?.photoUrl ?? null, updateUser);
   const profileFields = useProfileFields(user, updateUser, closeModal);
-  const emailChange = useEmailChange({ email: user?.email, name: user?.name, isGoogleUser });
   const passwordChange = usePasswordChange(user, updateUser, closeModal);
   const recoveryEmail = useRecoveryEmail(user?.email, closeModal);
   const deleteAccount = useDeleteAccount(isPasswordUser, isGoogleUser, logout);
@@ -70,7 +67,6 @@ export default function SettingsScreen({ navigation, route }: any) {
 
   function openModal(type: ModalType) {
     profileFields.resetForm();
-    emailChange.reset();
     passwordChange.resetForm();
     recoveryEmail.resetForm();
     setActiveModal(type);
@@ -185,16 +181,6 @@ export default function SettingsScreen({ navigation, route }: any) {
         setNameError={profileFields.setNameError}
         onSave={profileFields.handleSaveName}
         loading={false}
-        colors={colors}
-        styles={styles}
-      />
-
-      <ChangeEmailModal
-        visible={activeModal === 'email'}
-        onClose={closeModal}
-        onSignOut={() => { closeModal(); logout(); }}
-        userEmail={user?.email}
-        emailChange={emailChange}
         colors={colors}
         styles={styles}
       />

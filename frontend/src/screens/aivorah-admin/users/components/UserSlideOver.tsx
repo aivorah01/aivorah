@@ -153,7 +153,7 @@ function EditBody({ user, s, colors, onClose, onDone }: { user: AdminUser; s: an
       <View style={s.field}>
         <Text style={s.label}>EMAIL</Text>
         <TextInput style={[s.input, s.inputReadOnly]} value={user.email} editable={false} />
-        <Text style={s.hint}>Email is the user’s login. They change it themselves from Settings → Change email, which moves their data with it.</Text>
+        <Text style={s.hint}>Email is the user’s login and can’t be changed.</Text>
       </View>
       <SelectField testID="users-edit-role" label="Role" value={role} options={ROLE_OPTIONS} onChange={(v) => { setRole(v); setConfirmRole(false); }} minWidth={0} />
       <SelectField testID="users-edit-school" label="School" placeholder={schools.placeholder} value={school} options={schoolOptions} onChange={setSchool} minWidth={0} />
