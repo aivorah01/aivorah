@@ -303,6 +303,8 @@ describe('SEC-001 and SEC-003: who can see what', () => {
     const after = await mine();
     expect(after.length).toBeGreaterThan(0);
     expect(after.every((c) => c.available === false)).toBe(true);
+    const seen = (await get('/v1/learners', 'mum@x.test')).body.learners.find((l) => l.id === ASHA);
+    expect(seen.results.length).toBeGreaterThan(0);
     await q('update users set grade = $1 where id = $2', ['Grade 3', ASHA]);
   });
   test('the database refuses browsers and rows without a tenant', async () => {

@@ -69,19 +69,21 @@ const profile = (req, _res, next) => {
 const teacher = requireRole('teacher');
 
 router.get('/learners', profile, adult, wrap(async (req, res) => {
-  const learners = (await visibleLearners(req.actor)).filter((l) => catalogue.conceptsForGrade(l.grade).length);
+  const visible = await visibleLearners(req.actor);
   const results = [];
-  for (let i = 0; i < learners.length; i += 100) {
-    const ids = learners.slice(i, i + 100).map((l) => l.id);
+  for (let i = 0; i < visible.length; i += 100) {
+    const ids = visible.slice(i, i + 100).map((l) => l.id);
     results.push(...await allRows(() => supabase.from('assessment_mastery').select('tenant_key, learner_id, concept_id, state, retention_due_at').in('learner_id', ids).order('learner_id').order('concept_id')));
   }
+  const learners = visible.map((l) => ({
+    id: l.id, name: l.name, grade: l.grade, section: l.section,
+    results: results.filter((r) => r.learner_id === l.id && r.tenant_key === (l.school_id ? `school:${l.school_id}` : `learner:${l.id}`))
+      .map((r) => ({ conceptId: r.concept_id, state: r.state, memoryCheckAt: r.retention_due_at })),
+  }));
   res.json({
     concepts: catalogue.content.concepts.map((c) => ({ id: c.id, title: c.title })),
-    learners: learners.map((l) => ({
-      id: l.id, name: l.name, grade: l.grade, section: l.section,
-      results: results.filter((r) => r.learner_id === l.id && r.tenant_key === (l.school_id ? `school:${l.school_id}` : `learner:${l.id}`))
-        .map((r) => ({ conceptId: r.concept_id, state: r.state, memoryCheckAt: r.retention_due_at })),
-    })),
+    // A learner who moved to a class without checks keeps earlier results, and the adults keep seeing them.
+    learners: learners.filter((l) => l.results.length || catalogue.conceptsForGrade(l.grade).length),
   });
 }));
 router.get('/learners/:id', profile, adult, wrap(async (req, res) => {
