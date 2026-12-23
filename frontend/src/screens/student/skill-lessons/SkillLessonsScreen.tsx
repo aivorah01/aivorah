@@ -104,13 +104,14 @@ export default function SkillLessonsScreen({ navigation }: any) {
       );
     }
     const next = path.concepts.find((c) => c.id === path.nextId);
+    const others = path.concepts.filter((c) => c !== next);
     return (
       <>
         {!path.live && <View style={ui.note}><Text style={ui.muted}>Your newest results are not here yet. This is where you were a short time ago.</Text></View>}
         {!!startError && <Text style={ui.error} accessibilityRole="alert">{startError}</Text>}
         {next ? card(next, true) : <Text style={ui.text}>You are up to date. Come back when your next memory check opens.</Text>}
-        <Text style={ui.title}>All skills, in order</Text>
-        {path.concepts.filter((c) => c !== next).map((c) => card(c, false))}
+        {others.length > 0 && <Text style={ui.title}>All skills, in order</Text>}
+        {others.map((c) => card(c, false))}
       </>
     );
   };

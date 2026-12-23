@@ -15,7 +15,7 @@ export function whyNext(next: NextUp, titleOf: (id: string) => string): string {
     case 'need_more_answers': return 'We need a few more answers to know what helps you most.';
     case 'no_lesson': return 'Do one more check to get stronger.';
     case 'check_after_lesson': return 'You finished a lesson. Now show what you can do on your own.';
-    case 'mix_up': return 'Some answers show this part is tricky. This lesson makes it clear with pictures.';
+    case 'mix_up': return 'Some answers show this part is tricky. This lesson makes it clear' + (next.lesson?.kind === 'see_it' ? ' with pictures.' : '.');
     case 'understanding': return 'This lesson shows what the idea really means.';
     case 'accuracy': return 'This lesson goes through it step by step.';
     case 'needs_hints': return 'You can do it with hints. This lesson helps you do it on your own.';
