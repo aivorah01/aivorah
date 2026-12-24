@@ -378,7 +378,8 @@ const [editingName, setEditingName] = useState(false);
                         const isTask = item.type === 'task';
                         const isMessage = item.type === 'message';
                         const accent = colors.accentYellow;
-                        const iconName = item.type === 'account' ? 'user-check' : item.type === 'timetable' ? 'columns' : item.type === 'announcement' ? 'volume-2' : isMessage ? 'message-square' : isChallenge ? 'award' : isEvent ? 'calendar' : (isPortfolio ? 'image' : isTask ? 'check-circle' : (item.type === 'quiz' ? 'help-circle' : 'check-square'));
+                        const isProgress = item.type === 'progress';
+                        const iconName = isProgress ? 'trending-up' : item.type === 'account' ? 'user-check' : item.type === 'timetable' ? 'columns' : item.type === 'announcement' ? 'volume-2' : isMessage ? 'message-square' : isChallenge ? 'award' : isEvent ? 'calendar' : (isPortfolio ? 'image' : isTask ? 'check-circle' : (item.type === 'quiz' ? 'help-circle' : 'check-square'));
                         return (
                         <TouchableOpacity
                           key={item.id}
@@ -403,8 +404,8 @@ const [editingName, setEditingName] = useState(false);
                             />
                           </View>
                           <View style={{ flex: 1 }}>
-                            <Text style={styles.notifItemTitle} numberOfLines={1}>{item.title}</Text>
-                            <Text style={styles.notifPreview} numberOfLines={1}>{item.subtitle}</Text>
+                            <Text style={styles.notifItemTitle} numberOfLines={isProgress ? 2 : 1}>{item.title}</Text>
+                            <Text style={styles.notifPreview} numberOfLines={isProgress ? 6 : 1}>{item.subtitle}</Text>
                             <Text style={styles.notifTime}>{formatNotifTime(item.createdAt)}</Text>
                           </View>
                           {!item.readAt && <View style={styles.notifUnreadDot} testID="notif-unread-dot" />}

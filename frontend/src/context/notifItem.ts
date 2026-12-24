@@ -3,7 +3,7 @@ import type { V2Notification } from '../services/notificationsApi';
 
 export interface NotifItem {
   id: string;
-  type: 'assignment' | 'quiz' | 'challenge' | 'message' | 'event' | 'task' | 'portfolio' | 'account' | 'announcement' | 'timetable';
+  type: 'assignment' | 'quiz' | 'challenge' | 'message' | 'event' | 'task' | 'portfolio' | 'account' | 'announcement' | 'timetable' | 'progress';
   senderEmail?: string;
   // For 'event' items, the source schedule type ('challenge' | 'deadline' | 'study' …).
   // A challenge's due-date event has srcType 'challenge' so it can be gated under the
@@ -38,12 +38,20 @@ export function isAccountType(n: V2Notification) {
   return n.type === 'account_updated';
 }
 
+// Weekly Progress Report and Progress Nudges, for parents.
+export function isProgressType(n: V2Notification) {
+  return n.type === 'weekly_report' || n.type === 'progress_nudge';
+}
+
 // Settings toggles: Assignment Alerts gates assignments + non-challenge events,
 // Challenge Updates gates challenges + challenge events (same split as legacy).
-export interface CategoryPrefs { assign: boolean; challenge: boolean }
+// The two progress updates have a toggle each; missing means on.
+export interface CategoryPrefs { assign: boolean; challenge: boolean; weekly?: boolean; nudges?: boolean }
 
 export function isV2Allowed(n: V2Notification, p: CategoryPrefs) {
   if (isClassPostType(n) || isAnnouncementType(n) || isAccountType(n)) return true;
+  if (n.type === 'weekly_report') return p.weekly !== false;
+  if (n.type === 'progress_nudge') return p.nudges !== false;
   if (isAssignmentType(n)) return p.assign;
   if (isEventType(n)) return n.data?.eventType === 'challenge' ? p.challenge : p.assign;
   return p.challenge;
@@ -77,6 +85,9 @@ export function toNotifItem(n: V2Notification): NotifItem {
   }
   if (isAnnouncementType(n)) {
     return { id: n.id, type: 'announcement', title: n.title, subtitle: n.body || '', senderName: '', createdAt: n.createdAt, readAt: n.readAt, v2: n };
+  }
+  if (isProgressType(n)) {
+    return { id: n.id, type: 'progress', title: n.title, subtitle: n.body || '', senderName: '', createdAt: n.createdAt, readAt: n.readAt, v2: n };
   }
   const isAssignment = isAssignmentType(n);
   const type: NotifItem['type'] = isAccountType(n)

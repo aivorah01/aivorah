@@ -9,7 +9,7 @@ import {
   V2Notification, NotificationsUnavailableError,
   fetchNotifications, fetchUnreadCount, markNotificationRead as apiMarkRead, markAllNotificationsRead,
 } from '../services/notificationsApi';
-import { NotifItem, CategoryPrefs, toNotifItem, isAssignmentType, isEventType, isAccountType, isClassPostType, isAnnouncementType, isV2OwnedLegacy, isV2Allowed } from './notifItem';
+import { NotifItem, CategoryPrefs, toNotifItem, isAssignmentType, isEventType, isAccountType, isClassPostType, isAnnouncementType, isProgressType, isV2OwnedLegacy, isV2Allowed } from './notifItem';
 
 export type { NotifItem } from './notifItem';
 export { toNotifItem } from './notifItem';
@@ -212,7 +212,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   const [localReads,    setLocalReads]    = useState<Map<string, string>>(new Map());
   const syncLocalReads  = () => setLocalReads(new Map(locallyReadRef.current));
   // Category toggles as of the last poll (or muteCategory), so V2 rows honour them in the bell.
-  const [catPrefs,      setCatPrefs]      = useState<CategoryPrefs>({ assign: true, challenge: true });
+  const [catPrefs,      setCatPrefs]      = useState<CategoryPrefs>({ assign: true, challenge: true, weekly: true, nudges: true });
 
   const notificationItems = useMemo(() => {
     if (!v2Active) return legacyItems;
@@ -322,8 +322,8 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       const allowAssign    = notifPrefs.assignmentAlerts   !== false;
       const allowMsg       = notifPrefs.teacherMessages     !== false;
       const allowChallenge = notifPrefs.challengeUpdates    !== false;
-      const prefsNow: CategoryPrefs = { assign: allowAssign, challenge: allowChallenge };
-      setCatPrefs(p => (p.assign === allowAssign && p.challenge === allowChallenge ? p : prefsNow));
+      const prefsNow: CategoryPrefs = { assign: allowAssign, challenge: allowChallenge, weekly: notifPrefs.weeklyReport !== false, nudges: notifPrefs.progressNudges !== false };
+      setCatPrefs(p => (p.assign === prefsNow.assign && p.challenge === prefsNow.challenge && p.weekly === prefsNow.weekly && p.nudges === prefsNow.nudges ? p : prefsNow));
 
       // A challenge's due-date event follows the Challenge Updates toggle, not
       // Assignment Alerts — so count it under challenges, never under events.
@@ -434,11 +434,12 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
         // Class posts and announcements have no badge category of their own; never count them as challenges.
         const classPostUnread = stillUnread.filter(n => isClassPostType(n) || isAnnouncementType(n)).length;
         const accountUnread = stillUnread.filter(isAccountType).length;
+        const progressUnread = stillUnread.filter(isProgressType).length;
         const allowedEvents = stillUnread.filter(n => isEventType(n) && isV2Allowed(n, prefsNow)).length;
         const autoDueEvents = feed.filter(i => i.type === 'event' && !isV2OwnedLegacy(i) && i.srcType !== 'challenge').length;
         setUnreadAssignments(allowAssign ? assignUnread : 0);
-        setUnreadAccount(accountUnread);
-        setUnreadChallenges(allowChallenge ? Math.max(0, total - assignUnread - eventUnread - classPostUnread - accountUnread) + challengeEventCount : 0);
+        setUnreadAccount(accountUnread + stillUnread.filter(n => isProgressType(n) && isV2Allowed(n, prefsNow)).length);
+        setUnreadChallenges(allowChallenge ? Math.max(0, total - assignUnread - eventUnread - classPostUnread - accountUnread - progressUnread) + challengeEventCount : 0);
         setUnreadEvents(allowedEvents + (allowAssign ? autoDueEvents : 0));
         setV2FirstPage(v2!.page);
         if (!v2OlderLoadedRef.current) setV2Cursor(v2!.nextCursor);
@@ -492,6 +493,10 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
           const merged = { ...local };
           for (const k of ['assignmentAlerts', 'challengeUpdates', 'teacherMessages'] as const) {
             if (merged[k] === undefined && serverPrefs[k] !== undefined) merged[k] = serverPrefs[k];
+          }
+          // The server makes these two, so its value is the true one on every device.
+          for (const k of ['weeklyReport', 'progressNudges'] as const) {
+            if (user.role === 'parent' && serverPrefs[k] !== undefined) merged[k] = serverPrefs[k];
           }
           await AsyncStorage.setItem(NK, JSON.stringify(merged)).catch(() => {});
         }
@@ -657,7 +662,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
     locallyReadRef.current.set(id, new Date().toISOString());
     if (isAssignmentType(known)) setUnreadAssignments(c => Math.max(0, c - 1));
     else if (isEventType(known)) setUnreadEvents(c => Math.max(0, c - 1));
-    else if (isAccountType(known)) setUnreadAccount(c => Math.max(0, c - 1));
+    else if (isAccountType(known) || isProgressType(known)) setUnreadAccount(c => Math.max(0, c - 1));
     else if (!isClassPostType(known) && !isAnnouncementType(known)) setUnreadChallenges(c => Math.max(0, c - 1));
     syncLocalReads();
     try {

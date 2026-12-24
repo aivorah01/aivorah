@@ -15,6 +15,16 @@ export async function syncProfile(patch: { email?: string; name?: string; locati
   }
 }
 
+/** The Weekly Progress Report and Progress Nudges switches, read by messages-service. */
+export async function saveUpdatePref(email: string, field: 'weeklyReport' | 'progressNudges', value: boolean): Promise<void> {
+  const res = await fetch(`${PROFILE_SERVER_URL}/user/preferences`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, [field]: value }),
+  });
+  if (!res.ok) throw new Error('Failed to save');
+}
+
 export async function uploadPhoto(userEmail: string, base64: string, mimeType: string): Promise<string> {
   const res = await fetch(`${PROFILE_SERVER_URL}/user/upload-photo`, {
     method: 'POST',

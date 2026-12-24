@@ -31,7 +31,7 @@ export default function ParentSettingsScreen({ navigation }: any) {
   const { triggerPoll, clearUnreadAssignments, clearUnreadChallenges, muteCategory } = useNotification();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const data = useParentSettingsData();
-  const { prefs, setPref } = useNotificationPrefs(data.user?.email);
+  const { prefs, setPref, error: prefError } = useNotificationPrefs(data.user?.email);
 
   async function handleToggleNotif(key: keyof NotificationPrefs, value: boolean) {
     // Hide a muted category from the bell at once; the poll then reads the saved pref.
@@ -109,7 +109,7 @@ export default function ParentSettingsScreen({ navigation }: any) {
 
             <View style={styles.col}>
               <SectionHeader icon="bell" label="Notifications" color={colors.accentYellow} styles={styles} />
-              <NotificationsCard prefs={prefs} onToggle={handleToggleNotif} styles={styles} colors={colors} />
+              <NotificationsCard prefs={prefs} error={prefError} onToggle={handleToggleNotif} styles={styles} colors={colors} />
 
               <SectionHeader icon="moon" label="Appearance" color={colors.accentPurple} styles={styles} />
               <AppearanceCard themeMode={themeMode} setThemeMode={setThemeMode} styles={styles} colors={colors} />

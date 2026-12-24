@@ -223,7 +223,7 @@ async function updatePreferences(body) {
   const {
     email, name, role, grade, curriculum, school, location,
     avatarStyle, learningStyle, interests, bio, photoUrl,
-    pushNotifications, aiSuggestions, weeklyReport, assignmentAlerts, challengeUpdates,
+    pushNotifications, aiSuggestions, weeklyReport, progressNudges, assignmentAlerts, challengeUpdates,
     autoGrading, shareProgress,
     gender, dob, mobile, phone, mobileVerified, state, country,
     teacherRole, experience, roles, activeRole, mustChangePassword,
@@ -256,6 +256,7 @@ async function updatePreferences(body) {
   if (pushNotifications != null) patch.pushNotifications = Boolean(pushNotifications);
   if (aiSuggestions != null) patch.aiSuggestions = Boolean(aiSuggestions);
   if (weeklyReport != null) patch.weeklyReport = Boolean(weeklyReport);
+  if (progressNudges != null) patch.progressNudges = Boolean(progressNudges);
   if (assignmentAlerts != null) patch.assignmentAlerts = Boolean(assignmentAlerts);
   if (challengeUpdates != null) patch.challengeUpdates = Boolean(challengeUpdates);
   if (autoGrading != null) patch.autoGrading = Boolean(autoGrading);

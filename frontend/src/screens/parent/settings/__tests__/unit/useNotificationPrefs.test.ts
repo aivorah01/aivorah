@@ -2,6 +2,9 @@ import { renderHook, waitFor, act } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNotificationPrefs } from '../../hooks/useNotificationPrefs';
 
+jest.mock('../../services/settingsService', () => ({ saveUpdatePref: jest.fn() }));
+const { saveUpdatePref } = jest.requireMock('../../services/settingsService');
+
 describe('useNotificationPrefs', () => {
   beforeEach(async () => {
     await AsyncStorage.clear();
@@ -31,6 +34,23 @@ describe('useNotificationPrefs', () => {
     expect(result.current.prefs.teacherMessages).toBe(false);
     const raw = await AsyncStorage.getItem('notifPrefs_p@test.com');
     expect(JSON.parse(raw!).teacherMessages).toBe(false);
+  });
+
+  it('tells the server about the weekly report and tips switches', async () => {
+    saveUpdatePref.mockResolvedValueOnce(undefined);
+    const { result } = await renderHook(() => useNotificationPrefs('p@test.com'));
+    await act(async () => { await result.current.setPref('weeklyReport', false); });
+    expect(saveUpdatePref).toHaveBeenCalledWith('p@test.com', 'weeklyReport', false);
+    expect(JSON.parse((await AsyncStorage.getItem('notifPrefs_p@test.com'))!).weeklyReport).toBe(false);
+  });
+
+  it('puts the switch back and says so when the server did not save it', async () => {
+    saveUpdatePref.mockRejectedValueOnce(new Error('offline'));
+    const { result } = await renderHook(() => useNotificationPrefs('p@test.com'));
+    await act(async () => { await result.current.setPref('progressNudges', false); });
+    expect(result.current.prefs.progressNudges).toBe(true);
+    expect(result.current.error).toMatch(/Could not save/);
+    expect(await AsyncStorage.getItem('notifPrefs_p@test.com')).toBeNull();
   });
 
   it('scopes the storage key to "guest" when no email is given', async () => {

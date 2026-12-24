@@ -4,7 +4,8 @@
  * The page opens on the students (a parent: the children); choosing one shows
  * everything that student has done. Teachers see their classes and read written
  * answers; school admins see their school; both can compare classes in charts. The server decides who is visible.
- * Progress pages open one student here with { learnerId, learnerName }.
+ * Progress pages open one student here with { learnerId, learnerName };
+ * a parent's tip in the bell also gives the topic.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
@@ -31,12 +32,12 @@ const SUBTITLE: Record<string, string> = {
 type Tab = 'students' | 'charts' | 'reviews';
 
 export default function SkillResultsScreen({ navigation, route }: any) {
-  const { learnerId, learnerName } = route?.params ?? {};
+  const { learnerId, learnerName, topic } = route?.params ?? {};
   // The drawer keeps this page mounted: another student opens it afresh.
-  return <Results key={learnerId || 'all'} navigation={navigation} linked={learnerId ? { id: String(learnerId), name: String(learnerName || '') } : null} />;
+  return <Results key={`${learnerId || 'all'} ${topic || ''}`} navigation={navigation} topic={String(topic || '')} linked={learnerId ? { id: String(learnerId), name: String(learnerName || '') } : null} />;
 }
 
-function Results({ navigation, linked }: { navigation: any; linked: { id: string; name: string } | null }) {
+function Results({ navigation, topic, linked }: { navigation: any; topic: string; linked: { id: string; name: string } | null }) {
   const { user } = useAuth();
   const { colors } = useTheme();
   const ui = useMemo(() => makeUi(colors), [colors]);
@@ -49,7 +50,7 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
   const [reviews, setReviews] = useState<Review[] | null>(null);
   const [reviewError, setReviewError] = useState('');
   const [open, setOpen] = useState<{ id: string; name: string } | null>(linked);
-  const [find, setFind] = useState('');
+  const [find, setFind] = useState(topic);
   const scroller = useRef<ScrollView>(null);
 
   const loadPractice = useCallback(async () => {
@@ -66,7 +67,7 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
   const top = () => scroller.current?.scrollTo?.({ y: 0, animated: false });
   const show = (l: { id: string; name: string } | null, topic = '') => {
     setOpen(l); setFind(topic); top();
-    if (!l && linked) navigation?.setParams?.({ learnerId: undefined, learnerName: undefined });
+    if (!l && linked) navigation?.setParams?.({ learnerId: undefined, learnerName: undefined, topic: undefined });
   };
   const named = useCallback((d: PracticeDetail) => setOpen((o) => (o && !o.name ? { ...o, name: d.learner.name } : o)), []);
   const saveReview = async (id: string, score: ReviewScore, confirmed: boolean | null) => {

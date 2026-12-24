@@ -1,4 +1,4 @@
-import { isAccountType, isV2OwnedLegacy, toNotifItem } from '../notifItem';
+import { isAccountType, isV2Allowed, isV2OwnedLegacy, toNotifItem } from '../notifItem';
 import type { V2Notification } from '../../services/notificationsApi';
 
 const row = (o: Partial<V2Notification> = {}): V2Notification => ({
@@ -25,6 +25,15 @@ describe('toNotifItem', () => {
 
   test('account items are not treated as V2-owned legacy items', () => {
     expect(isV2OwnedLegacy(toNotifItem(row()))).toBe(false);
+  });
+
+  test('the weekly report and the tips are progress items, each with its own switch', () => {
+    const report = row({ type: 'weekly_report', childId: 'k1' });
+    const tip = row({ type: 'progress_nudge', childId: 'k1' });
+    expect([report, tip].map((n) => toNotifItem(n).type)).toEqual(['progress', 'progress']);
+    expect([report, tip].map((n) => isV2Allowed(n, { assign: false, challenge: false }))).toEqual([true, true]);
+    expect([report, tip].map((n) => isV2Allowed(n, { assign: true, challenge: true, weekly: false }))).toEqual([false, true]);
+    expect([report, tip].map((n) => isV2Allowed(n, { assign: true, challenge: true, nudges: false }))).toEqual([true, false]);
   });
 
   test('other V2 types keep their mapping', () => {

@@ -86,6 +86,7 @@ export default function NotificationBanner({ onNavigate }: Props) {
       portfolio:  { icon: 'image', title: it.title, screen: 'ClassDetail', params: { grade: (it as any).grade, section: (it as any).section, postId: (it as any).postId, label: `${(it as any).grade || 'Class'} Portfolio` } },
       account:    { icon: 'user-check', title: it.title, screen: msgScreen },
       announcement: { icon: 'volume-2', title: it.title, screen: msgScreen },
+      progress:   { icon: 'trending-up', title: it.title, screen: 'ParentSkillResults' },
       event:      { icon: 'calendar', title: it.title, screen: role === 'parent' ? 'ParentSchedule' : role === 'teacher' ? 'TeacherSchedule' : 'Schedule', params: { highlightId: String(it.id).replace(/^evt_/, '') } },
     };
     const cfg = byType[it.type] ?? { icon: 'bell', title: it.title, screen: msgScreen };
@@ -169,7 +170,7 @@ export default function NotificationBanner({ onNavigate }: Props) {
             <Text style={[styles.timeText, { color: colors.textDim }]}>now</Text>
           </View>
           <Text style={[styles.title, { color: colors.textMain }]} numberOfLines={1}>{title}</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]} numberOfLines={2}>{subtitle}</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]} numberOfLines={toastItem?.type === 'progress' ? 5 : 2}>{subtitle}</Text>
         </View>
 
         {/* Dismiss */}

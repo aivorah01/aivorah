@@ -2,7 +2,7 @@
 // from the Firebase ID token, never from an email parameter.
 import MESSAGES_SERVER_URL from '../config/messagesServerUrl';
 
-export type V2NotificationType = 'challenge_assigned' | 'assignment_assigned' | 'challenge_due' | 'assignment_due' | 'event_scheduled' | 'class_post' | 'announcement' | 'account_updated' | 'assignment_feedback' | 'timetable_updated';
+export type V2NotificationType = 'challenge_assigned' | 'assignment_assigned' | 'challenge_due' | 'assignment_due' | 'event_scheduled' | 'class_post' | 'announcement' | 'account_updated' | 'assignment_feedback' | 'timetable_updated' | 'weekly_report' | 'progress_nudge';
 
 export interface V2Notification {
   id: string;
@@ -29,6 +29,8 @@ export interface V2Notification {
     postId?: string;
     grade?: string;
     section?: string;
+    // progress_nudge: the topic the tip is about
+    topic?: string | null;
     // announcement
     announcementId?: string;
     severity?: 'info' | 'warning' | 'critical';

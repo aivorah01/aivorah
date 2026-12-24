@@ -24,6 +24,10 @@ for (const e of ENGINES) {
   stub(path.join(BACKEND, `${e}-service/services/firebaseAdmin.js`), { auth: () => ({ verifyIdToken: async (t) => JSON.parse(Buffer.from(t.split('.')[1], 'base64url')) }) });
 }
 
+// The bell and the switches in Settings.
+for (const e of ['messages', 'profile']) stub(path.join(BACKEND, `${e}-service/services/supabase.js`), { from: (...a) => db.from(...a), rpc: (...a) => db.rpc(...a) });
+stub(path.join(BACKEND, 'messages-service/services/firebaseAdmin.js'), { auth: () => ({ verifyIdToken: async (t) => JSON.parse(Buffer.from(t.split('.')[1], 'base64url')) }) });
+
 // Saves the practice tests of My Learning Paths.
 stub(path.join(BACKEND, 'leaderboard-service/services/supabase.js'), { from: (...a) => db.from(...a), rpc: (...a) => db.rpc(...a) });
 

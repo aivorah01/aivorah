@@ -120,6 +120,15 @@ describe('openNotification', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
+  test('a weekly report opens the child, a tip also opens its topic', () => {
+    const navigate = jest.fn();
+    const open = (o: any) => openNotification(toNotifItem(v2({ entityType: 'user', entityId: 'k1', childId: 'k1', ...o })), { role: 'parent', navigate, actions: actions() });
+    open({ type: 'weekly_report', data: { childId: 'k1' } });
+    expect(navigate).toHaveBeenLastCalledWith('ParentSkillResults', { learnerId: 'k1', topic: undefined });
+    open({ type: 'progress_nudge', data: { childId: 'k1', topic: 'Decimals' } });
+    expect(navigate).toHaveBeenLastCalledWith('ParentSkillResults', { learnerId: 'k1', topic: 'Decimals' });
+  });
+
   test('unknown type: marks read, does not navigate', () => {
     const a = actions();
     const navigate = jest.fn();

@@ -57,6 +57,7 @@ function makeClient(db) {
       eq(c, v) { st.filters.push(v === null ? `${ident(c)} is null` : `${ident(c)} = ${p(v)}`); return api; },
       neq(c, v) { st.filters.push(`${ident(c)} is distinct from ${p(v)}`); return api; },
       gte(c, v) { st.filters.push(`${ident(c)} >= ${p(v)}`); return api; },
+      lt(c, v) { st.filters.push(`${ident(c)} < ${p(v)}`); return api; },
       ilike(c, v) { st.filters.push(`${ident(c)} ilike ${p(v)}`); return api; },
       is(c, v) { st.filters.push(`${ident(c)} is ${v === null ? 'null' : v ? 'true' : 'false'}`); return api; },
       in(c, list) {

@@ -58,6 +58,9 @@ function v2Target(item: NotifItem, role: Role): NotificationTarget | null {
   if (n.type === 'announcement') {
     return { screen: screensForRole(role).announcements, params: { openId: n.data?.announcementId || n.entityId } };
   }
+  if (n.type === 'weekly_report' || n.type === 'progress_nudge') {
+    return { screen: 'ParentSkillResults', params: { learnerId: n.childId || n.entityId, topic: n.data?.topic || undefined } };
+  }
   if (n.type === 'timetable_updated') return { screen: 'Timetable' };
   if (n.type === 'event_scheduled') {
     const highlightId = n.data?.eventId || n.entityId;

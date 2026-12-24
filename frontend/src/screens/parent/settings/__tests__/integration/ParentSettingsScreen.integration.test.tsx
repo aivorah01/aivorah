@@ -128,6 +128,14 @@ describe('ParentSettingsScreen Integration', () => {
     expect(JSON.parse((await savedAtPoll!)!).assignmentAlerts).toBe(false);
   });
 
+  it('has five working switches and no "Soon" in Notifications', async () => {
+    await renderScreen();
+    await act(async () => { fireEvent(await screen.findByLabelText('Weekly Progress Report'), 'valueChange', false); });
+    expect(settingsService.saveUpdatePref).toHaveBeenCalledWith('parent@example.com', 'weeklyReport', false);
+    expect(screen.getAllByRole('switch')).toHaveLength(5);
+    expect(screen.getAllByText('Soon')).toHaveLength(1); // two-factor sign-in only
+  });
+
   it('switching theme calls setThemeMode', async () => {
     await renderScreen();
     fireEvent.press(await screen.findByText('Light'));

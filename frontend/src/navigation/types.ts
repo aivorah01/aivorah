@@ -84,7 +84,7 @@ export type ParentDrawerParamList = {
   ParentDailyTasks: undefined;
   ParentSubscription: undefined;
   ParentAnnouncements: { openId?: string } | undefined;
-  ParentSkillResults: { learnerId?: string; learnerName?: string } | undefined;
+  ParentSkillResults: { learnerId?: string; learnerName?: string; topic?: string } | undefined;
   ParentAttendance: { childId?: string } | undefined;
   MyClasses: undefined;
   ClassDetail: ClassDetailParams;

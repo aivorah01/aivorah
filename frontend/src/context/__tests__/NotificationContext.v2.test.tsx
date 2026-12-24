@@ -325,6 +325,17 @@ describe('category toggles gate V2 rows (student + parent)', () => {
     expect(screen.getByTestId('counts')).toHaveTextContent(/a:1 c:0/);
   });
 
+  test('the weekly report and tips count in the badge, never as challenges, and follow their switches', async () => {
+    const W1 = v2('w1', '2026-09-25T11:00:00Z', { type: 'weekly_report', entityType: 'user' });
+    const T1 = v2('t1', '2026-09-25T11:01:00Z', { type: 'progress_nudge', entityType: 'user' });
+    page = [T1, W1, C1];
+    unread = [T1, W1, C1];
+    setPrefs({ weeklyReport: false });
+    await mount();
+    expect(screen.getByTestId('order')).toHaveTextContent('t1,c1,msg_m1');
+    expect(screen.getByTestId('counts')).toHaveTextContent(/a:0 c:1/);
+  });
+
   test('a newly arrived row in a muted category does not toast', async () => {
     setPrefs({ challengeUpdates: false });
     await mount();
