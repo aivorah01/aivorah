@@ -58,3 +58,35 @@ describe('CBSE Class 5 books', () => {
     expect(chaptersFor(5, 'The World Around Us')[8].title).toBe('Rhythms of Nature');
   });
 });
+
+describe('CBSE Class 6 books', () => {
+  test('lists each subject once, from its current NCERT book', () => {
+    const books = Object.fromEntries(subjectsFor(6).map((s) => [s.subject, s.books]));
+    expect(Object.keys(books).sort()).toEqual(['Arts', 'Computer Science', 'English', 'Hindi', 'Mathematics', 'Physical Education and Well Being', 'Science', 'Social Science']);
+    expect(books).toMatchObject({
+      Arts: ['Kriti-I'], English: ['Poorvi'], Mathematics: ['Ganita Prakash'], Science: ['Curiosity'],
+      'Social Science': ['Exploring Society: India and Beyond'], 'Physical Education and Well Being': ['Khel Yatra'],
+    });
+  });
+
+  test('Physical Education is Khel Yatra, and Kriti is Arts', () => {
+    expect(chaptersFor(6, 'Physical Education and Well Being').map((c) => c.pdfFile)).toEqual([1, 2, 3, 4, 5].map((n) => `feky10${n}.pdf`));
+    expect(chaptersFor(6, 'Arts')).toHaveLength(22);
+    expect(chaptersFor(6, 'Arts').every((c) => c.pdfFile.startsWith('fekr'))).toBe(true);
+    // The Kriti PDFs are stored in the physical_education folder.
+    expect(bookPathFor('fekr101.pdf')).toBe('grade6/physical_education/fekr101.pdf');
+    expect(bookPathFor('feky105.pdf')).toBe('grade6/physical_education/feky105.pdf');
+  });
+
+  test('Computer Science has 5 units with no book, and study notes for 4 topics in each', () => {
+    const units = chaptersFor(6, 'Computer Science');
+    expect(units.map((c) => c.title)).toEqual(['Computer Systems and Devices', 'Working with Files', 'Digital Documents', 'Computational Thinking', 'Online Safety']);
+    const chunks = require('../../data/cbse-class6-computer-chunks.json');
+    for (const u of units) {
+      expect(bookPathFor(u.pdfFile)).toBeNull();
+      const mine = chunks.filter((c) => c.source.endsWith(`/${u.pdfFile}`));
+      expect(new Set(mine.map((c) => c.topic)).size).toBe(4);
+      expect(mine.every((c) => c.grade === 6 && c.subject === 'Computer Science' && c.chapter_title === u.title)).toBe(true);
+    }
+  });
+});

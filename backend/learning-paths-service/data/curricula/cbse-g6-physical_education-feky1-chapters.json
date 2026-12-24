@@ -1,0 +1,59 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 6",
+ "subject": "Physical Education and Well Being",
+ "code": "feky1",
+ "imageSubject": "Physical_Education",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "feky101.pdf",
+   "title": "Importance of Physical Education and Well-being",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/physical_education/feky101.pdf",
+   "pdfFiles": [
+    "feky101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "feky102.pdf",
+   "title": "Motor Fitness",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/physical_education/feky102.pdf",
+   "pdfFiles": [
+    "feky102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "feky103.pdf",
+   "title": "Fundamental Skills of Kho-Kho",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/physical_education/feky103.pdf",
+   "pdfFiles": [
+    "feky103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "feky104.pdf",
+   "title": "Fundamental Skills of Handball",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/physical_education/feky104.pdf",
+   "pdfFiles": [
+    "feky104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "feky105.pdf",
+   "title": "Yoga",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/physical_education/feky105.pdf",
+   "pdfFiles": [
+    "feky105.pdf"
+   ]
+  }
+ ]
+}

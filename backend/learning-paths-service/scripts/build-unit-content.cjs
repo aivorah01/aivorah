@@ -34,7 +34,9 @@ const SKIP_SAVED = process.argv.includes('--skip-saved');
 const BOOKS = process.env.NCERT_BOOKS_URL || 'https://aivorah-backend-345426001727.asia-south1.run.app/auth/data/ncert_books/';
 // GEMINI_MODELS=gemini-3-flash-preview keeps a run off the lighter model, whose lessons are short.
 const MODELS = (process.env.GEMINI_MODELS || 'gemini-3-flash-preview,gemini-flash-lite-latest').split(',');
+const PARTS = path.join(ROOT, 'out', 'unit-parts');
 fs.mkdirSync(OUT, { recursive: true });
+fs.mkdirSync(PARTS, { recursive: true });
 
 const keyFile = path.join(os.homedir(), '.config', 'aivorah', 'gemini_keys.txt');
 const loadKeys = () => [...new Set([process.env.GEMINI_API_KEY, ...(fs.existsSync(keyFile) ? fs.readFileSync(keyFile, 'utf8').split(/\r?\n/) : [])]
@@ -133,7 +135,7 @@ Output ONLY JSON: {"sections":[{"title":"...","from":1,"to":4,"learn":{...},"fig
 // A learning unit with no textbook (CBSE Class 1 Arts and PE): its topics and short notes come from the study material
 // chunks in data/*-chunks.json (the same ones loaded into Qdrant), and the model writes the Class 1 lesson itself.
 let materialChunks;
-function studyMaterial(u) {
+function studyMaterial(u, only) {
   if (!materialChunks) {
     materialChunks = [];
     for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter((x) => x.endsWith('-chunks.json'))) {
@@ -143,15 +145,19 @@ function studyMaterial(u) {
   }
   const mine = materialChunks.filter((c) => String(c.source || '').toLowerCase().endsWith(`/${String(u.pdf).toLowerCase()}`))
     .sort((a, b) => (a.chunk_index || 0) - (b.chunk_index || 0));
-  const topics = [...new Set(mine.map((c) => String(c.topic || '').trim()).filter(Boolean))];
+  const topics = only || [...new Set(mine.map((c) => String(c.topic || '').trim()).filter(Boolean))];
   return { topics, text: topics.map((t) => mine.filter((c) => c.topic === t).map((c) => c.text || c.content).join('\n')).join('\n\n') };
 }
 
 const noBookPrompt = (u, topics, notes) => {
   const schema = prompt(u, 1);
-  return `You are Aivorah, a warm and expert Class ${u.grade} teacher. NCERT prescribes no textbook for Class ${u.grade} ${u.subject}; schools teach it as learning units. Write the lessons for Unit ${u.unitNo} "${u.unitTitle}" for a ${u.grade + 5}-${u.grade + 6} year old: very short sentences, everyday words, speak to the child as "you", and turn every idea into something the child can see, do, say, sing or make (safe and simple, with everyday things, with a grown-up where needed). Follow the CBSE / NCF Foundational Stage aims for ${u.subject}. Say "unit", never "chapter". There is no book: never mention a book, a textbook or page numbers.
+  const young = u.grade <= 2;
+  return `You are Aivorah, a warm and expert Class ${u.grade} teacher. NCERT prescribes no textbook for Class ${u.grade} ${u.subject}; schools teach it as learning units. Write the lessons for Unit ${u.unitNo} "${u.unitTitle}" for a ${u.grade + 5}-${u.grade + 6} year old: ${young
+    ? 'very short sentences, everyday words, speak to the child as "you", and turn every idea into something the child can see, do, say, sing or make (safe and simple, with everyday things, with a grown-up where needed). Follow the CBSE / NCF Foundational Stage aims'
+    : `${level(u.grade)}, speak to the student as "you", explain every idea fully with everyday examples, and give activities that can also be done without a computer at home. Follow the CBSE / NCF aims`} for ${u.subject}. Say "unit", never "chapter". There is no book: never mention a book, a textbook or page numbers.
 Return EXACTLY these sections, in this order, each "title" copied exactly: ${topics.map((t) => JSON.stringify(t)).join(', ')}. Use "from":1, "to":1 and "page":1 everywhere, and "figures":[].
-The school's short notes for this unit (a guide only: keep what suits a Class ${u.grade} child and skip anything too advanced):
+${young ? `The school's short notes for this unit (a guide only: keep what suits a Class ${u.grade} child and skip anything too advanced):`
+    : 'The notes for this unit. Teach EVERY fact in them, and do not add names, numbers or facts that are not in them:'}
 ${notes}
 
 ${schema.slice(schema.indexOf('For each section:'))}`;
@@ -176,7 +182,7 @@ async function groq(text) {
   const keys = groqKeys();
   if (!keys.length) throw new Error('no GROQ_API_KEY');
   // Groq limits are per minute: keep trying for about 10 minutes before giving up.
-  for (let round = 0; round < 15; round += 1) {
+  for (let round = 0; round < 40; round += 1) {
     let tried = false;
     for (const model of GROQ_MODELS) {
       for (let k = 0; k < keys.length; k += 1) {
@@ -194,10 +200,17 @@ async function groq(text) {
         const msg = j.error?.message || '';
         lastErr = `key${k} ${model} ${r.status} ${msg.slice(0, 120)}`;
         if (process.env.GROQ_DEBUG) console.error(`[groq] ${r.status} ${msg.replace(/org_\w+/, "org").slice(0, 400)} | prompt chars ${text.length}`);
-        if (r.status === 429) restedUntil[slot] = Date.now() + groqWait(msg);
+        if (r.status === 429) restedUntil[slot] = Date.now() + Math.min(groqWait(msg), 3 * 60e3); // a daily limit refills bit by bit: look again soon
         // The reply allowance is what the 8,000 limit leaves after the request (about 3 characters a token, less for Hindi);
         // the model then reasons briefly, so its hidden reasoning does not use up the reply.
         else if (r.status === 413 && maxOut === 32000) { maxOut = Math.max(2500, 7800 - Math.ceil(text.length / (/[\u0900-\u097F]/.test(text) ? 1.2 : 3))); k -= 1; }
+        // Still too large: shorten the reply by exactly what Groq says is over; with no room left for a lesson, give up on this request.
+        else if (r.status === 413) {
+          const over = msg.match(/Limit (\d+), Requested (\d+)/);
+          maxOut -= (over ? Number(over[2]) - Number(over[1]) : 1000) + 60;
+          if (maxOut < 2200) throw new Error('request too large for Groq');
+          k -= 1;
+        }
         else if (r.status >= 500 || r.status === 0) await sleep(5000);
         // A model this key has no access to: stop trying it on this key.
         else if (r.status === 404) restedUntil[slot] = Date.now() + 24 * 3600e3;
@@ -225,9 +238,15 @@ async function parseWithRetry(pdfB64, text, bookText = '') {
 // Groq refuses a request over its per-minute token limit (8,000 on the free tier), so a long unit's text is sent
 // in parts of whole pages, each answered on its own; page numbers are shifted back to the whole unit and a section
 // that runs across two parts is joined. Hindi/Urdu script costs far more tokens per character, so its parts are smaller.
+// The parts are small because the limit covers the reply too: a long part leaves little room for the lesson.
+const complete = (sec) => (sec.learn?.blocks || []).length > 0 && (sec.listen || []).length > 0 && (sec.quiz || []).length > 0;
 async function buildInParts(b64, u, pages, text) {
-  const partChars = /hindi|urdu|sanskrit/i.test(u.subject) ? 3000 : 12000;
-  const pageTexts = text.split('\f').slice(0, pages);
+  const indic = /hindi|urdu|sanskrit/i.test(u.subject);
+  const partChars = indic ? 3000 : 5000;
+  // The running head of every page ("Poorvi—Grade 6", the unit's name, "Reprint 2026-27", the page number) is not content;
+  // left in, the model takes it for a section title.
+  const head = (l, i) => /^reprint 20\d\d/i.test(l) || /^\d{1,3}$/.test(l) || /^.{2,40}[—–-]\s*(grade|class|कक्षा)\s*\S{1,4}$/i.test(l) || (i > 0 && l.toLowerCase() === String(u.unitTitle).trim().toLowerCase());
+  const pageTexts = text.split('\f').slice(0, pages).map((t, i) => t.split('\n').filter((l) => !head(l.trim(), i)).join('\n'));
   if (PROVIDER !== 'groq' || text.length <= partChars || pageTexts.length < 2) return parseWithRetry(b64, prompt(u, pages), text);
   const parts = [];
   let cur = { from: 1, texts: [] };
@@ -238,10 +257,31 @@ async function buildInParts(b64, u, pages, text) {
   parts.push(cur);
   const sections = [];
   let last;
+  let lesson = '';
   for (const p of parts) {
     const n = p.texts.length;
     const ask = prompt(u, n).replace(`(${n} pages)`, `(pages ${p.from}-${p.from + n - 1} of ${pages}; below they are numbered 1-${n})`);
-    last = await parseWithRetry(b64, ask, p.texts.map((t) => `${t}\f`).join(''));
+    // The exercises of a story make no sense without it, so a later part also gets the end of the pages before it.
+    const before = pageTexts.slice(0, p.from - 1).join('\n').replace(/\s+/g, ' ').trim().slice(indic ? -1000 : -1500);
+    const naming = `\n\nSECTION TITLES: copy a heading printed on these pages (the story's, poem's or topic's own title, or the exercise heading) - never the unit's name "${u.unitTitle}" for a later page, and never a title you made up.${indic ? ' अभ्यास के शीर्षक भी जैसे छपे हैं वैसे ही लिखें।' : ''} Give every section one more field, "lesson": the title of the story, poem or topic it belongs to.${lesson ? ` These pages go on from the lesson "${lesson}"; a section that still belongs to it has "lesson": ${JSON.stringify(lesson)}.` : ''} A number or letter alone ("II", "A") is not a title. Write AT MOST 3 sections for these pages: put small exercises together under the bigger heading they belong to. EVERY section must be complete: learn, listen AND quiz. Before you write an answer to an exercise, check it against the text.`;
+    const context = naming + (before ? `\n\nEARLIER IN THIS UNIT (only to understand these pages; do NOT write sections about it):\n${before}` : '');
+    // A part that comes back without Learn, Listen or Quiz in some section is asked for again (up to 3 tries); the best is kept.
+    const score = (r) => { const all = r.parsed.sections || []; const ok = all.filter(complete).length; return ok * 100 - (all.length - ok) * 60 + all.reduce((n2, x) => n2 + (x.learn?.blocks || []).length, 0); };
+    // Each finished part is kept in out/unit-parts, so a build stopped by a daily limit goes on from there.
+    const saved = path.join(PARTS, `${u.pdf}.${p.from}-${p.from + n - 1}.json`);
+    last = fs.existsSync(saved) ? JSON.parse(fs.readFileSync(saved, 'utf8')) : null;
+    for (let i = 0; i < 3 && !(last && i === 0); i += 1) {
+      const own = p.texts.map((t) => `${t}\f`).join('');
+      // Too large for one request: first without the earlier pages, then with the longest pages shortened.
+      const tight = (e) => { if (/too large/.test(e.message)) return null; throw e; };
+      let r = await parseWithRetry(b64, ask + context, own).catch(tight);
+      if (!r) r = await parseWithRetry(b64, ask + naming, own).catch(tight);
+      if (!r) r = await parseWithRetry(b64, ask + naming, p.texts.map((t) => `${t.slice(0, Math.floor((indic ? 2000 : 3500) / n))}\f`).join(''));
+      if (!last || score(r) > score(last)) last = r;
+      if ((last.parsed.sections || []).length && last.parsed.sections.every(complete)) break;
+    }
+    fs.writeFileSync(saved, JSON.stringify({ model: last.model, key: last.key, parsed: last.parsed }));
+    lesson = String(last.parsed.sections?.at(-1)?.lesson || lesson).trim();
     const shift = (v) => (Number.isFinite(Number(v)) ? Number(v) + p.from - 1 : v);
     for (const sec of last.parsed.sections || []) {
       sections.push({
@@ -255,6 +295,8 @@ async function buildInParts(b64, u, pages, text) {
   const joined = [];
   for (const sec of sections) {
     const prev = joined[joined.length - 1];
+    // A section still without Listen or Quiz after every try goes into the one before it, when both are about the same lesson.
+    if (prev && !complete(sec) && complete(prev) && prev.lesson && prev.lesson === sec.lesson) sec.title = prev.title;
     // Compared as written: norm() keeps only a-z and digits, so every Hindi title would look the same.
     const same = (x, y) => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase() === String(y || '').replace(/\s+/g, ' ').trim().toLowerCase();
     if (prev && same(prev.title, sec.title)) {
@@ -326,7 +368,7 @@ function check(u, parsed, text, pages, englishText) {
   const hay = ` ${norm(text)} `;
   const notes = [];
   const sections = [];
-  for (const [i, s] of (parsed.sections || []).slice(0, 8).entries()) {
+  for (const s of (parsed.sections || []).slice(0, 40)) {
     if (!str(s.title)) continue;
     if (englishText && !inBook(String(s.title).replace(/^\d+(\.\d+)*\s*/, ''), hay, 0.7) && s.title !== u.unitTitle) { notes.push(`section "${s.title}" not in book`); continue; }
     const v = validateEnrichment({ whatYoullLearn: s.learn?.whatYoullLearn, blocks: s.learn?.blocks });
@@ -346,7 +388,21 @@ function check(u, parsed, text, pages, englishText) {
     const hasVisual = (learn?.blocks || []).some((b) => LEARN_VISUALS.has(b.type)) || listen.some((sc) => sc.visual);
     if (!hasVisual) notes.push(`no visual in "${s.title}"`);
     const figures = (Array.isArray(s.figures) ? s.figures : []).filter((f) => Number.isInteger(f.page) && f.page >= from && f.page <= to && str(f.caption)).slice(0, 3);
-    sections.push({ no: i + 1, title: String(s.title).trim(), from, to, learn, listen, quiz, figures, hasVisual });
+    sections.push({ no: sections.length + 1, title: String(s.title).trim(), lesson: str(s.lesson) ? s.lesson.trim() : '', from, to, learn, listen, quiz, figures, hasVisual });
+  }
+  // A lesson is opened by its section title, so two sections of one unit may not share it ("Let us discuss" after each story).
+  // It gets its story's name then: "Let us discuss: The Raven and the Fox".
+  const key = (t) => String(t).replace(/\s+/g, ' ').trim().toLowerCase();
+  const count = new Map();
+  for (const x of sections) count.set(key(x.title), (count.get(key(x.title)) || 0) + 1);
+  const taken = new Set();
+  for (const x of sections) {
+    const base = count.get(key(x.title)) > 1 && x.lesson && key(x.lesson) !== key(x.title) ? `${x.title}: ${x.lesson}` : x.title;
+    let t = base;
+    for (let n = 2; taken.has(key(t)); n += 1) t = `${base} (${n})`;
+    taken.add(key(t));
+    x.title = t;
+    delete x.lesson;
   }
   return { sections, notes };
 }
@@ -394,12 +450,18 @@ async function save(u, result, model, lang) {
         let model; let key; let result; let ok = false;
         // The model now and then leaves out Listen or Quiz for a topic; ask again (up to 3 tries) for a complete unit.
         for (let attempt = 0; attempt < 3 && !ok; attempt += 1) {
-          const r = await parseWithRetry('', noBookPrompt(u, topics, notes));
-          ({ model, key } = r);
-          const parsed = r.parsed;
+          // Older classes have longer notes: one topic at a time, so that each lesson has room to be complete.
+          const parts = u.grade <= 2 ? [topics] : topics.filter((t) => !result?.sections.some((x) => x.title === t && x.learn && x.listen.length && x.quiz.length)).map((t) => [t]);
+          const parsed = { sections: [...(result?.sections || []).filter((x) => u.grade > 2 && x.learn && x.listen.length && x.quiz.length)] };
+          for (const part of parts) {
+            const r = await parseWithRetry('', noBookPrompt(u, part, part === topics ? notes : studyMaterial(u, part).text));
+            ({ model, key } = r);
+            parsed.sections.push(...(r.parsed.sections || []));
+          }
           parsed.sections = (parsed.sections || []).filter((x) => want.has(norm(x.title))).map((x) => ({ ...x, title: want.get(norm(x.title)) }));
           result = check(u, parsed, notes, 1, false);
           for (const sec of result.sections) sec.no = topics.indexOf(sec.title) + 1;
+          result.sections.sort((a, b) => a.no - b.no);
           ok = result.sections.length === topics.length && result.sections.every((x) => x.learn && x.listen.length && x.quiz.length);
         }
         const missing = topics.filter((t) => !result.sections.some((x) => x.title === t));
@@ -417,6 +479,10 @@ async function save(u, result, model, lang) {
     const p = await pdfFor(u);
     if (!p) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: PDF missing`); continue; }
     let text = spawnSync('pdftotext', ['-enc', 'UTF-8', p, '-'], { encoding: 'utf8', maxBuffer: 1 << 27 }).stdout || '';
+    // NCERT's Hindi PDFs hide garbled text (vowel signs moved: "सलु तान" for "सुलतान"). When the pages were read from
+    // their pictures into out/ocr/<pdf>.txt, that clean text is used.
+    const clean = path.join(ROOT, 'out', 'ocr', `${u.pdf}.txt`);
+    if (/hindi/i.test(u.subject) && fs.existsSync(clean)) text = fs.readFileSync(clean, 'utf8');
     // A scanned book (e.g. Class 3 Khel Yoga) has no text layer: Groq's image model reads it page by page first.
     if (PROVIDER === 'groq' && text.replace(/\s+/g, '').length < 300) {
       try {
@@ -436,7 +502,8 @@ async function save(u, result, model, lang) {
       if (PROVIDER === 'groq' && text.replace(/\s+/g, '').length < 300) { console.log(`G${u.grade} ${u.subject} ${u.pdf}: skipped (no text layer for Groq)`); continue; }
       // A unit whose sections come back without Listen or Quiz is asked for again (up to 3 tries in all).
       let model; let key; let result;
-      for (let attempt = 0; attempt < 3; attempt += 1) {
+      // Groq's parts are already asked for again one by one in buildInParts.
+      for (let attempt = 0; attempt < (PROVIDER === 'groq' ? 1 : 3); attempt += 1) {
         const r = await buildInParts(b64, u, pages, text);
         ({ model, key } = r);
         result = check(u, r.parsed, text, pages, englishText);

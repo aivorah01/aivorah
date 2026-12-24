@@ -23,11 +23,12 @@ const crypto = require('crypto');
 const path = require('path');
 
 const COLLECTION = 'aivorah_curriculum_chunks_v1';
-const SUBJECTS = ['Arts', 'Physical Education and Well Being'];
 const MODEL = 'Xenova/all-MiniLM-L6-v2'; // the model chunks_v1 is searched with (384-d)
 const GRADE = Number((process.argv[process.argv.indexOf('--grade') + 1] || '').replace(/\D/g, '')) || 1;
-if (![1, 2].includes(GRADE)) throw new Error('--grade must be 1 or 2');
-const raw = require(path.join(__dirname, '..', 'data', `cbse-class${GRADE}-arts-pe-chunks.json`));
+if (![1, 2, 6].includes(GRADE)) throw new Error('--grade must be 1, 2 or 6');
+// Class 6 Computer Science has no textbook either; its study notes load the same way.
+const SUBJECTS = GRADE === 6 ? ['Computer Science'] : ['Arts', 'Physical Education and Well Being'];
+const raw = require(path.join(__dirname, '..', 'data', `cbse-class${GRADE}-${GRADE === 6 ? 'computer' : 'arts-pe'}-chunks.json`));
 const chunks = Array.isArray(raw) ? raw : raw.chunks;
 
 function pointId(c) {

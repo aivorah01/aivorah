@@ -1,0 +1,51 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 6",
+ "subject": "Computer Science",
+ "code": "f6cs1",
+ "imageSubject": "Computer_Science",
+ "source": "edurev-platform curriculum-audit/additional-subjects-2026.json",
+ "note": "CBSE does not prescribe one common Computer textbook for Classes 6-8, so these are learning units with no book.",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "f6cs101.pdf",
+   "title": "Computer Systems and Devices",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "f6cs102.pdf",
+   "title": "Working with Files",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "f6cs103.pdf",
+   "title": "Digital Documents",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "f6cs104.pdf",
+   "title": "Computational Thinking",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "f6cs105.pdf",
+   "title": "Online Safety",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  }
+ ]
+}

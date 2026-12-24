@@ -757,13 +757,15 @@
   "hidden": true
  },
  "fekr1": {
+  "title": "Kriti-I",
   "grade": 6,
-  "subject": "Physical Education and Well Being",
+  "subject": "Arts",
   "chapters": 22,
   "withLessons": 0,
   "hidden": false
  },
  "fecu1": {
+  "title": "Curiosity",
   "grade": 6,
   "subject": "Science",
   "chapters": 12,
@@ -771,6 +773,7 @@
   "hidden": false
  },
  "fees1": {
+  "title": "Exploring Society: India and Beyond",
   "grade": 6,
   "subject": "Social Science",
   "chapters": 14,
@@ -1242,6 +1245,22 @@
   "title": "Physical Education and Well Being learning units (Class 2)",
   "grade": 2,
   "subject": "Physical Education and Well Being",
+  "chapters": 5,
+  "withLessons": 0,
+  "hidden": false
+ },
+ "feky1": {
+  "title": "Khel Yatra",
+  "grade": 6,
+  "subject": "Physical Education and Well Being",
+  "chapters": 5,
+  "withLessons": 0,
+  "hidden": false
+ },
+ "f6cs1": {
+  "title": "Computer Science learning units (Class 6)",
+  "grade": 6,
+  "subject": "Computer Science",
   "chapters": 5,
   "withLessons": 0,
   "hidden": false
