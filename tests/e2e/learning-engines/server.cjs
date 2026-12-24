@@ -27,6 +27,14 @@ for (const e of ENGINES) {
 // Saves the practice tests of My Learning Paths.
 stub(path.join(BACKEND, 'leaderboard-service/services/supabase.js'), { from: (...a) => db.from(...a), rpc: (...a) => db.rpc(...a) });
 
+// The syllabus comes from the live search store; a short one stands in for it.
+stub(path.join(BACKEND, 'learning-paths-service/services/syllabusTopics.js'), {
+  syllabusTopics: async (curriculum, grade) => (grade === 'Grade 9' ? [
+    { subject: 'Mathematics', topic: 'Polynomials', chapter: 'Exploring Algebra', chapterNo: 2 },
+    { subject: 'Science', topic: 'Light', chapter: 'Light and Mirrors', chapterNo: 5 },
+  ] : []),
+});
+
 const text = (v) => (v == null ? 'null' : `'${String(v).replace(/'/g, "''")}'`);
 const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 

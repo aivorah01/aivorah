@@ -78,6 +78,11 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
     // Bars, not counts: 5 marked answers, 4 right, 2 of them alone, and 8 of 10 for the explanation.
     const all = page.getByTestId('overall');
     for (const line of [/Understanding.*50%, needs work/, /Accuracy.*80%/, /Without hints.*40%, needs work/, /Using it.*100%/, /Explaining.*80%/]) await expect(all).toContainText(line);
+    const charts = page.getByTestId('result-charts');
+    await charts.getByTestId('by-chapter').click();
+    await expect(charts.getByTestId('bar-Chapter 2: Exploring Algebra')).toContainText('80%');
+    await charts.getByRole('button', { name: /^Chapter 2: Exploring Algebra/ }).click();
+    await expect(charts.getByTestId('bar-details')).toContainText(/Using it.*100%.*Inside: Polynomials/);
     await expect(page.getByText('Skill Checks', { exact: true })).toHaveCount(0);
     await expect(page.getByLabel('Right alone: 3, Right with help: 2, Wrong: 1')).toBeVisible();
     await page.locator('[data-testid^="test-"]').first().click();
@@ -98,6 +103,14 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
   for (const [who, name, url] of [[teacher, 'teacher', '/teacher/skill-results'], [schoolAdmin, 'school', '/school-admin/skill-results']]) {
     await test.step(`the ${name} finds it by topic`, async () => {
       const page = await open(browser, who, url);
+      const charts = page.getByTestId('result-charts');
+      await charts.getByTestId('by-class').click();
+      await charts.getByRole('button', { name: /^Grade 9 A, 1 of 1 student/ }).click();
+      await expect(charts.getByTestId('bar-details')).toContainText('Mathematics');
+      await shot(page, `${name}-classes`);
+      await charts.getByTestId('by-chapter').click();
+      await expect(charts.getByTestId('bar-Chapter 2: Exploring Algebra')).toBeVisible();
+      await shot(page, `${name}-chapters`);
       await page.getByTestId('practice-search').fill('polynom');
       await expect(page.getByTestId(`practice-${PEOPLE.student.id}`)).toHaveCount(0);
       await shot(page, `${name}-list`);

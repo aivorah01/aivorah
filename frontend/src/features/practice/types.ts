@@ -8,6 +8,14 @@ export type PracticeLevel = 'strong' | 'growing' | 'needs_practice' | 'not_enoug
 /** The five parts of a result, from practice tests and Skill Checks. Null: no answer measured it yet. */
 export type Measures = Pick<Mastery, 'scores' | 'below'>;
 
+type Grouped = { students: number; measures: Measures };
+/** other: the topic is not in the syllabus list. skill_check: the skills of the Skill Checks. */
+export type ChapterResult = Grouped & { kind: 'chapter' | 'other' | 'skill_check'; chapter: string | null; chapterNo: number | null; grade: string | null; topics: string[] };
+export type SubjectResult = Grouped & { subject: string; chapters: ChapterResult[] };
+export type ClassResult = Grouped & { grade: string | null; section: string | null; tested: number; subjects: SubjectResult[] };
+/** The same results by class, subject and chapter. Empty in a parent's list: classes are not compared for parents. */
+export type Groups = { subjects: SubjectResult[]; classes: ClassResult[]; chaptersComplete: boolean };
+
 export type PracticeRow = {
   id: string; name: string; grade: string | null; section: string | null;
   tests: number; lastAt: string | null; counts: PracticeCounts;
@@ -25,10 +33,11 @@ export type PracticeTest = {
   counts: PracticeCounts; questions: PracticeAnswer[];
 };
 export type PracticeTopic = {
-  topic: string; subject: string; grade: string; level: PracticeLevel; counts: PracticeCounts; measures: Measures;
+  topic: string; chapter: string | null; subject: string; grade: string; level: PracticeLevel; counts: PracticeCounts; measures: Measures;
   total: number; lastAt: string; tests: PracticeTest[];
 };
-export type PracticeDetail = {
+export type PracticeList = Groups & { learners: PracticeRow[] };
+export type PracticeDetail = Groups & {
   learner: { id: string; name: string; grade: string | null; section: string | null };
   counts: PracticeCounts; limited: boolean; measures: Measures; topics: PracticeTopic[];
 };

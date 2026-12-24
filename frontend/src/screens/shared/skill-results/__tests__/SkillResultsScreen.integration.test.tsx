@@ -1,6 +1,6 @@
 // SkillResultsScreen with its real API client; fetch is mocked.
 import React from 'react';
-import { render, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { render, screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import SkillResultsScreen from '../SkillResultsScreen';
 
 jest.setTimeout(15000);
@@ -41,14 +41,22 @@ const REVIEW = {
 };
 const counts = (rightAlone: number, rightWithHelp: number, wrong: number, rightUnknown = 0) => ({ answers: rightAlone + rightWithHelp + wrong + rightUnknown, rightAlone, rightWithHelp, wrong, rightUnknown });
 const measures = (conceptual: number | null, accuracy: number | null, independence: number | null, application: number | null, reasoning: number | null, below: string[] = []) => ({ scores: { conceptual, accuracy, independence, application, reasoning }, below });
-const PRACTICE = { learners: [
+const chapter = (kind: string, name: string | null, no: number | null, topics: string[], m: any, students = 1) => ({ kind, chapter: name, chapterNo: no, grade: kind === 'chapter' ? 'Grade 10' : null, students, topics, measures: m });
+const MATHS = { subject: 'Mathematics', students: 1, measures: measures(null, 0.67, 0.33, null, 0.4, ['accuracy']), chapters: [chapter('chapter', 'Polynomials and more', 2, ['Polynomials'], measures(null, 0.67, 0.33, null, 0.4, ['accuracy']))] };
+const SCIENCE = { subject: 'Science', students: 1, measures: measures(null, 1, 1, null, null), chapters: [chapter('other', null, null, ['Light'], measures(null, 1, 1, null, null))] };
+const CHECKS = { subject: 'Mathematics', students: 1, measures: measures(0.5, 0.6, 0.3, null, null), chapters: [chapter('skill_check', null, null, ['Adding bigger numbers'], measures(0.5, 0.6, 0.3, null, null))] };
+const PRACTICE = { chaptersComplete: true, subjects: [{ ...MATHS, students: 2 }, SCIENCE], classes: [
+  { grade: 'Grade 10', section: 'A', students: 1, tested: 1, measures: measures(0.75, 0.71, 0.64, 1, 0.67), subjects: [MATHS, SCIENCE] },
+  { grade: 'Grade 4', section: 'B', students: 1, tested: 0, measures: measures(null, null, null, null, null), subjects: [] },
+  { grade: 'Grade 3', section: 'A', students: 1, tested: 1, measures: measures(0.5, 0.6, 0.3, null, null), subjects: [CHECKS] },
+], learners: [
   { id: 'l1', name: 'Asha', grade: 'Grade 3', section: 'A', tests: 0, lastAt: null, counts: counts(0, 0, 0), topics: [], checks: [{ conceptId: 'add', title: 'Adding bigger numbers', state: 'developing' }], measures: measures(0.5, 0.6, 0.3, null, null) },
   { id: 'l2', name: 'Bala', grade: '4', section: 'B', tests: 0, lastAt: null, counts: counts(0, 0, 0), topics: [], checks: [], measures: measures(null, null, null, null, null) },
   { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A', tests: 3, lastAt: '2026-12-22T06:00:00Z', counts: counts(3, 1, 6), topics: [{ topic: 'Polynomials', subject: 'Mathematics', level: 'needs_practice' }, { topic: 'Light', subject: 'Science', level: 'strong' }], checks: [], measures: measures(0.75, 0.71, 0.64, 1, 0.67) },
 ] };
 const answer = (o: any) => ({ question: 'What is 7 x 8?', type: 'mcq', options: ['54', '56', '63'], answer: '56', firstAnswer: '56', correctAnswer: '56', outcome: 'rightAlone', attempts: 1, hintShown: false, hint: 'Think of 7 x 7.', reasoning: '', feedback: '', ...o });
 const PRACTICE_DETAIL = {
-  learner: { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A' }, counts: counts(3, 1, 6), limited: false, measures: measures(0.75, 0.71, 0.64, 1, 0.67),
+  learner: { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A' }, counts: counts(3, 1, 6), limited: false, chaptersComplete: false, subjects: [MATHS, SCIENCE], classes: [], measures: measures(0.75, 0.71, 0.64, 1, 0.67),
   topics: [
     { topic: 'Polynomials', subject: 'Mathematics', grade: 'Grade 10', level: 'needs_practice', counts: counts(1, 1, 1), measures: measures(null, 0.67, 0.33, null, 0.4, ['reasoning']), total: 2, lastAt: '2026-12-22T06:00:00Z', tests: [
       { id: 't1', at: '2026-12-22T06:00:00Z', score: 67, correct: 2, total: 3, seconds: 60, counts: counts(1, 1, 1), questions: [answer({}), answer({ outcome: 'rightWithHelp', hintShown: true }), answer({ outcome: 'wrong', firstAnswer: '54', answer: '63', attempts: 2, hintShown: true })] },
@@ -81,6 +89,7 @@ test('teacher: finds a student and opens the detail; possibilities are worded as
   await user.type(screen.getByTestId('practice-search'), 'adding');
   expect(screen.queryByText('Bala')).toBeNull();
   await user.press(screen.getByTestId('practice-l1'));
+  await screen.findByTestId('practice-view');
   await screen.findByTestId('concept-add');
   expect(screen.getByText('Not enough answers yet')).toBeTruthy();
   expect(screen.getByText('1 of 2 checks finished')).toBeTruthy();
@@ -114,7 +123,7 @@ test('teacher: scores a written answer; the suggestion is never chosen for them'
 test('parent: one child opens straight away, with no answers to read', async () => {
   mockUser = { role: 'parent' };
   (global.fetch as jest.Mock).mockImplementation((url: string) => json(
-    /practice\/learners\?/.test(url) ? { learners: [PRACTICE.learners[0]] } : url.includes('/practice/') ? { ...PRACTICE_DETAIL, topics: [], measures: measures(0.5, 0.6, 0.3, null, null) } : DETAIL));
+    /practice\/learners\?/.test(url) ? { learners: [PRACTICE.learners[0]], subjects: [], classes: [], chaptersComplete: true } : url.includes('/practice/') ? { ...PRACTICE_DETAIL, topics: [], measures: measures(0.5, 0.6, 0.3, null, null) } : DETAIL));
   await render(<SkillResultsScreen navigation={{}} />);
   await screen.findByTestId('concept-add');
   expect(screen.getByTestId('overall')).toBeTruthy();
@@ -130,7 +139,7 @@ test('every class is listed; a search by topic finds the student and opens that 
   await render(<SkillResultsScreen navigation={{}} />);
   expect(await screen.findByText('Polynomials: Needs practice')).toBeTruthy();
   expect(screen.getByText('No result yet')).toBeTruthy(); // Bala is listed too
-  expect(screen.getByText('71%')).toBeTruthy();
+  expect(screen.getAllByText('71%')).toHaveLength(2); // the class chart and Dev
   await user.type(screen.getByTestId('practice-search'), 'polyn');
   expect(screen.queryByTestId('practice-l1')).toBeNull();
   await user.press(screen.getByTestId('practice-l9'));
@@ -163,4 +172,37 @@ test('a progress page opens one student directly, and back shows the list', asyn
   await user.press(screen.getByTestId('back'));
   expect(setParams).toHaveBeenCalledWith({ learnerId: undefined, learnerName: undefined });
   expect(await screen.findByTestId('practice-search')).toBeTruthy();
+});
+
+test('the charts compare classes, subjects and chapters, and follow the chosen class', async () => {
+  mockUser = { role: 'school_admin' };
+  const user = userEvent.setup();
+  await render(<SkillResultsScreen navigation={{}} />);
+  const charts = within(await screen.findByTestId('result-charts'));
+  const labels = () => screen.getAllByTestId(/^bar-(?!details)/).map((b) => b.props.testID);
+  expect(labels()).toEqual(['bar-Grade 3 A', 'bar-Grade 4 B', 'bar-Grade 10 A']);
+  expect(charts.getByLabelText('Grade 10 A, 1 of 1 student with a result. Accuracy: 71%')).toBeTruthy();
+  expect(charts.getByLabelText('Grade 4 B, 0 of 1 student with a result. Accuracy: No answers yet')).toBeTruthy();
+  await user.press(charts.getByTestId('measure-reasoning'));
+  await user.press(charts.getByLabelText('Grade 10 A, 1 of 1 student with a result. Explaining: 67%'));
+  expect(within(screen.getByTestId('bar-details')).getByText('Subjects: Explaining')).toBeTruthy();
+  await user.press(charts.getByTestId('measure-accuracy'));
+  await user.press(charts.getByTestId('by-chapter'));
+  expect(labels()).toEqual(['bar-Chapter 2: Polynomials and more', 'bar-Other topics']);
+  await user.press(charts.getByTestId('chapters-of-Mathematics'));
+  expect(labels()).toEqual(['bar-Chapter 2: Polynomials and more']);
+  await user.press(charts.getByLabelText('Chapter 2: Polynomials and more, Grade 10, 1 topic, 1 student. Accuracy: 67%, needs work'));
+  expect(within(screen.getByTestId('bar-details')).getByText(/Polynomials$/)).toBeTruthy();
+  await user.press(screen.getByLabelText('Grade 3 A'));
+  expect(screen.queryByTestId('by-class')).toBeNull();
+  expect(labels()).toEqual(['bar-Mathematics']);
+  await user.press(screen.getByLabelText('Grade 4 B')); // nothing to draw
+  expect(screen.queryByTestId('result-charts')).toBeNull();
+  await user.press(screen.getByLabelText('All classes'));
+  await user.type(screen.getByTestId('practice-search'), 'dev');
+  expect(screen.queryByTestId('result-charts')).toBeNull();
+  await user.press(screen.getByTestId('practice-l9'));
+  await screen.findByTestId('practice-view');
+  await user.press(screen.getByTestId('by-chapter'));
+  expect(screen.getByText(/chapter names could not be loaded/)).toBeTruthy();
 });

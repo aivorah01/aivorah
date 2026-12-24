@@ -1,4 +1,4 @@
-const { outcomeOf, countOutcomes, levelOf, partsOf, averageParts, topicsFrom, questionView } = require('../../domain/practice');
+const { outcomeOf, countOutcomes, levelOf, partsOf, averageParts, breakdown, topicsFrom, questionView } = require('../../domain/practice');
 
 const alone = { isCorrect: true, attempts: 1, hintShown: false, type: 'mcq' };
 const hinted = { isCorrect: true, attempts: 1, hintShown: true, type: 'mcq' };
@@ -53,4 +53,20 @@ test('practice topics and Skill Checks join into one result, and a missing part 
   const check = { conceptual: 0.8, accuracy: 1, independence: 0.6, application: null, reasoning: null };
   expect(averageParts([topic, check], floors)).toEqual({ scores: { conceptual: 0.8, accuracy: 0.75, independence: 0.5, application: null, reasoning: 1 }, below: ['independence'] });
   expect(averageParts([], floors).below).toEqual([]);
+});
+
+test('by subject and chapter: every student counts once, chapters in book order', () => {
+  const floors = { conceptual: 0.6, accuracy: 0.7, independence: 0.6, application: 0.6, reasoning: 0.5 };
+  const e = (chapter, chapterNo, name, accuracy, more = {}) => ({ subject: 'Mathematics', grade: '8', kind: 'chapter', chapter, chapterNo, name, parts: { accuracy }, ...more });
+  const keen = [e('Powers', 2, 'Powers of 2', 1), e('Squares', 1, '1.1 Square Numbers', 1), e('Squares', 1, '1.2 Cubic Numbers', 1), e(null, null, 'Old topic', 1, { kind: 'other' })];
+  const shy = [e('Squares', 1, '1.1 square numbers', 0, { grade: 'Grade 8' }), { subject: 'Science', grade: '8', kind: 'skill_check', name: 'Light', parts: { accuracy: null, reasoning: 0.4 } }];
+  const [maths, science] = breakdown([keen, shy], floors);
+  expect(maths).toMatchObject({ subject: 'Mathematics', students: 2, measures: { scores: { accuracy: 0.5, reasoning: null }, below: ['accuracy'] } });
+  expect(maths.chapters.map((c) => [c.kind, c.chapterNo, c.chapter, c.grade, c.students, c.topics, c.measures.scores.accuracy])).toEqual([
+    ['chapter', 1, 'Squares', 'Grade 8', 2, ['1.1 Square Numbers', '1.2 Cubic Numbers'], 0.5],
+    ['chapter', 2, 'Powers', 'Grade 8', 1, ['Powers of 2'], 1],
+    ['other', null, null, null, 1, ['Old topic'], 1],
+  ]);
+  expect(science).toMatchObject({ students: 1, measures: { below: ['reasoning'] }, chapters: [{ kind: 'skill_check', chapter: null, topics: ['Light'] }] });
+  expect(breakdown([], floors)).toEqual([]);
 });

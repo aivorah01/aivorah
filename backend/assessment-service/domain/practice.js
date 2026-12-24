@@ -33,7 +33,7 @@ function levelOf(c) {
 }
 
 const mean = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : null);
-const round = (v) => (v === null ? null : Math.round(v * 1000) / 1000);
+const round = (v) => (v === null ? null : Math.round(v * 10000) / 10000);
 const right = (q) => (q.isCorrect ? 1 : 0);
 /** The spoken explanation's mark, 0 to 1. Null when it was not marked. */
 const spokenMark = (q) => {
@@ -54,9 +54,11 @@ function partsOf(questions) {
   };
 }
 
+const meanParts = (list) => Object.fromEntries(DIMENSIONS.map((d) => [d, mean(list.map((s) => s?.[d]).filter((v) => typeof v === 'number'))]));
 /** One result from many topics and skills: each one counts once in every part it measures. */
 function averageParts(list, floors) {
-  const scores = Object.fromEntries(DIMENSIONS.map((d) => [d, round(mean(list.map((s) => s?.[d]).filter((v) => typeof v === 'number')))]));
+  const exact = meanParts(list);
+  const scores = Object.fromEntries(DIMENSIONS.map((d) => [d, round(exact[d])]));
   return { scores, below: DIMENSIONS.filter((d) => scores[d] !== null && scores[d] < floors[d]) };
 }
 
@@ -74,13 +76,53 @@ function topicsFrom(tests) {
     const newest = sorted.filter((t) => asked(t).length).slice(0, NEWEST_TESTS).flatMap(asked);
     const counts = countOutcomes(newest);
     return {
-      topic: sorted[0].topic, subject: sorted[0].subject, grade: sorted[0].grade,
+      topic: sorted[0].topic, subject: sorted[0].subject, grade: sorted[0].grade, curriculum: sorted[0].curriculum || null,
       level: levelOf(counts), counts, parts: partsOf(newest),
       tests: Math.max(sorted.length, ...sorted.map((t) => Number(t.tests) || 0)),
       lastAt: sorted.reduce((at, t) => (String(t.last_at || t.created_at) > at ? String(t.last_at || t.created_at) : at), ''),
       rows: sorted,
     };
   }).sort((a, b) => b.lastAt.localeCompare(a.lastAt));
+}
+
+const gradeOf = (g) => { const v = String(g || '').trim().replace(/^(grade|class)\s*/i, ''); return v ? `Grade ${v}` : null; };
+const byName = (a, b) => String(a).localeCompare(String(b), 'en', { numeric: true, sensitivity: 'base' });
+const KINDS = ['chapter', 'other', 'skill_check'];
+
+/**
+ * Results by subject and by chapter for one student or a whole class. `learners`
+ * holds each student's entries: { subject, grade, kind, chapter, chapterNo, name, parts }.
+ * Every student counts once in a group, however many topics they practised there.
+ */
+function breakdown(learners, floors) {
+  const group = (keyOf) => {
+    const groups = new Map();
+    learners.forEach((entries, who) => {
+      for (const e of entries) {
+        const k = keyOf(e);
+        if (!groups.has(k)) groups.set(k, { first: e, people: new Map() });
+        const { people } = groups.get(k);
+        people.set(who, [...(people.get(who) || []), e]);
+      }
+    });
+    return [...groups.values()].map(({ first, people }) => {
+      const all = [...people.values()];
+      return {
+        first, students: people.size,
+        topics: [...new Map(all.flat().reverse().map((e) => [key(e.name), e.name])).values()].sort(byName),
+        measures: averageParts(all.map((entries) => meanParts(entries.map((e) => e.parts))), floors),
+      };
+    });
+  };
+  const chapterKey = (e) => [key(e.subject), e.kind, ...(e.kind === 'chapter' ? [key(gradeOf(e.grade)), key(e.chapter)] : [])].join('|');
+  const chapters = group(chapterKey).map(({ first: e, ...g }) => {
+    const known = e.kind === 'chapter';
+    return { of: key(e.subject), result: { kind: e.kind, chapter: known ? e.chapter : null, chapterNo: known ? e.chapterNo : null, grade: known ? gradeOf(e.grade) : null, ...g } };
+  }).sort(({ result: a }, { result: b }) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || byName(a.grade || '', b.grade || '')
+    || (a.chapterNo ?? 999) - (b.chapterNo ?? 999) || byName(a.chapter || '', b.chapter || ''));
+  return group((e) => key(e.subject)).map(({ first, students, measures }) => ({
+    subject: first.subject, students, measures, chapters: chapters.filter((c) => c.of === key(first.subject)).map((c) => c.result),
+  })).sort((a, b) => byName(a.subject, b.subject));
 }
 
 const text = (v) => (v === null || v === undefined ? '' : String(v));
@@ -94,4 +136,4 @@ const questionView = (q) => ({
   reasoning: text(q.reasoning), feedback: q.type === 'spoken' ? text(q.evaluation?.feedback) : '',
 });
 
-module.exports = { outcomeOf, countOutcomes, addCounts, levelOf, partsOf, averageParts, topicsFrom, questionView, asked, NEWEST_TESTS, ENOUGH };
+module.exports = { outcomeOf, countOutcomes, addCounts, levelOf, partsOf, averageParts, meanParts, breakdown, gradeOf, topicsFrom, questionView, asked, NEWEST_TESTS, ENOUGH };

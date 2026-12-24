@@ -15,6 +15,8 @@ const { currentUnits } = require('./syllabusUnits');
 const TTL_MS = 30 * 60 * 1000;
 const cache = new Map(); // "curriculum|grade" -> { promise, expiresAt }
 
+// Seeding labels, not chapter names.
+const chapterOf = (title) => (/^(topics?|unit 0)$/i.test(String(title || '').trim()) ? '' : String(title || '').trim());
 const nameOf = (t) => (typeof t === 'string' ? t : t?.topic || t?.name);
 
 async function load(curriculum, grade) {
@@ -25,14 +27,16 @@ async function load(curriculum, grade) {
       : await listSubjects(curriculum, grade);
 
   const perSubject = await Promise.all((subjects || []).map(async (s) => {
-    let names = (s.topics || []).map(nameOf).filter(Boolean);
-    if (!names.length) {
+    const numbers = new Map((s.chapters || []).map((c) => [c.title, c.unitNo]));
+    let rows = (s.topics || []).map((t) => ({ topic: nameOf(t), chapter: chapterOf(t?.chapter || t?.unit), chapterNo: t?.chapterNo ?? numbers.get(t?.unit) ?? null }));
+    rows = rows.filter((r) => r.topic);
+    if (!rows.length) {
       const units = cbse ? await currentUnits({ grade, subject: s.subject, curriculum })
         : board ? await listBoardSyllabus(curriculum, grade, s.subject)
           : await listSyllabus(curriculum, grade, s.subject);
-      names = (units || []).flatMap((u) => (u.topics || []).map(nameOf)).filter(Boolean);
+      rows = (units || []).flatMap((u) => (u.topics || []).map((t) => ({ topic: nameOf(t), chapter: chapterOf(u.title), chapterNo: u.unitNo ?? null }))).filter((r) => r.topic);
     }
-    return names.map((topic) => ({ subject: s.subject, topic }));
+    return rows.map((r) => ({ subject: s.subject, ...r }));
   }));
   return perSubject.flat();
 }
@@ -53,7 +57,7 @@ function refresh(key, curriculum, grade, previous) {
 }
 
 /**
- * [{ subject, topic }] for one curriculum + grade; [] when it can't be read.
+ * [{ subject, topic, chapter, chapterNo }] for one curriculum + grade; [] when it can't be read.
  * An expired list is still served while a new one loads, because the first
  * load takes several seconds.
  */

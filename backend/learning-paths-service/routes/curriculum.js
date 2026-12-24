@@ -94,8 +94,9 @@ router.get('/topic-count', async (req, res) => {
 });
 
 // ── GET /curriculum/syllabus-topics ──────────────────────────────────────
-// The same topics by name: [{ subject, topic }]. The teacher dashboard counts
-// per subject and lists untouched topics from it.
+// The same topics by name: [{ subject, topic, chapter, chapterNo }]. The teacher
+// dashboard counts per subject and lists untouched topics from it; the Assessment
+// Engine groups results by chapter with it.
 router.get('/syllabus-topics', async (req, res) => {
   const { grade } = req.query;
   const curriculum = ibProgrammeFor(req.query.curriculum, grade);

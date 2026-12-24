@@ -94,7 +94,7 @@ router.get('/learners/:id', profile, adult, wrap(async (req, res) => {
 }));
 // The practice tests in My Learning Paths, for every class and subject.
 router.get('/practice/learners', profile, adult, wrap(async (req, res) => {
-  res.json({ learners: await practiceList(await visibleLearners(req.actor)) });
+  res.json(await practiceList(await visibleLearners(req.actor), { compare: req.actor.role !== 'parent' }));
 }));
 router.get('/practice/learners/:id', profile, adult, wrap(async (req, res) => {
   res.json(await practiceDetail(await requireLearner(req.actor, req.params.id)));

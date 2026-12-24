@@ -110,9 +110,23 @@ describe('GET /curriculum/topic-count', () => {
 
     expect(count.body).toEqual({ totalTopics: 3 });
     expect(names.body.topics).toEqual([
-      { subject: 'Mathematics', topic: 'Fractions' },
-      { subject: 'Mathematics', topic: 'Shapes' },
-      { subject: 'Arts', topic: 'Colour' },
+      { subject: 'Mathematics', topic: 'Fractions', chapter: '', chapterNo: null },
+      { subject: 'Mathematics', topic: 'Shapes', chapter: '', chapterNo: null },
+      { subject: 'Arts', topic: 'Colour', chapter: '', chapterNo: null },
+    ]);
+  });
+
+  test('names the chapter of each topic, and leaves seeding labels out', async () => {
+    mockBoardSubjects.mockResolvedValueOnce([
+      { subject: 'English', chapters: [{ unitNo: 2, title: 'Wit and Wisdom' }], topics: [{ topic: 'The Wit that Won Hearts', unit: 'Wit and Wisdom' }, { topic: 'Loose', unit: 'Topics' }] },
+      { subject: 'Hindi', topics: [] },
+    ]);
+    mockBoardSyllabus.mockResolvedValueOnce([{ unitNo: 1, title: 'Swadesh', topics: [{ name: 'Poem' }] }]);
+    const res = await request(app).get('/curriculum/syllabus-topics').query({ curriculum: 'Cambridge', grade: 'Grade 7' });
+    expect(res.body.topics).toEqual([
+      { subject: 'English', topic: 'The Wit that Won Hearts', chapter: 'Wit and Wisdom', chapterNo: 2 },
+      { subject: 'English', topic: 'Loose', chapter: '', chapterNo: null },
+      { subject: 'Hindi', topic: 'Poem', chapter: 'Swadesh', chapterNo: 1 },
     ]);
   });
 

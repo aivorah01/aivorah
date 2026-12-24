@@ -5,21 +5,24 @@ import type { AppColors } from '../../../../theme';
 import { Btn, Parts, Pill, type Ui } from '../../../../features/assessment/ui';
 import { ADULT_STATE, showDate, stateColor } from '../../../../features/assessment/words';
 import { hasResult, LEVEL, levelColor } from '../../../../features/practice/words';
-import type { PracticeRow } from '../../../../features/practice/types';
-import { byClass, classOf } from '../classOf';
+import ResultCharts from '../../../../features/practice/ResultCharts';
+import type { PracticeList, PracticeRow } from '../../../../features/practice/types';
+import { byClass, classOf } from '../../../../features/practice/classOf';
 
 const PAGE = 50;
 const TOPICS = 4;
 // What needs a look comes first.
 const ORDER = { needs_practice: 0, growing: 1, strong: 2, not_enough: 3 } as const;
 
-export default function PracticeTable({ ui, colors, learners, isParent, onOpen }: {
-  ui: Ui; colors: AppColors; learners: PracticeRow[]; isParent: boolean; onOpen: (l: PracticeRow, topic: string) => void;
+export default function PracticeTable({ ui, colors, results, isParent, onOpen }: {
+  ui: Ui; colors: AppColors; results: PracticeList; isParent: boolean; onOpen: (l: PracticeRow, topic: string) => void;
 }) {
+  const { learners } = results;
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState('');
   const [limit, setLimit] = useState(PAGE);
   const classes = useMemo(() => [...new Set(learners.map(classOf))].sort(byClass), [learners]);
+  const chart = group ? results.classes?.find((c) => classOf(c) === group) : results;
   const word = search.trim().toLowerCase();
   // Students who have taken a test come first, the newest test on top.
   const found = useMemo(() => learners
@@ -46,6 +49,9 @@ export default function PracticeTable({ ui, colors, learners, isParent, onOpen }
         <View style={ui.row}>
           {['', ...classes].map((c) => <Btn key={c || 'all'} ui={ui} colors={colors} label={c || 'All classes'} selected={group === c} onPress={() => { setGroup(c); setLimit(PAGE); }} />)}
         </View>
+      )}
+      {!word && chart && (
+        <ResultCharts key={group || 'all'} ui={ui} colors={colors} title={group || (classes.length > 1 ? 'All classes' : 'The whole class')} subjects={chart.subjects} classes={group ? [] : results.classes} chaptersComplete={results.chaptersComplete} group />
       )}
       {!found.length && <Text style={ui.muted}>No student, topic or subject matches.</Text>}
       {found.slice(0, limit).map(({ l, named, topics, checks }) => {

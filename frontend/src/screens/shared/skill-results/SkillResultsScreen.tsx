@@ -15,7 +15,7 @@ import { skillResultsApi } from '../../../features/assessment/api';
 import { practiceApi } from '../../../features/practice/api';
 import { Btn, LoadBox, makeUi } from '../../../features/assessment/ui';
 import type { Review, ReviewScore } from '../../../features/assessment/types';
-import type { PracticeDetail, PracticeRow } from '../../../features/practice/types';
+import type { PracticeDetail, PracticeList } from '../../../features/practice/types';
 import PracticeTable from './components/PracticeTable';
 import PracticeView from './components/PracticeView';
 import ReviewQueue from './components/ReviewQueue';
@@ -40,7 +40,7 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
   const isTeacher = user?.role === 'teacher';
   const isParent = user?.role === 'parent';
   const [tab, setTab] = useState<Tab>('results');
-  const [practice, setPractice] = useState<PracticeRow[] | null>(null);
+  const [practice, setPractice] = useState<PracticeList | null>(null);
   const [practiceError, setPracticeError] = useState('');
   const [reviews, setReviews] = useState<Review[] | null>(null);
   const [reviewError, setReviewError] = useState('');
@@ -72,7 +72,7 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
   };
 
   // A parent with one child goes straight to that child.
-  const only = isParent && practice?.length === 1 ? practice[0] : null;
+  const only = isParent && practice?.learners.length === 1 ? practice.learners[0] : null;
   const learner = open || only;
   const waiting = reviews?.length ? ` (${reviews.length})` : '';
   const tabs: [Tab, string][] = isTeacher && !learner ? [['results', 'Results'], ['reviews', `Answers to read${waiting}`]] : [];
@@ -95,7 +95,7 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
               {learner ? <PracticeView key={learner.id} ui={ui} colors={colors} learnerId={learner.id} asParent={isParent} find={find} onLoaded={named} />
                 : tab === 'reviews' && isTeacher
                   ? (reviews ? <ReviewQueue ui={ui} colors={colors} reviews={reviews} onSave={saveReview} /> : <LoadBox ui={ui} colors={colors} error={reviewError} onRetry={loadReviews} />)
-                  : practice ? <PracticeTable ui={ui} colors={colors} learners={practice} isParent={isParent} onOpen={show} /> : <LoadBox ui={ui} colors={colors} error={practiceError} onRetry={loadPractice} />}
+                  : practice ? <PracticeTable ui={ui} colors={colors} results={practice} isParent={isParent} onOpen={show} /> : <LoadBox ui={ui} colors={colors} error={practiceError} onRetry={loadPractice} />}
             </ScrollView>
           )}
         />

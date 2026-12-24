@@ -97,6 +97,8 @@ async function listSubjects(curriculum, grade) {
       entry.topics.set(topicName, {
         topic: topicName,
         unit: unitTitle,
+        chapter: p.payload.textbook || unitTitle,
+        chapterNo: typeof p.payload.chapter === 'number' ? p.payload.chapter : null,
         description: p.payload.text || p.payload.content || '',
         grade: qGrade,
       });

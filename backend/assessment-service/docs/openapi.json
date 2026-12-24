@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Aivorah Assessment Engine",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Reached at /assessment on the Aivorah backend. A change that breaks a caller needs /v2."
   },
   "servers": [
@@ -974,7 +974,7 @@
     },
     "/v1/practice/learners": {
       "get": {
-        "summary": "Practice test results of the learners this adult may see: every class and subject",
+        "summary": "Results of the learners this adult may see: every class and subject. Teachers and schools also get them by class, subject and chapter",
         "x-roles": [
           "parent",
           "teacher",
@@ -2721,7 +2721,10 @@
       "PracticeList": {
         "type": "object",
         "required": [
-          "learners"
+          "learners",
+          "subjects",
+          "classes",
+          "chaptersComplete"
         ],
         "properties": {
           "learners": {
@@ -2820,6 +2823,22 @@
                 }
               }
             }
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectResult"
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClassResult"
+            }
+          },
+          "chaptersComplete": {
+            "type": "boolean",
+            "description": "false: a syllabus could not be read, so some topics have no chapter"
           }
         }
       },
@@ -2830,7 +2849,10 @@
           "counts",
           "limited",
           "topics",
-          "measures"
+          "measures",
+          "subjects",
+          "classes",
+          "chaptersComplete"
         ],
         "properties": {
           "learner": {
@@ -2881,7 +2903,8 @@
                 "total",
                 "lastAt",
                 "tests",
-                "measures"
+                "measures",
+                "chapter"
               ],
               "properties": {
                 "topic": {
@@ -3022,12 +3045,34 @@
                 },
                 "measures": {
                   "$ref": "#/components/schemas/Measures"
+                },
+                "chapter": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
           },
           "measures": {
             "$ref": "#/components/schemas/Measures"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectResult"
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClassResult"
+            }
+          },
+          "chaptersComplete": {
+            "type": "boolean",
+            "description": "false: a syllabus could not be read, so some topics have no chapter"
           }
         }
       },
@@ -3102,6 +3147,126 @@
                 "reasoning"
               ]
             }
+          }
+        }
+      },
+      "ChapterResult": {
+        "type": "object",
+        "description": "Results in one chapter. kind other: the topic is not in the syllabus list; skill_check: the skills of the Skill Checks.",
+        "required": [
+          "kind",
+          "chapter",
+          "chapterNo",
+          "grade",
+          "students",
+          "topics",
+          "measures"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "chapter",
+              "other",
+              "skill_check"
+            ]
+          },
+          "chapter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chapterNo": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "grade": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "students": {
+            "type": "integer"
+          },
+          "measures": {
+            "$ref": "#/components/schemas/Measures"
+          }
+        }
+      },
+      "SubjectResult": {
+        "type": "object",
+        "required": [
+          "subject",
+          "students",
+          "measures",
+          "chapters"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChapterResult"
+            }
+          },
+          "students": {
+            "type": "integer"
+          },
+          "measures": {
+            "$ref": "#/components/schemas/Measures"
+          }
+        }
+      },
+      "ClassResult": {
+        "type": "object",
+        "description": "Every student counts once. tested: students with a result.",
+        "required": [
+          "grade",
+          "section",
+          "students",
+          "tested",
+          "measures",
+          "subjects"
+        ],
+        "properties": {
+          "grade": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tested": {
+            "type": "integer"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectResult"
+            }
+          },
+          "students": {
+            "type": "integer"
+          },
+          "measures": {
+            "$ref": "#/components/schemas/Measures"
           }
         }
       }

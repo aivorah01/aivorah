@@ -5,6 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { Btn, makeUi, Parts } from '../assessment/ui';
 import { practiceApi } from './api';
+import ResultCharts from './ResultCharts';
 import { hasResult } from './words';
 import type { PracticeDetail } from './types';
 
@@ -32,6 +33,7 @@ export default function PracticeSummary({ learnerId, onOpen }: { learnerId: stri
           : !hasResult(now.data!.measures) ? <Text style={ui.muted}>No practice test or Skill Check finished yet.</Text> : (
             <>
               <Parts ui={ui} colors={colors} mastery={now.data!.measures} />
+              <ResultCharts ui={ui} colors={colors} title="By subject and chapter" subjects={now.data!.subjects} classes={now.data!.classes} chaptersComplete={now.data!.chaptersComplete} />
               <Text style={ui.muted}>{weak.length ? `Needs practice: ${weak.slice(0, 3).map((t) => t.topic).join(', ')}${weak.length > 3 ? ` and ${weak.length - 3} more` : ''}.` : 'No topic is marked as needing practice.'}</Text>
               <View style={{ alignSelf: 'flex-start' }}><Btn ui={ui} colors={colors} label="See every answer" onPress={onOpen} testID="practice-open" /></View>
             </>

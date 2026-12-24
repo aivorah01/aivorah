@@ -12,6 +12,9 @@ jest.mock('../../services/supabase', () => ({
   },
   rpc: (...a) => mockDb.client.rpc(...a),
 }));
+jest.mock('../../services/chapters', () => ({
+  chaptersFor: async () => ({ complete: true, chapterOf: (t) => (t.curriculum === 'CBSE' && t.topic === 'Polynomials' ? { chapter: 'Polynomials and more', chapterNo: 2 } : null) }),
+}));
 jest.mock('../../services/firebaseAdmin', () => ({ auth: () => ({ verifyIdToken: async (t) => { if (t === 'bad') throw new Error('expired'); return { email: t }; } }) }));
 
 const request = require('supertest');
@@ -376,8 +379,8 @@ describe('the admin side', () => {
 describe('practice tests in My Learning Paths', () => {
   const OLDER = id(5); // Grade 9: no Skill Checks, and still measured
   const q1 = { question: 'What is 7 x 8?', type: 'mcq', options: ['54', '56'], studentAnswer: '56', firstAnswer: '56', correctAnswer: '56', isCorrect: true, attempts: 1, hintShown: false };
-  const add = (learner, topic, grade, results, day, total = results.length) => q(`insert into topic_attempts (student_id, topic, subject, grade, total_questions, correct_answers, score, per_question_results, created_at)
-    values ($1, $2, 'Mathematics', $3, $4, $5, 50, $6::jsonb, now() - make_interval(days => $7))`, [learner, topic, grade, total, results.filter((r) => r.isCorrect).length, JSON.stringify(results), day]);
+  const add = (learner, topic, grade, results, day, total = results.length) => q(`insert into topic_attempts (student_id, topic, subject, curriculum, grade, total_questions, correct_answers, score, per_question_results, created_at)
+    values ($1, $2, 'Mathematics', 'CBSE', $3, $4, $5, 50, $6::jsonb, now() - make_interval(days => $7))`, [learner, topic, grade, total, results.filter((r) => r.isCorrect).length, JSON.stringify(results), day]);
   beforeAll(async () => {
     const wrong = { ...q1, studentAnswer: '54', firstAnswer: '54', isCorrect: false, attempts: 2, hintShown: true, hint: 'Think of 7 x 7 and add 7.' };
     await add(OLDER, 'Polynomials', 'Grade 9', [{ ...q1, part: 'using' }, q1, q1, { ...q1, hintShown: true }, wrong], 1);
@@ -398,6 +401,21 @@ describe('practice tests in My Learning Paths', () => {
     expect(older.measures).toEqual({ scores: { conceptual: null, accuracy: 0.4, independence: 0.3, application: 1, reasoning: null }, below: ['accuracy', 'independence'] });
     expect(r.body.learners.find((l) => l.id === ASHA).topics).toEqual([{ topic: 'Shapes', subject: 'Mathematics', level: 'not_enough' }]);
     expect(JSON.stringify(r.body)).not.toMatch(/7 x 8|Secret/);
+  });
+  test('teachers and schools compare classes, subjects and chapters; a parent never does', async () => {
+    const school = (await get('/v1/practice/learners', 'head@alpha.test')).body;
+    const older = school.learners.find((l) => l.id === OLDER);
+    const nine = school.classes.find((c) => c.grade === 'Grade 9');
+    expect(nine).toMatchObject({ students: 1, tested: 1, measures: older.measures });
+    expect(nine.subjects[0].chapters).toMatchObject([{ kind: 'chapter', chapter: 'Polynomials and more', chapterNo: 2, grade: 'Grade 9', students: 1, topics: ['Polynomials'], measures: older.measures }]);
+    expect(school.classes.reduce((n, c) => n + c.students, 0)).toBe(school.learners.length);
+    expect(school.subjects.map((s) => s.subject)).toEqual(['Mathematics']);
+    const page = (await get(`/v1/practice/learners/${OLDER}`, 'head@alpha.test')).body;
+    expect(page.topics[0].chapter).toBe('Polynomials and more');
+    expect(page.subjects).toMatchObject([{ subject: 'Mathematics', measures: page.measures, chapters: [{ chapterNo: 2 }] }]);
+    const mum = await get('/v1/practice/learners', 'mum@x.test');
+    follows('PracticeList', mum.body);
+    expect(mum.body).toMatchObject({ classes: [], subjects: [] });
   });
   test('one student: every test and answer, with the choices, the hint and the wrong pick', async () => {
     const r = await get(`/v1/practice/learners/${OLDER}`, 'head@alpha.test');
@@ -441,7 +459,7 @@ describe('running it', () => {
   test('health, ready, version, API description, correlation ids', async () => {
     expect((await get('/health')).body.service).toBe('aivorah-assessment-service');
     expect((await get('/ready')).status).toBe(200);
-    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.4.0', contentContract: 'content.v1' });
+    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.5.0', contentContract: 'content.v1' });
     const mine = await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'trace-12345');
     expect(mine.headers['x-correlation-id']).toBe('trace-12345');
     expect((await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'a b"c')).headers['x-correlation-id']).toMatch(/^[0-9a-f-]{36}$/);
