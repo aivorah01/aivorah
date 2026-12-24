@@ -52,7 +52,8 @@ export default function ResultCharts({ ui, colors, title, subjects = [], classes
 
   const by = views.some(([id]) => id === picked) ? picked! : views[0][0];
   const chosen = subjects.some((s) => s.subject === subject) ? subject : '';
-  const rows: Row[] = by === 'class' ? [...classes].sort((a, b) => byClass(classOf(a), classOf(b))).map((c) => classRow(c, group))
+  // Classes without a result come last, so a long list does not hide the others.
+  const rows: Row[] = by === 'class' ? [...classes].sort((a, b) => Number(hasResult(b.measures)) - Number(hasResult(a.measures)) || byClass(classOf(a), classOf(b))).map((c) => classRow(c, group))
     : by === 'subject' ? subjects.map((s) => subjectRow(s, group))
       : subjects.filter((s) => !chosen || s.subject === chosen).flatMap((s) => s.chapters.map((c) => chapterRow(s.subject, c, group, !chosen)));
   const view = (next: By) => { setPicked(next); setOpen(''); setAll(false); };

@@ -180,7 +180,7 @@ test('the charts compare classes, subjects and chapters, and follow the chosen c
   await render(<SkillResultsScreen navigation={{}} />);
   const charts = within(await screen.findByTestId('result-charts'));
   const labels = () => screen.getAllByTestId(/^bar-(?!details)/).map((b) => b.props.testID);
-  expect(labels()).toEqual(['bar-Grade 3 A', 'bar-Grade 4 B', 'bar-Grade 10 A']);
+  expect(labels()).toEqual(['bar-Grade 3 A', 'bar-Grade 10 A', 'bar-Grade 4 B']);
   expect(charts.getByLabelText('Grade 10 A, 1 of 1 student with a result. Accuracy: 71%')).toBeTruthy();
   expect(charts.getByLabelText('Grade 4 B, 0 of 1 student with a result. Accuracy: No answers yet')).toBeTruthy();
   await user.press(charts.getByTestId('measure-reasoning'));
