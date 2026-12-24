@@ -1,10 +1,10 @@
-// Every student's practice tests, for all classes, searchable by student, topic or subject.
+// Every student's results as bars, for all classes, searchable by student, topic or subject.
 import React, { useMemo, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import type { AppColors } from '../../../../theme';
-import { Btn, Pill, type Ui } from '../../../../features/assessment/ui';
-import { showDate } from '../../../../features/assessment/words';
-import { LEVEL, LEVELS, levelColor } from '../../../../features/practice/words';
+import { Btn, Parts, Pill, type Ui } from '../../../../features/assessment/ui';
+import { ADULT_STATE, showDate, stateColor } from '../../../../features/assessment/words';
+import { hasResult, LEVEL, levelColor } from '../../../../features/practice/words';
 import type { PracticeRow } from '../../../../features/practice/types';
 import { byClass, classOf } from '../classOf';
 
@@ -23,15 +23,19 @@ export default function PracticeTable({ ui, colors, learners, isParent, onOpen }
   const word = search.trim().toLowerCase();
   // Students who have taken a test come first, the newest test on top.
   const found = useMemo(() => learners
-    .map((l) => ({ l, named: l.name.toLowerCase().includes(word), topics: word ? l.topics.filter((t) => `${t.topic} ${t.subject}`.toLowerCase().includes(word)) : [] }))
-    .filter(({ l, named, topics }) => (!group || classOf(l) === group) && (named || topics.length > 0))
-    .sort((a, b) => String(b.l.lastAt || '').localeCompare(String(a.l.lastAt || '')) || a.l.name.localeCompare(b.l.name)), [learners, group, word]);
+    .map((l) => ({
+      l, named: l.name.toLowerCase().includes(word),
+      topics: word ? l.topics.filter((t) => `${t.topic} ${t.subject}`.toLowerCase().includes(word)) : [],
+      checks: word ? l.checks.filter((c) => `${c.title} mathematics`.toLowerCase().includes(word)) : [],
+    }))
+    .filter(({ l, named, topics, checks }) => (!group || classOf(l) === group) && (named || topics.length + checks.length > 0))
+    .sort((a, b) => Number(hasResult(b.l.measures)) - Number(hasResult(a.l.measures)) || String(b.l.lastAt || '').localeCompare(String(a.l.lastAt || '')) || a.l.name.localeCompare(b.l.name)), [learners, group, word]);
 
   if (!learners.length) {
     return (
       <View style={ui.center} testID="practice-empty">
         <Text style={ui.title}>{isParent ? 'No child linked yet' : 'No students to show'}</Text>
-        <Text style={[ui.muted, { textAlign: 'center' }]}>{isParent ? 'Link your child in My Kids. Practice test results will be here.' : 'Students in your classes will be listed here.'}</Text>
+        <Text style={[ui.muted, { textAlign: 'center' }]}>{isParent ? 'Link your child in My Kids. The results will be here.' : 'Students in your classes will be listed here.'}</Text>
       </View>
     );
   }
@@ -44,25 +48,28 @@ export default function PracticeTable({ ui, colors, learners, isParent, onOpen }
         </View>
       )}
       {!found.length && <Text style={ui.muted}>No student, topic or subject matches.</Text>}
-      {found.slice(0, limit).map(({ l, named, topics }) => {
-        const shown = topics.length ? topics : [...l.topics].sort((a, b) => ORDER[a.level] - ORDER[b.level]);
+      {found.slice(0, limit).map(({ l, named, topics, checks }) => {
+        const some = topics.length + checks.length > 0;
+        const shown = [
+          ...(some ? topics : [...l.topics].sort((a, b) => ORDER[a.level] - ORDER[b.level])).map((t) => ({ key: `${t.subject}|${t.topic}`, label: `${t.topic}: ${LEVEL[t.level].label}`, color: levelColor(t.level, colors) })),
+          ...(some ? checks : l.checks).map((c) => ({ key: c.conceptId, label: `${c.title}: ${ADULT_STATE[c.state]}`, color: stateColor(c.state, colors) })),
+        ];
         return (
-          <TouchableOpacity key={l.id} testID={`practice-${l.id}`} style={ui.card} onPress={() => onOpen(l, named ? '' : search.trim())} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={`Open practice tests of ${l.name}`}>
+          <TouchableOpacity key={l.id} testID={`practice-${l.id}`} style={ui.card} onPress={() => onOpen(l, named ? '' : search.trim())} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={`Open the results of ${l.name}`}>
             <View style={[ui.row, { justifyContent: 'space-between' }]}>
               <Text style={ui.title}>{l.name}</Text>
               <Text style={ui.muted}>{classOf(l)}</Text>
             </View>
-            {l.tests ? (
+            {shown.length ? (
               <>
-                <Text style={ui.muted}>
-                  {l.tests} test{l.tests === 1 ? '' : 's'}, last on {showDate(l.lastAt)}. {LEVELS.map((x) => [x, l.topics.filter((t) => t.level === x).length] as const).filter(([, n]) => n > 0).map(([x, n]) => `${LEVEL[x].label}: ${n}`).join(', ')}.
-                </Text>
+                {!!l.lastAt && <Text style={ui.muted}>Last practice test on {showDate(l.lastAt)}</Text>}
+                {hasResult(l.measures) && <Parts ui={ui} colors={colors} mastery={l.measures} compact />}
                 <View style={ui.row}>
-                  {shown.slice(0, TOPICS).map((t) => <Pill key={`${t.subject}|${t.topic}`} ui={ui} label={`${t.topic}: ${LEVEL[t.level].label}`} color={levelColor(t.level, colors)} />)}
+                  {shown.slice(0, TOPICS).map((t) => <Pill key={t.key} ui={ui} label={t.label} color={t.color} />)}
                   {shown.length > TOPICS && <Text style={ui.muted}>and {shown.length - TOPICS} more</Text>}
                 </View>
               </>
-            ) : <Text style={ui.muted}>No practice test finished yet</Text>}
+            ) : <Text style={ui.muted}>No result yet</Text>}
           </TouchableOpacity>
         );
       })}

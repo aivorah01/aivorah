@@ -114,20 +114,17 @@ test('from the first check to a remembered skill', async ({ browser }) => {
 
   await test.step('parent, school and teacher see it; another school does not', async () => {
     const mum = await open(browser, parent, '/parent/skill-results');
-    await mum.getByTestId('tab-checks').click();
     await expect(mum.getByText('Strong and remembered').first()).toBeVisible();
     await expect(mum.getByTestId('lessons-done')).toBeVisible();
     expect(mum.problems).toEqual([]);
     for (const [who, url] of [[teacher, '/teacher/skill-results'], [schoolAdmin, '/school-admin/skill-results']]) {
       const p = await open(browser, who, url);
-      await p.getByTestId('tab-checks').click();
-      await expect(p.getByTestId(`learner-${student.id}`)).toBeVisible();
+      await expect(p.getByTestId(`practice-${student.id}`)).toContainText('Strong and remembered');
       expect(p.problems).toEqual([]);
       await p.context().close();
     }
     const other = await open(browser, otherTeacher, '/teacher/skill-results');
-    await other.getByTestId('tab-checks').click();
-    await other.getByTestId('results-empty').waitFor();
+    await other.getByTestId('practice-search').or(other.getByTestId('practice-empty')).first().waitFor();
     await expect(other.getByText(student.name)).toHaveCount(0);
   });
 

@@ -6,6 +6,9 @@
 
 const LETTER_MAP = { A: 0, B: 1, C: 2, D: 3 };
 
+// What the question measures, for the adults' results. Left out when unknown.
+const partOf = (q) => (['understanding', 'using'].includes(q.part) ? { part: q.part } : {});
+
 function normalizeQuizQuestion(q) {
   if (q.type === 'fill_blank') {
     return {
@@ -15,6 +18,7 @@ function normalizeQuizQuestion(q) {
       correct:     String(q.correct || '').trim(),
       hint:        q.hint || '',
       explanation: q.explanation || '',
+      ...partOf(q),
     };
   }
 
@@ -37,6 +41,7 @@ function normalizeQuizQuestion(q) {
     correct:     indexed.findIndex(x => x.wasCorrect),
     hint:        q.hint || '',
     explanation: q.explanation || '',
+    ...partOf(q),
   };
 }
 

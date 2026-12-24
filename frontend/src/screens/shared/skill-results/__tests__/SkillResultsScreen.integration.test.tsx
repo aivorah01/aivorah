@@ -21,13 +21,6 @@ jest.mock('../../../../components/common/ScreenLayout', () => {
   return { __esModule: true, default: ({ children }: any) => <View>{children}</View> };
 });
 
-const LEARNERS = {
-  concepts: [{ id: 'add', title: 'Adding bigger numbers' }],
-  learners: [
-    { id: 'l1', name: 'Asha', grade: 'Grade 3', section: 'A', results: [{ conceptId: 'add', state: 'developing', memoryCheckAt: null }] },
-    { id: 'l2', name: 'Bala', grade: '4', section: 'B', results: [] },
-  ],
-};
 const DETAIL = {
   learner: { id: 'l1', name: 'Asha', grade: 'Grade 3', section: 'A' },
   concepts: [{
@@ -47,19 +40,21 @@ const REVIEW = {
   suggestion: { status: 'evaluated', score: 0.5, reason: null, evidence: [], misconception: { id: 'm1', title: 'Forgets to carry', confidence: 0.5 } },
 };
 const counts = (rightAlone: number, rightWithHelp: number, wrong: number, rightUnknown = 0) => ({ answers: rightAlone + rightWithHelp + wrong + rightUnknown, rightAlone, rightWithHelp, wrong, rightUnknown });
+const measures = (conceptual: number | null, accuracy: number | null, independence: number | null, application: number | null, reasoning: number | null, below: string[] = []) => ({ scores: { conceptual, accuracy, independence, application, reasoning }, below });
 const PRACTICE = { learners: [
-  { id: 'l1', name: 'Asha', grade: 'Grade 3', section: 'A', tests: 0, lastAt: null, counts: counts(0, 0, 0), topics: [] },
-  { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A', tests: 3, lastAt: '2026-12-22T06:00:00Z', counts: counts(3, 1, 6), topics: [{ topic: 'Polynomials', subject: 'Mathematics', level: 'needs_practice' }, { topic: 'Light', subject: 'Science', level: 'strong' }] },
+  { id: 'l1', name: 'Asha', grade: 'Grade 3', section: 'A', tests: 0, lastAt: null, counts: counts(0, 0, 0), topics: [], checks: [{ conceptId: 'add', title: 'Adding bigger numbers', state: 'developing' }], measures: measures(0.5, 0.6, 0.3, null, null) },
+  { id: 'l2', name: 'Bala', grade: '4', section: 'B', tests: 0, lastAt: null, counts: counts(0, 0, 0), topics: [], checks: [], measures: measures(null, null, null, null, null) },
+  { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A', tests: 3, lastAt: '2026-12-22T06:00:00Z', counts: counts(3, 1, 6), topics: [{ topic: 'Polynomials', subject: 'Mathematics', level: 'needs_practice' }, { topic: 'Light', subject: 'Science', level: 'strong' }], checks: [], measures: measures(0.75, 0.71, 0.64, 1, 0.67) },
 ] };
 const answer = (o: any) => ({ question: 'What is 7 x 8?', type: 'mcq', options: ['54', '56', '63'], answer: '56', firstAnswer: '56', correctAnswer: '56', outcome: 'rightAlone', attempts: 1, hintShown: false, hint: 'Think of 7 x 7.', reasoning: '', feedback: '', ...o });
 const PRACTICE_DETAIL = {
-  learner: { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A' }, counts: counts(3, 1, 6), limited: false,
+  learner: { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A' }, counts: counts(3, 1, 6), limited: false, measures: measures(0.75, 0.71, 0.64, 1, 0.67),
   topics: [
-    { topic: 'Polynomials', subject: 'Mathematics', grade: 'Grade 10', level: 'needs_practice', counts: counts(1, 1, 1), total: 2, lastAt: '2026-12-22T06:00:00Z', tests: [
+    { topic: 'Polynomials', subject: 'Mathematics', grade: 'Grade 10', level: 'needs_practice', counts: counts(1, 1, 1), measures: measures(null, 0.67, 0.33, null, 0.4, ['reasoning']), total: 2, lastAt: '2026-12-22T06:00:00Z', tests: [
       { id: 't1', at: '2026-12-22T06:00:00Z', score: 67, correct: 2, total: 3, seconds: 60, counts: counts(1, 1, 1), questions: [answer({}), answer({ outcome: 'rightWithHelp', hintShown: true }), answer({ outcome: 'wrong', firstAnswer: '54', answer: '63', attempts: 2, hintShown: true })] },
       { id: 't0', at: '2026-12-01T06:00:00Z', score: 40, correct: 2, total: 5, seconds: 60, counts: counts(0, 0, 0), questions: [] },
     ] },
-    { topic: 'Light', subject: 'Science', grade: '10', level: 'strong', counts: counts(5, 0, 0), total: 1, lastAt: '2026-12-20T06:00:00Z', tests: [] },
+    { topic: 'Light', subject: 'Science', grade: '10', level: 'strong', counts: counts(5, 0, 0), measures: measures(null, 1, 1, null, null), total: 1, lastAt: '2026-12-20T06:00:00Z', tests: [] },
   ],
 };
 const json = (data: any, status = 200) => Promise.resolve({ ok: status < 400, status, json: async () => data });
@@ -72,29 +67,30 @@ beforeEach(() => {
   global.fetch = jest.fn((url: string, init: any) => {
     if (init.method === 'POST') return saveStatus === 200 ? json({ id: 'r1', saved: true }) : json({ error: 'Not saved' }, saveStatus);
     if (/\/practice\/learners(\?as=parent)?$/.test(url)) return json(PRACTICE);
-    if (url.includes('/practice/learners/')) return json(PRACTICE_DETAIL);
-    if (/\/learners(\?as=parent)?$/.test(url)) return json(LEARNERS);
+    if (url.includes('/practice/learners/')) return json(url.includes('/l1') ? { ...PRACTICE_DETAIL, learner: DETAIL.learner, topics: [] } : PRACTICE_DETAIL);
     if (url.endsWith('/reviews')) return json({ reviews: [REVIEW] });
-    return json(DETAIL);
+    return json(url.includes('/l1') ? DETAIL : { learner: PRACTICE_DETAIL.learner, concepts: [] });
   }) as any;
 });
 
 test('teacher: finds a student and opens the detail; possibilities are worded as possibilities', async () => {
   const user = userEvent.setup();
   await render(<SkillResultsScreen navigation={{}} />);
-  await user.press(await screen.findByTestId('tab-checks'));
   expect(await screen.findByText('Adding bigger numbers: Still learning')).toBeTruthy();
-  await user.type(screen.getByTestId('results-search'), 'ash');
+  expect(screen.queryByText('Skill Checks')).toBeNull(); // one result, not two tabs
+  await user.type(screen.getByTestId('practice-search'), 'adding');
   expect(screen.queryByText('Bala')).toBeNull();
-  await user.press(screen.getByTestId('learner-l1'));
-  await screen.findByTestId('learner-view');
+  await user.press(screen.getByTestId('practice-l1'));
+  await screen.findByTestId('concept-add');
   expect(screen.getByText('Not enough answers yet')).toBeTruthy();
   expect(screen.getByText('1 of 2 checks finished')).toBeTruthy();
   expect(screen.getByText('Forgets to carry (only a possibility, seen in 1 question)')).toBeTruthy();
   expect(screen.getAllByText('No answers yet')).toHaveLength(2);
-  expect(screen.getByText(/20 Dec 2026: First check, 4 of 7 right, 2 with hints, 1 written/)).toBeTruthy();
+  expect(screen.getByText('60%, needs work')).toBeTruthy();
+  expect(screen.getByText('20 Dec 2026: First check')).toBeTruthy();
+  expect(screen.getByLabelText('4 of 7 right')).toBeTruthy();
   await user.press(screen.getByTestId('back'));
-  expect(await screen.findByTestId('results-search')).toBeTruthy();
+  expect(await screen.findByTestId('practice-search')).toBeTruthy();
 });
 
 test('teacher: scores a written answer; the suggestion is never chosen for them', async () => {
@@ -117,14 +113,11 @@ test('teacher: scores a written answer; the suggestion is never chosen for them'
 
 test('parent: one child opens straight away, with no answers to read', async () => {
   mockUser = { role: 'parent' };
-  const user = userEvent.setup();
   (global.fetch as jest.Mock).mockImplementation((url: string) => json(
-    /practice\/learners\?/.test(url) ? { learners: [PRACTICE.learners[0]] } : url.includes('/practice/') ? { ...PRACTICE_DETAIL, topics: [] }
-      : /\/learners(\?as=parent)?$/.test(url) ? { ...LEARNERS, learners: [LEARNERS.learners[0]] } : DETAIL));
+    /practice\/learners\?/.test(url) ? { learners: [PRACTICE.learners[0]] } : url.includes('/practice/') ? { ...PRACTICE_DETAIL, topics: [], measures: measures(0.5, 0.6, 0.3, null, null) } : DETAIL));
   await render(<SkillResultsScreen navigation={{}} />);
-  expect(await screen.findByTestId('practice-none')).toBeTruthy();
-  await user.press(screen.getByTestId('tab-checks'));
-  await screen.findByTestId('learner-view');
+  await screen.findByTestId('concept-add');
+  expect(screen.getByTestId('overall')).toBeTruthy();
   expect(screen.getByTestId('page-title').props.children).toBe('Asha');
   expect(screen.queryByTestId('tab-reviews')).toBeNull();
   expect((global.fetch as jest.Mock).mock.calls.every(([url]) => url.endsWith('?as=parent'))).toBe(true);
@@ -136,7 +129,8 @@ test('every class is listed; a search by topic finds the student and opens that 
   const user = userEvent.setup();
   await render(<SkillResultsScreen navigation={{}} />);
   expect(await screen.findByText('Polynomials: Needs practice')).toBeTruthy();
-  expect(screen.getByText('No practice test finished yet')).toBeTruthy(); // Asha is listed too
+  expect(screen.getByText('No result yet')).toBeTruthy(); // Bala is listed too
+  expect(screen.getByText('71%')).toBeTruthy();
   await user.type(screen.getByTestId('practice-search'), 'polyn');
   expect(screen.queryByTestId('practice-l1')).toBeNull();
   await user.press(screen.getByTestId('practice-l9'));
@@ -144,8 +138,10 @@ test('every class is listed; a search by topic finds the student and opens that 
   expect(screen.getByTestId('page-title').props.children).toBe('Dev');
   expect(screen.getByTestId('topic-Polynomials')).toBeTruthy();
   expect(screen.queryByTestId('topic-Light')).toBeNull();
-  expect(screen.getByLabelText('Right alone: 3')).toBeTruthy();
-  expect(screen.getByLabelText('Wrong: 6')).toBeTruthy();
+  expect(screen.getAllByTestId('parts')).toHaveLength(2); // all results together, and this topic
+  expect(screen.getByText('40%, needs work')).toBeTruthy();
+  expect(screen.queryByText(/3 right alone/)).toBeNull(); // bars, not counts
+  expect(screen.getByLabelText('Right alone: 1, Right with help: 1, Wrong: 1')).toBeTruthy();
   expect(screen.getByText(/Only the mark was saved/)).toBeTruthy();
   await user.press(screen.getByTestId('test-t1'));
   expect(screen.getByText('1 try, no hint')).toBeTruthy();

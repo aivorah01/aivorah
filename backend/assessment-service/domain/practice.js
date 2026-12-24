@@ -2,6 +2,8 @@
 // An answer is right alone, right with help (a hint or a second try) or wrong.
 // Older tests did not record hints or tries: a right answer there is "right,
 // not known how", and it never counts as proof that the student can do it alone.
+const { DIMENSIONS } = require('./mastery');
+
 const NEWEST_TESTS = 2; // a topic is judged on its newest tests, not on old mistakes
 const ENOUGH = 5;
 const STRONG = 0.8;
@@ -30,6 +32,34 @@ function levelOf(c) {
   return (c.answers - c.wrong) / c.answers < PASS ? 'needs_practice' : 'growing';
 }
 
+const mean = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : null);
+const round = (v) => (v === null ? null : Math.round(v * 1000) / 1000);
+const right = (q) => (q.isCorrect ? 1 : 0);
+/** The spoken explanation's mark, 0 to 1. Null when it was not marked. */
+const spokenMark = (q) => {
+  const score = q.evaluation?.score;
+  if (typeof score !== 'number') return null;
+  return Math.min(1, Math.max(0, score / (Number(q.evaluation.outOf) || 10)));
+};
+
+/** The same five parts as a Skill Check. A part that no answer measures is null, never zero. */
+function partsOf(questions) {
+  const marked = questions.filter((q) => q.type !== 'spoken' && q.checked !== false);
+  return {
+    conceptual: mean(marked.filter((q) => q.part === 'understanding').map(right)),
+    accuracy: mean(marked.map(right)),
+    independence: mean(marked.filter((q) => Number.isInteger(q.attempts) && typeof q.hintShown === 'boolean').map((q) => (outcomeOf(q) === 'rightAlone' ? 1 : 0))),
+    application: mean(marked.filter((q) => q.part === 'using').map(right)),
+    reasoning: mean(questions.filter((q) => q.type === 'spoken').map(spokenMark).filter((v) => v !== null)),
+  };
+}
+
+/** One result from many topics and skills: each one counts once in every part it measures. */
+function averageParts(list, floors) {
+  const scores = Object.fromEntries(DIMENSIONS.map((d) => [d, round(mean(list.map((s) => s?.[d]).filter((v) => typeof v === 'number')))]));
+  return { scores, below: DIMENSIONS.filter((d) => scores[d] !== null && scores[d] < floors[d]) };
+}
+
 const key = (v) => String(v || '').trim().toLowerCase();
 // The same class is stored as both "Grade 3" and "3".
 const topicKey = (t) => [key(t.subject), key(t.topic), key(t.grade).replace(/^(grade|class)\s*/, '')].join('|');
@@ -41,10 +71,11 @@ function topicsFrom(tests) {
   for (const t of tests) groups.set(topicKey(t), [...(groups.get(topicKey(t)) || []), t]);
   return [...groups.values()].map((list) => {
     const sorted = list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
-    const counts = addCounts(sorted.filter((t) => asked(t).length).slice(0, NEWEST_TESTS).map((t) => countOutcomes(asked(t))));
+    const newest = sorted.filter((t) => asked(t).length).slice(0, NEWEST_TESTS).flatMap(asked);
+    const counts = countOutcomes(newest);
     return {
       topic: sorted[0].topic, subject: sorted[0].subject, grade: sorted[0].grade,
-      level: levelOf(counts), counts,
+      level: levelOf(counts), counts, parts: partsOf(newest),
       tests: Math.max(sorted.length, ...sorted.map((t) => Number(t.tests) || 0)),
       lastAt: sorted.reduce((at, t) => (String(t.last_at || t.created_at) > at ? String(t.last_at || t.created_at) : at), ''),
       rows: sorted,
@@ -63,4 +94,4 @@ const questionView = (q) => ({
   reasoning: text(q.reasoning), feedback: q.type === 'spoken' ? text(q.evaluation?.feedback) : '',
 });
 
-module.exports = { outcomeOf, countOutcomes, addCounts, levelOf, topicsFrom, questionView, asked, NEWEST_TESTS, ENOUGH };
+module.exports = { outcomeOf, countOutcomes, addCounts, levelOf, partsOf, averageParts, topicsFrom, questionView, asked, NEWEST_TESTS, ENOUGH };

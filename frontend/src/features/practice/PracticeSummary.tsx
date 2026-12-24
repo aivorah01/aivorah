@@ -1,11 +1,11 @@
-// A short practice result for the progress pages, with a way to every answer.
+// A student's results as bars for the progress pages, with a way to every answer.
 import React, { useEffect, useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
-import { Btn, makeUi } from '../assessment/ui';
+import { Btn, makeUi, Parts } from '../assessment/ui';
 import { practiceApi } from './api';
-import { OutcomeCounts } from './ui';
+import { hasResult } from './words';
 import type { PracticeDetail } from './types';
 
 export default function PracticeSummary({ learnerId, onOpen }: { learnerId: string; onOpen: () => void }) {
@@ -26,12 +26,12 @@ export default function PracticeSummary({ learnerId, onOpen }: { learnerId: stri
   const weak = now?.data?.topics.filter((t) => t.level === 'needs_practice') || [];
   return (
     <View style={ui.card} testID="practice-summary">
-      <Text style={ui.title}>How practice questions were answered</Text>
+      <Text style={ui.title}>Practice tests and Skill Checks</Text>
       {!now ? <Text style={ui.muted}>Loading…</Text>
         : now.error ? <Text style={ui.muted}>{now.error}</Text>
-          : !now.data!.topics.length ? <Text style={ui.muted}>No practice test finished yet.</Text> : (
+          : !hasResult(now.data!.measures) ? <Text style={ui.muted}>No practice test or Skill Check finished yet.</Text> : (
             <>
-              <OutcomeCounts counts={now.data!.counts} colors={colors} />
+              <Parts ui={ui} colors={colors} mastery={now.data!.measures} />
               <Text style={ui.muted}>{weak.length ? `Needs practice: ${weak.slice(0, 3).map((t) => t.topic).join(', ')}${weak.length > 3 ? ` and ${weak.length - 3} more` : ''}.` : 'No topic is marked as needing practice.'}</Text>
               <View style={{ alignSelf: 'flex-start' }}><Btn ui={ui} colors={colors} label="See every answer" onPress={onOpen} testID="practice-open" /></View>
             </>

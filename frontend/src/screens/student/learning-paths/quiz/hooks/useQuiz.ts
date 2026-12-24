@@ -326,7 +326,7 @@ export function useQuiz(params: {
       isCorrect,
       timeSeconds: Math.round((now - lastAnswerAtRef.current) / 1000),
       // What the student saw, so a parent or teacher can read the answer later.
-      type: q.type, hint: q.hint, ...(q.type === 'mcq' ? { options: q.options } : {}),
+      type: q.type, hint: q.hint, ...(q.part ? { part: q.part } : {}), ...(q.type === 'mcq' ? { options: q.options } : {}),
       ...extra,
     };
     lastAnswerAtRef.current = now;

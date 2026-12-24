@@ -8,6 +8,7 @@ export type Question = {
   correct: number | string; // index for mcq, string for fill_blank
   hint: string;
   explanation: string;
+  part?: 'understanding' | 'using'; // what the question measures, when known
 };
 
 // 'hub': the Practice start page (Take a Test / History) - see QuizScreen.

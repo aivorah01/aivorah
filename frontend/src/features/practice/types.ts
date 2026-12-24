@@ -1,12 +1,19 @@
 // Shapes of the practice results (backend/assessment-service/docs/openapi.json).
+import type { Mastery, MasteryState } from '../assessment/types';
+
 export type Outcome = 'rightAlone' | 'rightWithHelp' | 'rightUnknown' | 'wrong';
 export type PracticeCounts = { answers: number } & Record<Outcome, number>;
 export type PracticeLevel = 'strong' | 'growing' | 'needs_practice' | 'not_enough';
+
+/** The five parts of a result, from practice tests and Skill Checks. Null: no answer measured it yet. */
+export type Measures = Pick<Mastery, 'scores' | 'below'>;
 
 export type PracticeRow = {
   id: string; name: string; grade: string | null; section: string | null;
   tests: number; lastAt: string | null; counts: PracticeCounts;
   topics: { topic: string; subject: string; level: PracticeLevel }[];
+  checks: { conceptId: string; title: string; state: MasteryState }[];
+  measures: Measures;
 };
 export type PracticeAnswer = {
   question: string; type: 'mcq' | 'fill_blank' | 'spoken' | null; options: string[];
@@ -18,10 +25,10 @@ export type PracticeTest = {
   counts: PracticeCounts; questions: PracticeAnswer[];
 };
 export type PracticeTopic = {
-  topic: string; subject: string; grade: string; level: PracticeLevel; counts: PracticeCounts;
+  topic: string; subject: string; grade: string; level: PracticeLevel; counts: PracticeCounts; measures: Measures;
   total: number; lastAt: string; tests: PracticeTest[];
 };
 export type PracticeDetail = {
   learner: { id: string; name: string; grade: string | null; section: string | null };
-  counts: PracticeCounts; limited: boolean; topics: PracticeTopic[];
+  counts: PracticeCounts; limited: boolean; measures: Measures; topics: PracticeTopic[];
 };

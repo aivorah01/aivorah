@@ -66,17 +66,17 @@ export function LoadBox({ ui, colors, error, onRetry }: { ui: Ui; colors: AppCol
   );
 }
 
-/** The five parts of a result. A part with no answers says so; it is never drawn as zero. */
-export function Parts({ ui, colors, mastery, style }: { ui: Ui; colors: AppColors; mastery: Mastery; style?: StyleProp<ViewStyle> }) {
+/** The five parts of a result as bars. A part with no answers says so; it is never drawn as zero. */
+export function Parts({ ui, colors, mastery, style, compact }: { ui: Ui; colors: AppColors; mastery: Pick<Mastery, 'scores' | 'below'>; style?: StyleProp<ViewStyle>; compact?: boolean }) {
   return (
-    <View style={[{ gap: 12 }, style]}>
+    <View testID="parts" style={[{ gap: 12 }, compact && { flexDirection: 'row', flexWrap: 'wrap', columnGap: 20 }, style]}>
       {DIMENSIONS.map((d) => {
         const score = mastery.scores[d];
         const low = mastery.below.includes(d);
         return (
-          <View key={d} style={{ gap: 5 }}>
+          <View key={d} style={[{ gap: 5 }, compact && { flexGrow: 1, flexBasis: 240 }]}>
             <View style={[ui.row, { justifyContent: 'space-between' }]}>
-              <Text style={[ui.muted, { flexShrink: 1 }]}><Text style={{ color: colors.textMain, fontWeight: '700' }}>{DIMENSION[d].label}</Text>{`  ${DIMENSION[d].help}`}</Text>
+              <Text style={[ui.muted, { flexShrink: 1 }]}><Text style={{ color: colors.textMain, fontWeight: '700' }}>{DIMENSION[d].label}</Text>{compact ? '' : `  ${DIMENSION[d].help}`}</Text>
               <Text style={[ui.muted, { fontWeight: '700' }]}>{percent(score)}{low ? ', needs work' : ''}</Text>
             </View>
             <View style={ui.track}>

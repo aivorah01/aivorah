@@ -380,7 +380,7 @@ describe('practice tests in My Learning Paths', () => {
     values ($1, $2, 'Mathematics', $3, $4, $5, 50, $6::jsonb, now() - make_interval(days => $7))`, [learner, topic, grade, total, results.filter((r) => r.isCorrect).length, JSON.stringify(results), day]);
   beforeAll(async () => {
     const wrong = { ...q1, studentAnswer: '54', firstAnswer: '54', isCorrect: false, attempts: 2, hintShown: true, hint: 'Think of 7 x 7 and add 7.' };
-    await add(OLDER, 'Polynomials', 'Grade 9', [q1, q1, q1, { ...q1, hintShown: true }, wrong], 1);
+    await add(OLDER, 'Polynomials', 'Grade 9', [{ ...q1, part: 'using' }, q1, q1, { ...q1, hintShown: true }, wrong], 1);
     await add(OLDER, 'polynomials ', '9', [wrong, wrong, wrong, wrong, wrong], 5);
     await add(OLDER, 'Polynomials', '9', [wrong, wrong, wrong, wrong, wrong], 9);
     await add(OLDER, 'Finished lesson only', '9', [], 1, 0);
@@ -395,6 +395,7 @@ describe('practice tests in My Learning Paths', () => {
     expect(r.body.learners.map((l) => l.name).sort()).toEqual(['Asha Rao', 'Bala Iyer', 'Older Kid']);
     const older = r.body.learners.find((l) => l.id === OLDER);
     expect(older).toMatchObject({ tests: 3, counts: { answers: 10, rightAlone: 3, rightWithHelp: 1, rightUnknown: 0, wrong: 6 }, topics: [{ topic: 'Polynomials', level: 'needs_practice' }] });
+    expect(older.measures).toEqual({ scores: { conceptual: null, accuracy: 0.4, independence: 0.3, application: 1, reasoning: null }, below: ['accuracy', 'independence'] });
     expect(r.body.learners.find((l) => l.id === ASHA).topics).toEqual([{ topic: 'Shapes', subject: 'Mathematics', level: 'not_enough' }]);
     expect(JSON.stringify(r.body)).not.toMatch(/7 x 8|Secret/);
   });
@@ -403,8 +404,23 @@ describe('practice tests in My Learning Paths', () => {
     follows('PracticeDetail', r.body);
     expect(r.body.topics).toHaveLength(1);
     expect(r.body.topics[0]).toMatchObject({ level: 'needs_practice', total: 3 });
+    expect(r.body.topics[0].measures).toEqual(r.body.measures); // the only topic
     expect(r.body.topics[0].tests.map((t) => t.counts.wrong)).toEqual([1, 5, 5]);
     expect(r.body.topics[0].tests[0].questions[4]).toMatchObject({ outcome: 'wrong', answer: '54', correctAnswer: '56', options: ['54', '56'], hint: 'Think of 7 x 7 and add 7.' });
+  });
+  test('Skill Checks and practice tests are one result, the same in the list and on the page', async () => {
+    const saved = await q(`select concept_id, state, result->'scores' as scores from assessment_mastery where learner_id = $1 order by concept_id`, [ASHA]);
+    expect(saved.length).toBeGreaterThan(0);
+    await add(ASHA, 'Shapes', 'Grade 3', [{ type: 'spoken', isCorrect: true, evaluation: { score: 9, outOf: 10, feedback: 'private words' } }], 1);
+    const list = (await get('/v1/practice/learners', 'head@alpha.test')).body;
+    const page = await get(`/v1/practice/learners/${ASHA}`, 'head@alpha.test');
+    const row = list.learners.find((l) => l.id === ASHA);
+    expect(row.checks.map((c) => [c.conceptId, c.state])).toEqual(saved.map((s) => [s.concept_id, s.state]));
+    expect(row.checks[0].title).not.toBe('');
+    expect(row.measures).toEqual(page.body.measures);
+    const marks = [0.9, ...saved.map((s) => s.scores.reasoning).filter((v) => v !== null)];
+    expect(row.measures.scores.reasoning).toBeCloseTo(marks.reduce((a, b) => a + b, 0) / marks.length, 2);
+    expect(JSON.stringify(list)).not.toMatch(/private words/);
   });
   test('parents see their own child, teachers their class, and nobody else', async () => {
     const names = async (who) => (await get('/v1/practice/learners', who)).body.learners.map((l) => l.name);
@@ -425,7 +441,7 @@ describe('running it', () => {
   test('health, ready, version, API description, correlation ids', async () => {
     expect((await get('/health')).body.service).toBe('aivorah-assessment-service');
     expect((await get('/ready')).status).toBe(200);
-    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.3.0', contentContract: 'content.v1' });
+    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.4.0', contentContract: 'content.v1' });
     const mine = await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'trace-12345');
     expect(mine.headers['x-correlation-id']).toBe('trace-12345');
     expect((await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'a b"c')).headers['x-correlation-id']).toMatch(/^[0-9a-f-]{36}$/);

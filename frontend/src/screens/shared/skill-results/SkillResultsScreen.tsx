@@ -1,6 +1,6 @@
 /**
- * Skill Results: how each student answers, from the practice tests in My
- * Learning Paths (every class and subject) and from the Skill Checks.
+ * Skill Results: how each student answers. The practice tests in My Learning
+ * Paths (every class and subject) and the Skill Checks are one result, as bars.
  * Teachers see their classes and read written answers; parents see their own
  * children; school admins see their school. The server decides who is visible.
  * Progress pages open one student here with { learnerId, learnerName }.
@@ -14,10 +14,8 @@ import { useTheme } from '../../../context/ThemeContext';
 import { skillResultsApi } from '../../../features/assessment/api';
 import { practiceApi } from '../../../features/practice/api';
 import { Btn, LoadBox, makeUi } from '../../../features/assessment/ui';
-import type { LearnerList, Review, ReviewScore } from '../../../features/assessment/types';
+import type { Review, ReviewScore } from '../../../features/assessment/types';
 import type { PracticeDetail, PracticeRow } from '../../../features/practice/types';
-import LearnerTable from './components/LearnerTable';
-import LearnerView from './components/LearnerView';
 import PracticeTable from './components/PracticeTable';
 import PracticeView from './components/PracticeView';
 import ReviewQueue from './components/ReviewQueue';
@@ -27,7 +25,7 @@ const SUBTITLE: Record<string, string> = {
   teacher: 'What each student knows well and what to teach next',
   school_admin: 'Practice test and Skill Check results across your school',
 };
-type Tab = 'practice' | 'checks' | 'reviews';
+type Tab = 'results' | 'reviews';
 
 export default function SkillResultsScreen({ navigation, route }: any) {
   const { learnerId, learnerName } = route?.params ?? {};
@@ -41,11 +39,9 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
   const ui = useMemo(() => makeUi(colors), [colors]);
   const isTeacher = user?.role === 'teacher';
   const isParent = user?.role === 'parent';
-  const [tab, setTab] = useState<Tab>('practice');
+  const [tab, setTab] = useState<Tab>('results');
   const [practice, setPractice] = useState<PracticeRow[] | null>(null);
   const [practiceError, setPracticeError] = useState('');
-  const [list, setList] = useState<LearnerList | null>(null);
-  const [error, setError] = useState('');
   const [reviews, setReviews] = useState<Review[] | null>(null);
   const [reviewError, setReviewError] = useState('');
   const [open, setOpen] = useState<{ id: string; name: string } | null>(linked);
@@ -56,16 +52,12 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
     setPracticeError('');
     try { setPractice(await practiceApi.learners(isParent)); } catch (err: any) { setPracticeError(err?.message || 'Could not load the results.'); }
   }, [isParent]);
-  const loadList = useCallback(async () => {
-    setError('');
-    try { setList(await skillResultsApi.learners(isParent)); } catch (err: any) { setError(err?.message || 'Could not load the results.'); }
-  }, [isParent]);
   const loadReviews = useCallback(async () => {
     setReviewError('');
     try { setReviews(await skillResultsApi.reviews()); } catch (err: any) { setReviewError(err?.message || 'Could not load the answers.'); }
   }, []);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- loads from the server when the page opens
-  useEffect(() => { void loadPractice(); void loadList(); if (isTeacher) void loadReviews(); }, [loadPractice, loadList, loadReviews, isTeacher]);
+  useEffect(() => { void loadPractice(); if (isTeacher) void loadReviews(); }, [loadPractice, loadReviews, isTeacher]);
 
   const top = () => scroller.current?.scrollTo?.({ y: 0, animated: false });
   const show = (l: { id: string; name: string } | null, topic = '') => {
@@ -76,14 +68,14 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
   const saveReview = async (id: string, score: ReviewScore, confirmed: boolean | null) => {
     await skillResultsApi.saveReview(id, score, confirmed);
     setReviews((prev) => (prev || []).filter((r) => r.id !== id));
-    void loadList(); // a teacher's score can change a result
+    void loadPractice(); // a teacher's score can change a result
   };
 
   // A parent with one child goes straight to that child.
   const only = isParent && practice?.length === 1 ? practice[0] : null;
   const learner = open || only;
   const waiting = reviews?.length ? ` (${reviews.length})` : '';
-  const tabs: [Tab, string][] = [['practice', 'Practice tests'], ['checks', 'Skill Checks'], ...(isTeacher && !learner ? [['reviews', `Answers to read${waiting}`] as [Tab, string]] : [])];
+  const tabs: [Tab, string][] = isTeacher && !learner ? [['results', 'Results'], ['reviews', `Answers to read${waiting}`]] : [];
 
   return (
     <ScreenLayout>
@@ -97,16 +89,13 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
           renderContent={(mobileTitle) => (
             <ScrollView ref={scroller} contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
               {mobileTitle}
-              <View style={ui.row}>
+              {tabs.length > 0 && <View style={ui.row}>
                 {tabs.map(([id, label]) => <Btn key={id} ui={ui} colors={colors} label={label} selected={tab === id} onPress={() => setTab(id)} testID={`tab-${id}`} />)}
-              </View>
-              {tab === 'practice'
-                ? (learner ? <PracticeView key={learner.id} ui={ui} colors={colors} learnerId={learner.id} asParent={isParent} find={find} onLoaded={named} />
-                  : practice ? <PracticeTable ui={ui} colors={colors} learners={practice} isParent={isParent} onOpen={show} /> : <LoadBox ui={ui} colors={colors} error={practiceError} onRetry={loadPractice} />)
-                : learner ? <LearnerView key={learner.id} ui={ui} colors={colors} learnerId={learner.id} asParent={isParent} />
-                  : tab === 'reviews' && isTeacher
-                    ? (reviews ? <ReviewQueue ui={ui} colors={colors} reviews={reviews} onSave={saveReview} /> : <LoadBox ui={ui} colors={colors} error={reviewError} onRetry={loadReviews} />)
-                    : list ? <LearnerTable ui={ui} colors={colors} list={list} isParent={isParent} onOpen={(l) => show(l)} /> : <LoadBox ui={ui} colors={colors} error={error} onRetry={loadList} />}
+              </View>}
+              {learner ? <PracticeView key={learner.id} ui={ui} colors={colors} learnerId={learner.id} asParent={isParent} find={find} onLoaded={named} />
+                : tab === 'reviews' && isTeacher
+                  ? (reviews ? <ReviewQueue ui={ui} colors={colors} reviews={reviews} onSave={saveReview} /> : <LoadBox ui={ui} colors={colors} error={reviewError} onRetry={loadReviews} />)
+                  : practice ? <PracticeTable ui={ui} colors={colors} learners={practice} isParent={isParent} onOpen={show} /> : <LoadBox ui={ui} colors={colors} error={practiceError} onRetry={loadPractice} />}
             </ScrollView>
           )}
         />

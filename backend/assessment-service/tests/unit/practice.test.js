@@ -1,4 +1,4 @@
-const { outcomeOf, countOutcomes, levelOf, topicsFrom, questionView } = require('../../domain/practice');
+const { outcomeOf, countOutcomes, levelOf, partsOf, averageParts, topicsFrom, questionView } = require('../../domain/practice');
 
 const alone = { isCorrect: true, attempts: 1, hintShown: false, type: 'mcq' };
 const hinted = { isCorrect: true, attempts: 1, hintShown: true, type: 'mcq' };
@@ -36,4 +36,21 @@ test('an old answer with missing parts still reads cleanly', () => {
   expect(questionView({ question: 'Q', studentAnswer: 4, correctAnswer: null, isCorrect: false })).toEqual({
     question: 'Q', type: null, options: [], answer: '4', firstAnswer: '', correctAnswer: '', outcome: 'wrong', attempts: null, hintShown: null, hint: '', reasoning: '', feedback: '',
   });
+});
+
+test('the five parts: each is measured only by the answers that can show it', () => {
+  const spoken = { type: 'spoken', isCorrect: true, evaluation: { score: 7, outOf: 10 } };
+  expect(partsOf([{ ...alone, part: 'understanding' }, { ...wrong, part: 'understanding' }, { ...hinted, part: 'using' }, second, spoken]))
+    .toEqual({ conceptual: 0.5, accuracy: 0.75, independence: 0.25, application: 1, reasoning: 0.7 });
+  // Old answers do not say how, what they measure, or what was said.
+  expect(partsOf([old, { isCorrect: false }])).toEqual({ conceptual: null, accuracy: 0.5, independence: null, application: null, reasoning: null });
+  expect(partsOf([{ ...alone, checked: false }, { type: 'spoken', isCorrect: false }])).toEqual({ conceptual: null, accuracy: null, independence: null, application: null, reasoning: null });
+});
+
+test('practice topics and Skill Checks join into one result, and a missing part is never a zero', () => {
+  const floors = { conceptual: 0.6, accuracy: 0.7, independence: 0.6, application: 0.6, reasoning: 0.5 };
+  const topic = { conceptual: null, accuracy: 0.5, independence: 0.4, application: null, reasoning: 1 };
+  const check = { conceptual: 0.8, accuracy: 1, independence: 0.6, application: null, reasoning: null };
+  expect(averageParts([topic, check], floors)).toEqual({ scores: { conceptual: 0.8, accuracy: 0.75, independence: 0.5, application: null, reasoning: 1 }, below: ['independence'] });
+  expect(averageParts([], floors).below).toEqual([]);
 });

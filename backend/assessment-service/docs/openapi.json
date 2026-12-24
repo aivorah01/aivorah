@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Aivorah Assessment Engine",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "Reached at /assessment on the Aivorah backend. A change that breaks a caller needs /v2."
   },
   "servers": [
@@ -2736,7 +2736,9 @@
                 "tests",
                 "lastAt",
                 "counts",
-                "topics"
+                "topics",
+                "checks",
+                "measures"
               ],
               "properties": {
                 "id": {
@@ -2790,6 +2792,31 @@
                       }
                     }
                   }
+                },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "conceptId",
+                      "title",
+                      "state"
+                    ],
+                    "properties": {
+                      "conceptId": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "$ref": "#/components/schemas/MasteryState"
+                      }
+                    }
+                  }
+                },
+                "measures": {
+                  "$ref": "#/components/schemas/Measures"
                 }
               }
             }
@@ -2802,7 +2829,8 @@
           "learner",
           "counts",
           "limited",
-          "topics"
+          "topics",
+          "measures"
         ],
         "properties": {
           "learner": {
@@ -2852,7 +2880,8 @@
                 "counts",
                 "total",
                 "lastAt",
-                "tests"
+                "tests",
+                "measures"
               ],
               "properties": {
                 "topic": {
@@ -2990,8 +3019,88 @@
                       }
                     }
                   }
+                },
+                "measures": {
+                  "$ref": "#/components/schemas/Measures"
                 }
               }
+            }
+          },
+          "measures": {
+            "$ref": "#/components/schemas/Measures"
+          }
+        }
+      },
+      "Measures": {
+        "type": "object",
+        "description": "The five parts of a result, from practice tests and Skill Checks. A part that no answer measures is null, never zero.",
+        "required": [
+          "scores",
+          "below"
+        ],
+        "properties": {
+          "scores": {
+            "type": "object",
+            "required": [
+              "conceptual",
+              "accuracy",
+              "independence",
+              "application",
+              "reasoning"
+            ],
+            "properties": {
+              "conceptual": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "accuracy": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "independence": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "application": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "reasoning": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "below": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "conceptual",
+                "accuracy",
+                "independence",
+                "application",
+                "reasoning"
+              ]
             }
           }
         }

@@ -5,7 +5,7 @@ import { countOutcomes, helpUsed, outcomeOf } from '../outcomes';
 // The page and the server must sort an answer the same way. The server's file
 // is outside this app's modules, so it is read and run on its own.
 const server: any = {};
-new Function('module', fs.readFileSync(path.join(__dirname, '../../../../../backend/assessment-service/domain/practice.js'), 'utf8'))({ set exports(e: any) { Object.assign(server, e); } });
+new Function('module', 'require', fs.readFileSync(path.join(__dirname, '../../../../../backend/assessment-service/domain/practice.js'), 'utf8'))({ set exports(e: any) { Object.assign(server, e); } }, () => ({ DIMENSIONS: [] }));
 
 const answers = [
   { isCorrect: true, attempts: 1, hintShown: false }, { isCorrect: true, attempts: 1, hintShown: true }, { isCorrect: true, attempts: 2, hintShown: true },

@@ -1,5 +1,5 @@
 import type { AppColors } from '../../theme';
-import type { Outcome, PracticeAnswer, PracticeLevel } from './types';
+import type { Measures, Outcome, PracticeAnswer, PracticeLevel } from './types';
 
 export const OUTCOME: Record<Outcome, { adult: string; student: string; icon: 'check-circle' | 'zap' | 'help-circle' | 'x-circle' }> = {
   rightAlone: { adult: 'Right alone', student: 'Right on your own', icon: 'check-circle' },
@@ -16,9 +16,10 @@ export const LEVEL: Record<PracticeLevel, { label: string; help: string }> = {
   needs_practice: { label: 'Needs practice', help: 'Fewer than 6 of 10 answers are right. Go over this topic again.' },
   not_enough: { label: 'Not enough answers yet', help: 'There are too few saved answers to judge. This is not a low mark.' },
 };
-export const LEVELS = Object.keys(LEVEL) as PracticeLevel[];
 export const levelColor = (l: PracticeLevel, c: AppColors) =>
   l === 'strong' ? c.accentGreen : l === 'growing' ? c.accentOrange : l === 'needs_practice' ? c.accentRed : c.textMuted;
+
+export const hasResult = (m: Measures) => Object.values(m.scores).some((v) => v !== null);
 
 /** How the answer was given, for an adult. */
 export function howAnswered(q: PracticeAnswer): string {

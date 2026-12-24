@@ -588,6 +588,7 @@ function sanitizeReasoning(reasoning) {
 // Drops anything malformed rather than storing it.
 const MAX_FIRST_ANSWER_CHARS = 300;
 const QUESTION_TYPES = ['mcq', 'fill_blank', 'spoken'];
+const QUESTION_PARTS = ['understanding', 'using'];
 function sanitizeEvidence(q) {
   const out = {};
   const tries = Number(q.attempts);
@@ -598,6 +599,7 @@ function sanitizeEvidence(q) {
   // the kind of question, its choices, and the hint. checked: false means the
   // answer could not be marked (network), so it proves nothing.
   out.type = QUESTION_TYPES.includes(q.type) ? q.type : undefined;
+  out.part = QUESTION_PARTS.includes(q.part) ? q.part : undefined; // what the question measures
   out.options = Array.isArray(q.options) && q.options.length ? q.options.slice(0, 8).map((o) => String(o ?? '').trim().slice(0, MAX_FIRST_ANSWER_CHARS)) : undefined;
   out.hint = typeof q.hint === 'string' && q.hint.trim() ? q.hint.trim().slice(0, 500) : undefined;
   out.checked = q.checked === false ? false : undefined;

@@ -28,6 +28,28 @@ export function OutcomeCounts({ counts, colors, forStudent }: { counts: Practice
   );
 }
 
+/** How the answers of one test went, as one bar in parts. The counts are read out, not shown. */
+export function OutcomeBar({ counts, colors }: { counts: PracticeCounts; colors: AppColors }) {
+  const parts = ORDER.filter((o) => counts[o] > 0);
+  return (
+    <View testID="outcome-bar" accessible accessibilityLabel={parts.map((o) => `${OUTCOME[o].adult}: ${counts[o]}`).join(', ')} style={{ flexDirection: 'row', gap: 2, height: 10, borderRadius: 5, overflow: 'hidden', backgroundColor: colors.surfaceSubtle }}>
+      {parts.map((o) => <View key={o} style={{ flex: counts[o], backgroundColor: outcomeColor(o, colors) }} />)}
+    </View>
+  );
+}
+export function OutcomeKey({ counts, colors }: { counts: PracticeCounts; colors: AppColors }) {
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4 }}>
+      {ORDER.filter((o) => o !== 'rightUnknown' || counts[o] > 0).map((o) => (
+        <View key={o} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Feather name={OUTCOME[o].icon} size={13} color={outcomeColor(o, colors)} />
+          <Text style={{ fontSize: 13, lineHeight: 18, color: colors.textMuted }}>{OUTCOME[o].adult}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 const same = (a: unknown, b: unknown) => String(a ?? '').trim() === String(b ?? '').trim();
 
 /** The choices as they were shown, with the picked ones and the right one marked. */

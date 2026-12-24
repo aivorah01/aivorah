@@ -64,12 +64,14 @@ Requirements:
 3. Each question must have a "hint" — one gentle clue that does NOT give away the answer
 4. Each explanation must be encouraging and use a real-world example
 5. Questions must directly test the topic "${topic}"${passageText ? ' using ONLY the source material above' : ` — ${programLabel} style (concept-based, inquiry-driven)`}${arithmeticRule}
+${arithmeticRule ? 7 : 6}. Each question must have a "part": "understanding" when it checks that the student knows what the idea means, or "using" when the student must use the idea in a story or a new situation. Write at least 2 questions of each part.
 
 Return ONLY valid JSON — no markdown, no extra text:
 {
   "questions": [
     {
       "type": "mcq",
+      "part": "using",
       "question": "...",
       "options": ["option 1", "option 2", "option 3", "option 4"],
       "correct": 0,
@@ -78,6 +80,7 @@ Return ONLY valid JSON — no markdown, no extra text:
     },
     {
       "type": "fill_blank",
+      "part": "understanding",
       "question": "The process by which plants make food is called ___.",
       "correct": "photosynthesis",
       "hint": "It involves sunlight and leaves",

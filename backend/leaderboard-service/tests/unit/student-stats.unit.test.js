@@ -477,13 +477,13 @@ describe('Practise This Skill evidence per question', () => {
 describe('what the student saw is kept with each practice answer', () => {
   const { sanitizeEvidence } = require('../../services/student-stats');
   test('keeps the kind, the choices and the hint, within limits', () => {
-    const out = sanitizeEvidence({ type: 'mcq', options: Array(20).fill('x'.repeat(900)), hint: ' Think. ', attempts: 1, hintShown: true });
-    expect(out).toMatchObject({ type: 'mcq', hint: 'Think.', attempts: 1, hintShown: true });
+    const out = sanitizeEvidence({ type: 'mcq', part: 'using', options: Array(20).fill('x'.repeat(900)), hint: ' Think. ', attempts: 1, hintShown: true });
+    expect(out).toMatchObject({ type: 'mcq', part: 'using', hint: 'Think.', attempts: 1, hintShown: true });
     expect(out.options).toHaveLength(8);
     expect(out.options[0]).toHaveLength(300);
     expect(out.checked).toBeUndefined();
   });
   test('drops what is not usable, and remembers an answer that could not be marked', () => {
-    expect(sanitizeEvidence({ type: '<b>', options: 'a', hint: 5, checked: false })).toMatchObject({ type: undefined, options: undefined, hint: undefined, checked: false });
+    expect(sanitizeEvidence({ type: '<b>', part: 'x', options: 'a', hint: 5, checked: false })).toMatchObject({ type: undefined, part: undefined, options: undefined, hint: undefined, checked: false });
   });
 });

@@ -10,10 +10,10 @@ const API = `http://localhost:${people.ports.api}`;
 const shot = (page, name) => (process.env.SHOTS ? page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: true }) : null);
 
 const QUESTIONS = [
-  { type: 'mcq', question: 'What is the degree of 4x² + 3x + 1?', options: ['1', '2', '3', '4'], correct: 1, hint: 'Look for the highest power of x.', explanation: 'The highest power of x is 2.' },
-  { type: 'mcq', question: 'Which one is a polynomial?', options: ['x + 1/x', '√x + 2', 'x² - 5', '1/x²'], correct: 2, hint: 'Powers must be whole numbers.', explanation: 'All its powers are whole numbers.' },
+  { type: 'mcq', part: 'using', question: 'What is the degree of 4x² + 3x + 1?', options: ['1', '2', '3', '4'], correct: 1, hint: 'Look for the highest power of x.', explanation: 'The highest power of x is 2.' },
+  { type: 'mcq', part: 'understanding', question: 'Which one is a polynomial?', options: ['x + 1/x', '√x + 2', 'x² - 5', '1/x²'], correct: 2, hint: 'Powers must be whole numbers.', explanation: 'All its powers are whole numbers.' },
   { type: 'mcq', question: 'What is p(0) for p(x) = 5x + 7?', options: ['0', '5', '7', '12'], correct: 2, hint: '', explanation: 'Put 0 for x.' },
-  { type: 'mcq', question: 'How many zeroes can a linear polynomial have?', options: ['None', 'One', 'Two', 'Three'], correct: 1, hint: 'Think of a straight line crossing the x-axis.', explanation: 'A line crosses once.' },
+  { type: 'mcq', part: 'understanding', question: 'How many zeroes can a linear polynomial have?', options: ['None', 'One', 'Two', 'Three'], correct: 1, hint: 'Think of a straight line crossing the x-axis.', explanation: 'A line crosses once.' },
   { type: 'fill_blank', question: 'A polynomial with two terms is called a ____.', correct: 'binomial', hint: '', explanation: 'Bi means two.' },
 ];
 const json = (route, body) => route.fulfill({ json: body, headers: { 'access-control-allow-origin': '*' } });
@@ -75,9 +75,11 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
   });
 
   const seesEveryAnswer = async (page) => {
-    await expect(page.getByLabel('Right alone: 3')).toBeVisible();
-    await expect(page.getByLabel('Right with help: 2')).toBeVisible();
-    await expect(page.getByLabel('Wrong: 1')).toBeVisible();
+    // Bars, not counts: 5 marked answers, 4 right, 2 of them alone, and 8 of 10 for the explanation.
+    const all = page.getByTestId('overall');
+    for (const line of [/Understanding.*50%, needs work/, /Accuracy.*80%/, /Without hints.*40%, needs work/, /Using it.*100%/, /Explaining.*80%/]) await expect(all).toContainText(line);
+    await expect(page.getByText('Skill Checks', { exact: true })).toHaveCount(0);
+    await expect(page.getByLabel('Right alone: 3, Right with help: 2, Wrong: 1')).toBeVisible();
     await page.locator('[data-testid^="test-"]').first().click();
     await expect(page.getByTestId('answer-4')).toContainText('Wrong');
     await expect(page.getByTestId('answer-4')).toContainText('Picked first');

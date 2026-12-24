@@ -1,42 +1,55 @@
-// One student's practice tests: each topic, each test and every answer.
+// One student's results on one page: the five parts as bars, then each practice
+// topic with every answer, and each Skill Check skill.
 import React, { useCallback, useEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
-import { Btn, LoadBox, Pill, type Ui } from '../../../../features/assessment/ui';
+import { Btn, LoadBox, Parts, Pill, type Ui } from '../../../../features/assessment/ui';
 import { showDate } from '../../../../features/assessment/words';
+import { skillResultsApi } from '../../../../features/assessment/api';
+import type { LearnerConcept } from '../../../../features/assessment/types';
 import { practiceApi } from '../../../../features/practice/api';
-import { Choices, OutcomeCounts } from '../../../../features/practice/ui';
+import { Choices, OutcomeBar, OutcomeKey } from '../../../../features/practice/ui';
 import { howAnswered, LEVEL, levelColor, OUTCOME, outcomeColor } from '../../../../features/practice/words';
 import type { PracticeAnswer, PracticeDetail, PracticeTest, PracticeTopic } from '../../../../features/practice/types';
+import LessonsDone from './LessonsDone';
+import SkillCard from './SkillCard';
 
 const TESTS = 3;
 
 export default function PracticeView({ ui, colors, learnerId, asParent, find = '', onLoaded }: {
   ui: Ui; colors: AppColors; learnerId: string; asParent: boolean; find?: string; onLoaded?: (d: PracticeDetail) => void;
 }) {
-  const [data, setData] = useState<PracticeDetail | null>(null);
+  const [data, setData] = useState<(PracticeDetail & { skills: LearnerConcept[] }) | null>(null);
   const [error, setError] = useState('');
   const [search, setSearch] = useState(find);
   const [subject, setSubject] = useState('');
   const load = useCallback(async () => {
     setError('');
-    try { const d = await practiceApi.learner(learnerId, asParent); setData(d); onLoaded?.(d); } catch (err: any) { setError(err?.message || 'Could not load the practice tests.'); }
+    try {
+      const [d, checks] = await Promise.all([practiceApi.learner(learnerId, asParent), skillResultsApi.learner(learnerId, asParent)]);
+      setData({ ...d, skills: checks.concepts });
+      onLoaded?.(d);
+    } catch (err: any) { setError(err?.message || 'Could not load the results.'); }
   }, [learnerId, asParent, onLoaded]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- loads from the server when the student opens
   useEffect(() => { void load(); }, [load]);
 
   if (!data) return <LoadBox ui={ui} colors={colors} error={error} onRetry={load} />;
-  if (!data.topics.length) return <View style={ui.center} testID="practice-none"><Text style={[ui.muted, { textAlign: 'center' }]}>No practice test finished yet. Practice tests are in My Learning Paths, at the end of each topic.</Text></View>;
+  if (!data.topics.length && !data.skills.length) return <View style={ui.center} testID="practice-none"><Text style={[ui.muted, { textAlign: 'center' }]}>No result yet. Practice tests are in My Learning Paths, at the end of each topic. Skill Checks are for Grades 3 to 5.</Text></View>;
 
-  const subjects = [...new Set(data.topics.map((t) => t.subject))].sort();
+  const subjects = [...new Set([...data.topics, ...data.skills].map((t) => t.subject))].sort();
   const word = search.trim().toLowerCase();
   const topics = data.topics.filter((t) => (!subject || t.subject === subject) && `${t.topic} ${t.subject}`.toLowerCase().includes(word));
+  const skills = data.skills.filter((s) => (!subject || s.subject === subject) && `${s.title} ${s.subject}`.toLowerCase().includes(word));
   return (
     <View style={{ gap: 16 }} testID="practice-view">
-      <OutcomeCounts counts={data.counts} colors={colors} />
+      <View style={ui.card} testID="overall">
+        <Text style={ui.title}>All results together</Text>
+        <Parts ui={ui} colors={colors} mastery={data.measures} />
+      </View>
       <Text style={ui.muted}>
-        These numbers use the two newest tests of each topic. Right with help means the student opened the hint or needed another try.
+        The bars join practice tests and Skill Checks, and use the two newest tests of each topic. No answers yet means that no question has measured that part.
         {data.counts.rightUnknown > 0 ? ' Some older tests did not record hints and tries.' : ''}
         {data.limited ? ' Only the 100 newest tests are shown.' : ''}
       </Text>
@@ -46,8 +59,10 @@ export default function PracticeView({ ui, colors, learnerId, asParent, find = '
           {['', ...subjects].map((s) => <Btn key={s || 'all'} ui={ui} colors={colors} label={s || 'All subjects'} selected={subject === s} onPress={() => setSubject(s)} />)}
         </View>
       )}
-      {!topics.length && <Text style={ui.muted}>No topic matches.</Text>}
+      {!topics.length && !skills.length && <Text style={ui.muted}>No topic matches.</Text>}
       {topics.map((t) => <Topic key={`${t.subject}|${t.topic}|${t.grade}`} ui={ui} colors={colors} topic={t} />)}
+      {skills.map((s) => <SkillCard key={s.id} ui={ui} colors={colors} concept={s} />)}
+      {data.skills.length > 0 && <LessonsDone ui={ui} learnerId={learnerId} asParent={asParent} />}
     </View>
   );
 }
@@ -63,9 +78,11 @@ function Topic({ ui, colors, topic }: { ui: Ui; colors: AppColors; topic: Practi
       </View>
       <Text style={ui.muted}>{topic.subject}, {/^\d+$/.test(topic.grade) ? `Grade ${topic.grade}` : topic.grade}. {LEVEL[topic.level].help}</Text>
       {c.answers > 0 && (
-        <Text style={ui.text}>
-          Of {c.answers} answers: {c.rightAlone} right alone, {c.rightWithHelp} right with help, {c.wrong} wrong{c.rightUnknown ? `, ${c.rightUnknown} right but not known how` : ''}.
-        </Text>
+        <>
+          <Parts ui={ui} colors={colors} mastery={topic.measures} />
+          <Text style={[ui.text, { fontWeight: '700' }]}>Tests so far</Text>
+          <OutcomeKey counts={c} colors={colors} />
+        </>
       )}
       {(all ? topic.tests : topic.tests.slice(0, TESTS)).map((t) => <Test key={t.id} ui={ui} colors={colors} test={t} />)}
       {topic.tests.length > TESTS && <Btn ui={ui} colors={colors} label={all ? 'Show fewer tests' : `Show all ${topic.tests.length} tests`} onPress={() => setAll(!all)} />}
@@ -75,14 +92,21 @@ function Topic({ ui, colors, topic }: { ui: Ui; colors: AppColors; topic: Practi
 
 function Test({ ui, colors, test }: { ui: Ui; colors: AppColors; test: PracticeTest }) {
   const [open, setOpen] = useState(false);
-  const line = `${showDate(test.at)}: ${test.score}%, ${test.correct} of ${test.total} right`;
-  if (!test.questions.length) return <Text style={ui.muted}>{line}. Only the mark was saved for this older test.</Text>;
+  const line = showDate(test.at);
+  if (!test.questions.length) {
+    return (
+      <View style={{ gap: 5 }}>
+        <Text style={ui.muted}>{line}. Only the mark was saved for this older test.</Text>
+        <View accessible accessibilityLabel={`${test.score}%`} style={ui.track}><View style={[ui.fill, { width: `${test.score}%`, backgroundColor: colors.accentGreen }]} /></View>
+      </View>
+    );
+  }
   return (
     <View style={{ borderWidth: 1, borderColor: colors.borderColor, borderRadius: 12 }}>
-      <TouchableOpacity testID={`test-${test.id}`} onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`${line}. ${open ? 'Hide' : 'See'} the answers`} style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 }}>
-        <View style={{ flex: 1, gap: 2 }}>
+      <TouchableOpacity testID={`test-${test.id}`} onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`${line}: ${test.correct} of ${test.total} right. ${open ? 'Hide' : 'See'} the answers`} style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 }}>
+        <View style={{ flex: 1, gap: 8 }}>
           <Text style={ui.text}>{line}</Text>
-          <Text style={ui.muted}>{test.counts.rightAlone} alone, {test.counts.rightWithHelp} with help, {test.counts.wrong} wrong</Text>
+          <OutcomeBar counts={test.counts} colors={colors} />
         </View>
         <Feather name={open ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
       </TouchableOpacity>

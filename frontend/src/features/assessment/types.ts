@@ -48,18 +48,13 @@ export type CheckResult = {
   marks: { correct: number; total: number }; mastery: Mastery; next: NextStep;
 };
 
-export type LearnerRow = {
-  id: string; name: string; grade: string | null; section: string | null;
-  results: { conceptId: string; state: MasteryState; memoryCheckAt: string | null }[];
-};
-export type LearnerList = { concepts: { id: string; title: string }[]; learners: LearnerRow[] };
 export type Hypothesis = { id: string; title: string; confidence: number; strength: 'possible' | 'likely'; followUp: string; questions: number };
 export type TimelineEntry = {
   sessionId: string; purpose: Purpose; title: string; completedAt: string;
   correct: number; total: number; withHints: number; written: number;
 };
 export type LearnerConcept = ConceptStatus & { hypotheses: Hypothesis[]; timeline: TimelineEntry[] };
-export type LearnerDetail = { learner: Omit<LearnerRow, 'results'>; concepts: LearnerConcept[] };
+export type LearnerDetail = { learner: { id: string; name: string; grade: string | null; section: string | null }; concepts: LearnerConcept[] };
 
 export type Review = {
   id: string; learner: { id: string; name: string }; concept: string; question: string; solution: string;

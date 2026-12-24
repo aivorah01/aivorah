@@ -65,3 +65,10 @@ describe('normalizeQuizQuestion — mcq', () => {
     expect([...result.options].sort()).toEqual([...original].sort());
   });
 });
+
+test('keeps what the question measures, and nothing made up', () => {
+  const q = { type: 'mcq', question: 'Q', options: ['a', 'b', 'c', 'd'], correct: 0 };
+  expect(normalizeQuizQuestion({ ...q, part: 'using' }).part).toBe('using');
+  expect(normalizeQuizQuestion({ type: 'fill_blank', question: 'Q ___', correct: 'x', part: 'understanding' }).part).toBe('understanding');
+  expect(normalizeQuizQuestion({ ...q, part: 'other' })).not.toHaveProperty('part');
+});

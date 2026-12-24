@@ -3,7 +3,7 @@
 import ASSESSMENT_SERVER_URL from '../../config/assessmentServerUrl';
 import { authHeader } from '../../services/authHeader';
 import type {
-  Bank, Benchmark, CheckResponse, CheckResult, CheckSession, ConceptStatus, InvalidAnswer, Kpis, LearnerDetail, LearnerList, Library, Review, ReviewScore, ReviewStatus,
+  Bank, Benchmark, CheckResponse, CheckResult, CheckSession, ConceptStatus, InvalidAnswer, Kpis, LearnerDetail, Library, Review, ReviewScore, ReviewStatus,
 } from './types';
 
 export class AssessmentError extends Error {
@@ -62,7 +62,6 @@ export const skillCheckApi = {
 
 export const skillResultsApi = {
   // asParent: a teacher in their Parent profile sees their own children, not their class.
-  learners: (asParent = false) => call<LearnerList>('GET', `/learners${asParent ? '?as=parent' : ''}`),
   learner: (learnerId: string, asParent = false) => call<LearnerDetail>('GET', `/learners/${id(learnerId)}${asParent ? '?as=parent' : ''}`),
   reviews: () => call<{ reviews: Review[] }>('GET', '/reviews').then((d) => d.reviews),
   saveReview: (reviewId: string, score: ReviewScore, misconceptionConfirmed: boolean | null) =>
