@@ -83,8 +83,6 @@ export default function ParentSettingsScreen({ navigation }: any) {
                 <View style={styles.divider} />
                 <FieldRow label="Display Name" sub={user?.name || '—'} btnLabel="Change" onPress={() => data.openModal('name')} styles={styles} />
                 <View style={styles.divider} />
-                <FieldRow label="Email Address" sub={user?.email || '—'} styles={styles} />
-                <View style={styles.divider} />
                 <FieldRow label="Location" sub={user?.location || 'Not set'} btnLabel="Update" onPress={() => data.openModal('location')} styles={styles} />
               </View>
 

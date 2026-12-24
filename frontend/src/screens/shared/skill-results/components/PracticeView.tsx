@@ -83,7 +83,7 @@ function Done({ ui, colors, data }: { ui: Ui; colors: AppColors; data: PracticeD
   return (
     <View style={ui.card} testID="done">
       <Text style={ui.title}>Done so far</Text>
-      <View style={ui.row}>
+      <View style={[ui.row, { alignItems: 'stretch' }]}>
         {facts.map(([label, n]) => (
           <View key={label} accessible accessibilityLabel={`${label}: ${n}`} style={{ flexGrow: 1, flexBasis: 130, borderWidth: 1, borderColor: colors.borderColor, borderRadius: 12, padding: 12, gap: 2 }}>
             <Text style={{ fontSize: 22, fontWeight: '800', color: colors.textMain }}>{n}</Text>

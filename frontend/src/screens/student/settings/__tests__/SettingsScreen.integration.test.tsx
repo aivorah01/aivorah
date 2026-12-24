@@ -122,10 +122,10 @@ describe('SettingsScreen — opening a field modal', () => {
     expect(screen.getByTestId('settings-modal-name')).toBeTruthy();
   });
 
-  test('shows the email with no edit button', async () => {
+  test('shows the email once, with no edit button', async () => {
     await render(<SettingsScreen navigation={navProp()} route={{}} />);
-    expect(screen.getByTestId('settings-field-email-value')).toHaveTextContent('a@a.com');
-    expect(screen.queryByTestId('settings-field-email-edit-button')).toBeNull();
+    expect(screen.getAllByText('a@a.com')).toHaveLength(1);
+    expect(screen.queryByText('Email Address')).toBeNull();
   });
 
   test('pressing the real grade edit button opens the real Grade modal', async () => {

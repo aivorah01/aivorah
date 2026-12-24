@@ -82,9 +82,10 @@ describe('ParentSettingsScreen Integration', () => {
     expect(screen.getByText('Salem')).toBeTruthy();
   });
 
-  it('shows the email with no way to change it', async () => {
+  it('shows the email once, with no way to change it', async () => {
     await renderScreen();
-    expect(await screen.findByText('Email Address')).toBeTruthy();
+    expect(await screen.findAllByText('parent@example.com')).toHaveLength(1);
+    expect(screen.queryByText('Email Address')).toBeNull();
     expect(screen.getAllByText('Change')).toHaveLength(2); // display name and password only
   });
 

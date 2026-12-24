@@ -120,9 +120,10 @@ describe('TeacherSettingsScreen — Notifications integration', () => {
 });
 
 describe('TeacherSettingsScreen — Parent profile removed', () => {
-  test('shows the email with no way to change it', async () => {
+  test('shows the email once, with no way to change it', async () => {
     await render(<TeacherSettingsScreen navigation={navProp()} />);
-    expect(await screen.findByText('Email Address')).toBeTruthy();
+    expect(await screen.findAllByText('teacher@school.com')).toHaveLength(1);
+    expect(screen.queryByText('Email Address')).toBeNull();
     expect(screen.getAllByText('Change')).toHaveLength(2); // display name and password only
   });
 

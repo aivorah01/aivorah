@@ -251,8 +251,6 @@ export default function TeacherSettingsScreen({ navigation }: any) {
                 <View style={styles.divider} />
                 <FieldRow label="Display Name" sub={user?.name || '—'} btnLabel="Change" onPress={() => openModal('name')} styles={styles} testID="teacher-settings-name-change-button" />
                 <View style={styles.divider} />
-                <FieldRow label="Email Address" sub={user?.email || '—'} styles={styles} />
-                <View style={styles.divider} />
                 <FieldRow label="School / Institution" sub={user?.school || 'Not set'} btnLabel="Update" onPress={() => openModal('school')} styles={styles} />
               </View>
 
