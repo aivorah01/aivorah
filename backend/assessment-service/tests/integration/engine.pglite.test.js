@@ -424,6 +424,7 @@ describe('practice tests in My Learning Paths', () => {
     expect(r.body.topics[0]).toMatchObject({ level: 'needs_practice', total: 3 });
     expect(r.body.topics[0].measures).toEqual(r.body.measures); // the only topic
     expect(r.body.topics[0].tests.map((t) => t.counts.wrong)).toEqual([1, 5, 5]);
+    expect(r.body.topics[0].tests.map((t) => t.scores.accuracy)).toEqual([0.8, 0, 0]);
     expect(r.body.topics[0].tests[0].questions[4]).toMatchObject({ outcome: 'wrong', answer: '54', correctAnswer: '56', options: ['54', '56'], hint: 'Think of 7 x 7 and add 7.' });
   });
   test('Skill Checks and practice tests are one result, the same in the list and on the page', async () => {
@@ -459,7 +460,7 @@ describe('running it', () => {
   test('health, ready, version, API description, correlation ids', async () => {
     expect((await get('/health')).body.service).toBe('aivorah-assessment-service');
     expect((await get('/ready')).status).toBe(200);
-    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.5.0', contentContract: 'content.v1' });
+    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.6.0', contentContract: 'content.v1' });
     const mine = await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'trace-12345');
     expect(mine.headers['x-correlation-id']).toBe('trace-12345');
     expect((await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'a b"c')).headers['x-correlation-id']).toMatch(/^[0-9a-f-]{36}$/);

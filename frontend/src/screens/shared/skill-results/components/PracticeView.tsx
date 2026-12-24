@@ -9,6 +9,7 @@ import { showDate } from '../../../../features/assessment/words';
 import { skillResultsApi } from '../../../../features/assessment/api';
 import type { LearnerConcept } from '../../../../features/assessment/types';
 import { practiceApi } from '../../../../features/practice/api';
+import Improvement from '../../../../features/practice/Improvement';
 import ResultCharts from '../../../../features/practice/ResultCharts';
 import { Choices, OutcomeBar, OutcomeKey } from '../../../../features/practice/ui';
 import { howAnswered, LEVEL, levelColor, OUTCOME, outcomeColor } from '../../../../features/practice/words';
@@ -50,6 +51,7 @@ export default function PracticeView({ ui, colors, learnerId, asParent, find = '
         <Text style={ui.title}>All results together</Text>
         <Parts ui={ui} colors={colors} mastery={data.measures} />
       </View>
+      <Improvement ui={ui} colors={colors} topics={data.topics} />
       <ResultCharts ui={ui} colors={colors} title="By subject and chapter" subjects={data.subjects} classes={data.classes} chaptersComplete={data.chaptersComplete} />
       <Text style={ui.muted}>
         The bars join practice tests and Skill Checks, and use the two newest tests of each topic. No answers yet means that no question has measured that part.

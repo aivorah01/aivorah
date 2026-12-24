@@ -4,7 +4,7 @@ const supabase = require('./supabase');
 const { must } = require('./errors');
 const { allRows } = require('./access');
 const catalogue = require('./catalogue');
-const { topicsFrom, countOutcomes, addCounts, averageParts, meanParts, breakdown, gradeOf, questionView, asked, NEWEST_TESTS } = require('../domain/practice');
+const { topicsFrom, countOutcomes, addCounts, averageParts, meanParts, breakdown, gradeOf, testParts, questionView, asked, NEWEST_TESTS } = require('../domain/practice');
 
 const { chaptersFor } = require('./chapters');
 
@@ -102,7 +102,7 @@ async function practiceDetail(learner) {
       ...t, chapter: chapterOf({ ...t, curriculum })?.chapter || null, total, measures: measures([parts]),
       tests: tests.map((r) => ({
         id: r.id, at: r.created_at, score: Math.round(Number(r.score)), correct: r.correct_answers, total: r.total_questions,
-        seconds: r.time_spent_seconds || 0, counts: countOutcomes(asked(r)), questions: asked(r).map(questionView),
+        seconds: r.time_spent_seconds || 0, counts: countOutcomes(asked(r)), scores: testParts(r), questions: asked(r).map(questionView),
       })),
     })),
   };

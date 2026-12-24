@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Aivorah Assessment Engine",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "description": "Reached at /assessment on the Aivorah backend. A change that breaks a caller needs /v2."
   },
   "servers": [
@@ -2940,7 +2940,8 @@
                       "total",
                       "seconds",
                       "counts",
-                      "questions"
+                      "questions",
+                      "scores"
                     ],
                     "properties": {
                       "id": {
@@ -3039,6 +3040,9 @@
                             }
                           }
                         }
+                      },
+                      "scores": {
+                        "$ref": "#/components/schemas/Measures/properties/scores"
                       }
                     }
                   }

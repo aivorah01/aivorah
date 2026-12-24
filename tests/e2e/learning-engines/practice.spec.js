@@ -77,6 +77,7 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
   const seesEveryAnswer = async (page) => {
     // Bars, not counts: 5 marked answers, 4 right, 2 of them alone, and 8 of 10 for the explanation.
     await expect(page.getByLabel('Practice tests done: 1')).toBeVisible();
+    await expect(page.getByTestId('trend-too-few')).toContainText('only one week');
     const all = page.getByTestId('overall');
     for (const line of [/Understanding.*50%, needs work/, /Accuracy.*80%/, /Without hints.*40%, needs work/, /Using it.*100%/, /Explaining.*80%/]) await expect(all).toContainText(line);
     const charts = page.getByTestId('result-charts');
@@ -130,6 +131,27 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
       await page.context().close();
     });
   }
+
+  await test.step('improvement by week and by month', async () => {
+    // The same test, taken again and again in the past, worse each time further back.
+    const past = [[9, 3], [16, 2], [37, 2], [70, 1]];
+    for (const [days, right] of past) {
+      await sql(`insert into topic_attempts (student_id, topic, subject, grade, curriculum, total_questions, correct_answers, score, created_at) values ('${older.id}', 'Polynomials', 'Mathematics', 'Grade 9', 'CBSE', 5, ${right}, ${right * 20}, now() - interval '${days} days')`);
+    }
+    const page = await open(browser, olderParent, `/parent/skill-results?learnerId=${older.id}`);
+    const card = page.getByTestId('improvement');
+    await expect(card.getByTestId('change-accuracy')).toContainText('Accuracy: up 20 points');
+    await card.scrollIntoViewIfNeeded();
+    await shot(page, 'improvement-week');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await card.getByTestId('trend-month').click();
+    await expect(card.getByTestId('trend-column')).toHaveCount(6);
+    await card.scrollIntoViewIfNeeded();
+    await shot(page, 'improvement-month-phone');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    expect(page.problems).toEqual([]);
+    await page.context().close();
+  });
 
   await test.step('a progress page can open the student directly; a phone shows it well', async () => {
     const page = await open(browser, teacher, `/teacher/skill-results?learnerId=${older.id}`);

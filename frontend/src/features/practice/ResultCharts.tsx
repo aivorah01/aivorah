@@ -10,6 +10,7 @@ import { Btn, Parts, type Ui } from '../assessment/ui';
 import { DIMENSION, DIMENSIONS, percent } from '../assessment/words';
 import type { Dimension } from '../assessment/types';
 import { byClass, classOf } from './classOf';
+import { Choice } from './ui';
 import { hasResult, many } from './words';
 import type { ChapterResult, ClassResult, Measures, SubjectResult } from './types';
 
@@ -115,14 +116,5 @@ function Details({ ui, colors, row, measure, by }: { ui: Ui; colors: AppColors; 
       {row.inside.map((r) => <Bar key={r.key} ui={ui} colors={colors} row={r} measure={measure} />)}
       {row.topics.length > 0 && <Text style={ui.muted}><Text style={{ color: colors.textMain, fontWeight: '700' }}>Inside: </Text>{row.topics.join('; ')}</Text>}
     </View>
-  );
-}
-
-function Choice({ ui, colors, label, on, onPress, testID }: { ui: Ui; colors: AppColors; label: string; on: boolean; onPress: () => void; testID: string }) {
-  return (
-    <TouchableOpacity testID={testID} onPress={onPress} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: on }}
-      style={[ui.pill, { minHeight: 36, justifyContent: 'center', paddingHorizontal: 14, borderColor: on ? colors.primary : colors.borderColor, borderWidth: on ? 2 : 1 }]}>
-      <Text style={[ui.pillText, { color: on ? colors.textMain : colors.textMuted }]}>{label}</Text>
-    </TouchableOpacity>
   );
 }

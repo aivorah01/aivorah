@@ -54,6 +54,14 @@ function partsOf(questions) {
   };
 }
 
+/** The parts of one test. An old test that saved only its mark still has its accuracy. */
+function testParts(test) {
+  const questions = asked(test);
+  const parts = partsOf(questions);
+  if (!questions.length && test.total_questions > 0) parts.accuracy = Math.min(1, (test.correct_answers || 0) / test.total_questions);
+  return Object.fromEntries(DIMENSIONS.map((d) => [d, round(parts[d])]));
+}
+
 const meanParts = (list) => Object.fromEntries(DIMENSIONS.map((d) => [d, mean(list.map((s) => s?.[d]).filter((v) => typeof v === 'number'))]));
 /** One result from many topics and skills: each one counts once in every part it measures. */
 function averageParts(list, floors) {
@@ -136,4 +144,4 @@ const questionView = (q) => ({
   reasoning: text(q.reasoning), feedback: q.type === 'spoken' ? text(q.evaluation?.feedback) : '',
 });
 
-module.exports = { outcomeOf, countOutcomes, addCounts, levelOf, partsOf, averageParts, meanParts, breakdown, gradeOf, topicsFrom, questionView, asked, NEWEST_TESTS, ENOUGH };
+module.exports = { outcomeOf, countOutcomes, addCounts, levelOf, partsOf, averageParts, meanParts, breakdown, gradeOf, testParts, topicsFrom, questionView, asked, NEWEST_TESTS, ENOUGH };

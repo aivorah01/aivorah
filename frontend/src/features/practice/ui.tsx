@@ -1,8 +1,9 @@
 // Pieces shared by the student's result page and the adults' practice results.
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../theme';
+import type { Ui } from '../assessment/ui';
 import type { Outcome, PracticeCounts } from './types';
 import { OUTCOME, outcomeColor } from './words';
 
@@ -75,5 +76,15 @@ export function Choices({ options, answer, firstAnswer, correct, colors, forStud
         );
       })}
     </View>
+  );
+}
+
+/** A small button for one of several choices, such as the part of the result a chart shows. */
+export function Choice({ ui, colors, label, on, onPress, testID }: { ui: Ui; colors: AppColors; label: string; on: boolean; onPress: () => void; testID: string }) {
+  return (
+    <TouchableOpacity testID={testID} onPress={onPress} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: on }}
+      style={[ui.pill, { minHeight: 36, justifyContent: 'center', paddingHorizontal: 14, borderColor: on ? colors.primary : colors.borderColor, borderWidth: on ? 2 : 1 }]}>
+      <Text style={[ui.pillText, { color: on ? colors.textMain : colors.textMuted }]}>{label}</Text>
+    </TouchableOpacity>
   );
 }

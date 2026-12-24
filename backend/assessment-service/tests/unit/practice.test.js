@@ -1,4 +1,4 @@
-const { outcomeOf, countOutcomes, levelOf, partsOf, averageParts, breakdown, topicsFrom, questionView } = require('../../domain/practice');
+const { outcomeOf, countOutcomes, levelOf, partsOf, averageParts, breakdown, testParts, topicsFrom, questionView } = require('../../domain/practice');
 
 const alone = { isCorrect: true, attempts: 1, hintShown: false, type: 'mcq' };
 const hinted = { isCorrect: true, attempts: 1, hintShown: true, type: 'mcq' };
@@ -69,4 +69,9 @@ test('by subject and chapter: every student counts once, chapters in book order'
   ]);
   expect(science).toMatchObject({ students: 1, measures: { below: ['reasoning'] }, chapters: [{ kind: 'skill_check', chapter: null, topics: ['Light'] }] });
   expect(breakdown([], floors)).toEqual([]);
+});
+
+test('one test has its own five parts, and an old test keeps the accuracy it was marked with', () => {
+  expect(testParts({ per_question_results: [alone, wrong, wrong], total_questions: 3, correct_answers: 1 })).toEqual({ conceptual: null, accuracy: 0.3333, independence: 0.3333, application: null, reasoning: null });
+  expect(testParts({ per_question_results: null, total_questions: 5, correct_answers: 4 })).toEqual({ conceptual: null, accuracy: 0.8, independence: null, application: null, reasoning: null });
 });

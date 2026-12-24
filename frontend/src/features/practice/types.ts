@@ -30,7 +30,7 @@ export type PracticeAnswer = {
 };
 export type PracticeTest = {
   id: string; at: string; score: number; correct: number; total: number; seconds: number;
-  counts: PracticeCounts; questions: PracticeAnswer[];
+  counts: PracticeCounts; scores: Measures['scores']; questions: PracticeAnswer[];
 };
 export type PracticeTopic = {
   topic: string; chapter: string | null; subject: string; grade: string; level: PracticeLevel; counts: PracticeCounts; measures: Measures;

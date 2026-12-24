@@ -54,13 +54,14 @@ const PRACTICE = { chaptersComplete: true, subjects: [{ ...MATHS, students: 2 },
   { id: 'l2', name: 'Bala', grade: '4', section: 'B', tests: 0, lastAt: null, counts: counts(0, 0, 0), topics: [], checks: [], measures: measures(null, null, null, null, null) },
   { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A', tests: 3, lastAt: '2026-12-22T06:00:00Z', counts: counts(3, 1, 6), topics: [{ topic: 'Polynomials', subject: 'Mathematics', level: 'needs_practice' }, { topic: 'Light', subject: 'Science', level: 'strong' }], checks: [], measures: measures(0.75, 0.71, 0.64, 1, 0.67) },
 ] };
+const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
 const answer = (o: any) => ({ question: 'What is 7 x 8?', type: 'mcq', options: ['54', '56', '63'], answer: '56', firstAnswer: '56', correctAnswer: '56', outcome: 'rightAlone', attempts: 1, hintShown: false, hint: 'Think of 7 x 7.', reasoning: '', feedback: '', ...o });
 const PRACTICE_DETAIL = {
   learner: { id: 'l9', name: 'Dev', grade: 'Grade 10', section: 'A' }, counts: counts(3, 1, 6), limited: false, chaptersComplete: false, subjects: [MATHS, SCIENCE], classes: [], measures: measures(0.75, 0.71, 0.64, 1, 0.67),
   topics: [
     { topic: 'Polynomials', subject: 'Mathematics', grade: 'Grade 10', level: 'needs_practice', counts: counts(1, 1, 1), measures: measures(null, 0.67, 0.33, null, 0.4, ['reasoning']), total: 2, lastAt: '2026-12-22T06:00:00Z', tests: [
-      { id: 't1', at: '2026-12-22T06:00:00Z', score: 67, correct: 2, total: 3, seconds: 60, counts: counts(1, 1, 1), questions: [answer({}), answer({ outcome: 'rightWithHelp', hintShown: true }), answer({ outcome: 'wrong', firstAnswer: '54', answer: '63', attempts: 2, hintShown: true })] },
-      { id: 't0', at: '2026-12-01T06:00:00Z', score: 40, correct: 2, total: 5, seconds: 60, counts: counts(0, 0, 0), questions: [] },
+      { id: 't1', at: daysAgo(0), scores: measures(null, 0.67, 0.33, null, 0.4).scores, score: 67, correct: 2, total: 3, seconds: 60, counts: counts(1, 1, 1), questions: [answer({}), answer({ outcome: 'rightWithHelp', hintShown: true }), answer({ outcome: 'wrong', firstAnswer: '54', answer: '63', attempts: 2, hintShown: true })] },
+      { id: 't0', at: daysAgo(14), scores: measures(null, 0.4, null, null, null).scores, score: 40, correct: 2, total: 5, seconds: 60, counts: counts(0, 0, 0), questions: [] },
     ] },
     { topic: 'Light', subject: 'Science', grade: '10', level: 'strong', counts: counts(5, 0, 0), measures: measures(null, 1, 1, null, null), total: 1, lastAt: '2026-12-20T06:00:00Z', tests: [] },
   ],
@@ -162,6 +163,11 @@ test('every class is listed; a search by topic finds the student and opens that 
   expect(screen.queryByText(/3 right alone/)).toBeNull(); // bars, not counts
   expect(screen.getByLabelText('Right alone: 1, Right with help: 1, Wrong: 1')).toBeTruthy();
   expect(screen.getByText(/Only the mark was saved/)).toBeTruthy();
+  expect(screen.getByTestId('change-accuracy')).toHaveTextContent(/Accuracy: up 27 points\s+40% \(week of .*\), then 67% \(week of .*\)/);
+  expect(screen.getByTestId('change-reasoning')).toHaveTextContent(/Explaining: not enough tests to compare/);
+  expect(screen.getAllByTestId('trend-column')).toHaveLength(8);
+  await user.press(screen.getByTestId('trend-month'));
+  expect(screen.getAllByTestId('trend-column')).toHaveLength(6);
   await user.press(screen.getByTestId('test-t1'));
   expect(screen.getByText('1 try, no hint')).toBeTruthy();
   expect(screen.getByText('1 try, hint seen')).toBeTruthy();
