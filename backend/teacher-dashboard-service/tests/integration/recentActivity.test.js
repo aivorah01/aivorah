@@ -169,4 +169,16 @@ describe('GET /student/recent-activity/by-teacher/:teacherId', () => {
     expect(res.status).toBe(500);
     expect(res.body.error).toBe('connection lost');
   });
+
+  test('a passed test and the finished topic show the topic once', async () => {
+    const now = new Date().toISOString();
+    mockSb.setTable('teacher_student', { data: [{ student_id: STUDENT_UUID }], error: null });
+    mockSb.setTable('users', { data: [{ id: STUDENT_UUID, name: 'Aarav' }], error: null });
+    mockSb.setTable('topic_attempts', { data: [1, 2].map(() => ({ student_id: STUDENT_UUID, topic: 'Fractions', subject: 'Maths', created_at: now })), error: null });
+    ['assignments', 'challenge_assignments', 'student_stats'].forEach(t => mockSb.setTable(t, { data: [], error: null }));
+
+    const res = await request(app).get(`/student/recent-activity/by-teacher/${TEACHER_UUID}`);
+
+    expect(res.body.map(e => e.title)).toEqual(['Fractions']);
+  });
 });

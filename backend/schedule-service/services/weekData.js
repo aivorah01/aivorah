@@ -67,7 +67,7 @@ async function loadStudentRows(student, week) {
       .eq('student_id', student.id).gte('due_date', week.start).lte('due_date', week.end),
     supabase.from('schedule_events').select(EVENT_COLUMNS)
       .in('student_id', eventOwners).gte('event_date', week.start).lte('event_date', week.end),
-    supabase.from('topic_attempts').select('topic, subject, score, passed, created_at')
+    supabase.from('topic_attempts').select('topic, subject, score, passed, total_questions, created_at')
       .eq('student_id', student.id).gte('created_at', ts.from).lt('created_at', ts.to),
   ]);
   const assignments = must(assignmentsRes, 'assignments');
@@ -152,7 +152,7 @@ async function loadTeacherRows(teacher, cls, linked, week) {
         .eq('assigned_by_id', String(teacher.id)).in('student_id', ids).gte('due_date', week.start).lte('due_date', week.end)
       : Promise.resolve({ data: [] }),
     ids.length
-      ? supabase.from('topic_attempts').select('student_id, topic, subject, score, passed, created_at')
+      ? supabase.from('topic_attempts').select('student_id, topic, subject, score, passed, total_questions, created_at')
         .in('student_id', ids).gte('created_at', ts.from).lt('created_at', ts.to)
       : Promise.resolve({ data: [] }),
   ]);

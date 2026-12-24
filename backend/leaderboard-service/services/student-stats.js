@@ -476,7 +476,7 @@ async function getStudentPerformance(id) {
 
   const { data: attempts, error } = await supabase
     .from('topic_attempts')
-    .select('topic, subject, grade, score, created_at')
+    .select('topic, subject, grade, score, total_questions, created_at')
     .eq('student_id', id)
     .order('created_at', { ascending: true });
   if (error || !attempts) return { topics: {}, avgScore: null, topicCount: 0 };
@@ -486,7 +486,8 @@ async function getStudentPerformance(id) {
 
   for (const a of attempts) {
     const topic = a.topic || '';
-    if (!topic || typeof a.score !== 'number') continue;
+    // completeLesson() rows (no questions, score 100) are not tests.
+    if (!topic || typeof a.score !== 'number' || a.total_questions === 0) continue;
 
     if (!topicMap[topic]) {
       topicMap[topic] = { subject: a.subject || '', grade: a.grade || '', quizScores: [], sessions: 0, lastActivity: '' };

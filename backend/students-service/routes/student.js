@@ -318,8 +318,12 @@ router.get('/:id/mistake-trends', async (req, res) => {
     if (grade)   query = query.eq('grade', grade);
     if (rowLimit) query = query.limit(parseInt(rowLimit) || 200);
 
-    const { data: attempts, error } = await query;
+    const { data: rows, error } = await query;
     if (error) return res.status(500).json({ error: error.message });
+
+    // Finishing a topic also saves a row with no questions and a score of 100
+    // (leaderboard-service completeLesson). It is not a test.
+    const attempts = (rows || []).filter(a => a.total_questions !== 0);
 
     // Group by topic
     const byTopic = {};

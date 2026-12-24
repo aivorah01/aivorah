@@ -6,6 +6,10 @@ const { fetchSyllabusTopics } = require('../services/syllabusTopics');
 const { computeTopicStatus } = require('../utils/topicStatus');
 const { computeStudentStatus } = require('../utils/studentStatus');
 
+// Finishing a topic also saves a row with no questions and a score of 100
+// (leaderboard-service completeLesson): the topic is done, but it is not a test.
+const isTest = (a) => a.total_questions !== 0;
+
 // ── Helpers ────────────────────────────────────────────────
 // Ported verbatim from ai-mentor/server/routes/student.js (2026-08-24) —
 // only the 3 teacher-dashboard endpoints and what they depend on. See that
@@ -134,8 +138,15 @@ router.get('/recent-activity/by-teacher/:teacherId', async (req, res) => {
         timestamp: s.updated_at,
       }));
 
+    // The passed test and the finished topic are two rows: show the topic once.
+    const shown = new Set();
+    const passedOnce = (attempts ?? []).filter(a => {
+      const key = `${a.student_id}|${a.subject || ''}|${a.topic}`;
+      return !shown.has(key) && shown.add(key);
+    });
+
     const events = [
-      ...(attempts ?? []).map(a => ({
+      ...passedOnce.map(a => ({
         studentId: a.student_id,
         name: nameMap[a.student_id] || 'Student',
         type: 'topic',
@@ -279,7 +290,7 @@ router.get('/by-teacher/:teacherId', async (req, res) => {
         .in('student_id', studentIds),
       supabase
         .from('topic_attempts')
-        .select('student_id, topic, subject, passed, score')
+        .select('student_id, topic, subject, passed, score, total_questions')
         .in('student_id', studentIds),
       supabase
         .from('student_subject_time')
@@ -316,6 +327,7 @@ router.get('/by-teacher/:teacherId', async (req, res) => {
         if (!passedTopicsMap[a.student_id]) passedTopicsMap[a.student_id] = new Set();
         passedTopicsMap[a.student_id].add(a.topic);
       }
+      if (!isTest(a)) return;
       if (!quizStatsMap[a.student_id]) quizStatsMap[a.student_id] = { attempts: 0, bestScore: null };
       quizStatsMap[a.student_id].attempts += 1;
       if (typeof a.score === 'number') {
@@ -756,7 +768,7 @@ router.get('/by-teacher/:teacherId/heatmap', async (req, res) => {
     // Full attempt history (need score / attempt_number / created_at for the composite).
     const { data: allAttempts } = await supabase
       .from('topic_attempts')
-      .select('student_id, topic, subject, grade, score, passed, attempt_number, created_at')
+      .select('student_id, topic, subject, grade, score, passed, attempt_number, total_questions, created_at')
       .in('student_id', studentIds);
 
     // completed_topics from student_stats — topics finished via the Learning Path
@@ -770,6 +782,8 @@ router.get('/by-teacher/:teacherId/heatmap', async (req, res) => {
     const byStudentTopic = {};
     const topicSubject = {}; // topic → subject (for the column list)
     (allAttempts ?? []).forEach(a => {
+      if (a.subject && !topicSubject[a.topic]) topicSubject[a.topic] = a.subject;
+      if (!isTest(a)) { (completedMap[a.student_id] ??= new Set()).add(a.topic); return; }
       if (!byStudentTopic[a.student_id]) byStudentTopic[a.student_id] = {};
       if (!byStudentTopic[a.student_id][a.topic]) byStudentTopic[a.student_id][a.topic] = { subject: a.subject || null, attempts: [] };
       byStudentTopic[a.student_id][a.topic].attempts.push({
@@ -778,7 +792,6 @@ router.get('/by-teacher/:teacherId/heatmap', async (req, res) => {
         attemptNumber: a.attempt_number,
         date: a.created_at,
       });
-      if (a.subject && !topicSubject[a.topic]) topicSubject[a.topic] = a.subject;
     });
 
     // Real syllabus topics per student's (curriculum, grade, subject) — so the
@@ -883,14 +896,14 @@ router.get('/by-teacher/:teacherId/subject-summary', async (req, res) => {
 
     const { data: attempts } = await supabase
       .from('topic_attempts')
-      .select('student_id, subject, score, time_spent_seconds')
+      .select('student_id, subject, score, total_questions, time_spent_seconds')
       .in('student_id', studentIds);
 
     const bySubject = {};
     const allScores = [];
     const allTimes = [];
     (attempts ?? []).forEach(a => {
-      if (typeof a.score !== 'number' || !isRealSubject(a.subject)) return;
+      if (!isTest(a) || typeof a.score !== 'number' || !isRealSubject(a.subject)) return;
       if (!bySubject[a.subject]) bySubject[a.subject] = { scores: [], times: [] };
       bySubject[a.subject].scores.push(a.score);
       allScores.push(a.score);
@@ -938,7 +951,7 @@ router.get('/:studentId/topic/:topic/attempts', async (req, res) => {
       .order('attempt_number', { ascending: true });
     if (error) return res.status(500).json({ error: error.message });
 
-    const rows = (attempts ?? []).map(a => ({
+    const rows = (attempts ?? []).filter(isTest).map(a => ({
       attemptNumber: a.attempt_number,
       score: a.score != null ? parseFloat(a.score) : null,
       passed: a.passed,

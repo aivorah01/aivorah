@@ -72,4 +72,15 @@ describe('GET /student/:studentId/topic/:topic/attempts', () => {
 
     expect(res.status).toBe(500);
   });
+
+  test('a finished topic (no questions, score 100) is not listed as a test', async () => {
+    mockSb.setTable('topic_attempts', { data: [
+      { attempt_number: 1, score: 83, passed: true, total_questions: 6, correct_answers: 5, time_spent_seconds: 86, created_at: '2026-08-10T00:00:00Z' },
+      { attempt_number: 1, score: 100, passed: true, total_questions: 0, correct_answers: 0, time_spent_seconds: 0, created_at: '2026-08-10T00:00:01Z' },
+    ], error: null });
+
+    const res = await request(app).get(`/student/${S1}/topic/Fractions/attempts`);
+
+    expect(res.body.attempts.map(a => a.score)).toEqual([83]);
+  });
 });

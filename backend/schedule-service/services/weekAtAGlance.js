@@ -129,6 +129,9 @@ function eventItem(e) {
 // ── Topic practice → learning / practice items ────────────────────────────
 // One item per topic: passed at least once this week → 'learning' (done);
 // only failed attempts → 'practice' (recommended), so a topic never shows twice.
+// Finishing a topic also saves a row with no questions and a score of 100:
+// it marks the topic as done, but it is not a test.
+const isTest = (a) => a.total_questions !== 0;
 function topicItems(attempts, week, tz) {
   const byTopic = new Map();
   for (const a of attempts || []) {
@@ -143,14 +146,15 @@ function topicItems(attempts, week, tz) {
     list.sort((x, y) => String(x.created_at).localeCompare(String(y.created_at)));
     const latest = list[list.length - 1];
     const passed = list.some((x) => x.passed);
-    const best = Math.round(Math.max(...list.map((x) => Number(x.score) || 0)));
+    const tests = list.filter(isTest);
+    const best = tests.length ? Math.round(Math.max(...tests.map((x) => Number(x.score) || 0))) : null;
     items.push({
       id: `topic:${key}`,
       kind: passed ? 'learning' : 'practice',
       sourceType: 'topic',
       sourceId: latest.topic,
       title: latest.topic || 'Topic',
-      subtitle: [latest.subject, `best ${best}%`, `${list.length} attempt${list.length === 1 ? '' : 's'}`].filter(Boolean).join(' · '),
+      subtitle: [latest.subject, tests.length && `best ${best}%`, tests.length && `${tests.length} attempt${tests.length === 1 ? '' : 's'}`].filter(Boolean).join(' · '),
       subject: latest.subject || null,
       date: latest.date,
       time: null,
@@ -277,7 +281,7 @@ function buildStudentWeek({ student, rows, week, today, tz = 0, viewer = 'studen
   sortItems(items);
 
   const work = items.filter((i) => i.kind === 'assignment' || i.kind === 'assessment');
-  const scored = (rows.attempts || []).filter((a) => inWeek(localDate(a.created_at, tz), week));
+  const scored = (rows.attempts || []).filter((a) => isTest(a) && inWeek(localDate(a.created_at, tz), week));
   const summary = {
     total: items.length,
     tasks: work.length,

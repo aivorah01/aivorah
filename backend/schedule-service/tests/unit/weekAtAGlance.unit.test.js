@@ -100,6 +100,19 @@ describe('buildStudentWeek', () => {
     expect(summary.averageScore).toBe(52); // (40 + 85 + 30) / 3
   });
 
+  test('a finished topic (no questions, score 100) is shown as learned, not as a test', () => {
+    const at = '2026-11-25T10:00:00Z';
+    const attempts = [
+      { topic: 'Squares', subject: 'Mathematics', score: 83, passed: true, total_questions: 6, created_at: at },
+      { topic: 'Squares', subject: 'Mathematics', score: 100, passed: true, total_questions: 0, created_at: at },
+      { topic: 'Cubes', subject: 'Mathematics', score: 100, passed: true, total_questions: 0, created_at: at },
+    ];
+    const { items, summary } = buildStudentWeek({ student, rows: { attempts }, week, today });
+    expect(items.find((i) => i.title === 'Squares')).toMatchObject({ kind: 'learning', score: 83, subtitle: 'Mathematics · best 83% · 1 attempt' });
+    expect(items.find((i) => i.title === 'Cubes')).toMatchObject({ kind: 'learning', score: null, subtitle: 'Mathematics' });
+    expect(summary.averageScore).toBe(83);
+  });
+
   test('summary, day strip and filters only count real items', () => {
     const { summary, days, filters } = buildStudentWeek({ student, rows: baseRows(), week, today });
     expect(summary).toMatchObject({ tasks: 4, completed: 1, dueToday: 1, overdue: 1, upcoming: 1, events: 1 });

@@ -405,7 +405,7 @@ export default function ParentProgressScreen({ navigation, route }: any) {
                             <Text style={{ fontFamily: fonts.serif, fontSize: 12, fontWeight: '700', color: colors.textMain }} numberOfLines={1}>{t.topic}</Text>
                             <Text style={{ fontFamily: fonts.serif, fontSize: 10, color: colors.textDim }}>
                               {t.totalAttempts} attempt{t.totalAttempts !== 1 ? 's' : ''}
-                              {t.totalAttempts > 1 && t.attempts?.[0]?.score != null ? ` · Best: ${t.latestScore}%` : ''}
+                              {t.totalAttempts > 1 && t.attempts?.[0]?.score != null ? ` · Best: ${t.bestScore ?? t.latestScore}%` : ''}
                             </Text>
                           </View>
                           <View style={{ alignItems: 'flex-end' }}>

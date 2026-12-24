@@ -46,6 +46,22 @@ describe('GET /student/by-teacher/:teacherId/heatmap', () => {
     expect(res.body).toEqual({ students: [], topics: [] });
   });
 
+  test('a finished topic (no questions, score 100) is mastered, with no made-up score', async () => {
+    const row = { student_id: S1, subject: 'Mathematics', grade: 'Grade 4', passed: true, attempt_number: 1, created_at: '2026-08-20T00:00:00Z' };
+    mockSb.setTable('teacher_student', { data: [linkRow(S1)], error: null });
+    mockSb.setTable('topic_attempts', { data: [
+      { ...row, topic: 'Fractions', score: 83, total_questions: 6 },
+      { ...row, topic: 'Fractions', score: 100, total_questions: 0 },
+      { ...row, topic: 'Decimals', score: 100, total_questions: 0 },
+    ], error: null });
+
+    const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}/heatmap`);
+
+    const { Fractions, Decimals } = res.body.students[0].topicStatus;
+    expect(Fractions).toMatchObject({ status: 'mastered', attempts: 1, bestScore: 83, latestScore: 83 });
+    expect(Decimals).toMatchObject({ status: 'mastered', attempts: 0, bestScore: null, subject: 'Mathematics' });
+  });
+
   test('a topic with a real passing attempt shows as mastered for that student and appears in the topic column list', async () => {
     mockSb.setTable('teacher_student', { data: [linkRow(S1)], error: null });
     mockSb.setTable('topic_attempts', {

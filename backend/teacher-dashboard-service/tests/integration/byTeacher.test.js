@@ -121,6 +121,20 @@ describe('GET /student/by-teacher/:teacherId', () => {
     expect(res.body[0].quizBestScore).toBe(85);
   });
 
+  test('a finished topic (no questions, score 100) counts as completed, not as a quiz', async () => {
+    mockSb.setTable('teacher_student', { data: [linkRow()], error: null });
+    mockSb.setTable('student_stats', { data: [{ student_id: S1, completed_topics: [] }], error: null });
+    mockSb.setTable('topic_attempts', { data: [
+      { student_id: S1, topic: 'Fractions', subject: 'Mathematics', passed: true, score: 70, total_questions: 6 },
+      { student_id: S1, topic: 'Decimals', subject: 'Mathematics', passed: true, score: 100, total_questions: 0 },
+    ], error: null });
+
+    const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}`);
+
+    expect(res.body[0]).toMatchObject({ quizAttempts: 1, quizBestScore: 70 });
+    expect(res.body[0].completedTopics).toEqual(expect.arrayContaining(['Fractions', 'Decimals']));
+  });
+
   test('a student with zero quiz attempts gets quizAttempts=0 and quizBestScore=null, not a crash', async () => {
     mockSb.setTable('teacher_student', { data: [linkRow()], error: null });
     mockSb.setTable('student_stats', { data: [{ student_id: S1, completed_topics: [] }], error: null });

@@ -354,6 +354,16 @@ describe('getStudentPerformance', () => {
     expect(result.topicCount).toBe(1);
   });
 
+  test('a finished topic (no questions, score 100) does not change the average', async () => {
+    supabase._chain.then = (resolve) => resolve({ data: [
+      { topic: 'Squares', subject: 'Math', grade: 'Grade 8', score: 83, total_questions: 6, created_at: '2026-01-01' },
+      { topic: 'Squares', subject: 'Math', grade: 'Grade 8', score: 100, total_questions: 0, created_at: '2026-01-02' },
+    ], error: null });
+    const result = await getStudentPerformance('student-1');
+    expect(result.avgScore).toBe(83);
+    expect(result.topics.Squares.quizCount).toBe(1);
+  });
+
   test('a Supabase error returns the zero-state shape rather than throwing', async () => {
     supabase._chain.then = (resolve) => resolve({ data: null, error: { message: 'boom' } });
     const result = await getStudentPerformance('student-1');

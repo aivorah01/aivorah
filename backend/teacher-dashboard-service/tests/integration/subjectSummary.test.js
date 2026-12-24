@@ -86,4 +86,16 @@ describe('GET /student/by-teacher/:teacherId/subject-summary', () => {
 
     expect(res.status).toBe(500);
   });
+
+  test('a finished topic (no questions, score 100) is not counted as a test', async () => {
+    mockSb.setTable('teacher_student', { data: [{ student_id: S1 }], error: null });
+    mockSb.setTable('topic_attempts', { data: [
+      { student_id: S1, subject: 'Mathematics', score: 60, total_questions: 6, time_spent_seconds: 200 },
+      { student_id: S1, subject: 'Mathematics', score: 100, total_questions: 0, time_spent_seconds: 0 },
+    ], error: null });
+
+    const res = await request(app).get(`/student/by-teacher/${TEACHER_UUID}/subject-summary`);
+
+    expect(res.body.combined).toEqual({ avgScorePct: 60, avgAttemptSeconds: 200, attemptCount: 1 });
+  });
 });

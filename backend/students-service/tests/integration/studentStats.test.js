@@ -65,4 +65,19 @@ describe('GET /student/:id/mistake-trends', () => {
     expect(res.body.topics).toHaveLength(1);
     expect(res.body.recentMistakes).toHaveLength(1);
   });
+
+  test('a finished topic (no questions, score 100) is not counted as a test', async () => {
+    const row = { topic: 'Squares', subject: 'Math', grade: 'Grade 8', attempt_number: 1, passed: true, per_question_results: [] };
+    mockSb.setTable('topic_attempts', { data: [
+      { ...row, score: 100, total_questions: 0, time_spent_seconds: 0, created_at: '2026-09-01T00:00:01Z' },
+      { ...row, score: 83, total_questions: 6, time_spent_seconds: 86, created_at: '2026-09-01T00:00:00Z' },
+      { ...row, topic: 'Only finished', score: 100, total_questions: 0, time_spent_seconds: 0, created_at: '2026-08-01T00:00:00Z' },
+    ], error: null });
+
+    const res = await request(app).get('/student/child-1/mistake-trends');
+
+    expect(res.body.topics).toHaveLength(1);
+    expect(res.body.topics[0]).toMatchObject({ topic: 'Squares', totalAttempts: 1, bestScore: 83, latestScore: 83 });
+    expect(res.body.summary.totalAttempts).toBe(1);
+  });
 });
