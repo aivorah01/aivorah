@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Aivorah Assessment Engine",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Reached at /assessment on the Aivorah backend. A change that breaks a caller needs /v2."
   },
   "servers": [
@@ -935,6 +935,153 @@
               "application/json": {
                 "schema": {
                   "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/practice/learners": {
+      "get": {
+        "summary": "Practice test results of the learners this adult may see: every class and subject",
+        "x-roles": [
+          "parent",
+          "teacher",
+          "school_admin"
+        ],
+        "security": [
+          {
+            "firebase": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "name": "as",
+            "in": "query",
+            "required": false,
+            "description": "parent: a teacher or school admin in their Parent profile sees only their own linked children",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "parent"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PracticeList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/practice/learners/{id}": {
+      "get": {
+        "summary": "One learner's practice tests by topic, with every answer: right alone, right with help or wrong",
+        "x-roles": [
+          "parent",
+          "teacher",
+          "school_admin"
+        ],
+        "security": [
+          {
+            "firebase": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "as",
+            "in": "query",
+            "required": false,
+            "description": "parent: a teacher or school admin in their Parent profile sees only their own linked children",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "parent"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PracticeDetail"
                 }
               }
             }
@@ -2531,6 +2678,320 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "PracticeCounts": {
+        "type": "object",
+        "required": [
+          "answers",
+          "rightAlone",
+          "rightWithHelp",
+          "rightUnknown",
+          "wrong"
+        ],
+        "properties": {
+          "answers": {
+            "type": "integer"
+          },
+          "rightAlone": {
+            "type": "integer"
+          },
+          "rightWithHelp": {
+            "type": "integer"
+          },
+          "rightUnknown": {
+            "type": "integer"
+          },
+          "wrong": {
+            "type": "integer"
+          }
+        }
+      },
+      "PracticeLevel": {
+        "type": "string",
+        "enum": [
+          "strong",
+          "growing",
+          "needs_practice",
+          "not_enough"
+        ]
+      },
+      "PracticeList": {
+        "type": "object",
+        "required": [
+          "learners"
+        ],
+        "properties": {
+          "learners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "grade",
+                "section",
+                "tests",
+                "lastAt",
+                "counts",
+                "topics"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "grade": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "section": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tests": {
+                  "type": "integer"
+                },
+                "lastAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "counts": {
+                  "$ref": "#/components/schemas/PracticeCounts"
+                },
+                "topics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "topic",
+                      "subject",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string"
+                      },
+                      "subject": {
+                        "type": "string"
+                      },
+                      "level": {
+                        "$ref": "#/components/schemas/PracticeLevel"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PracticeDetail": {
+        "type": "object",
+        "required": [
+          "learner",
+          "counts",
+          "limited",
+          "topics"
+        ],
+        "properties": {
+          "learner": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "grade",
+              "section"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "grade": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "section": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "counts": {
+            "$ref": "#/components/schemas/PracticeCounts"
+          },
+          "limited": {
+            "type": "boolean"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "topic",
+                "subject",
+                "grade",
+                "level",
+                "counts",
+                "total",
+                "lastAt",
+                "tests"
+              ],
+              "properties": {
+                "topic": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "grade": {
+                  "type": "string"
+                },
+                "level": {
+                  "$ref": "#/components/schemas/PracticeLevel"
+                },
+                "counts": {
+                  "$ref": "#/components/schemas/PracticeCounts"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "lastAt": {
+                  "type": "string"
+                },
+                "tests": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "at",
+                      "score",
+                      "correct",
+                      "total",
+                      "seconds",
+                      "counts",
+                      "questions"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "at": {
+                        "type": "string"
+                      },
+                      "score": {
+                        "type": "integer"
+                      },
+                      "correct": {
+                        "type": "integer"
+                      },
+                      "total": {
+                        "type": "integer"
+                      },
+                      "seconds": {
+                        "type": "integer"
+                      },
+                      "counts": {
+                        "$ref": "#/components/schemas/PracticeCounts"
+                      },
+                      "questions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "question",
+                            "type",
+                            "options",
+                            "answer",
+                            "firstAnswer",
+                            "correctAnswer",
+                            "outcome",
+                            "attempts",
+                            "hintShown",
+                            "hint",
+                            "reasoning",
+                            "feedback"
+                          ],
+                          "properties": {
+                            "question": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "options": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "answer": {
+                              "type": "string"
+                            },
+                            "firstAnswer": {
+                              "type": "string"
+                            },
+                            "correctAnswer": {
+                              "type": "string"
+                            },
+                            "outcome": {
+                              "type": "string",
+                              "enum": [
+                                "rightAlone",
+                                "rightWithHelp",
+                                "rightUnknown",
+                                "wrong"
+                              ]
+                            },
+                            "attempts": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "hintShown": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
+                            "hint": {
+                              "type": "string"
+                            },
+                            "reasoning": {
+                              "type": "string"
+                            },
+                            "feedback": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }

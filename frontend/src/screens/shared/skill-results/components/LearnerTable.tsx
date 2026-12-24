@@ -4,12 +4,9 @@ import type { AppColors } from '../../../../theme';
 import { Btn, Pill, type Ui } from '../../../../features/assessment/ui';
 import { ADULT_STATE, stateColor } from '../../../../features/assessment/words';
 import type { LearnerList, LearnerRow } from '../../../../features/assessment/types';
+import { byClass, classOf } from '../classOf';
 
 const PAGE = 50;
-const classOf = (l: LearnerRow) => {
-  const grade = String(l.grade || '').replace(/^(grade|class)\s*/i, '');
-  return grade ? `Grade ${grade}${l.section ? ` ${l.section}` : ''}` : 'No class';
-};
 
 export default function LearnerTable({ ui, colors, list, isParent, onOpen }: {
   ui: Ui; colors: AppColors; list: LearnerList; isParent: boolean; onOpen: (l: LearnerRow) => void;
@@ -18,7 +15,7 @@ export default function LearnerTable({ ui, colors, list, isParent, onOpen }: {
   const [group, setGroup] = useState('');
   const [limit, setLimit] = useState(PAGE);
   const titles = useMemo(() => new Map(list.concepts.map((c) => [c.id, c.title])), [list]);
-  const classes = useMemo(() => [...new Set(list.learners.map(classOf))].sort(), [list]);
+  const classes = useMemo(() => [...new Set(list.learners.map(classOf))].sort(byClass), [list]);
   const found = list.learners.filter((l) => (!group || classOf(l) === group) && l.name.toLowerCase().includes(search.trim().toLowerCase()));
 
   if (!list.learners.length) {
@@ -26,7 +23,7 @@ export default function LearnerTable({ ui, colors, list, isParent, onOpen }: {
       <View style={ui.center} testID="results-empty">
         <Text style={ui.title}>{isParent ? 'No results to show' : 'No students to show'}</Text>
         <Text style={[ui.muted, { textAlign: 'center' }]}>
-          {isParent ? 'Skill Checks are for Grades 3 to 5. When your child finishes one, the result will be here.' : 'Skill Checks are for Grades 3 to 5. Students in those classes will be listed here.'}
+          {isParent ? 'Skill Checks are for Grades 3 to 5. When your child finishes one, the result will be here. Other classes are measured by their practice tests.' : 'Skill Checks are for Grades 3 to 5. Students in those classes will be listed here. Other classes are measured by their practice tests.'}
         </Text>
       </View>
     );

@@ -36,7 +36,8 @@ function classify(q) {
 function confusionFor(skill, ev) {
   const concept = catalog.conceptOf(skill, ev.question);
   const wrong = ev.kind === 'incorrect' ? ev.studentAnswer : ev.firstAnswer;
-  if (!wrong) return null;
+  // Right on the first try after opening the hint: there was no wrong answer.
+  if (!wrong || (ev.kind !== 'incorrect' && wrong === ev.studentAnswer)) return null;
   for (const c of skill.teaching?.confusions || []) {
     if (c.whenQuestionConcept && c.whenQuestionConcept !== concept) continue;
     const hit = c.whenStudentAnswer === 'alliterative' ? isAlliterative(wrong)

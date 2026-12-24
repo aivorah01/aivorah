@@ -10,6 +10,8 @@ import type { AppColors } from '../../../../../theme';
 import { useResponsive } from '../../../../../hooks/useResponsive';
 import type { NextTopic } from '../hooks/useNextTopic';
 import { makeStyles } from '../styles';
+import { countOutcomes, helpUsed } from '../../../../../features/practice/outcomes';
+import { Choices, OutcomeCounts } from '../../../../../features/practice/ui';
 import SpokenReport from './SpokenReport';
 
 export default function QuizResult({
@@ -105,6 +107,8 @@ export default function QuizResult({
   const correctQs = perQuestionResults.filter(r => r && r.isCorrect && r.type !== 'spoken');
   const wrongQs = perQuestionResults.map((r, i) => ({ ...r, idx: i })).filter(r => r && !r.isCorrect && r.type !== 'spoken');
 
+  const counts = countOutcomes(perQuestionResults);
+
   return (
     <ScreenLayout>
       <View style={styles.screen}>
@@ -144,6 +148,11 @@ export default function QuizResult({
                 <Text style={[styles.topicBadgeText, { color: colors.textMuted }]}>Attempt #{attemptNumber}</Text>
               </View>
             )}
+          </View>
+
+          {/* right alone, right with help, wrong */}
+          <View style={[styles.content, { marginTop: 18 }]}>
+            <OutcomeCounts counts={counts} colors={colors} forStudent />
           </View>
 
           {/* action buttons */}
@@ -248,6 +257,11 @@ export default function QuizResult({
                         <Text style={{ fontSize: 11, fontWeight: '800', color: colors.accentGreen, width: 90, letterSpacing: 0.3 }}>Your answer</Text>
                         <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: colors.accentGreen }}>{r.studentAnswer}</Text>
                       </View>
+                      {!!helpUsed(r) && (
+                        <Text testID="right-how" style={{ fontSize: 13, lineHeight: 19, color: colors.textMuted, marginTop: 8 }}>
+                          {helpUsed(r)}{r.hintShown && r.hint ? ` Hint: ${r.hint}` : ''}
+                        </Text>
+                      )}
                     </View>
                   </View>
                 </View>
@@ -300,6 +314,12 @@ export default function QuizResult({
                         <Text style={{ flex: 1, fontSize: 15, fontWeight: '700', color: colors.textMain }}>{r.correctAnswer}</Text>
                       </View>
                     </View>
+
+                    {r.options?.length > 0 && (
+                      <View style={{ marginLeft: 36, marginBottom: 14 }}>
+                        <Choices options={r.options} answer={r.studentAnswer} firstAnswer={r.firstAnswer} correct={r.correctAnswer} colors={colors} forStudent />
+                      </View>
+                    )}
 
                     {/* Aivorah explanation */}
                     <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 12, borderRadius: 10, backgroundColor: colors.cardHover, borderWidth: 1, borderColor: colors.borderColor }}>

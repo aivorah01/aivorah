@@ -43,6 +43,18 @@ beforeEach(() => {
 afterEach(() => { delete (global as any).SpeechRecognition; });
 
 describe('SpokenQuestion', () => {
+  test('a blocked microphone does not stop the test: the student can type instead', async () => {
+    const onSubmit = jest.fn();
+    const user = userEvent.setup();
+    await render(<Harness onSubmit={onSubmit} />);
+    await user.press(screen.getByTestId('spoken-start'));
+    expect(screen.queryByTestId('spoken-typed')).toBeNull();
+    await act(async () => { rec.onerror?.({ error: 'not-allowed' }); rec.onend?.(); });
+    await user.type(screen.getByTestId('spoken-typed'), 'He was a clever poet');
+    await user.press(screen.getByTestId('spoken-submit'));
+    expect(onSubmit).toHaveBeenCalled();
+  });
+
   test('mic -> words appear while speaking -> Stop keeps the full text -> Submit', async () => {
     const onSubmit = jest.fn();
     const user = userEvent.setup();

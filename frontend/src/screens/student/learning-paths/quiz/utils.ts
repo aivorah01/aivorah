@@ -11,7 +11,32 @@ export function playSound(name: 'gold' | 'silver' | 'bronze') {
   } catch {}
 }
 
+const plain = (s: unknown) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+
+// Every question has a hint. Some textbook and teacher questions come without
+// one, and some hints say the answer itself; those get a small clue instead.
+export function hintFor(q: Pick<Question, 'type' | 'options' | 'correct' | 'hint'>): string {
+  const answer = q.type === 'mcq' ? q.options[q.correct as number] ?? '' : String(q.correct ?? '');
+  const own = String(q.hint ?? '').trim();
+  if (own && !(plain(answer) && ` ${plain(own)} `.includes(` ${plain(answer)} `))) return own;
+  if (q.type === 'mcq') {
+    const wrong = q.options.filter((_, i) => i !== q.correct);
+    return wrong.length >= 2 ? `It is not "${wrong[wrong.length - 1]}". Look at the other choices again.` : 'Read the question once more and look for the important words.';
+  }
+  const word = answer.trim();
+  if (/^\d+$/.test(word)) return `The answer is a number with ${word.length} digit${word.length === 1 ? '' : 's'}.`;
+  const words = word.split(/\s+/).filter(Boolean);
+  if (!words.length || Array.from(word).length < 3) return 'Read the sentence once more and look for the important words.';
+  return `It starts with "${Array.from(word)[0]}" and has ${words.length > 1 ? `${words.length} words` : `${Array.from(word).length} letters`}.`;
+}
+
+export const sameAnswer = (a: unknown, b: unknown) => !!plain(a) && plain(a) === plain(b);
+
 export function normalizeQuizQuestions(rawQs: any[]): Question[] {
+  return cleanQuestions(rawQs).map((q) => ({ ...q, hint: hintFor(q) }));
+}
+
+function cleanQuestions(rawQs: any[]): Question[] {
   return (rawQs || []).map((q: any) => {
     // Fill-blank answers are free-text strings (e.g. "happily") — never coerce
     // them to an MCQ index, or the reveal shows "Answer: 0". Only MCQ answers
@@ -57,6 +82,7 @@ export function normalizeQuizQuestions(rawQs: any[]): Question[] {
 
     return {
       ...q,
+      type: 'mcq',
       question: q.question || '',
       options: cleaned.length > 0 ? cleaned : opts,
       correct: Math.min(Math.max(0, correct), Math.max(0, (cleaned.length || opts.length) - 1)),

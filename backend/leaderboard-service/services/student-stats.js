@@ -557,6 +557,9 @@ async function getTopicAttempts(id, subject) {
         ...(Number.isInteger(q.attempts) ? { attempts: q.attempts } : {}),
         ...(typeof q.firstAnswer === 'string' ? { firstAnswer: q.firstAnswer } : {}),
         ...(typeof q.hintShown === 'boolean' ? { hintShown: q.hintShown } : {}),
+        ...(Array.isArray(q.options) && q.options.length ? { options: q.options } : {}),
+        ...(q.hint ? { hint: q.hint } : {}),
+        ...(q.checked === false ? { checked: false } : {}),
         // The practice test's spoken question: kept so the History report can
         // show what the student said and its AI evaluation.
         ...(q.type ? { type: q.type } : {}),
@@ -583,12 +586,20 @@ function sanitizeReasoning(reasoning) {
 // number of tries and whether a hint was shown, kept apart from the score.
 // Drops anything malformed rather than storing it.
 const MAX_FIRST_ANSWER_CHARS = 300;
+const QUESTION_TYPES = ['mcq', 'fill_blank', 'spoken'];
 function sanitizeEvidence(q) {
   const out = {};
   const tries = Number(q.attempts);
   out.attempts = Number.isInteger(tries) && tries >= 1 && tries <= 5 ? tries : undefined;
   out.firstAnswer = q.firstAnswer == null ? undefined : String(q.firstAnswer).trim().slice(0, MAX_FIRST_ANSWER_CHARS);
   out.hintShown = typeof q.hintShown === 'boolean' ? q.hintShown : undefined;
+  // What the student saw, so an adult can read the answer in its context:
+  // the kind of question, its choices, and the hint. checked: false means the
+  // answer could not be marked (network), so it proves nothing.
+  out.type = QUESTION_TYPES.includes(q.type) ? q.type : undefined;
+  out.options = Array.isArray(q.options) && q.options.length ? q.options.slice(0, 8).map((o) => String(o ?? '').trim().slice(0, MAX_FIRST_ANSWER_CHARS)) : undefined;
+  out.hint = typeof q.hint === 'string' && q.hint.trim() ? q.hint.trim().slice(0, 500) : undefined;
+  out.checked = q.checked === false ? false : undefined;
   return out;
 }
 

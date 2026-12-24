@@ -12,11 +12,12 @@ import { STATUS_LABEL } from '../constants';
 // ── Quick-inspect drawer (view · edit · delete) ─────────────────────────────
 // Ported verbatim from SchoolAdminStudentsScreen.tsx (Phase 6 extraction) —
 // behavior, props, and rendered output are unchanged.
-export function StudentDetailDrawer({ visible, loading, detail, colors, onClose, onChangeStatus, onSave, onDelete }: {
+export function StudentDetailDrawer({ visible, loading, detail, colors, onClose, onChangeStatus, onSave, onDelete, onPractice }: {
   visible: boolean; loading: boolean; detail: StudentDetail | null; colors: AppColors;
   onClose: () => void; onChangeStatus: (s: 'active' | 'inactive' | 'archived') => void;
   onSave: (patch: StudentEditPatch) => Promise<string | null>;
   onDelete: () => Promise<string | null>;
+  onPractice?: () => void; // this student's practice tests, every answer
 }) {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const [mode, setMode] = useState<'view' | 'edit' | 'confirmDelete'>('view');
@@ -193,6 +194,17 @@ export function StudentDetailDrawer({ visible, loading, detail, colors, onClose,
                     </>
                   ) : (
                     <Text style={styles.formHint}>No parent account linked yet.</Text>
+                  )}
+
+                  {onPractice && (
+                    <>
+                      <Text style={styles.formSection}>Progress</Text>
+                      <View style={styles.drawerActions}>
+                        <TouchableOpacity style={styles.bulkBtn} onPress={onPractice} accessibilityRole="button" testID="student-practice">
+                          <Text style={styles.bulkBtnText}>Practice test results</Text>
+                        </TouchableOpacity>
+                      </View>
+                    </>
                   )}
 
                   <Text style={styles.formSection}>Quick Actions</Text>

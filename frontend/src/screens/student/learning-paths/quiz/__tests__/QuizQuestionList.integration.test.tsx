@@ -188,3 +188,24 @@ test('See Results opens the results once every question is answered, with the sc
   const attempt = (global.fetch as jest.Mock).mock.calls.find(([u]) => String(u).includes('/student/track-attempt'));
   expect(JSON.parse(attempt[1].body)).toMatchObject({ studentId: 'stu-1', totalQuestions: 6, correctAnswers: 6, score: 100 });
 });
+
+test('the hint opens before answering, never says the answer, and is saved with what the student saw', async () => {
+  const user = userEvent.setup();
+  await openTest(user);
+  expect(screen.queryByTestId('hint-0')).toBeNull();
+  await user.press(screen.getByTestId('show-hint-0'));
+  expect(card(0).getByText('Think of his own Sanskrit play.')).toBeTruthy();
+  expect(screen.queryByTestId('show-hint-0')).toBeNull();
+  expect(screen.queryByTestId('show-hint-5')).toBeNull(); // the spoken question shows its own help
+  await user.press(screen.getByTestId('option-0-0')); // right, after the hint
+  for (const [q, o] of [[1, 1], [2, 2], [3, 3], [4, 0]]) await user.press(screen.getByTestId(`option-${q}-${o}`));
+  await user.press(screen.getByTestId('spoken-say'));
+  await user.press(screen.getByTestId('spoken-submit'));
+  await waitFor(() => expect(screen.getByTestId('see-results').props.accessibilityState.disabled).toBe(false));
+  await user.press(screen.getByTestId('see-results'));
+  expect(await screen.findByText('score:6/6')).toBeTruthy(); // a hint costs no marks
+  const attempt = (global.fetch as jest.Mock).mock.calls.find(([u]) => String(u).includes('/student/track-attempt'));
+  const saved = JSON.parse(attempt[1].body).perQuestionResults;
+  expect(saved[0]).toMatchObject({ type: 'mcq', attempts: 1, hintShown: true, hint: 'Think of his own Sanskrit play.', options: QUESTIONS[0].options });
+  expect(saved[1]).toMatchObject({ attempts: 1, hintShown: false });
+});

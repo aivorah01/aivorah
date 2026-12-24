@@ -532,3 +532,27 @@ describe('Practise This Skill evidence', () => {
     await waitFor(() => expect(text('savedAttemptId')).toBe('attempt-42'));
   });
 });
+
+describe('when the marking service fails', () => {
+  test.each([
+    ['is down', () => Promise.reject(new Error('offline'))],
+    ['answers with an error', () => jsonRes({ error: 'busy' }, false)],
+  ])('%s: a written answer is not marked wrong, and is saved as not checked', async (_name, fillValidate) => {
+    const user = userEvent.setup();
+    mockFetchRoutes({ quiz: { questions: fillQuestion }, fillValidate });
+    await startQuiz();
+    await user.press(screen.getByTestId('setFillWrong'));
+    await user.press(screen.getByTestId('submitFill'));
+    await waitFor(() => expect(text('answered')).toBe(1));
+    expect(JSON.parse(text('results'))[0]).toMatchObject({ isCorrect: true, checked: false, attempts: 1, hintShown: false });
+  });
+  test('the same words as the answer are marked right without it', async () => {
+    const user = userEvent.setup();
+    mockFetchRoutes({ quiz: { questions: fillQuestion }, fillValidate: () => Promise.reject(new Error('offline')) });
+    await startQuiz();
+    await user.press(screen.getByTestId('setFillMat'));
+    await user.press(screen.getByTestId('submitFill'));
+    await waitFor(() => expect(text('answered')).toBe(1));
+    expect(JSON.parse(text('results'))[0]).not.toHaveProperty('checked');
+  });
+});

@@ -34,6 +34,7 @@ export type QuestionAnswer = {
   mcqSelected: number | null;
   mcqAttempts: number;   // attempts on this MCQ
   showMcqHint: boolean;
+  hintAsked: boolean;    // the student opened the hint before answering
   mcqDone: boolean;      // locked: answered right, or wrong twice
   fillInput: string;
   fillAttempts: number;
@@ -48,7 +49,7 @@ export type QuestionAnswer = {
 };
 
 export const emptyAnswer = (): QuestionAnswer => ({
-  mcqSelected: null, mcqAttempts: 0, showMcqHint: false, mcqDone: false,
+  mcqSelected: null, mcqAttempts: 0, showMcqHint: false, hintAsked: false, mcqDone: false,
   fillInput: '', fillAttempts: 0, fillFeedback: 'idle', fillValidating: false,
   explanation: '', loadingExplain: false, recorded: false,
   reasoning: '', reasoningListening: false,

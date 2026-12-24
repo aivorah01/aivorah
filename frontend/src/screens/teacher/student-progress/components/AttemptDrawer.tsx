@@ -12,9 +12,10 @@ interface Props {
   studentName: string;
   topic: string;
   onClose: () => void;
+  onAnswers?: () => void; // every answer of this student's practice tests
 }
 
-export default function AttemptDrawer({ colors, studentId, studentName, topic, onClose }: Props) {
+export default function AttemptDrawer({ colors, studentId, studentName, topic, onClose, onAnswers }: Props) {
   const { attempts, loading, error } = useTopicAttempts(studentId, topic);
 
   return (
@@ -30,6 +31,11 @@ export default function AttemptDrawer({ colors, studentId, studentName, topic, o
         <Text style={{ fontSize: 14, fontWeight: '700', color: colors.textMain, flex: 1 }} numberOfLines={1}>
           Every attempt — {studentName} — {topic}
         </Text>
+        {onAnswers && (
+          <TouchableOpacity testID="attempt-drawer-answers" onPress={onAnswers} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center', paddingHorizontal: 12 }}>
+            <Text style={{ fontSize: 13, fontWeight: '700', color: colors.primary }}>See every answer</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity testID="attempt-drawer-close" onPress={onClose}>
           <Feather name="x" size={20} color={colors.textMain} />
         </TouchableOpacity>

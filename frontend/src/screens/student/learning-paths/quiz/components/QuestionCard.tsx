@@ -11,7 +11,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import ActivityIndicator from '../../../../../components/common/AivorahLoader';
 import { Feather } from '@expo/vector-icons';
 import TransliterationInput, { resolveTypingLang } from '../../../../../components/common/TransliterationInput';
-import type { AppColors } from '../../../../../theme';
+import { spacing, type AppColors } from '../../../../../theme';
 import type { makeStyles } from '../styles';
 import type { Question, QuestionAnswer, SpokenStatus } from '../types';
 import SpokenQuestion from './SpokenQuestion';
@@ -25,7 +25,7 @@ export const correctGreen = (isDark: boolean) => (isDark ? '#7BC47F' : '#2E7D32'
 
 export default function QuestionCard({
   index, q, answer, isCorrect, topic, subject, colors, isDark, styles,
-  onMcqAnswer, setFillInput, onFillSubmit,
+  onMcqAnswer, onHint, setFillInput, onFillSubmit,
   spokenText, setSpokenText, spokenStatus, spokenError, onSpokenSubmit,
   reasoning, setReasoning, toggleReasoningVoice, isListening,
 }: {
@@ -40,6 +40,7 @@ export default function QuestionCard({
   isDark: boolean;
   styles: ReturnType<typeof makeStyles>;
   onMcqAnswer: (optIdx: number) => void;
+  onHint: () => void;
   setFillInput: (s: string) => void;
   onFillSubmit: () => void;
   spokenText: string;
@@ -56,8 +57,33 @@ export default function QuestionCard({
   const CORRECT = correctGreen(isDark);
   const isFill = q.type === 'fill_blank';
   const isSpoken = q.type === 'spoken';
-  const { mcqSelected, mcqDone, showMcqHint, fillInput, fillFeedback, fillValidating, explanation, loadingExplain, recorded } = answer;
+  const { mcqSelected, mcqDone, showMcqHint, hintAsked, mcqAttempts, fillInput, fillFeedback, fillValidating, explanation, loadingExplain, recorded } = answer;
   const wellDone = isSpoken ? !!isCorrect : (mcqDone && mcqSelected === (q.correct as number)) || fillFeedback === 'correct';
+
+  // The hint opens when the student asks for it, or by itself after a wrong try.
+  const hintOpen = !recorded && (hintAsked || (isFill ? fillFeedback === 'wrong2' : showMcqHint));
+  const triedMcq = !isFill && mcqAttempts > 0;
+  const hintArea = isSpoken || recorded ? null : hintOpen ? (
+    <View testID={`hint-${index}`} accessibilityLiveRegion="polite" style={[styles.hintBanner, { backgroundColor: accent + '10', borderColor: accent + '40' }]}>
+      <Feather name="zap" size={12} color={accent} />
+      <View style={{ flex: 1 }}>
+        <Text style={styles.hintBannerLabel}>Aivorah&apos;s Hint</Text>
+        <Text style={styles.hintBannerText}>{q.hint}</Text>
+      </View>
+      {triedMcq && (
+        <View style={[styles.retryChip, { backgroundColor: accent + '20', borderColor: accent + '40' }]}>
+          <Feather name="refresh-cw" size={9} color={accent} />
+          <Text style={[styles.retryChipText, { color: accent }]}>retry</Text>
+        </View>
+      )}
+    </View>
+  ) : (
+    <TouchableOpacity testID={`show-hint-${index}`} onPress={onHint} accessibilityRole="button" activeOpacity={0.75}
+      style={{ alignSelf: 'flex-start', marginHorizontal: isFill ? 0 : spacing.xl, marginTop: isFill ? 0 : 8, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, borderColor: accent + '60' }}>
+      <Feather name="zap" size={14} color={accent} />
+      <Text style={{ fontSize: 14, fontWeight: '700', color: accent }}>Show hint</Text>
+    </TouchableOpacity>
+  );
 
   return (
     <View testID={`question-card-${index}`} style={[styles.qCard, { backgroundColor: colors.cardDark, borderColor: colors.borderColor }]}>
@@ -141,20 +167,7 @@ export default function QuestionCard({
             );
           })}
 
-          {/* Hint after a first wrong answer */}
-          {showMcqHint && !mcqDone && (
-            <View style={[styles.hintBanner, { backgroundColor: accent + '10', borderColor: accent + '40' }]}>
-              <Feather name="zap" size={12} color="#fff" />
-              <View style={{ flex: 1 }}>
-                <Text style={styles.hintBannerLabel}>Aivorah&apos;s Hint</Text>
-                <Text style={styles.hintBannerText}>{q.hint || 'Think carefully before your next attempt!'}</Text>
-              </View>
-              <View style={[styles.retryChip, { backgroundColor: accent + '20', borderColor: accent + '40' }]}>
-                <Feather name="refresh-cw" size={9} color={accent} />
-                <Text style={[styles.retryChipText, { color: accent }]}>retry</Text>
-              </View>
-            </View>
-          )}
+          {hintArea}
         </View>
       )}
 
@@ -190,12 +203,7 @@ export default function QuestionCard({
                   <Text style={[styles.nudgeText, { color: accent }]}>Not quite — give it another try!</Text>
                 </View>
               )}
-              {fillFeedback === 'wrong2' && (
-                <View style={[styles.hintBanner, { backgroundColor: accent + '10', borderColor: accent + '40' }]}>
-                  <Feather name="zap" size={12} color="#fff" />
-                  <Text style={[styles.hintBannerText, { flex: 1 }]}>Hint: {q.hint || 'Think carefully!'}</Text>
-                </View>
-              )}
+              {hintArea}
               <TouchableOpacity
                 testID={`fill-check-${index}`}
                 style={[styles.checkBtn, { backgroundColor: fillValidating || !fillInput.trim() ? accent + '45' : accent }]}

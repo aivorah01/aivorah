@@ -9,6 +9,7 @@ import ScreenLayout from '../../../components/common/ScreenLayout';
 import { useTheme } from '../../../context/ThemeContext';
 import { useParentProgress } from './hooks/useParentProgress';
 import { makeStyles, AV } from './styles';
+import PracticeSummary from '../../../features/practice/PracticeSummary';
 
 function formatStudyTime(minutes: number) {
   const h = Math.floor(minutes / 60);
@@ -475,6 +476,8 @@ export default function ParentProgressScreen({ navigation, route }: any) {
 
                 </View>
               </View>
+
+              {!!child?.id && <PracticeSummary learnerId={child.id} onOpen={() => navigation.navigate('ParentSkillResults', { learnerId: child.id, learnerName: child.name })} />}
 
               {/* ── ROW 4: Achievements + Recommended Next Steps ── */}
               <View style={{ flexDirection: 'row', gap: spacing.md }}>

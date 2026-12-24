@@ -45,6 +45,19 @@ export default function SpokenQuestion({ hint, text, setText, status, error, onS
   // Disabled submit stays distinct but readable (no faded fill + white label).
   const submitFg = canSubmit ? colors.onPrimary : colors.textMuted;
 
+  const typedBox = (
+    <TextInput
+      testID="spoken-typed"
+      style={[s.transcript, s.typed, { borderColor: colors.borderColor, backgroundColor: boxBg, color: colors.textMain }]}
+      multiline
+      value={text}
+      onChangeText={setText}
+      editable={!checking}
+      placeholder="Explain the topic in your own words…"
+      placeholderTextColor={colors.textDim}
+    />
+  );
+
   return (
     <View style={s.wrap}>
       <Text style={[s.lead, { color: colors.textMuted }]}>
@@ -84,7 +97,8 @@ export default function SpokenQuestion({ hint, text, setText, status, error, onS
             )}
           </View>
 
-          <View testID="spoken-transcript" style={[s.transcript, { borderColor: speech.listening ? red + '70' : accent + '50', backgroundColor: boxBg }]}>
+          {/* The mic failed or is blocked: typing keeps the test from getting stuck. */}
+          {micMessage && !speech.listening ? typedBox : <View testID="spoken-transcript" style={[s.transcript, { borderColor: speech.listening ? red + '70' : accent + '50', backgroundColor: boxBg }]}>
             {text ? (
               <Text style={[s.transcriptText, { color: colors.textMain }]} selectable>{text}</Text>
             ) : (
@@ -92,21 +106,10 @@ export default function SpokenQuestion({ hint, text, setText, status, error, onS
                 {speech.listening ? 'Start talking. Your words will appear here.' : 'Your explanation will appear here.'}
               </Text>
             )}
-          </View>
-          {!!micMessage && <Text style={[s.err, { color: red }]}>{micMessage}</Text>}
+          </View>}
+          {!!micMessage && <Text style={[s.err, { color: red }]}>{micMessage}{speech.listening ? '' : ' You can also type your explanation.'}</Text>}
         </>
-      ) : (
-        <TextInput
-          testID="spoken-typed"
-          style={[s.transcript, s.typed, { borderColor: colors.borderColor, backgroundColor: boxBg, color: colors.textMain }]}
-          multiline
-          value={text}
-          onChangeText={setText}
-          editable={!checking}
-          placeholder="Explain the topic in your own words…"
-          placeholderTextColor={colors.textDim}
-        />
-      )}
+      ) : typedBox}
 
       {!!text && !speech.listening && words < MIN_SPOKEN_WORDS && (
         <Text style={[s.note, { color: colors.textMuted }]}>Say a little more, then submit.</Text>

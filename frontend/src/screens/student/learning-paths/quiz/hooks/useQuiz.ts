@@ -4,7 +4,7 @@ import ASSIGNMENTS_SERVER_URL from '../../../../../config/assignmentsServerUrl';
 import LEARNING_PATHS_SERVER_URL from '../../../../../config/learningPathsServerUrl';
 import LEADERBOARD_SERVICE_URL from '../../../../../config/leaderboardServiceUrl';
 import { computeCappedQuizSeconds } from '../../../../../services/studyTime';
-import { normalizeQuizQuestions, playSound, withSpokenQuestion, countWords, MIN_SPOKEN_WORDS } from '../utils';
+import { normalizeQuizQuestions, playSound, sameAnswer, withSpokenQuestion, countWords, MIN_SPOKEN_WORDS } from '../utils';
 import { emptyAnswer } from '../types';
 import type { Question, QuestionAnswer, QuizPhase, SpokenStatus } from '../types';
 import { saveQuizResult } from '../resultCache';
@@ -325,6 +325,8 @@ export function useQuiz(params: {
       correctAnswer,
       isCorrect,
       timeSeconds: Math.round((now - lastAnswerAtRef.current) / 1000),
+      // What the student saw, so a parent or teacher can read the answer later.
+      type: q.type, hint: q.hint, ...(q.type === 'mcq' ? { options: q.options } : {}),
       ...extra,
     };
     lastAnswerAtRef.current = now;
@@ -400,6 +402,13 @@ export function useQuiz(params: {
     }
   }
 
+  // ── Hint, asked for before answering ────────────────────────────
+  // Opening it never costs marks. It is remembered, so a right answer is
+  // measured as "right with help" and not "right on your own".
+  function askHint(i: number) {
+    if (!perQuestionResultsRef.current[i]) patchAnswer(i, { hintAsked: true });
+  }
+
   // ── MCQ handlers ────────────────────────────────────────────────
   // Same rules as before, now per question: correct → locked; 1st wrong →
   // retry with a hint; 2nd wrong → locked with the explanation.
@@ -412,8 +421,8 @@ export function useQuiz(params: {
     patchAnswer(i, { mcqSelected: optIdx, mcqAttempts: attempts });
 
     // Evidence kept apart from the score: the first response, how many tries
-    // it took, and whether the hint was shown (it shows after a wrong try).
-    const evidence = { attempts, firstAnswer: a.firstAnswer ?? q.options[optIdx], hintShown: a.showMcqHint };
+    // it took, and whether the hint was shown (asked for, or after a wrong try).
+    const evidence = { attempts, firstAnswer: a.firstAnswer ?? q.options[optIdx], hintShown: a.hintAsked || a.showMcqHint };
     if (attempts === 1) patchAnswer(i, { firstAnswer: q.options[optIdx] });
 
     if (isCorrect) {
@@ -451,10 +460,11 @@ export function useQuiz(params: {
         body: JSON.stringify({ studentAnswer: input, correctAnswer: q.correct, question: q.question }),
       });
       const { correct } = await resp.json();
+      if (typeof correct !== 'boolean') throw new Error('not marked'); // a server error is not a wrong answer
       const tries = a.fillAttempts + 1;
       // Evidence kept apart from the score: first response, tries, and whether
-      // the hint was shown (it shows after the second wrong try).
-      const evidence = { attempts: tries, firstAnswer: a.firstAnswer ?? input, hintShown: a.fillAttempts >= 2 };
+      // the hint was shown (asked for, or after the second wrong try).
+      const evidence = { attempts: tries, firstAnswer: a.firstAnswer ?? input, hintShown: a.hintAsked || a.fillAttempts >= 2 };
       if (tries === 1) patchAnswer(i, { firstAnswer: input });
       if (correct) {
         patchAnswer(i, { fillFeedback: 'correct' });
@@ -473,7 +483,11 @@ export function useQuiz(params: {
     } catch {
       patchAnswer(i, { fillFeedback: 'correct' }); // network error — give benefit of doubt
       setExplanationFor(i, q.explanation || '');
-      recordResult(i, true, input);
+      // Marked here only when it is plainly the same; otherwise saved as "not checked".
+      recordResult(i, true, input, {
+        attempts: a.fillAttempts + 1, firstAnswer: a.firstAnswer ?? input, hintShown: a.hintAsked || a.fillAttempts >= 2,
+        ...(sameAnswer(input, q.correct) ? {} : { checked: false }),
+      });
     } finally {
       patchAnswer(i, { fillValidating: false });
     }
@@ -484,7 +498,7 @@ export function useQuiz(params: {
     answers, answeredCount, allAnswered,
     attemptNumber, perQuestionResultsRef, explanationsRef, quizStartTimeRef,
     resultExplanations,
-    fetchQuiz, startTest, backToHub, finish, handleMcqAnswer, setFillInput, handleFillSubmit,
+    fetchQuiz, startTest, backToHub, finish, askHint, handleMcqAnswer, setFillInput, handleFillSubmit,
     spokenText, setSpokenText, spokenStatus, spokenError, submitSpoken,
     reasoningByIndex, setReasoning: patchReasoning, toggleReasoningVoice, listeningIndex,
     savedAttemptId, attemptSaveFailed,

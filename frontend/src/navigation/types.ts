@@ -84,7 +84,7 @@ export type ParentDrawerParamList = {
   ParentDailyTasks: undefined;
   ParentSubscription: undefined;
   ParentAnnouncements: { openId?: string } | undefined;
-  ParentSkillResults: undefined;
+  ParentSkillResults: { learnerId?: string; learnerName?: string } | undefined;
   ParentAttendance: { childId?: string } | undefined;
   MyClasses: undefined;
   ClassDetail: ClassDetailParams;
@@ -120,7 +120,7 @@ export type TeacherDrawerParamList = {
   Timetable: undefined;
   Resources: undefined;
   TeacherStudentReport: { grade?: string; section?: string; studentId?: string } | undefined;
-  TeacherSkillResults: undefined;
+  TeacherSkillResults: { learnerId?: string; learnerName?: string } | undefined;
   TeacherPortfolio: undefined;
   Channels: undefined;
 };

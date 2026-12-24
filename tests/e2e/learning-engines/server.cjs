@@ -24,6 +24,9 @@ for (const e of ENGINES) {
   stub(path.join(BACKEND, `${e}-service/services/firebaseAdmin.js`), { auth: () => ({ verifyIdToken: async (t) => JSON.parse(Buffer.from(t.split('.')[1], 'base64url')) }) });
 }
 
+// Saves the practice tests of My Learning Paths.
+stub(path.join(BACKEND, 'leaderboard-service/services/supabase.js'), { from: (...a) => db.from(...a), rpc: (...a) => db.rpc(...a) });
+
 const text = (v) => (v == null ? 'null' : `'${String(v).replace(/'/g, "''")}'`);
 const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 
@@ -31,9 +34,9 @@ const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/cs
   db = await createPgliteSupabase(path.join(ROOT, 'database/supabase/migrations'));
   const rows = Object.values(PEOPLE).map((p) => `(${[p.id, p.name, p.email, p.role, p.grade, p.section, p.schoolId].map(text).join(',')})`);
   await db.db.exec(`insert into schools (id, name, academic_structure) values
-      ('${SCHOOL.alpha}', 'Alpha School', '{"grades":[{"name":"Grade 3","sections":[{"name":"A","classTeacherEmail":"${PEOPLE.teacher.email}"}]}]}'), ('${SCHOOL.beta}', 'Beta School', '{"grades":[{"name":"Grade 3","sections":[{"name":"A","classTeacherEmail":"${PEOPLE.otherTeacher.email}"}]}]}');
+      ('${SCHOOL.alpha}', 'Alpha School', '{"grades":[{"name":"Grade 3","sections":[{"name":"A","classTeacherEmail":"${PEOPLE.teacher.email}"}]},{"name":"Grade 9","sections":[{"name":"A","classTeacherEmail":"${PEOPLE.teacher.email}"}]}]}'), ('${SCHOOL.beta}', 'Beta School', '{"grades":[{"name":"Grade 3","sections":[{"name":"A","classTeacherEmail":"${PEOPLE.otherTeacher.email}"}]}]}');
     insert into users (id, name, email, role, grade, section, school_id) values ${rows.join(',')};
-    insert into parent_children (parent_email, child_id) values ('${PEOPLE.parent.email}', '${PEOPLE.student.id}');`);
+    insert into parent_children (parent_email, child_id) values ('${PEOPLE.parent.email}', '${PEOPLE.student.id}'), ('${PEOPLE.olderParent.email}', '${PEOPLE.older.id}');`);
 
   require(path.join(BACKEND, 'server')).server.listen(ports.api, '127.0.0.1');
 

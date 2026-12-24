@@ -1,4 +1,4 @@
-import { normalizeQuizQuestions, playSound } from '../utils';
+import { hintFor, normalizeQuizQuestions, playSound } from '../utils';
 
 describe('normalizeQuizQuestions', () => {
   test('leaves fill_blank correct answers as a real trimmed string, never coerced to a number', () => {
@@ -72,5 +72,23 @@ describe('playSound', () => {
 
     expect((global as any).Audio).toHaveBeenCalledWith(expect.stringContaining('/sounds/silver.wav'));
     expect(play).toHaveBeenCalled();
+  });
+});
+
+describe('hintFor: every question has a useful hint', () => {
+  const mcq = { type: 'mcq' as const, options: ['54', '56', '63'], correct: 1 };
+  test('keeps its own hint, unless that hint says the answer', () => {
+    expect(hintFor({ ...mcq, hint: 'Think of 7 x 7 and add 7.' })).toBe('Think of 7 x 7 and add 7.');
+    expect(hintFor({ ...mcq, hint: 'It is 56!' })).toBe('It is not "63". Look at the other choices again.');
+  });
+  test('without a hint, gives a clue that is true and is not the answer', () => {
+    expect(hintFor({ ...mcq, hint: '' })).toBe('It is not "63". Look at the other choices again.');
+    expect(hintFor({ type: 'mcq', options: ['True', 'False'], correct: 0, hint: '' })).not.toMatch(/true|false/i);
+    expect(hintFor({ type: 'fill_blank', options: [], correct: '120', hint: '' })).toBe('The answer is a number with 3 digits.');
+    expect(hintFor({ type: 'fill_blank', options: [], correct: 'photosynthesis', hint: '' })).toBe('It starts with "p" and has 14 letters.');
+    expect(hintFor({ type: 'fill_blank', options: [], correct: 'at', hint: '' })).not.toMatch(/letters/);
+  });
+  test('questions without a type are choices, and get a hint too', () => {
+    expect(normalizeQuizQuestions([{ question: 'q', options: ['a', 'b', 'c'], correct: 'A' }])[0]).toMatchObject({ type: 'mcq', hint: 'It is not "c". Look at the other choices again.' });
   });
 });

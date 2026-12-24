@@ -7,6 +7,7 @@ const { requireUser, requireRole, requirePlatformAdmin, requireEngine } = requir
 const { rateLimit } = require('../middleware/rateLimit');
 const checks = require('../services/checks');
 const reviews = require('../services/reviews');
+const { practiceList, practiceDetail } = require('../services/practice');
 const { visibleLearners, requireLearner, allRows, UUID } = require('../services/access');
 const catalogue = require('../services/catalogue');
 const { announce } = require('../services/events');
@@ -90,6 +91,13 @@ router.get('/learners/:id', profile, adult, wrap(async (req, res) => {
   const l = await requireLearner(req.actor, req.params.id);
   const concepts = await checks.overview({ learner: l, tenantKey: l.tenantKey, detail: true });
   res.json({ learner: { id: l.id, name: l.name, grade: l.grade, section: l.section }, concepts: concepts.filter((c) => c.mastery.state !== 'not_started') });
+}));
+// The practice tests in My Learning Paths, for every class and subject.
+router.get('/practice/learners', profile, adult, wrap(async (req, res) => {
+  res.json({ learners: await practiceList(await visibleLearners(req.actor)) });
+}));
+router.get('/practice/learners/:id', profile, adult, wrap(async (req, res) => {
+  res.json(await practiceDetail(await requireLearner(req.actor, req.params.id)));
 }));
 router.get('/reviews', teacher, wrap(async (req, res) => res.json({ reviews: await reviews.listReviews(req.actor) })));
 router.post('/reviews/:id', teacher, writes, wrap(async (req, res) => res.json(await reviews.saveReview(req.actor, req.params.id, req.body))));

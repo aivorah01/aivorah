@@ -12,6 +12,7 @@ interface Props {
   loading: boolean;
   mode: 'today' | 'overall';
   onModeChange: (mode: 'today' | 'overall') => void;
+  onStudent?: (student: RosterStudent) => void; // opens the student's practice tests
 }
 
 const COL = { idx: 32, name: 150, time: 220, quiz: 100, active: 100, progress: 170 };
@@ -25,7 +26,7 @@ function timeCell(minutes: number | null): string {
   return minutes == null ? '—' : minutesLabel(minutes);
 }
 
-export default function ActivityTable({ colors, gold, students, loading, mode, onModeChange }: Props) {
+export default function ActivityTable({ colors, gold, students, loading, mode, onModeChange, onStudent }: Props) {
   const [page, setPage] = useState(0);
 
   // Reset to page 1 whenever the underlying (possibly filtered) list
@@ -89,13 +90,13 @@ export default function ActivityTable({ colors, gold, students, loading, mode, o
             return (
               <View key={s.id} testID={`activity-row-${s.id}`} style={{ flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.borderColor + '80', paddingVertical: 10 }}>
                 <Text style={{ width: COL.idx, fontSize: 12, color: colors.textMain }}>{safePage * ROWS_PER_PAGE + idx + 1}</Text>
-                <View style={{ width: COL.name, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <TouchableOpacity disabled={!onStudent} onPress={() => onStudent?.(s)} accessibilityRole="button" accessibilityLabel={`Open practice tests of ${s.name}`} style={{ width: COL.name, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                   <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: gold + '30', alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={{ fontSize: 9, fontWeight: '800', color: gold }}>{initials(s.name)}</Text>
                   </View>
                   <Text numberOfLines={1} style={{ fontSize: 12, color: colors.textMain, fontWeight: '500', flexShrink: 1 }}>{s.name}</Text>
                   {s.needsAttention && <View testID={`needs-attention-${s.id}`} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: '#F44336' }} />}
-                </View>
+                </TouchableOpacity>
                 <View style={{ width: COL.time, flexDirection: 'row', justifyContent: 'space-around' }}>
                   <Text style={{ fontSize: 11, color: colors.textDim }}>{timeCell(pathMinutes)}</Text>
                   <Text style={{ fontSize: 11, color: colors.textDim }}>{timeCell(assignmentMinutes)}</Text>

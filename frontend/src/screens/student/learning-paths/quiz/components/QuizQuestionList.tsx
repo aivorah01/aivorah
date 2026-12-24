@@ -17,7 +17,7 @@ import QuestionCard from './QuestionCard';
 export default function QuizQuestionList({
   questions, answers, results, answeredCount, allAnswered,
   topic, subject, colors, isDark, styles,
-  onMcqAnswer, setFillInput, onFillSubmit, onFinish, onBack, onMenuPress,
+  onMcqAnswer, onHint, setFillInput, onFillSubmit, onFinish, onBack, onMenuPress,
   spokenText, setSpokenText, spokenStatus, spokenError, onSpokenSubmit,
   reasoningByIndex, setReasoningByIndex, toggleReasoningVoiceByIndex, listeningIndex,
 }: {
@@ -33,6 +33,7 @@ export default function QuizQuestionList({
   isDark: boolean;
   styles: ReturnType<typeof makeStyles>;
   onMcqAnswer: (qIdx: number, optIdx: number) => void;
+  onHint: (qIdx: number) => void;
   setFillInput: (qIdx: number, s: string) => void;
   onFillSubmit: (qIdx: number) => void;
   onFinish: () => void;
@@ -84,6 +85,7 @@ export default function QuizQuestionList({
                 isDark={isDark}
                 styles={styles}
                 onMcqAnswer={(opt) => onMcqAnswer(i, opt)}
+                onHint={() => onHint(i)}
                 setFillInput={(s) => setFillInput(i, s)}
                 onFillSubmit={() => onFillSubmit(i)}
                 spokenText={spokenText}

@@ -25,6 +25,7 @@ import { exportStudentProgressPdf } from './utils/exportPdf';
 import { updatedAgoLabel } from './utils/formatters';
 import type { HeatmapStudent, RosterStudent } from './types';
 import { useClassWorkspaceRedirect } from '../../../features/classes/hooks/useClassWorkspaceRedirect';
+import PracticeSummary from '../../../features/practice/PracticeSummary';
 import { ClassProgressAnalytics, StudentProgressDetail } from './components/ClassProgressAnalytics';
 
 export default function TeacherStudentProgressScreen({ navigation, route, embedded = false, onBackToClass }: any) {
@@ -100,6 +101,7 @@ function StudentProgressView({ navigation, route, embedded, onBackToClass }: any
   const [showMatrix, setShowMatrix] = useState(false);
   const openHistory = (student: HeatmapStudent, topic: string) => setSelectedCell({ student, topic });
   const back = onBackToClass ?? (() => navigation.setParams({ studentId: undefined, skillId: undefined, skillNonce: undefined }));
+  const openPractice = (student: { id: string; name: string }) => navigation.navigate('TeacherSkillResults', { learnerId: student.id, learnerName: student.name });
   const refreshData = () => { refresh(); void refreshRoster?.(); };
 
   function handleExportPdf(activityStudents: RosterStudent[] = searchedRoster) {
@@ -200,6 +202,7 @@ function StudentProgressView({ navigation, route, embedded, onBackToClass }: any
             />
           )}
           {individual}
+          {focusedStudent && <PracticeSummary learnerId={focusedStudent.id} onOpen={() => openPractice(focusedStudent)} />}
           {embedded && !focusStudentId && <>
             {filtersBar}
             <ClassProgressAnalytics roster={filteredRoster} students={students} topics={topics}
@@ -254,7 +257,7 @@ function StudentProgressView({ navigation, route, embedded, onBackToClass }: any
 
           {/* Section 7/8/9 — Activity & Performance, with its own
               Today/Overall toggle. */}
-          {!embedded && <ActivityTable colors={colors} gold={gold} students={searchedRoster} loading={rosterLoading} mode={activityMode} onModeChange={setActivityMode} />}
+          {!embedded && <ActivityTable colors={colors} gold={gold} students={searchedRoster} loading={rosterLoading} mode={activityMode} onModeChange={setActivityMode} onStudent={openPractice} />}
           </>}
         </ScrollView>
 
@@ -266,6 +269,7 @@ function StudentProgressView({ navigation, route, embedded, onBackToClass }: any
             studentName={selectedCell.student.name}
             topic={selectedCell.topic}
             onClose={() => setSelectedCell(null)}
+            onAnswers={() => openPractice(selectedCell.student)}
           />
         )}
       </View>

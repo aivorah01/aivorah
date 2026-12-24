@@ -356,6 +356,11 @@ export default function SchoolAdminStudentsScreen({ navigation, route }: any) {
         onChangeStatus={changeDetailStatus}
         onSave={saveDetailEdits}
         onDelete={deleteDetailStudent}
+        onPractice={detail ? () => {
+          const { id, name } = detail;
+          setDetailId(null); setDetail(null);
+          navigation.navigate('SchoolAdminSkillResults', { learnerId: id, learnerName: name });
+        } : undefined}
       />
 
       <PromoteDialog

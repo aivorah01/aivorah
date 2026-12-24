@@ -18,7 +18,7 @@ export default function LearnerView({ ui, colors, learnerId, asParent }: { ui: U
   useEffect(() => { void load(); }, [load]);
 
   if (!data) return <LoadBox ui={ui} colors={colors} error={error} onRetry={load} />;
-  if (!data.concepts.length) return <View style={ui.center}><Text style={ui.muted}>No check has been finished yet.</Text></View>;
+  if (!data.concepts.length) return <View style={ui.center}><Text style={ui.muted}>No Skill Check has been finished yet. Skill Checks are for Grades 3 to 5.</Text></View>;
   return (
     <View style={{ gap: 16 }} testID="learner-view">
       <Text style={ui.muted}>The limits behind these results are a first version and have not been tested with many students yet. Use them together with what you see yourself.</Text>

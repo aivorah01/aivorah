@@ -27,7 +27,7 @@ const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 function buildPrompt({ topic, subject, grade, curriculum, lessonText, evidence }) {
   const missed = (evidence || []).slice(0, 8).map((e, i) =>
-    `${i + 1}. Question: ${clip(e.question, 300)}\n   Correct answer: ${clip(e.correctAnswer, 200)}\n   Student's answer: ${clip(e.kind === 'incorrect' ? e.studentAnswer : (e.firstAnswer || e.studentAnswer), 200)} (${e.kind === 'incorrect' ? 'wrong' : 'right only on a second try'})`).join('\n');
+    `${i + 1}. Question: ${clip(e.question, 300)}\n   Correct answer: ${clip(e.correctAnswer, 200)}\n   Student's answer: ${clip(e.kind === 'incorrect' ? e.studentAnswer : (e.firstAnswer || e.studentAnswer), 200)} (${e.kind === 'incorrect' ? 'wrong' : 'right only after a hint or a second try'})`).join('\n');
   const lesson = clip(lessonText, MAX_LESSON_CHARS);
   return `You are Aivorah, a warm school tutor. A ${grade} ${subject} student (${curriculum || 'school'} curriculum) took a practice test on the topic "${topic}" and needs help with what they missed. Write a short follow-up lesson and NEW practice questions. Reply with JSON only.
 

@@ -373,11 +373,59 @@ describe('the admin side', () => {
   });
 });
 
+describe('practice tests in My Learning Paths', () => {
+  const OLDER = id(5); // Grade 9: no Skill Checks, and still measured
+  const q1 = { question: 'What is 7 x 8?', type: 'mcq', options: ['54', '56'], studentAnswer: '56', firstAnswer: '56', correctAnswer: '56', isCorrect: true, attempts: 1, hintShown: false };
+  const add = (learner, topic, grade, results, day, total = results.length) => q(`insert into topic_attempts (student_id, topic, subject, grade, total_questions, correct_answers, score, per_question_results, created_at)
+    values ($1, $2, 'Mathematics', $3, $4, $5, 50, $6::jsonb, now() - make_interval(days => $7))`, [learner, topic, grade, total, results.filter((r) => r.isCorrect).length, JSON.stringify(results), day]);
+  beforeAll(async () => {
+    const wrong = { ...q1, studentAnswer: '54', firstAnswer: '54', isCorrect: false, attempts: 2, hintShown: true, hint: 'Think of 7 x 7 and add 7.' };
+    await add(OLDER, 'Polynomials', 'Grade 9', [q1, q1, q1, { ...q1, hintShown: true }, wrong], 1);
+    await add(OLDER, 'polynomials ', '9', [wrong, wrong, wrong, wrong, wrong], 5);
+    await add(OLDER, 'Polynomials', '9', [wrong, wrong, wrong, wrong, wrong], 9);
+    await add(OLDER, 'Finished lesson only', '9', [], 1, 0);
+    await add(ASHA, 'Shapes', 'Grade 3', [], 2, 5); // an old test that saved only its mark
+    await add(CHITRA, 'Secret topic', 'Grade 4', [q1], 2);
+  });
+
+  test('the school sees every class, with each answer measured', async () => {
+    const r = await get('/v1/practice/learners', 'head@alpha.test');
+    expect(r.status).toBe(200);
+    follows('PracticeList', r.body);
+    expect(r.body.learners.map((l) => l.name).sort()).toEqual(['Asha Rao', 'Bala Iyer', 'Older Kid']);
+    const older = r.body.learners.find((l) => l.id === OLDER);
+    expect(older).toMatchObject({ tests: 3, counts: { answers: 10, rightAlone: 3, rightWithHelp: 1, rightUnknown: 0, wrong: 6 }, topics: [{ topic: 'Polynomials', level: 'needs_practice' }] });
+    expect(r.body.learners.find((l) => l.id === ASHA).topics).toEqual([{ topic: 'Shapes', subject: 'Mathematics', level: 'not_enough' }]);
+    expect(JSON.stringify(r.body)).not.toMatch(/7 x 8|Secret/);
+  });
+  test('one student: every test and answer, with the choices, the hint and the wrong pick', async () => {
+    const r = await get(`/v1/practice/learners/${OLDER}`, 'head@alpha.test');
+    follows('PracticeDetail', r.body);
+    expect(r.body.topics).toHaveLength(1);
+    expect(r.body.topics[0]).toMatchObject({ level: 'needs_practice', total: 3 });
+    expect(r.body.topics[0].tests.map((t) => t.counts.wrong)).toEqual([1, 5, 5]);
+    expect(r.body.topics[0].tests[0].questions[4]).toMatchObject({ outcome: 'wrong', answer: '54', correctAnswer: '56', options: ['54', '56'], hint: 'Think of 7 x 7 and add 7.' });
+  });
+  test('parents see their own child, teachers their class, and nobody else', async () => {
+    const names = async (who) => (await get('/v1/practice/learners', who)).body.learners.map((l) => l.name);
+    expect(await names('mum@x.test')).toEqual(['Asha Rao']);
+    expect(await names('neha@alpha.test')).toContain('Asha Rao');
+    expect(await names('neha@alpha.test')).not.toContain('Older Kid');
+    for (const who of ['mum@x.test', 'neha@alpha.test', 'omar@beta.test']) expect((await get(`/v1/practice/learners/${OLDER}`, who)).status).toBe(404);
+    expect((await get(`/v1/practice/learners/${CHITRA}`, 'head@alpha.test')).status).toBe(404);
+    expect((await get('/v1/practice/learners', 'asha@alpha.test')).status).toBe(403);
+    expect((await get('/v1/practice/learners')).status).toBe(401);
+  });
+  test('the website key cannot run the function behind it', async () => {
+    expect(await q(`select has_function_privilege('anon', 'public.assessment_practice_tests(uuid[], integer)', 'execute') as anon, has_function_privilege('service_role', 'public.assessment_practice_tests(uuid[], integer)', 'execute') as server`)).toEqual([{ anon: false, server: true }]);
+  });
+});
+
 describe('running it', () => {
   test('health, ready, version, API description, correlation ids', async () => {
     expect((await get('/health')).body.service).toBe('aivorah-assessment-service');
     expect((await get('/ready')).status).toBe(200);
-    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.2.0', contentContract: 'content.v1' });
+    expect((await get('/version')).body).toMatchObject({ engine: 'assessment', apiContract: '1.3.0', contentContract: 'content.v1' });
     const mine = await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'trace-12345');
     expect(mine.headers['x-correlation-id']).toBe('trace-12345');
     expect((await get('/v1/concepts', 'asha@alpha.test').set('x-correlation-id', 'a b"c')).headers['x-correlation-id']).toMatch(/^[0-9a-f-]{36}$/);
@@ -407,6 +455,6 @@ describe('running it', () => {
   });
   test('SEC-006: no names, emails or answers in any log line', () => {
     expect(logs.length).toBeGreaterThan(100);
-    expect(logs.filter((l) => /@|Asha|Rao|Bala|Iyer|Chitra|carry 1 ten/i.test(l))).toEqual([]);
+    expect(logs.filter((l) => /@|Asha|Rao|Bala|Iyer|Chitra|carry 1 ten|7 x 8/i.test(l))).toEqual([]);
   });
 });

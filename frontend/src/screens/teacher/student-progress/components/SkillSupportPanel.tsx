@@ -11,7 +11,7 @@ import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 import { followupApi, type TeacherSkillView } from '../../../student/learning-paths/practice-followup/services/practiceFollowupApi';
 
-const KIND: Record<string, string> = { incorrect: 'Answered incorrectly', second_try: 'Right on a second try', reasoning_misconception: 'Right, with a mistaken reason' };
+const KIND: Record<string, string> = { incorrect: 'Answered incorrectly', second_try: 'Right after a hint or a second try', reasoning_misconception: 'Right, with a mistaken reason' };
 
 export default function SkillSupportPanel({ studentId, skillId, studentName, colors, onClose }: {
   studentId: string; skillId: string; studentName?: string; colors: AppColors; onClose?: () => void;

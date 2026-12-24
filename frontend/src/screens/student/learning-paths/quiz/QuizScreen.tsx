@@ -246,6 +246,7 @@ function QuizSession({ navigation, route }: any) {
       isDark={isDark}
       styles={styles}
       onMcqAnswer={quiz.handleMcqAnswer}
+      onHint={quiz.askHint}
       setFillInput={quiz.setFillInput}
       onFillSubmit={quiz.handleFillSubmit}
       onFinish={quiz.finish}

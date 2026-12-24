@@ -45,7 +45,7 @@ const TimetableScreen = screens.lazyScreen(() => import('../screens/shared/timet
 const ResourcesScreen = screens.lazyScreen(() => import('../screens/shared/resources/ResourcesScreen'));
 
 export type SchoolAdminDrawerParamList = {
-  SchoolAdminSkillResults: undefined;
+  SchoolAdminSkillResults: { learnerId?: string; learnerName?: string } | undefined;
   SchoolAdminDashboard: undefined;
   SchoolAdminPeople: { initialTab?: 'all' | 'student' | 'teacher' | 'parent' } | undefined;
   SchoolAdminStudents: { openAdd?: boolean; initialStatus?: 'all' | 'invited' | 'active' | 'inactive' | 'archived' } | undefined;
