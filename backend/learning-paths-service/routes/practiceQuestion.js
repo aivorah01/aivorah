@@ -270,9 +270,9 @@ async function workedOnForAttempt(attempt) {
 router.get('/report/students/:studentId', requireParentOrTeacherAuth, async (req, res) => {
   try {
     const { studentId } = req.params;
-    const allowed = UUID.test(studentId) && (req.auth.role === 'parent'
-      ? await store.isParentOf(req.auth.email, studentId)
-      : (await store.teacherStudentIds(req.auth.teacherId)).includes(studentId));
+    const allowed = UUID.test(studentId) && (
+      (req.auth.role === 'parent' && await store.isParentOf(req.auth.email, studentId))
+      || (!!req.auth.teacherId && (await store.teacherStudentIds(req.auth.teacherId)).includes(studentId)));
     if (!allowed) return res.status(403).json({ error: 'Not authorised.' });
     const [student, attempts, followups, responses, explanations] = await Promise.all([
       store.getStudentBasic(studentId),
