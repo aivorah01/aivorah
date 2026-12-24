@@ -10,14 +10,13 @@ import { Btn, Parts, type Ui } from '../assessment/ui';
 import { DIMENSION, DIMENSIONS, percent } from '../assessment/words';
 import type { Dimension } from '../assessment/types';
 import { byClass, classOf } from './classOf';
-import { hasResult } from './words';
+import { hasResult, many } from './words';
 import type { ChapterResult, ClassResult, Measures, SubjectResult } from './types';
 
 const ROWS = 8;
 type By = 'class' | 'subject' | 'chapter';
 type Row = { key: string; label: string; note: string; measures: Measures; inside: Row[]; topics: string[] };
 
-const many = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const notes = (...parts: (string | false | null)[]) => parts.filter(Boolean).join(', ');
 
 function chapterName(c: ChapterResult) {

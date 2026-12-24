@@ -45,6 +45,7 @@ export default function PracticeView({ ui, colors, learnerId, asParent, find = '
   const skills = data.skills.filter((s) => (!subject || s.subject === subject) && `${s.title} ${s.subject}`.toLowerCase().includes(word));
   return (
     <View style={{ gap: 16 }} testID="practice-view">
+      <Done ui={ui} colors={colors} data={data} />
       <View style={ui.card} testID="overall">
         <Text style={ui.title}>All results together</Text>
         <Parts ui={ui} colors={colors} mastery={data.measures} />
@@ -65,6 +66,32 @@ export default function PracticeView({ ui, colors, learnerId, asParent, find = '
       {topics.map((t) => <Topic key={`${t.subject}|${t.topic}|${t.grade}`} ui={ui} colors={colors} topic={t} />)}
       {skills.map((s) => <SkillCard key={s.id} ui={ui} colors={colors} concept={s} />)}
       {data.skills.length > 0 && <LessonsDone ui={ui} learnerId={learnerId} asParent={asParent} />}
+    </View>
+  );
+}
+
+/** How much the student has done so far. */
+function Done({ ui, colors, data }: { ui: Ui; colors: AppColors; data: PracticeDetail & { skills: LearnerConcept[] } }) {
+  const finished = data.skills.flatMap((s) => s.timeline.map((t) => t.completedAt));
+  const last = [...data.topics.map((t) => t.lastAt), ...finished].filter(Boolean).sort().at(-1);
+  const facts: [string, number][] = [
+    ['Practice tests done', data.topics.reduce((n, t) => n + t.total, 0)],
+    ['Topics practised', data.topics.length],
+    ['Subjects', new Set([...data.topics, ...data.skills.filter((s) => s.timeline.length)].map((t) => t.subject)).size],
+    ['Skill Checks done', finished.length],
+  ];
+  return (
+    <View style={ui.card} testID="done">
+      <Text style={ui.title}>Done so far</Text>
+      <View style={ui.row}>
+        {facts.map(([label, n]) => (
+          <View key={label} accessible accessibilityLabel={`${label}: ${n}`} style={{ flexGrow: 1, flexBasis: 130, borderWidth: 1, borderColor: colors.borderColor, borderRadius: 12, padding: 12, gap: 2 }}>
+            <Text style={{ fontSize: 22, fontWeight: '800', color: colors.textMain }}>{n}</Text>
+            <Text style={ui.muted}>{label}</Text>
+          </View>
+        ))}
+      </View>
+      {!!last && <Text style={ui.muted}>Last activity on {showDate(last)}</Text>}
     </View>
   );
 }

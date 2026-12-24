@@ -1,12 +1,13 @@
 /**
  * Skill Results: how each student answers. The practice tests in My Learning
  * Paths (every class and subject) and the Skill Checks are one result, as bars.
- * Teachers see their classes and read written answers; parents see their own
- * children; school admins see their school. The server decides who is visible.
+ * The page opens on the students (a parent: the children); choosing one shows
+ * everything that student has done. Teachers see their classes and read written
+ * answers; school admins see their school; both can compare classes in charts. The server decides who is visible.
  * Progress pages open one student here with { learnerId, learnerName }.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import Header from '../../../components/common/Header';
 import ScreenLayout from '../../../components/common/ScreenLayout';
 import { useAuth } from '../../../context/AuthContext';
@@ -16,16 +17,18 @@ import { practiceApi } from '../../../features/practice/api';
 import { Btn, LoadBox, makeUi } from '../../../features/assessment/ui';
 import type { Review, ReviewScore } from '../../../features/assessment/types';
 import type { PracticeDetail, PracticeList } from '../../../features/practice/types';
+import { byClass, classOf } from '../../../features/practice/classOf';
+import ResultCharts from '../../../features/practice/ResultCharts';
 import PracticeTable from './components/PracticeTable';
 import PracticeView from './components/PracticeView';
 import ReviewQueue from './components/ReviewQueue';
 
 const SUBTITLE: Record<string, string> = {
-  parent: 'What your child knows well and what to practise next',
-  teacher: 'What each student knows well and what to teach next',
-  school_admin: 'Practice test and Skill Check results across your school',
+  parent: 'Choose a child to see everything they have done',
+  teacher: 'Choose a student to see everything they have done',
+  school_admin: 'Choose a class and a student to see everything they have done',
 };
-type Tab = 'results' | 'reviews';
+type Tab = 'students' | 'charts' | 'reviews';
 
 export default function SkillResultsScreen({ navigation, route }: any) {
   const { learnerId, learnerName } = route?.params ?? {};
@@ -39,7 +42,8 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
   const ui = useMemo(() => makeUi(colors), [colors]);
   const isTeacher = user?.role === 'teacher';
   const isParent = user?.role === 'parent';
-  const [tab, setTab] = useState<Tab>('results');
+  const [tab, setTab] = useState<Tab>('students');
+  const [group, setGroup] = useState('');
   const [practice, setPractice] = useState<PracticeList | null>(null);
   const [practiceError, setPracticeError] = useState('');
   const [reviews, setReviews] = useState<Review[] | null>(null);
@@ -71,11 +75,11 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
     void loadPractice(); // a teacher's score can change a result
   };
 
-  // A parent with one child goes straight to that child.
-  const only = isParent && practice?.learners.length === 1 ? practice.learners[0] : null;
-  const learner = open || only;
+  const learner = open;
+  const classes = useMemo(() => [...new Set((practice?.learners || []).map(classOf))].sort(byClass), [practice]);
   const waiting = reviews?.length ? ` (${reviews.length})` : '';
-  const tabs: [Tab, string][] = isTeacher && !learner ? [['results', 'Results'], ['reviews', `Answers to read${waiting}`]] : [];
+  const tabs: [Tab, string][] = learner || isParent ? [] : [['students', 'Students'], ['charts', 'Class charts'], ...(isTeacher ? [['reviews', `Answers to read${waiting}`] as [Tab, string]] : [])];
+  const chart = group ? practice?.classes.find((c) => classOf(c) === group) : practice;
 
   return (
     <ScreenLayout>
@@ -95,7 +99,20 @@ function Results({ navigation, linked }: { navigation: any; linked: { id: string
               {learner ? <PracticeView key={learner.id} ui={ui} colors={colors} learnerId={learner.id} asParent={isParent} find={find} onLoaded={named} />
                 : tab === 'reviews' && isTeacher
                   ? (reviews ? <ReviewQueue ui={ui} colors={colors} reviews={reviews} onSave={saveReview} /> : <LoadBox ui={ui} colors={colors} error={reviewError} onRetry={loadReviews} />)
-                  : practice ? <PracticeTable ui={ui} colors={colors} results={practice} isParent={isParent} onOpen={show} /> : <LoadBox ui={ui} colors={colors} error={practiceError} onRetry={loadPractice} />}
+                  : practice ? (
+                    <>
+                      {!isParent && classes.length > 1 && (
+                        <View style={ui.row}>
+                          {['', ...classes].map((c) => <Btn key={c || 'all'} ui={ui} colors={colors} label={c || 'All classes'} selected={group === c} onPress={() => setGroup(c)} />)}
+                        </View>
+                      )}
+                      {tab === 'charts'
+                        ? chart?.subjects.length
+                          ? <ResultCharts key={group || 'all'} ui={ui} colors={colors} title={group || (classes.length > 1 ? 'All classes' : 'The whole class')} subjects={chart.subjects} classes={group ? [] : practice.classes} chaptersComplete={practice.chaptersComplete} group />
+                          : <Text style={ui.muted} testID="charts-empty">No results in this class yet. The charts appear after the first practice test or Skill Check.</Text>
+                        : <PracticeTable key={group || 'all'} ui={ui} colors={colors} learners={practice.learners} group={group} isParent={isParent} onOpen={show} />}
+                    </>
+                  ) : <LoadBox ui={ui} colors={colors} error={practiceError} onRetry={loadPractice} />}
             </ScrollView>
           )}
         />

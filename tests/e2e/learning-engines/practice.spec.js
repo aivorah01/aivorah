@@ -76,6 +76,7 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
 
   const seesEveryAnswer = async (page) => {
     // Bars, not counts: 5 marked answers, 4 right, 2 of them alone, and 8 of 10 for the explanation.
+    await expect(page.getByLabel('Practice tests done: 1')).toBeVisible();
     const all = page.getByTestId('overall');
     for (const line of [/Understanding.*50%, needs work/, /Accuracy.*80%/, /Without hints.*40%, needs work/, /Using it.*100%/, /Explaining.*80%/]) await expect(all).toContainText(line);
     const charts = page.getByTestId('result-charts');
@@ -95,6 +96,11 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
 
   await test.step('the parent sees it at once', async () => {
     const page = await open(browser, olderParent, '/parent/skill-results');
+    await expect(page.getByText('Choose a child', { exact: true })).toBeVisible();
+    await shot(page, 'parent-list');
+    await page.getByTestId(`practice-${older.id}`).click();
+    await page.getByTestId('done').waitFor();
+    await shot(page, 'parent-done');
     await seesEveryAnswer(page);
     await shot(page, 'parent');
     await page.context().close();
@@ -103,6 +109,9 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
   for (const [who, name, url] of [[teacher, 'teacher', '/teacher/skill-results'], [schoolAdmin, 'school', '/school-admin/skill-results']]) {
     await test.step(`the ${name} finds it by topic`, async () => {
       const page = await open(browser, who, url);
+      await expect(page.getByText('Choose a student', { exact: true })).toBeVisible();
+      await shot(page, `${name}-students`);
+      await page.getByTestId('tab-charts').click();
       const charts = page.getByTestId('result-charts');
       await charts.getByTestId('by-class').click();
       await charts.getByRole('button', { name: /^Grade 9 A, 1 of 1 student/ }).click();
@@ -111,6 +120,7 @@ test('a Grade 9 practice test is measured, and the adults see it', async ({ brow
       await charts.getByTestId('by-chapter').click();
       await expect(charts.getByTestId('bar-Chapter 2: Exploring Algebra')).toBeVisible();
       await shot(page, `${name}-chapters`);
+      await page.getByTestId('tab-students').click();
       await page.getByTestId('practice-search').fill('polynom');
       await expect(page.getByTestId(`practice-${PEOPLE.student.id}`)).toHaveCount(0);
       await shot(page, `${name}-list`);

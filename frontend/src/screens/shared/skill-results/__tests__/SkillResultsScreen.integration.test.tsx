@@ -84,10 +84,13 @@ beforeEach(() => {
 test('teacher: finds a student and opens the detail; possibilities are worded as possibilities', async () => {
   const user = userEvent.setup();
   await render(<SkillResultsScreen navigation={{}} />);
-  expect(await screen.findByText('Adding bigger numbers: Still learning')).toBeTruthy();
+  expect(await screen.findByText('Choose a student')).toBeTruthy(); // the students first, no results yet
+  expect(screen.getByText('1 skill checked')).toBeTruthy();
+  expect(screen.queryByTestId('result-charts')).toBeNull();
   expect(screen.queryByText('Skill Checks')).toBeNull(); // one result, not two tabs
   await user.type(screen.getByTestId('practice-search'), 'adding');
   expect(screen.queryByText('Bala')).toBeNull();
+  expect(screen.getByText('Adding bigger numbers: Still learning')).toBeTruthy();
   await user.press(screen.getByTestId('practice-l1'));
   await screen.findByTestId('practice-view');
   await screen.findByTestId('concept-add');
@@ -120,12 +123,17 @@ test('teacher: scores a written answer; the suggestion is never chosen for them'
   expect(saves()[1]).toEqual(['http://as.test/v1/reviews/r1', { score: 1, misconceptionConfirmed: false }]);
 });
 
-test('parent: one child opens straight away, with no answers to read', async () => {
+test('parent: chooses the child first, then sees what is done, with no answers to read', async () => {
   mockUser = { role: 'parent' };
   (global.fetch as jest.Mock).mockImplementation((url: string) => json(
     /practice\/learners\?/.test(url) ? { learners: [PRACTICE.learners[0]], subjects: [], classes: [], chaptersComplete: true } : url.includes('/practice/') ? { ...PRACTICE_DETAIL, topics: [], measures: measures(0.5, 0.6, 0.3, null, null) } : DETAIL));
+  const user = userEvent.setup();
   await render(<SkillResultsScreen navigation={{}} />);
+  expect(await screen.findByText('Choose a child')).toBeTruthy();
+  expect(screen.queryByTestId('tab-charts')).toBeNull();
+  await user.press(screen.getByTestId('practice-l1'));
   await screen.findByTestId('concept-add');
+  expect(screen.getByLabelText('Skill Checks done: 1')).toBeTruthy();
   expect(screen.getByTestId('overall')).toBeTruthy();
   expect(screen.getByTestId('page-title').props.children).toBe('Asha');
   expect(screen.queryByTestId('tab-reviews')).toBeNull();
@@ -137,15 +145,17 @@ test('every class is listed; a search by topic finds the student and opens that 
   mockUser = { role: 'school_admin' };
   const user = userEvent.setup();
   await render(<SkillResultsScreen navigation={{}} />);
-  expect(await screen.findByText('Polynomials: Needs practice')).toBeTruthy();
-  expect(screen.getByText('No result yet')).toBeTruthy(); // Bala is listed too
-  expect(screen.getAllByText('71%')).toHaveLength(2); // the class chart and Dev
+  expect(await screen.findByText('3 practice tests done')).toBeTruthy();
+  expect(screen.getByText('Nothing done yet')).toBeTruthy(); // Bala is listed too
   await user.type(screen.getByTestId('practice-search'), 'polyn');
+  expect(screen.getByText('Polynomials: Needs practice')).toBeTruthy();
   expect(screen.queryByTestId('practice-l1')).toBeNull();
   await user.press(screen.getByTestId('practice-l9'));
   await screen.findByTestId('practice-view');
   expect(screen.getByTestId('page-title').props.children).toBe('Dev');
   expect(screen.getByTestId('topic-Polynomials')).toBeTruthy();
+  expect(screen.getByLabelText('Practice tests done: 3')).toBeTruthy();
+  expect(screen.getByLabelText('Topics practised: 2')).toBeTruthy();
   expect(screen.queryByTestId('topic-Light')).toBeNull();
   expect(screen.getAllByTestId('parts')).toHaveLength(2); // all results together, and this topic
   expect(screen.getByText('40%, needs work')).toBeTruthy();
@@ -178,7 +188,8 @@ test('the charts compare classes, subjects and chapters, and follow the chosen c
   mockUser = { role: 'school_admin' };
   const user = userEvent.setup();
   await render(<SkillResultsScreen navigation={{}} />);
-  const charts = within(await screen.findByTestId('result-charts'));
+  await user.press(await screen.findByTestId('tab-charts'));
+  const charts = within(screen.getByTestId('result-charts'));
   const labels = () => screen.getAllByTestId(/^bar-(?!details)/).map((b) => b.props.testID);
   expect(labels()).toEqual(['bar-Grade 3 A', 'bar-Grade 10 A', 'bar-Grade 4 B']);
   expect(charts.getByLabelText('Grade 10 A, 1 of 1 student with a result. Accuracy: 71%')).toBeTruthy();
@@ -197,10 +208,11 @@ test('the charts compare classes, subjects and chapters, and follow the chosen c
   expect(screen.queryByTestId('by-class')).toBeNull();
   expect(labels()).toEqual(['bar-Mathematics']);
   await user.press(screen.getByLabelText('Grade 4 B')); // nothing to draw
-  expect(screen.queryByTestId('result-charts')).toBeNull();
-  await user.press(screen.getByLabelText('All classes'));
-  await user.type(screen.getByTestId('practice-search'), 'dev');
-  expect(screen.queryByTestId('result-charts')).toBeNull();
+  expect(screen.getByTestId('charts-empty')).toBeTruthy();
+  await user.press(screen.getByTestId('tab-students')); // the class stays chosen
+  expect(screen.getByText('Choose a student in Grade 4 B')).toBeTruthy();
+  expect(screen.queryByTestId('practice-l9')).toBeNull();
+  await user.press(screen.getByLabelText('Grade 10 A'));
   await user.press(screen.getByTestId('practice-l9'));
   await screen.findByTestId('practice-view');
   await user.press(screen.getByTestId('by-chapter'));
