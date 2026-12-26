@@ -20,6 +20,8 @@ export const SUBJECT_META: Record<string, SubjectMeta> = {
   // Studies") — same treatment, just under the name CBSE actually sends.
   'Social Science': { icon: 'globe', ...GOLD_META },
   Hindi: { icon: 'book-open', ...GOLD_META },
+  Sanskrit: { icon: 'book-open', ...GOLD_META },
+  'Vocational Education': { icon: 'tool', ...GOLD_META },
   'Computer Science': { icon: 'monitor', ...GOLD_META },
   English: { icon: 'book-open', ...GOLD_META },
   Arts: { icon: 'feather', ...GOLD_META },

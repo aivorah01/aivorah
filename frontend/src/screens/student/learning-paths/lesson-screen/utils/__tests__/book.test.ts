@@ -49,6 +49,11 @@ describe('bookTitleFor', () => {
     expect(bookTitleFor('Grade 6', 'Science')).toBe('Curiosity');
     expect(bookTitleFor('Grade 6', 'Social Science')).toBe('Exploring Society: India and Beyond');
     expect(bookTitleFor('Grade 6', 'Mathematics')).toBe('Ganita Prakash');
+    expect(bookTitleFor('Grade 6', 'Hindi')).toBe('मल्हार (Malhar)');
+    expect(bookTitleFor('Grade 6', 'Sanskrit')).toBe('दीपकम् (Deepakam)');
+    expect(bookTitleFor('Grade 6', 'Arts')).toBe('Kriti-I');
+    expect(bookTitleFor('Grade 6', 'Physical Education and Well Being')).toBe('Khel Yatra');
+    expect(bookTitleFor('Grade 6', 'Vocational Education')).toBe('Kaushal Bodh');
   });
 
   test('falls back to a real neutral non-misleading label for a grade without a mapped title', () => {
@@ -56,6 +61,6 @@ describe('bookTitleFor', () => {
   });
 
   test('falls back to a real neutral label for a Grade 6 subject with no mapped title', () => {
-    expect(bookTitleFor('Grade 6', 'Hindi')).toBe('Grade 6 Hindi Textbook');
+    expect(bookTitleFor('Grade 6', 'Computer Science')).toBe('Grade 6 Computer Science Textbook');
   });
 });

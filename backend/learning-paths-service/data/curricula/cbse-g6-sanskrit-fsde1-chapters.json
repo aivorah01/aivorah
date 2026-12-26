@@ -1,0 +1,169 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 6",
+ "subject": "Sanskrit",
+ "code": "fsde1",
+ "imageSubject": "Sanskrit",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "fsde101.pdf",
+   "title": "वयं वर्णमालां पठामः",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde101.pdf",
+   "pdfFiles": [
+    "fsde101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "fsde102.pdf",
+   "title": "संयुक्त-व्यञ्जनानि",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde102.pdf",
+   "pdfFiles": [
+    "fsde102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "fsde103.pdf",
+   "title": "एषः कः? एषा का? एतत् किम्?",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde103.pdf",
+   "pdfFiles": [
+    "fsde103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "fsde104.pdf",
+   "title": "अहं च त्वं च",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde104.pdf",
+   "pdfFiles": [
+    "fsde104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "fsde105.pdf",
+   "title": "संख्यागणना ननु सरला",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde105.pdf",
+   "pdfFiles": [
+    "fsde105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "fsde106.pdf",
+   "title": "अहं प्रातः उत्तिष्ठामि",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde106.pdf",
+   "pdfFiles": [
+    "fsde106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "fsde107.pdf",
+   "title": "शूराः वयं धीराः वयम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde107.pdf",
+   "pdfFiles": [
+    "fsde107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "fsde108.pdf",
+   "title": "सः एव महान् चित्रकारः",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde108.pdf",
+   "pdfFiles": [
+    "fsde108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "fsde109.pdf",
+   "title": "अतिथिदेवो भव",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde109.pdf",
+   "pdfFiles": [
+    "fsde109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "fsde110.pdf",
+   "title": "बुद्धिः सर्वार्थसाधिका",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde110.pdf",
+   "pdfFiles": [
+    "fsde110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "fsde111.pdf",
+   "title": "यः जानाति सः पण्डितः",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde111.pdf",
+   "pdfFiles": [
+    "fsde111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "fsde112.pdf",
+   "title": "त्वम् आपणं गच्छ",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde112.pdf",
+   "pdfFiles": [
+    "fsde112.pdf"
+   ]
+  },
+  {
+   "chapter": 13,
+   "pdfFile": "fsde113.pdf",
+   "title": "पृथिव्यां त्रीणि रत्नानि",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde113.pdf",
+   "pdfFiles": [
+    "fsde113.pdf"
+   ]
+  },
+  {
+   "chapter": 14,
+   "pdfFile": "fsde114.pdf",
+   "title": "आलस्यं हि मनुष्याणां शरीरस्थः महान् रिपुः",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde114.pdf",
+   "pdfFiles": [
+    "fsde114.pdf"
+   ]
+  },
+  {
+   "chapter": 15,
+   "pdfFile": "fsde115.pdf",
+   "title": "माधवस्य प्रियम् अङ्गम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde115.pdf",
+   "pdfFiles": [
+    "fsde115.pdf"
+   ]
+  },
+  {
+   "chapter": 16,
+   "pdfFile": "fsde116.pdf",
+   "title": "वृक्षाः सत्पुरुषाः इव",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/sanskrit/fsde116.pdf",
+   "pdfFiles": [
+    "fsde116.pdf"
+   ]
+  }
+ ]
+}

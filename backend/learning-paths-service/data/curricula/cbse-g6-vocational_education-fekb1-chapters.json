@@ -1,0 +1,69 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 6",
+ "subject": "Vocational Education",
+ "code": "fekb1",
+ "imageSubject": "Vocational_Education",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "fekb101.pdf",
+   "title": "School Kitchen Garden",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/social_science/fekb101.pdf",
+   "pdfFiles": [
+    "fekb101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "fekb102.pdf",
+   "title": "Biodiversity Register",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/social_science/fekb102.pdf",
+   "pdfFiles": [
+    "fekb102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "fekb103.pdf",
+   "title": "Maker Skills",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/social_science/fekb103.pdf",
+   "pdfFiles": [
+    "fekb103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "fekb104.pdf",
+   "title": "Animation and Games",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/social_science/fekb104.pdf",
+   "pdfFiles": [
+    "fekb104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "fekb105.pdf",
+   "title": "School Museum",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/social_science/fekb105.pdf",
+   "pdfFiles": [
+    "fekb105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "fekb106.pdf",
+   "title": "Cooking without Fire",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/social_science/fekb106.pdf",
+   "pdfFiles": [
+    "fekb106.pdf"
+   ]
+  }
+ ]
+}

@@ -750,11 +750,20 @@
   "hidden": false
  },
  "fekb1": {
+  "title": "Kaushal Bodh",
   "grade": 6,
-  "subject": "Social Science",
+  "subject": "Vocational Education",
   "chapters": 6,
-  "withLessons": 0,
-  "hidden": true
+  "withLessons": 6,
+  "hidden": false
+ },
+ "fsde1": {
+  "title": "दीपकम् (Deepakam)",
+  "grade": 6,
+  "subject": "Sanskrit",
+  "chapters": 16,
+  "withLessons": 16,
+  "hidden": false
  },
  "fekr1": {
   "title": "Kriti-I",
@@ -1254,7 +1263,7 @@
   "grade": 6,
   "subject": "Physical Education and Well Being",
   "chapters": 5,
-  "withLessons": 0,
+  "withLessons": 5,
   "hidden": false
  },
  "f6cs1": {

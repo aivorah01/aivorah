@@ -62,11 +62,35 @@ describe('CBSE Class 5 books', () => {
 describe('CBSE Class 6 books', () => {
   test('lists each subject once, from its current NCERT book', () => {
     const books = Object.fromEntries(subjectsFor(6).map((s) => [s.subject, s.books]));
-    expect(Object.keys(books).sort()).toEqual(['Arts', 'Computer Science', 'English', 'Hindi', 'Mathematics', 'Physical Education and Well Being', 'Science', 'Social Science']);
+    expect(Object.keys(books).sort()).toEqual(['Arts', 'Computer Science', 'English', 'Hindi', 'Mathematics', 'Physical Education and Well Being', 'Sanskrit', 'Science', 'Social Science', 'Vocational Education']);
     expect(books).toMatchObject({
       Arts: ['Kriti-I'], English: ['Poorvi'], Mathematics: ['Ganita Prakash'], Science: ['Curiosity'],
       'Social Science': ['Exploring Society: India and Beyond'], 'Physical Education and Well Being': ['Khel Yatra'],
+      Sanskrit: ['दीपकम् (Deepakam)'], 'Vocational Education': ['Kaushal Bodh'],
     });
+  });
+
+  test('Sanskrit is Deepakam with its 16 lessons, and Kaushal Bodh is Vocational Education', () => {
+    const sanskrit = chaptersFor(6, 'Sanskrit');
+    expect(sanskrit).toHaveLength(16);
+    expect(sanskrit.every((c) => !c.placeholder)).toBe(true);
+    expect(sanskrit[0].title).toBe('वयं वर्णमालां पठामः');
+    expect(bookPathFor('fsde116.pdf')).toBe('grade6/sanskrit/fsde116.pdf');
+    expect(chaptersFor(6, 'Vocational Education').map((c) => c.title)).toEqual(['School Kitchen Garden', 'Biodiversity Register', 'Maker Skills', 'Animation and Games', 'School Museum', 'Cooking without Fire']);
+    // The Kaushal Bodh PDFs are stored in the social_science folder.
+    expect(bookPathFor('fekb101.pdf')).toBe('grade6/social_science/fekb101.pdf');
+  });
+
+  test('every Hindi, Sanskrit, Physical Education and Vocational unit has ready lessons that pass the loader checks', () => {
+    const rows = require('../../data/unit-content/cbse-class6-sections.json');
+    expect(require('../../scripts/load-unit-sections.cjs').problemsIn(rows)).toEqual([]);
+    for (const subject of ['Hindi', 'Sanskrit', 'Physical Education and Well Being', 'Vocational Education']) {
+      for (const u of chaptersFor(6, subject)) {
+        const mine = rows.filter((r) => r.pdf_file === u.pdfFile);
+        expect(mine.length).toBeGreaterThan(0);
+        expect(mine.every((r) => r.grade === 6 && r.subject === subject && r.unit_no === u.chapter && r.unit_title === u.title)).toBe(true);
+      }
+    }
   });
 
   test('Physical Education is Khel Yatra, and Kriti is Arts', () => {
