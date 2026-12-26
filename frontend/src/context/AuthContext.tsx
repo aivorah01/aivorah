@@ -328,6 +328,21 @@ function isSystemGeneratedStudentEmail(email: string) {
 }
 
 
+function persistSession(updated: User) {
+  AsyncStorage.setItem(PROFILE_KEY, JSON.stringify({
+    name: updated.name, grade: updated.grade, section: updated.section, curriculum: updated.curriculum,
+    email: updated.email, role: updated.role, activeRole: updated.activeRole,
+    school: updated.school,
+    schoolId: updated.schoolId !== undefined ? updated.schoolId : null,
+    location: updated.location,
+    onboardingComplete: updated.onboardingComplete, emailVerified: updated.emailVerified,
+    accountStatus: updated.accountStatus, avatarStyle: updated.avatarStyle,
+    learningStyle: updated.learningStyle, interests: updated.interests, bio: updated.bio,
+    photoUrl: updated.photoUrl, roles: updated.roles, mustChangePassword: updated.mustChangePassword,
+    authProvider: updated.authProvider,
+  })).catch(() => {});
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUserState] = useState<User | null>(null);
   // Every user that reaches state (sync, cache, refresh, updates) has legacy "NCERT" curricula read as CBSE.
@@ -806,29 +821,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Re-pull the authoritative profile (grade/curriculum/school/name/photo/schoolId) from the
   // server and update the session — so changes made elsewhere (e.g. B2B approval or parent editing
   // the child's grade) reflect for the logged-in user without re-login.
-  async function refreshProfile() {
-    const email = user?.email;
-    if (!email) return;
-    try {
-      const fresh = await fetchSupabaseProfile(email);
-      if (fresh._accountExists === false) return; // don't clobber on a missing/error read
-      setUser(prev => {
-        if (!prev) return prev;
-        const updated: User = {
-          ...prev,
-          grade:      fresh.grade      ?? prev.grade,
-          curriculum: fresh.curriculum ?? prev.curriculum,
-          school:     fresh.school     ?? prev.school,
-          schoolId:   fresh.schoolId !== undefined ? fresh.schoolId : prev.schoolId,
-          status:     fresh.status !== undefined ? fresh.status : prev.status,
-          name:       fresh.name       ?? prev.name,
-          photoUrl:   fresh.photoUrl   ?? prev.photoUrl,
-        };
-        persistSession(updated);
-        return updated;
-      });
-    } catch {}
-  }
+  //
+  // Always the same function: screens run it "on focus" with this function as a dependency, so a
+  // new one per render made Learning Paths and Challenges reload the profile in an endless loop
+  // (each answer changed the user, which rendered again). For the same reason the user object is
+  // kept when the server has nothing new; everything that depends on it would start again.
+  const refreshEmailRef = React.useRef(user?.email);
+  // Layout effect: set before the screens' own effects ask for a refresh.
+  React.useLayoutEffect(() => { refreshEmailRef.current = user?.email; }, [user?.email]);
+  const refreshing = React.useRef<{ email: string; done: Promise<void> } | null>(null);
+  const refreshProfile = useCallback((): Promise<void> => {
+    const email = refreshEmailRef.current;
+    if (!email) return Promise.resolve();
+    if (refreshing.current?.email === email) return refreshing.current.done; // one is on its way
+    const done = (async () => {
+      try {
+        const fresh = await fetchSupabaseProfile(email);
+        if (fresh._accountExists === false) return; // don't clobber on a missing/error read
+        setUser(prev => {
+          if (!prev || prev.email !== email) return prev;
+          const news: Partial<User> = {
+            grade:      fresh.grade      ?? prev.grade,
+            curriculum: fresh.curriculum ?? prev.curriculum,
+            school:     fresh.school     ?? prev.school,
+            schoolId:   fresh.schoolId !== undefined ? fresh.schoolId : prev.schoolId,
+            status:     fresh.status !== undefined ? fresh.status : prev.status,
+            name:       fresh.name       ?? prev.name,
+            photoUrl:   fresh.photoUrl   ?? prev.photoUrl,
+          };
+          if ((Object.keys(news) as (keyof User)[]).every(k => news[k] === prev[k])) return prev;
+          const updated: User = { ...prev, ...news };
+          persistSession(updated);
+          return updated;
+        });
+      } catch {} finally {
+        refreshing.current = null;
+      }
+    })();
+    refreshing.current = { email, done };
+    return done;
+  }, [setUser]);
 
   // Re-read the profile after a platform-admin edit (bell 'account_updated') and apply role/name/
   // school/grade/section live; a primary-role change switches the navigator immediately.
@@ -849,21 +881,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {} finally {
       accountUpdateInFlight.current = false;
     }
-  }
-
-  function persistSession(updated: User) {
-    AsyncStorage.setItem(PROFILE_KEY, JSON.stringify({
-      name: updated.name, grade: updated.grade, section: updated.section, curriculum: updated.curriculum,
-      email: updated.email, role: updated.role, activeRole: updated.activeRole,
-      school: updated.school,
-      schoolId: updated.schoolId !== undefined ? updated.schoolId : null,
-      location: updated.location,
-      onboardingComplete: updated.onboardingComplete, emailVerified: updated.emailVerified,
-      accountStatus: updated.accountStatus, avatarStyle: updated.avatarStyle,
-      learningStyle: updated.learningStyle, interests: updated.interests, bio: updated.bio,
-      photoUrl: updated.photoUrl, roles: updated.roles, mustChangePassword: updated.mustChangePassword,
-      authProvider: updated.authProvider,
-    })).catch(() => {});
   }
 
   // Save curriculum/grade/school/location to Supabase and update local state
