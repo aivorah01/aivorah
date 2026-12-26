@@ -5,6 +5,7 @@
 //   faq          — frequently asked questions written from this chapter only
 //   rubric       — how answers to this chapter's questions are assessed (one per chapter)
 // Pure functions only: the build script, the routes and the tests share them.
+const crypto = require('crypto');
 const { normalizeExercises } = require('../chapterExercises/shape');
 
 const COLLECTION = 'aivorah_chapter_practice_v1';
@@ -149,6 +150,17 @@ function normalizePractice(parsed) {
   };
 }
 
+// The same point ids the ICSE loader used (uuid v5 of "<chapter key>|<kind>|...") so a rebuild replaces, never duplicates.
+const NS = '3b1f6c2e-8a4d-4e7b-9c10-5d2a7e9f1b33';
+function pointId(name) {
+  const ns = Buffer.from(NS.replace(/-/g, ''), 'hex');
+  const h = crypto.createHash('sha1').update(Buffer.concat([ns, Buffer.from(name, 'utf8')])).digest();
+  h[6] = (h[6] & 0x0f) | 0x50;
+  h[8] = (h[8] & 0x3f) | 0x80;
+  const x = h.subarray(0, 16).toString('hex');
+  return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20, 32)}`;
+}
+
 /** RAG points for one chapter: [{ id key, kind, text (embedded), payload }]. */
 function toPoints(u, key, p) {
   const base = {
@@ -197,4 +209,4 @@ function fromPoints(points) {
   };
 }
 
-module.exports = { COLLECTION, KINDS, icseChapterKey, buildPdfPrompt, buildTextPrompt, buildMaterialPrompt, buildExtrasPrompt, cleanFaqs, cleanRubric, normalizePractice, toPoints, fromPoints };
+module.exports = { COLLECTION, KINDS, icseChapterKey, buildPdfPrompt, buildTextPrompt, buildMaterialPrompt, buildExtrasPrompt, cleanFaqs, cleanRubric, normalizePractice, pointId, toPoints, fromPoints };

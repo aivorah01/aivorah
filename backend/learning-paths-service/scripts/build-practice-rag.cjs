@@ -12,7 +12,6 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 require('dotenv').config();
 const { parseJsonLoose } = require('./lib/jsonRepair.cjs');
@@ -31,18 +30,7 @@ const CACHE = process.env.NCERT_CHAPTER_CACHE || os.tmpdir();
 const BOOKS_URL = 'https://aivorah-auth-service-g27s.onrender.com/data/ncert_books/';
 const NCERT_URL = 'https://ncert.nic.in/textbook/pdf/';
 const MODELS = ['gemini-3-flash-preview', 'gemini-flash-lite-latest'];
-// The same point ids the ICSE loader used (uuid v5 of "<chapter key>|<kind>|...") so a rebuild replaces, never duplicates.
-const NS = '3b1f6c2e-8a4d-4e7b-9c10-5d2a7e9f1b33';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-function uuid5(name) {
-  const ns = Buffer.from(NS.replace(/-/g, ''), 'hex');
-  const h = crypto.createHash('sha1').update(Buffer.concat([ns, Buffer.from(name, 'utf8')])).digest();
-  h[6] = (h[6] & 0x0f) | 0x50;
-  h[8] = (h[8] & 0x3f) | 0x80;
-  const x = h.subarray(0, 16).toString('hex');
-  return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20, 32)}`;
-}
 
 // ── Gemini (same key rotation and rests as build-chapter-exercises.cjs) ─────────────
 const keyFile = path.join(os.homedir(), '.config', 'aivorah', 'gemini_keys.txt');
@@ -183,7 +171,7 @@ async function write(client, points) {
   for (let i = 0; i < points.length; i += 64) {
     await client.upsert(P.COLLECTION, {
       wait: true,
-      points: points.slice(i, i + 64).map((p, j) => ({ id: uuid5(p.id), vector: vectors[i + j], payload: p.payload })),
+      points: points.slice(i, i + 64).map((p, j) => ({ id: P.pointId(p.id), vector: vectors[i + j], payload: p.payload })),
     });
   }
 }
