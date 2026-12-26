@@ -4,6 +4,7 @@
 const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
+jest.mock('../../services/firebaseToken', () => ({ verifyIdToken: async (token) => ({ email: token }) }));
 jest.mock('../../services/firebaseAuth', () => ({
   signUp: jest.fn(),
   deleteAccount: jest.fn(() => Promise.resolve()),
@@ -14,7 +15,7 @@ jest.mock('../../services/mailer', () => ({
   sendB2BConversionWelcomeEmail: jest.fn(() => Promise.resolve()),
 }));
 
-const request = require('supertest');
+const request = require('../helpers/signedIn');
 const app = require('../../index');
 const firebaseAuth = require('../../services/firebaseAuth');
 const mailer = require('../../services/mailer');

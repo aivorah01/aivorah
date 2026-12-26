@@ -28,8 +28,8 @@ export default function BottomGrid({
                 <Feather name="award" size={14} color={colors.accentYellow} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={[s.highlightTitle, { color: colors.accentYellow }]}>New Personal Best</Text>
-                <Text style={s.highlightDesc}>XP points: {child.xpPoints.toLocaleString()}</Text>
+                <Text style={[s.highlightTitle, { color: colors.accentYellow }]}>XP Earned</Text>
+                <Text style={s.highlightDesc}>{child.xpPoints.toLocaleString()} points in total</Text>
               </View>
             </View>
           )}
@@ -40,7 +40,7 @@ export default function BottomGrid({
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[s.highlightTitle, { color: colors.textMain }]}>{child.currentStreak}-Day Streak</Text>
-                <Text style={s.highlightDesc}>Consistent daily learning</Text>
+                <Text style={s.highlightDesc}>Opened Aivorah every day</Text>
               </View>
             </View>
           )}
@@ -50,10 +50,13 @@ export default function BottomGrid({
                 <Feather name="check-circle" size={14} color={colors.accentYellow} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={[s.highlightTitle, { color: colors.accentYellow }]}>AI Recommendation</Text>
-                <Text style={s.highlightDesc}>Practice and revise topics tomorrow.</Text>
+                <Text style={[s.highlightTitle, { color: colors.accentYellow }]}>Assignments Done</Text>
+                <Text style={s.highlightDesc}>{child.assignmentsDone} completed so far</Text>
               </View>
             </View>
+          )}
+          {child.xpPoints === 0 && child.currentStreak === 0 && child.assignmentsDone === 0 && (
+            <Text style={s.highlightDesc}>No highlights yet</Text>
           )}
         </View>
         <TouchableOpacity style={s.cardFooterBtn} onPress={onViewHighlights} activeOpacity={0.8}>
@@ -88,29 +91,25 @@ export default function BottomGrid({
         </TouchableOpacity>
       </View>
 
-      {/* Learning Mood */}
+      {/* Learning Activity: measured figures only, a mood cannot be read from them. */}
       <View style={[s.gridCard, isWide && { flex: 1 }]}>
-        <Text style={s.cardTitle}>Learning Mood</Text>
+        <Text style={s.cardTitle}>Learning Activity</Text>
         <View style={s.moodCenter}>
           <View style={s.moodCircle}>
-            <Feather name="smile" size={32} color={colors.accentYellow} />
+            <Feather name="activity" size={32} color={colors.accentYellow} />
           </View>
           <Text style={s.moodLabel}>
-            {child.currentStreak >= 3 ? 'Focused' : child.studyTimeMinutes > 60 ? 'Active' : 'Warming Up'}
+            {child.studyTimeMinutes > 0 ? `${formatStudyTime(child.studyTimeMinutes)} studied` : 'No study time yet'}
           </Text>
           <Text style={s.moodSub}>
-            {child.currentStreak >= 3
-              ? `${child.currentStreak}-day streak going strong`
-              : child.studyTimeMinutes > 0
-              ? `${formatStudyTime(child.studyTimeMinutes)} total study time`
-              : 'Just getting started'}
+            {child.studyTimeMinutes > 0 ? 'In total' : 'It shows here after the first lesson'}
           </Text>
         </View>
         <View style={{ gap: 8, marginTop: 8 }}>
           {child.currentStreak >= 1 && (
             <View style={s.moodRow}>
               <Feather name="zap" size={12} color={colors.accentYellow} />
-              <Text style={s.moodText}>{child.currentStreak} day{child.currentStreak > 1 ? 's' : ''} in a row</Text>
+              <Text style={s.moodText}>Opened Aivorah {child.currentStreak} day{child.currentStreak > 1 ? 's' : ''} in a row</Text>
             </View>
           )}
           {child.assignmentsDone > 0 && (
@@ -122,7 +121,7 @@ export default function BottomGrid({
           {child.completedTopics.length > 0 && (
             <View style={s.moodRow}>
               <Feather name="book-open" size={12} color={colors.accentYellow} />
-              <Text style={s.moodText}>{child.completedTopics.length} topic{child.completedTopics.length > 1 ? 's' : ''} explored</Text>
+              <Text style={s.moodText}>{child.completedTopics.length} topic{child.completedTopics.length > 1 ? 's' : ''} completed</Text>
             </View>
           )}
           {child.currentStreak === 0 && child.assignmentsDone === 0 && child.completedTopics.length === 0 && (

@@ -37,10 +37,16 @@ describe('resolveAdminScope', () => {
     expect(result).toEqual({ ok: false, statusCode: 403, error: 'School administrator is not assigned to a school.' });
   });
 
-  test('rejects a non-admin role (e.g. teacher)', async () => {
+  test('rejects a non-admin role (e.g. student)', async () => {
+    mockSb.setTable('users', { data: { id: 'u1', role: 'student', school_id: 'school-1' }, error: null });
+    const result = await resolveAdminScope('student@school.test');
+    expect(result).toEqual({ ok: false, statusCode: 403, error: 'Not authorized to manage this school' });
+  });
+
+  test('gives a teacher only the teacher scope (own announcements)', async () => {
     mockSb.setTable('users', { data: { id: 'u1', role: 'teacher', school_id: 'school-1' }, error: null });
     const result = await resolveAdminScope('teacher@school.test');
-    expect(result).toEqual({ ok: false, statusCode: 403, error: 'Not authorized to manage this school' });
+    expect(result.scope).toMatchObject({ scopeType: 'teacher', schoolId: 'school-1' });
   });
 
   test('rejects an email with no matching user row', async () => {

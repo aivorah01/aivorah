@@ -16,6 +16,8 @@
  *   - role school_admin + valid school_id → { scopeType: 'school', schoolId }
  *   - role school_admin + NULL school_id  → REJECTED (403). A null school is a
  *     configuration error, never "all schools".
+ *   - role teacher + valid school_id → { scopeType: 'teacher' }: their own
+ *     announcements only. requireSchoolConsole keeps them out of /school-admin.
  *   - anyone else → REJECTED (403).
  */
 const { verifyIdToken } = require('./firebaseToken');
@@ -108,35 +110,30 @@ async function canManageAnnouncement(scope, announcement, targets) {
 }
 
 /**
- * Express middleware wrapper: reads adminEmail from body or query, resolves
- * scope, attaches req.adminScope (and legacy req.adminEmail), or rejects.
+ * Express middleware wrapper: takes the signed-in email (an adminEmail in the
+ * body or query must be the same), resolves scope, attaches req.adminScope (and
+ * legacy req.adminEmail), or rejects.
  */
-// AUTH_ENFORCE=enforce: the admin identity must come from a valid sign-in token.
-// Otherwise (monitor) mismatches/missing tokens are only logged and the old adminEmail path is used.
+// The admin's identity always comes from a valid sign-in token (AUTH_ENFORCE does not apply):
+// an email in the request proves nothing, and these routes show and change a whole school.
 async function tokenEmail(req) {
   const match = /^Bearer (.+)$/.exec(req.headers?.authorization || '');
-  if (!match) return { problem: 'missing token' };
+  if (!match) return {};
   try {
     const decoded = await verifyIdToken(match[1]);
     return { email: String(decoded.email || '').toLowerCase().trim() };
-  } catch (e) {
-    return { problem: `invalid token (${e.message})` };
+  } catch {
+    return {};
   }
 }
 
 async function requireAdminScope(req, res, next) {
   const claimed = String(req.body?.adminEmail || req.query.adminEmail || '').toLowerCase().trim();
-  const enforce = process.env.AUTH_ENFORCE === 'enforce';
-  const { email: signedIn, problem } = await tokenEmail(req);
-  const mismatch = signedIn && claimed && signedIn !== claimed;
-  if (problem || mismatch) {
-    const why = problem || `adminEmail ${claimed} != signed-in ${signedIn}`;
-    if (enforce) return res.status(problem ? 401 : 403).json({ error: problem ? 'Sign in required' : 'Not authorized to manage this school' });
-    console.warn(`[auth-monitor] would block ${req.method} ${req.originalUrl}: ${why}`);
-  }
-  const email = enforce ? signedIn : (claimed || signedIn);
+  const { email: signedIn } = await tokenEmail(req);
+  if (!signedIn) return res.status(401).json({ error: 'Sign in required' });
+  if (claimed && claimed !== signedIn) return res.status(403).json({ error: 'Not authorized to manage this school' });
   try {
-    const result = await resolveAdminScope(email);
+    const result = await resolveAdminScope(signedIn);
     if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
     req.adminScope = result.scope;
     req.adminEmail = result.scope.email;
@@ -147,4 +144,14 @@ async function requireAdminScope(req, res, next) {
   }
 }
 
-module.exports = { resolveAdminScope, requireAdminScope, canManageAnnouncement, getAllowedAdminEmails };
+/**
+ * After requireAdminScope, for the school console (/school-admin). Teachers have an
+ * admin scope for their own announcements only; the console's routes would treat
+ * them like a global admin who may pick any school.
+ */
+function requireSchoolConsole(req, res, next) {
+  if (['school', 'global'].includes(req.adminScope?.scopeType)) return next();
+  return res.status(403).json({ error: 'Not authorized to manage this school' });
+}
+
+module.exports = { requireSchoolConsole, resolveAdminScope, requireAdminScope, canManageAnnouncement, getAllowedAdminEmails };

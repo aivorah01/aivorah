@@ -72,6 +72,11 @@ test('refuses someone who already has a school', async () => {
   expect((await ask({ schoolId: 's1' })).status).toBe(409);
 });
 
+test('a student archived by their old school may ask a new one', async () => {
+  mockSb.setTable('users', { data: { id: 'u1', school_id: 's9', status: 'archived' }, error: null });
+  expect((await ask({ schoolId: 's1' })).status).toBe(201);
+});
+
 test('a failed read of preferences saves nothing over them', async () => {
   mockSb.setTable('user_preferences', { data: null, error: { message: 'down' } });
   expect((await ask({ schoolId: 's1', parentEmail: 'mum@x.com' })).status).toBe(500);

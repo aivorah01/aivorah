@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const { requireAdminScope } = require('./services/adminScope');
+const { requireAdminScope, requireSchoolConsole } = require('./services/adminScope');
 
 const app = express();
 app.use(cors());
@@ -16,7 +16,7 @@ app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'aivorah-sch
 // router.use() for every request that reaches that router, matching route
 // or not), so the admin-scope DB lookup ran twice per request. Consolidating
 // it here fixes that for every route file mounted below.
-app.use('/school-admin', requireAdminScope);
+app.use('/school-admin', requireAdminScope, requireSchoolConsole);
 
 // Mounted at /school-admin so routes keep the exact same paths
 // (/school-admin/grades-sections, /school-admin/grades, /school-admin/classes,

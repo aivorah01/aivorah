@@ -61,14 +61,13 @@ export default function ChildrenSection({
         });
         const topSubject = Object.entries(subjectCounts).sort((a, b) => b[1] - a[1])[0]?.[0]
           || (lastLesson ? lastLesson.split('·')[0]?.trim() : null)
-          || 'Learning';
+          || 'Not known yet';
 
-        const learnerType = streak >= 5 ? 'Consistent Learner' : mins >= 120 ? 'Deep Explorer' : child.assignmentsDone >= 3 ? 'Assignment Star' : 'Getting Started';
-        const learnerIcon: any = streak >= 5 ? 'award' : mins >= 120 ? 'compass' : child.assignmentsDone >= 3 ? 'check-circle' : 'sunrise';
+        const streakText = streak > 0 ? `${streak} day${streak === 1 ? '' : 's'} in a row` : 'No streak right now';
 
         const studyHint = mins >= 60
-          ? `${Math.round(mins / 60)}h logged this month`
-          : mins > 0 ? `${mins}m logged so far` : 'No sessions yet';
+          ? `${Math.round(mins / 60)}h studied in total`
+          : mins > 0 ? `${mins}m studied in total` : 'No sessions yet';
 
         return (
           <View style={s.insightChipsCol}>
@@ -80,10 +79,10 @@ export default function ChildrenSection({
               </View>
             </View>
             <View style={s.insightChip}>
-              <View style={s.insightChipIcon}><Feather name={learnerIcon} size={13} color={colors.accentYellow} /></View>
+              <View style={s.insightChipIcon}><Feather name="zap" size={13} color={colors.accentYellow} /></View>
               <View style={{ flex: 1 }}>
-                <Text style={s.insightChipTitle}>Learning Style</Text>
-                <Text style={s.insightChipBody}>{learnerType}</Text>
+                <Text style={s.insightChipTitle}>Days on Aivorah</Text>
+                <Text style={s.insightChipBody}>{streakText}</Text>
               </View>
             </View>
             <View style={s.insightChip}>

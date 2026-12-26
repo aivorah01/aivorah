@@ -1,8 +1,9 @@
 const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
+jest.mock('../../services/firebaseToken', () => ({ verifyIdToken: async (token) => ({ email: token }) }));
 
-const request = require('supertest');
+const request = require('../helpers/signedIn');
 const app = require('../../index');
 
 const SCHOOL_ADMIN = { id: 'admin-1', role: 'school_admin', school_id: 'school-1' };
@@ -11,7 +12,7 @@ const TEACHER = { id: 'teacher-1' };
 beforeEach(() => { mockSb.reset(); });
 
 describe('requireAdminScope gate', () => {
-  test('rejects a request with no adminEmail', async () => {
+  test('rejects a request that is not signed in', async () => {
     const res = await request(app).get('/school-admin/classes');
     expect(res.status).toBe(401);
   });

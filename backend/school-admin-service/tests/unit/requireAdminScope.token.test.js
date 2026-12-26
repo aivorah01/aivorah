@@ -24,22 +24,14 @@ beforeEach(() => {
 });
 afterEach(() => { delete process.env.AUTH_ENFORCE; });
 
-describe('monitor mode (default) keeps current behaviour', () => {
-  test('no token: adminEmail still resolves', async () => {
-    const { next, req } = await run({ adminEmail: FOUNDER });
-    expect(next).toHaveBeenCalled();
-    expect(req.adminScope.scopeType).toBe('global');
-  });
+describe.each([undefined, 'enforce'])('a sign-in is always needed (AUTH_ENFORCE=%s)', (setting) => {
+  beforeEach(() => { if (setting) process.env.AUTH_ENFORCE = setting; });
 
   test('token only (no adminEmail) resolves from the token', async () => {
     const { next, req } = await run({ token: FOUNDER });
     expect(next).toHaveBeenCalled();
     expect(req.adminEmail).toBe(FOUNDER);
   });
-});
-
-describe('enforce mode', () => {
-  beforeEach(() => { process.env.AUTH_ENFORCE = 'enforce'; });
 
   test('no token -> 401 even with a founder adminEmail', async () => {
     const { next, res } = await run({ adminEmail: FOUNDER });

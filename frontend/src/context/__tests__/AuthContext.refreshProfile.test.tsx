@@ -101,3 +101,13 @@ test('nothing new keeps the same user, and two refreshes at once share one reque
   expect(syncs()).toBe(2);
   expect(userObjects.size).toBe(before);
 });
+
+test('opening a page: sign-in and the screen share one request, with no second look 4 seconds later', async () => {
+  // Answers take a moment, as on a real connection, so the two asks overlap.
+  const answer = global.fetch as jest.Mock;
+  (global.fetch as jest.Mock) = jest.fn(async (url: string) => { await new Promise(r => setTimeout(r, 300)); return answer(url); });
+  await setup(STUDENT);
+  await act(async () => { await mockAuthCallback?.({ email: STUDENT.email, emailVerified: true, displayName: 'Asha', providerData: [{ providerId: 'password' }] }); });
+  await act(async () => { await new Promise(r => setTimeout(r, 4300)); });
+  expect(syncs()).toBe(1);
+}, 15000);

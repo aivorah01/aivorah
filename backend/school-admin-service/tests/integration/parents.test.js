@@ -1,6 +1,7 @@
 const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
+jest.mock('../../services/firebaseToken', () => ({ verifyIdToken: async (token) => ({ email: token }) }));
 
 jest.mock('../../services/teacherAccounts', () => ({
   generateSecurePassword: jest.fn(() => 'Sup3r#Pass'),
@@ -14,7 +15,7 @@ jest.mock('../../services/parentAccounts', () => ({
   generateParentLoginId: jest.fn(({ attempt = 0 } = {}) => Promise.resolve(`p${7 + attempt}@aivorah.parent`)),
 }));
 
-const request = require('supertest');
+const request = require('../helpers/signedIn');
 const app = require('../../index');
 const { signUp: createFirebaseAccount, deleteAccount } = require('../../services/firebaseAuth');
 
@@ -23,7 +24,7 @@ const SCHOOL_ADMIN = { id: 'admin-1', role: 'school_admin', school_id: 'school-1
 beforeEach(() => { mockSb.reset(); jest.clearAllMocks(); });
 
 describe('requireAdminScope gate', () => {
-  test('rejects a request with no adminEmail', async () => {
+  test('rejects a request that is not signed in', async () => {
     const res = await request(app).get('/school-admin/parents');
     expect(res.status).toBe(401);
   });

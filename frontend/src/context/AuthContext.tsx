@@ -122,6 +122,23 @@ const AuthContext = createContext<AuthContextType>({
   cancelAddParentProfile: () => {},
 });
 
+// Opening a page needs the profile in several places at once (sign-in restore, the
+// screen's own refresh). They share one request while it is on its way. Reads that
+// follow a save must use fetchSupabaseProfile, so they never get an older answer.
+type ProfileResult = Awaited<ReturnType<typeof fetchSupabaseProfile>>;
+const profileOnItsWay = new Map<string, Promise<ProfileResult>>();
+let lastSeenAccount = { email: '', at: 0 }; // when the server last confirmed this account
+async function fetchSharedProfile(email: string): Promise<ProfileResult> {
+  let request = profileOnItsWay.get(email);
+  if (!request) {
+    request = fetchSupabaseProfile(email).finally(() => profileOnItsWay.delete(email));
+    profileOnItsWay.set(email, request);
+  }
+  const profile = await request;
+  if (profile._syncOk === true && profile._accountExists === true) lastSeenAccount = { email, at: Date.now() };
+  return { ...profile };
+}
+
 // Fetch full profile from Supabase (includes curriculum, grade, location, onboardingComplete)
 async function fetchSupabaseProfile(email: string): Promise<Partial<User> & { _syncOk?: boolean; _accountExists?: boolean }> {
   const combined: Partial<User> & { _syncOk?: boolean; _accountExists?: boolean } = {};
@@ -459,7 +476,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         // Load saved local profile + fetch Supabase profile (needed to detect parent-activated accounts).
         const [profile, savedRaw] = await Promise.all([
-          fetchSupabaseProfile(email),
+          fetchSharedProfile(email),
           AsyncStorage.getItem(PROFILE_KEY).catch(() => null),
         ]);
         let supaProfile = profile;
@@ -733,7 +750,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let stopped = false;
     const tick = async (interval?: ReturnType<typeof setInterval>) => {
       try {
-        const profile = await fetchSupabaseProfile(email);
+        const profile = await fetchSharedProfile(email);
         if (profile._syncOk === true && profile._accountExists === false) {
           // A fresh signup/sign-in still settling must not be treated as deleted.
           const pendingVerify = await AsyncStorage.getItem(PENDING_VERIFY_KEY).catch(() => null);
@@ -759,7 +776,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const interval = setInterval(() => tick(interval), 120_000);
     // Also check once shortly after mount so a deleted account is bounced to
     // Landing within seconds, not after the first 2-minute interval.
-    const kick = setTimeout(() => tick(interval), 4_000);
+    // Not needed when the server confirmed the account while the page opened.
+    const kick = setTimeout(() => {
+      if (lastSeenAccount.email !== email || Date.now() - lastSeenAccount.at > 10_000) tick(interval);
+    }, 4_000);
     return () => { stopped = true; clearInterval(interval); clearTimeout(kick); };
   }, [user?.email, user?.emailVerified]);
 
@@ -836,7 +856,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (refreshing.current?.email === email) return refreshing.current.done; // one is on its way
     const done = (async () => {
       try {
-        const fresh = await fetchSupabaseProfile(email);
+        const fresh = await fetchSharedProfile(email);
         if (fresh._accountExists === false) return; // don't clobber on a missing/error read
         setUser(prev => {
           if (!prev || prev.email !== email) return prev;

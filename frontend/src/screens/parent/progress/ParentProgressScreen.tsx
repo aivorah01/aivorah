@@ -92,7 +92,7 @@ export default function ParentProgressScreen({ navigation, route }: any) {
       }
     });
     if ((stats?.currentStreak ?? 0) >= 2) {
-      list.push({ icon: 'activity', color: gold, text: 'Study consistency improving', sub: 'Great job maintaining your streak!' });
+      list.push({ icon: 'activity', color: gold, text: `${stats.currentStreak}-day streak`, sub: 'Opened Aivorah every day.' });
     }
     return list.slice(0, 4);
   }, [topics, stats, gold, goldLight]);

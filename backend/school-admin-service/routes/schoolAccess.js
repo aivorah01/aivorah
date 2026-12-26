@@ -46,10 +46,11 @@ router.post('/request', async (req, res) => {
   if (!schoolId) return res.status(400).json({ error: 'Please choose your school first.' });
   if (parentEmail && !EMAIL_RE.test(parentEmail)) return res.status(400).json({ error: 'Please enter a valid parent email.' });
   try {
-    const { data: user, error: userErr } = await supabase.from('users').select('id, school_id').eq('email', req.email).maybeSingle();
+    const { data: user, error: userErr } = await supabase.from('users').select('id, school_id, status').eq('email', req.email).maybeSingle();
     if (userErr) throw userErr;
     if (!user) return res.status(404).json({ error: 'Account not found' });
-    if (user.school_id) return res.status(409).json({ error: 'Your account is already linked to a school.' });
+    // Archived by the old school: the account may ask a new one (services/studentTransfer.js).
+    if (user.school_id && user.status !== 'archived') return res.status(409).json({ error: 'Your account is already linked to a school.' });
 
     const { data: school, error: schoolErr } = await supabase.from('schools').select('id, name').eq('id', schoolId).maybeSingle();
     if (schoolErr) throw schoolErr;
