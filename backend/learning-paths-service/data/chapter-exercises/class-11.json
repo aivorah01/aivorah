@@ -1,0 +1,1719 @@
+[
+ {
+  "pdf_file": "kech103.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "Chemistry",
+  "chapter_no": 3,
+  "chapter_title": "Classification of Elements and Periodicity in Properties",
+  "page_from": 23,
+  "page_to": 25,
+  "question_count": 33,
+  "sections": [
+   {
+    "heading": "Exercises",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the basic theme of organisation in the periodic table?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "2",
+      "text": "Which important property did Mendeleev use to classify the elements in his periodic table and did he stick to that?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "3",
+      "text": "What is the basic difference in approach between the Mendeleev’s Periodic Law and the Modern Periodic Law?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "4",
+      "text": "On the basis of quantum numbers, justify that the sixth period of the periodic table should have 32 elements.",
+      "type": "long",
+      "page": 23
+     },
+     {
+      "number": "5",
+      "text": "In terms of period and group where would you locate the element with Z =114?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "6",
+      "text": "Write the atomic number of the element present in the third period and seventeenth group of the periodic table.",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "7",
+      "text": "Which element do you think would have been named by\n(i) Lawrence Berkeley Laboratory\n(ii) Seaborg’s group?",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(i)",
+        "text": "Lawrence Berkeley Laboratory"
+       },
+       {
+        "label": "(ii)",
+        "text": "Seaborg’s group"
+       }
+      ],
+      "page": 23
+     },
+     {
+      "number": "8",
+      "text": "Why do elements in the same group have similar physical and chemical properties?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "9",
+      "text": "What does atomic radius and ionic radius really mean to you?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "10",
+      "text": "How do atomic radius vary in a period and in a group? How do you explain the variation?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "11",
+      "text": "What do you understand by isoelectronic species? Name a species that will be isoelectronic with each of the following atoms or ions.\n(i) F–\n(ii) Ar\n(iii) Mg2+\n(iv) Rb+",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(i)",
+        "text": "F–"
+       },
+       {
+        "label": "(ii)",
+        "text": "Ar"
+       },
+       {
+        "label": "(iii)",
+        "text": "Mg2+"
+       },
+       {
+        "label": "(iv)",
+        "text": "Rb+"
+       }
+      ],
+      "page": 23
+     },
+     {
+      "number": "12",
+      "text": "Consider the following species : N3–, O2–, F–, Na+, Mg2+ and Al3+\n(a) What is common in them?\n(b) Arrange them in the order of increasing ionic radii.",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "What is common in them?"
+       },
+       {
+        "label": "(b)",
+        "text": "Arrange them in the order of increasing ionic radii."
+       }
+      ],
+      "page": 23
+     },
+     {
+      "number": "13",
+      "text": "Explain why cation are smaller and anions larger in radii than their parent atoms?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "14",
+      "text": "What is the significance of the terms — ‘isolated gaseous atom’ and ‘ground state’ while defining the ionization enthalpy and electron gain enthalpy?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "15",
+      "text": "Energy of an electron in the ground state of the hydrogen atom is –2.18×10–18J. Calculate the ionization enthalpy of atomic hydrogen in terms of J mol–1.",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "16",
+      "text": "Among the second period elements the actual ionization enthalpies are in the order Li < B < Be < C < O < N < F < Ne.\nExplain why\n(i) Be has higher ∆iH than B\n(ii) O has lower ∆iH than N and F?",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(i)",
+        "text": "Be has higher ∆iH than B"
+       },
+       {
+        "label": "(ii)",
+        "text": "O has lower ∆iH than N and F"
+       }
+      ],
+      "page": 23
+     },
+     {
+      "number": "17",
+      "text": "How would you explain the fact that the first ionization enthalpy of sodium is lower than that of magnesium but its second ionization enthalpy is higher than that of magnesium?",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "18",
+      "text": "What are the various factors due to which the ionization enthalpy of the main group elements tends to decrease down a group?",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "19",
+      "text": "The first ionization enthalpy values (in kJ mol–1) of group 13 elements are : B 801, Al 577, Ga 579, In 558, Tl 589. How would you explain this deviation from the general trend ?",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "20",
+      "text": "Which of the following pairs of elements would have a more negative electron gain enthalpy?\n(i) O or F\n(ii) F or Cl",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(i)",
+        "text": "O or F"
+       },
+       {
+        "label": "(ii)",
+        "text": "F or Cl"
+       }
+      ],
+      "page": 24
+     },
+     {
+      "number": "21",
+      "text": "Would you expect the second electron gain enthalpy of O as positive, more negative or less negative than the first? Justify your answer.",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "22",
+      "text": "What is the basic difference between the terms electron gain enthalpy and electronegativity?",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "23",
+      "text": "How would you react to the statement that the electronegativity of N on Pauling scale is 3.0 in all the nitrogen compounds?",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "24",
+      "text": "Describe the theory associated with the radius of an atom as it\n(a) gains an electron\n(b) loses an electron",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "gains an electron"
+       },
+       {
+        "label": "(b)",
+        "text": "loses an electron"
+       }
+      ],
+      "page": 24
+     },
+     {
+      "number": "25",
+      "text": "Would you expect the first ionization enthalpies for two isotopes of the same element to be the same or different? Justify your answer.",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "26",
+      "text": "What are the major differences between metals and non-metals?",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "27",
+      "text": "Use the periodic table to answer the following questions.\n(a) Identify an element with five electrons in the outer subshell.\n(b) Identify an element that would tend to lose two electrons.\n(c) Identify an element that would tend to gain two electrons.\n(d) Identify the group having metal, non-metal, liquid as well as gas at the room temperature.",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Identify an element with five electrons in the outer subshell."
+       },
+       {
+        "label": "(b)",
+        "text": "Identify an element that would tend to lose two electrons."
+       },
+       {
+        "label": "(c)",
+        "text": "Identify an element that would tend to gain two electrons."
+       },
+       {
+        "label": "(d)",
+        "text": "Identify the group having metal, non-metal, liquid as well as gas at the room temperature."
+       }
+      ],
+      "page": 24
+     },
+     {
+      "number": "28",
+      "text": "The increasing order of reactivity among group 1 elements is Li < Na < K < Rb < Cs whereas that among group 17 elements is F > Cl > Br > I. Explain.",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "29",
+      "text": "Write the general outer electronic configuration of s-, p-, d- and f- block elements.",
+      "type": "short",
+      "page": 24
+     },
+     {
+      "number": "30",
+      "text": "Assign the position of the element having outer electronic configuration (i) ns2np4 for n=3 (ii) (n-1)d2ns2 for n=4, and (iii) (n-2)f7 (n-1)d1ns2 for n=6, in the periodic table.",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(i)",
+        "text": "ns2np4 for n=3"
+       },
+       {
+        "label": "(ii)",
+        "text": "(n-1)d2ns2 for n=4"
+       },
+       {
+        "label": "(iii)",
+        "text": "(n-2)f7 (n-1)d1ns2 for n=6"
+       }
+      ],
+      "page": 24
+     },
+     {
+      "number": "31",
+      "text": "Which of the above elements is likely to be :\n(a) the least reactive element.\n(b) the most reactive metal.\n(c) the most reactive non-metal.\n(d) the least reactive non-metal.\n(e) the metal which can form a stable binary halide of the formula MX2 (X=halogen).\n(f) the metal which can form a predominantly stable covalent halide of the formula MX (X=halogen)?",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "the least reactive element."
+       },
+       {
+        "label": "(b)",
+        "text": "the most reactive metal."
+       },
+       {
+        "label": "(c)",
+        "text": "the most reactive non-metal."
+       },
+       {
+        "label": "(d)",
+        "text": "the least reactive non-metal."
+       },
+       {
+        "label": "(e)",
+        "text": "the metal which can form a stable binary halide of the formula MX2 (X=halogen)."
+       },
+       {
+        "label": "(f)",
+        "text": "the metal which can form a predominantly stable covalent halide of the formula MX (X=halogen)."
+       }
+      ],
+      "page": 25
+     },
+     {
+      "number": "32",
+      "text": "Predict the formulas of the stable binary compounds that would be formed by the combination of the following pairs of elements.\n(a) Lithium and oxygen\n(b) Magnesium and nitrogen\n(c) Aluminium and iodine\n(d) Silicon and oxygen\n(e) Phosphorus and fluorine\n(f) Element 71 and fluorine",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Lithium and oxygen"
+       },
+       {
+        "label": "(b)",
+        "text": "Magnesium and nitrogen"
+       },
+       {
+        "label": "(c)",
+        "text": "Aluminium and iodine"
+       },
+       {
+        "label": "(d)",
+        "text": "Silicon and oxygen"
+       },
+       {
+        "label": "(e)",
+        "text": "Phosphorus and fluorine"
+       },
+       {
+        "label": "(f)",
+        "text": "Element 71 and fluorine"
+       }
+      ],
+      "page": 25
+     },
+     {
+      "number": "33",
+      "text": "In the modern periodic table, the period indicates the value of :\n(a) atomic number\n(b) atomic mass\n(c) principal quantum number\n(d) azimuthal quantum number.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "atomic number"
+       },
+       {
+        "label": "(b)",
+        "text": "atomic mass"
+       },
+       {
+        "label": "(c)",
+        "text": "principal quantum number"
+       },
+       {
+        "label": "(d)",
+        "text": "azimuthal quantum number"
+       }
+      ],
+      "page": 25
+     }
+    ],
+    "page": 23
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 33,
+   "total": 33,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "kefa101.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "Fine Art",
+  "chapter_no": 1,
+  "chapter_title": "Prehistoric Rock Paintings",
+  "page_from": 8,
+  "page_to": 8,
+  "question_count": 5,
+  "sections": [
+   {
+    "heading": "EXERCISE",
+    "questions": [
+     {
+      "number": "1",
+      "text": "According to your observation how did the people of prehistoric times select themes for their paintings?",
+      "type": "short",
+      "page": 8
+     },
+     {
+      "number": "2",
+      "text": "What could have been the reasons for depicting more animal figures than human figures in cave paintings?",
+      "type": "short",
+      "page": 8
+     },
+     {
+      "number": "3",
+      "text": "Many visuals of prehistoric cave paintings have been given in this chapter. Among these which one do you like the most and why? Give a critical appreciation of the visual.",
+      "type": "short",
+      "page": 8
+     },
+     {
+      "number": "4",
+      "text": "Other than Bhimbetka, which are the other major sites where these prehistoric paintings have been found? Prepare a report on different aspects of these paintings with pictures or line drawings.",
+      "type": "short",
+      "page": 8
+     },
+     {
+      "number": "5",
+      "text": "In modern times, how have walls been used as a surface to make paintings, graphics, etc?",
+      "type": "short",
+      "page": 8
+     }
+    ],
+    "page": 8
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 5,
+   "total": 5,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "kehs101.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "History",
+  "chapter_no": 1,
+  "chapter_title": "Writing and City Life 9 Section II EMPIRES Introduction",
+  "page_from": 28,
+  "page_to": 28,
+  "question_count": 6,
+  "sections": [
+   {
+    "heading": "Exercises",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why do we say that it was not natural fertility and high levels of food production that were the causes of early urbanisation?",
+      "type": "short",
+      "page": 28
+     },
+     {
+      "number": "2",
+      "text": "Which of the following were necessary conditions and which the causes, of early urbanisation, and which would you say were the outcome of the growth of cities:",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "highly productive agriculture"
+       },
+       {
+        "label": "(b)",
+        "text": "water transport"
+       },
+       {
+        "label": "(c)",
+        "text": "the lack of metal and stone"
+       },
+       {
+        "label": "(d)",
+        "text": "the division of labour"
+       },
+       {
+        "label": "(e)",
+        "text": "the use of seals"
+       },
+       {
+        "label": "(f)",
+        "text": "the military power of kings that made labour compulsory"
+       }
+      ],
+      "page": 28
+     },
+     {
+      "number": "3",
+      "text": "Why were mobile animal herders not necessarily a threat to town life?",
+      "type": "short",
+      "page": 28
+     },
+     {
+      "number": "4",
+      "text": "Why would the early temple have been much like a house?",
+      "type": "short",
+      "page": 28
+     },
+     {
+      "number": "5",
+      "text": "Of the new institutions that came into being once city life had begun, which would have depended on the initiative of the king?",
+      "type": "short",
+      "page": 28
+     },
+     {
+      "number": "6",
+      "text": "What do ancient stories tell us about the civilisation of Mesopotamia?",
+      "type": "short",
+      "page": 28
+     }
+    ],
+    "page": 28
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 6,
+   "total": 6,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "keip101.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "Informatics Practices",
+  "chapter_no": 1,
+  "chapter_title": "Computer System",
+  "page_from": 13,
+  "page_to": 14,
+  "question_count": 11,
+  "sections": [
+   {
+    "heading": "Exercise",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name the software required to make a computer functional. Write down its two primary functions.",
+      "type": "short",
+      "page": 13
+     },
+     {
+      "number": "2",
+      "text": "What is the need of RAM? How does it differ from ROM?",
+      "type": "short",
+      "page": 13
+     },
+     {
+      "number": "3",
+      "text": "What is the need for secondary memory?",
+      "type": "short",
+      "page": 13
+     },
+     {
+      "number": "4",
+      "text": "Draw the block diagram of a computer system. Briefly write about the functionality of each component.",
+      "type": "activity",
+      "page": 13
+     },
+     {
+      "number": "5",
+      "text": "Differentiate between proprietary software and freeware software. Name two software of each type.",
+      "type": "short",
+      "page": 13
+     },
+     {
+      "number": "6",
+      "text": "Mention any browsers used for browsing the internet.",
+      "type": "short",
+      "page": 13
+     },
+     {
+      "number": "7",
+      "text": "Name the input/output device used to do the following:",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "To output audio"
+       },
+       {
+        "label": "(b)",
+        "text": "To enter textual data"
+       },
+       {
+        "label": "(c)",
+        "text": "To make hard copy of a text file"
+       },
+       {
+        "label": "(d)",
+        "text": "To display the data/information"
+       },
+       {
+        "label": "(e)",
+        "text": "To enter audio-based command"
+       },
+       {
+        "label": "(f)",
+        "text": "To build 3D models"
+       },
+       {
+        "label": "(g)",
+        "text": "To assist a visually impaired individual in entering data"
+       }
+      ],
+      "page": 14
+     },
+     {
+      "number": "8",
+      "text": "Identify the category (system, application, programming tool) of the following software:",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Compiler"
+       },
+       {
+        "label": "(b)",
+        "text": "Assembler"
+       },
+       {
+        "label": "(c)",
+        "text": "Ubuntu"
+       },
+       {
+        "label": "(d)",
+        "text": "Text editor"
+       }
+      ],
+      "page": 14
+     },
+     {
+      "number": "9",
+      "text": "Convert the following into bytes:",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "2 MB"
+       },
+       {
+        "label": "(b)",
+        "text": "3.7 GB"
+       },
+       {
+        "label": "(c)",
+        "text": "1.2 TB"
+       }
+      ],
+      "page": 14
+     },
+     {
+      "number": "10",
+      "text": "What is the security threats involved when we throw away electronic gadgets that are non-functional?",
+      "type": "short",
+      "page": 14
+     },
+     {
+      "number": "11",
+      "text": "Write down the type of memory needed to do the following:",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "To store data permanently"
+       },
+       {
+        "label": "(b)",
+        "text": "To execute the program"
+       },
+       {
+        "label": "(c)",
+        "text": "To store the instructions which can not be overwritten."
+       }
+      ],
+      "page": 14
+     }
+    ],
+    "page": 13
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 11,
+   "total": 11,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "keip103.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "Informatics Practices",
+  "chapter_no": 3,
+  "chapter_title": "Brief Overview of Python",
+  "page_from": 21,
+  "page_to": 24,
+  "question_count": 12,
+  "sections": [
+   {
+    "heading": "Exercise",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which of the following identifier names are invalid and why?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Serial_no."
+       },
+       {
+        "label": "(b)",
+        "text": "1st_Room"
+       },
+       {
+        "label": "(c)",
+        "text": "Hundred$"
+       },
+       {
+        "label": "(d)",
+        "text": "Total Marks"
+       },
+       {
+        "label": "(e)",
+        "text": "Total_Marks"
+       },
+       {
+        "label": "(f)",
+        "text": "total-Marks"
+       },
+       {
+        "label": "(g)",
+        "text": "_Percentage"
+       },
+       {
+        "label": "(h)",
+        "text": "True"
+       }
+      ],
+      "page": 21
+     },
+     {
+      "number": "2",
+      "text": "Write the corresponding Python assignment statements:",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Assign 10 to variable length and 20 to variable breadth."
+       },
+       {
+        "label": "(b)",
+        "text": "Assign the average of values of variables length and breadth to a variable sum."
+       },
+       {
+        "label": "(c)",
+        "text": "Assign a list containing strings ‘Paper’, ‘Gel Pen’, and ‘Eraser’ to a variable stationery."
+       },
+       {
+        "label": "(d)",
+        "text": "Assign the strings ‘Mohandas’, ‘Karamchand’, and ‘Gandhi’ to variables first, middle and last."
+       },
+       {
+        "label": "(e)",
+        "text": "Assign the concatenated value of string variables first, middle and last to variable fullname. Make sure to incorporate blank spaces appropriately between different parts of names."
+       }
+      ],
+      "page": 22
+     },
+     {
+      "number": "3",
+      "text": "Which data type will be used to represent the following data values and why?",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "Number of months in a year"
+       },
+       {
+        "label": "(b)",
+        "text": "Resident of Delhi or not"
+       },
+       {
+        "label": "(c)",
+        "text": "Mobile number"
+       },
+       {
+        "label": "(d)",
+        "text": "Pocket money"
+       },
+       {
+        "label": "(e)",
+        "text": "Volume of a sphere"
+       },
+       {
+        "label": "(f)",
+        "text": "Perimeter of a square"
+       },
+       {
+        "label": "(g)",
+        "text": "Name of the student"
+       },
+       {
+        "label": "(h)",
+        "text": "Address of the student"
+       }
+      ],
+      "page": 22
+     },
+     {
+      "number": "4",
+      "text": "Give the output of the following when num1 = 4, num2 = 3, num3 = 2",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "num1 += num2 + num3"
+       },
+       {
+        "label": "(b)",
+        "text": "print (num1)"
+       },
+       {
+        "label": "(c)",
+        "text": "num1 = num1 ** (num2 + num3)"
+       },
+       {
+        "label": "(d)",
+        "text": "print (num1)"
+       },
+       {
+        "label": "(e)",
+        "text": "num1 **= num2 + c"
+       },
+       {
+        "label": "(f)",
+        "text": "num1 = '5' + '5'"
+       },
+       {
+        "label": "(g)",
+        "text": "print(num1)"
+       },
+       {
+        "label": "(h)",
+        "text": "print(4.00/(2.0+2.0))"
+       },
+       {
+        "label": "(i)",
+        "text": "num1 = 2+9*((3*12)-8)/10"
+       },
+       {
+        "label": "(j)",
+        "text": "print(num1)"
+       },
+       {
+        "label": "(k)",
+        "text": "num1 = float(10)"
+       },
+       {
+        "label": "(l)",
+        "text": "print (num1)"
+       },
+       {
+        "label": "(m)",
+        "text": "num1 = int('3.14')"
+       }
+      ],
+      "page": 22
+     },
+     {
+      "number": "5",
+      "text": "Categorise the following as syntax error, logical error or runtime error:",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "25 / 0"
+       },
+       {
+        "label": "(b)",
+        "text": "num1 = 25; num2 = 0; num1/num2"
+       }
+      ],
+      "page": 23
+     },
+     {
+      "number": "6",
+      "text": "Write a Python program to calculate the amount payable if money has been lent on simple interest. Principal or money lent = P, Rate = R% per annum and Time = T years. Then Simple Interest (SI) = (P x R x T)/ 100. Amount payable = Principal + SI. P, R and T are given as input to the program.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "7",
+      "text": "Write a program to repeat the string “GOOD MORNING” n times. Here n is an integer entered by the user.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "8",
+      "text": "Write a program to find the average of 3 numbers.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "9",
+      "text": "Write a program that asks the user to enter one's name and age. Print out a message addressed to the user that tells the user the year in which he/she will turn 100 years old.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "10",
+      "text": "What is the difference between else and elif construct of if statement?",
+      "type": "short",
+      "page": 23
+     },
+     {
+      "number": "11",
+      "text": "Find the output of the following program segments:",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "for i in range(20,30,2): print(i)"
+       },
+       {
+        "label": "(b)",
+        "text": "country = 'INDIA' for i in country: print (i)"
+       },
+       {
+        "label": "(c)",
+        "text": "i = 0; sum = 0 while i < 9: if i % 4 == 0: sum = sum + i i=i+2 print (sum)"
+       }
+      ],
+      "page": 23
+     },
+     {
+      "number": "12",
+      "text": "Case Study Based Question\nSchools use “Student Management Information System” (SMIS) to manage student related data. This system provides facilities for:\n• Recording and maintaining personal details of students.\n• Maintaining marks scored in assessments and computing results of students.\n• Keeping track of student attendance, and\n• Managing many other student-related data in the school. Let us automate the same step by step.\nIdentify the personal details of students from your school identity card and write a program to accept these details for all students of your school and display them in this format.",
+      "type": "activity",
+      "page": 24
+     }
+    ],
+    "page": 21
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 12,
+   "total": 12,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "keip106.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "Informatics Practices",
+  "chapter_no": 6,
+  "chapter_title": "Introduction to NumPy",
+  "page_from": 23,
+  "page_to": 24,
+  "question_count": 15,
+  "sections": [
+   {
+    "heading": "Exercises",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Load the data in the file Iris.txt in a 2-D array called iris.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "2",
+      "text": "Drop column whose index = 4 from the array iris.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "3",
+      "text": "Display the shape, dimensions and size of iris.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "4",
+      "text": "Split iris into three 2-D arrays, each array for a different species. Call them iris1, iris2, iris3.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "5",
+      "text": "Print the three arrays iris1, iris2, iris3.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "6",
+      "text": "Create a 1-D array header having elements \"sepal length\", \"sepal width\", \"petal length\", \"petal width\", \"Species No\" in that order.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "7",
+      "text": "Display the array header.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "8",
+      "text": "Find the max, min, mean and standard deviation for the columns of the iris and store the results in the arrays iris_max, iris_min, iris_avg, iris_std, iris_var respectively. The results must be rounded to not more than two decimal places.",
+      "type": "activity",
+      "page": 23
+     },
+     {
+      "number": "9",
+      "text": "Similarly find the max, min, mean and standard deviation for the columns of the iris1, iris2 and iris3 and store the results in the arrays with appropriate names.",
+      "type": "activity",
+      "page": 24
+     },
+     {
+      "number": "10",
+      "text": "Check the minimum value for sepal length, sepal width, petal length and petal width of the three species in comparison to the minimum value of sepal length, sepal width, petal length and petal width for the data set as a whole and fill the table below with True if the species value is greater than the dataset value and False otherwise.",
+      "type": "match",
+      "table": {
+       "headers": [
+        "sepal length",
+        "sepal width",
+        "petal length",
+        "petal width"
+       ],
+       "rows": [
+        [
+         "Iris setosa"
+        ],
+        [
+         "Iris virginica"
+        ],
+        [
+         "Iris versicolor"
+        ]
+       ]
+      },
+      "page": 24
+     },
+     {
+      "number": "11",
+      "text": "Compare Iris setosa’s average sepal width to that of Iris virginica.",
+      "type": "activity",
+      "page": 24
+     },
+     {
+      "number": "12",
+      "text": "Compare Iris setosa’s average petal length to that of Iris virginica.",
+      "type": "activity",
+      "page": 24
+     },
+     {
+      "number": "13",
+      "text": "Compare Iris setosa’s average petal width to that of Iris virginica.",
+      "type": "activity",
+      "page": 24
+     },
+     {
+      "number": "14",
+      "text": "Save the array iris_avg in a comma separated file named IrisMeanValues.txt on the hard disk.",
+      "type": "activity",
+      "page": 24
+     },
+     {
+      "number": "15",
+      "text": "Save the arrays iris_max, iris_avg, iris_min in a comma separated file named IrisStat.txt on the hard disk.",
+      "type": "activity",
+      "page": 24
+     }
+    ],
+    "page": 23
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 15,
+   "total": 15,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "keip108.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "Informatics Practices",
+  "chapter_no": 8,
+  "chapter_title": "Introduction to Structured Query Language (SQL)",
+  "page_from": 27,
+  "page_to": 32,
+  "question_count": 10,
+  "sections": [
+   {
+    "heading": "Exercise",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Match the following clauses with their respective functions.",
+      "type": "match",
+      "options": [
+       {
+        "label": "",
+        "text": "Insert the values in a table"
+       },
+       {
+        "label": "",
+        "text": "Restrictions on columns"
+       },
+       {
+        "label": "",
+        "text": "Table definition"
+       },
+       {
+        "label": "",
+        "text": "Change the name of a column"
+       },
+       {
+        "label": "",
+        "text": "Update existing information in a table"
+       },
+       {
+        "label": "",
+        "text": "Delete an existing row from a table"
+       },
+       {
+        "label": "",
+        "text": "Create a database"
+       }
+      ],
+      "page": 27
+     },
+     {
+      "number": "2",
+      "text": "Choose appropriate answer with respect to the following code snippet.\n\nCREATE TABLE student (\n name CHAR(30),\n student_id INT, gender CHAR(1), PRIMARY KEY (student_id)\n );",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "i)",
+        "text": "30"
+       },
+       {
+        "label": "ii)",
+        "text": "1"
+       },
+       {
+        "label": "iii)",
+        "text": "3"
+       },
+       {
+        "label": "iv)",
+        "text": "4"
+       },
+       {
+        "label": "i)",
+        "text": "a table"
+       },
+       {
+        "label": "ii)",
+        "text": "a row"
+       },
+       {
+        "label": "iii)",
+        "text": "a column"
+       },
+       {
+        "label": "iv)",
+        "text": "a database"
+       },
+       {
+        "label": "i)",
+        "text": "Displays contents of table ‘student’"
+       },
+       {
+        "label": "ii)",
+        "text": "Displays column names and contents of table ‘student’"
+       },
+       {
+        "label": "iii)",
+        "text": "Results in error as improper case has been used"
+       },
+       {
+        "label": "iv)",
+        "text": "Displays only the column names of table ‘student’"
+       },
+       {
+        "label": "i)",
+        "text": "Error"
+       },
+       {
+        "label": "ii)",
+        "text": "No Error"
+       },
+       {
+        "label": "iii)",
+        "text": "Depends on compiler"
+       },
+       {
+        "label": "iv)",
+        "text": "Successful completion of the query"
+       },
+       {
+        "label": "i)",
+        "text": "1 row"
+       },
+       {
+        "label": "ii)",
+        "text": "All the rows where student ID is equal to 109"
+       },
+       {
+        "label": "iii)",
+        "text": "No row will be deleted"
+       },
+       {
+        "label": "iv)",
+        "text": "2 rows"
+       }
+      ],
+      "parts": [
+       {
+        "label": "a)",
+        "text": "What will be the degree of student table?"
+       },
+       {
+        "label": "b)",
+        "text": "What does ‘name’ represent in the above code snippet?"
+       },
+       {
+        "label": "c)",
+        "text": "What is true about the following SQL statement?\nSelecT * fROM student;"
+       },
+       {
+        "label": "d)",
+        "text": "What will be the output of following query?\nINSERT INTO student VALUES (“Suhana”,109,’F’), VALUES (“Rivaan”,102,’M’), VALUES (“Atharv”,103,’M’), VALUES (“Rishika”,105,’F’), VALUES (“Garvit”,104,’M’), VALUES (“Shaurya”,109,’M’);"
+       },
+       {
+        "label": "e)",
+        "text": "In the following query how many rows will be deleted?\nDELETE student WHERE student_id=109;"
+       }
+      ],
+      "page": 27
+     },
+     {
+      "number": "3",
+      "text": "Fill in the blanks:",
+      "type": "fill_blank",
+      "options": [
+       {
+        "label": "i)",
+        "text": "Primary Key"
+       },
+       {
+        "label": "ii)",
+        "text": "Foreign Key"
+       },
+       {
+        "label": "iii)",
+        "text": "Composite Key"
+       },
+       {
+        "label": "iv)",
+        "text": "Secondary Key"
+       },
+       {
+        "label": "i)",
+        "text": "All data from the table"
+       },
+       {
+        "label": "ii)",
+        "text": "Data of primary key only"
+       },
+       {
+        "label": "iii)",
+        "text": "NULL data"
+       },
+       {
+        "label": "iv)",
+        "text": "None of the mentioned"
+       }
+      ],
+      "parts": [
+       {
+        "label": "a)",
+        "text": "______ declares that an index in one table is related to that in another table."
+       },
+       {
+        "label": "b)",
+        "text": "The symbol Asterisk (*) in a select query retrieves ____________."
+       }
+      ],
+      "page": 27
+     },
+     {
+      "number": "4",
+      "text": "Consider the following MOVIE database and answer the SQL queries based on it.\n\nMovieID 001 002 003 004 005 006\nMovieName Hindi_Movie Tamil_Movie English_Movie Bengali_Movie Telugu_Movie Punjabi_Movie\nCategory Musical Action Horror Adventure Action Comedy\nReleaseDate 2018-04-23 2016-05-17 2017-08-06 2017-01-04 -\nProductionCost 124500 112000 245000 72000 100000 30500\nBusinessCost 130000 118000 360000 100000 -",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "a)",
+        "text": "Retrieve movies information without mentioning their column names."
+       },
+       {
+        "label": "b)",
+        "text": "List business done by the movies showing only MovieID, MovieName and BusinessCost."
+       },
+       {
+        "label": "c)",
+        "text": "List the different categories of movies."
+       },
+       {
+        "label": "d)",
+        "text": "Find the net profit of each movie showing its ID, Name and Net Profit. (Hint: Net Profit = BusinessCost – ProductionCost) Make sure that the new column name is labelled as NetProfit. Is this column now a part of the MOVIE relation. If no, then what name is coined for such columns? What can you say about the profit of a movie which has not yet released? Does your query result show profit as zero?"
+       },
+       {
+        "label": "e)",
+        "text": "List all movies with ProductionCost greater than 80,000 and less than 1,25,000 showing ID, Name and ProductionCost."
+       },
+       {
+        "label": "f)",
+        "text": "List all movies which fall in the category of Comedy or Action."
+       },
+       {
+        "label": "g)",
+        "text": "List the movies which have not been released yet."
+       }
+      ],
+      "page": 28
+     },
+     {
+      "number": "5",
+      "text": "Suppose your school management has decided to conduct cricket matches between students of class XI and Class XII. Students of each class are asked to join any one of the four teams — Team Titan, Team Rockers, Team Magnet and Team Hurricane. During summer vacations, various matches will be conducted between these teams. Help your sports teacher to do the following:",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "a)",
+        "text": "Create a database “Sports”."
+       },
+       {
+        "label": "b)",
+        "text": "Create a table “TEAM” with following considerations:\n(i) It should have a column TeamID for storing an integer value between 1 to 9, which refers to unique identification of a team.\n(ii) Each TeamID should have its associated name (TeamName), which should be a string of length not less than 10 characters."
+       },
+       {
+        "label": "c)",
+        "text": "Using table level constraint, make TeamID as primary key."
+       },
+       {
+        "label": "d)",
+        "text": "Show the structure of the table TEAM using SQL command."
+       },
+       {
+        "label": "e)",
+        "text": "As per the preferences of the students four teams were formed as given below. Insert these four rows in TEAM table:\nRow 1: (1, Team Titan)\nRow 2: (2, Team Rockers)\nRow 3: (3, Team Magnet)\nRow 4: (4, Team Hurricane)"
+       },
+       {
+        "label": "f)",
+        "text": "Show the contents of the table TEAM."
+       },
+       {
+        "label": "g)",
+        "text": "Now create another table below. MATCH_DETAILS and insert data as shown in table. Choose appropriate domains and constraints for each attribute.\n\nTable: MATCH_DETAILS\n\nMatchID MatchDate FirstTeamID SecondTeamID FirstTeamScore SecondTeamScore\nM1 2018-07-17 1 2 90 86\nM2 2018-07-18 3 4 45 48\nM3 2018-07-19 1 3 78 56\nM4 2018-07-19 2 4 56 67\nM5 2018-07-20 1 4 32 87\nM6 2018-07-21 2 3 67 51"
+       },
+       {
+        "label": "h)",
+        "text": "Use the foreign key constraint in the MATCH_DETAILS table with reference to TEAM table so that MATCH_DETAILS table records score of teams existing in the TEAM table only."
+       }
+      ],
+      "page": 29
+     },
+     {
+      "number": "6",
+      "text": "Using the sports database containing two relations (TEAM, MATCH_DETAILS), answer the following relational algebra queries.",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "a)",
+        "text": "Retrieve the MatchID of all those matches where both the teams have scored > 70."
+       },
+       {
+        "label": "b)",
+        "text": "Retrieve the MatchID of all those matches where FirstTeam has scored < 70 but SecondTeam has scored > 70."
+       },
+       {
+        "label": "c)",
+        "text": "Find out the MatchID and date of matches played by Team 1 and won by it."
+       },
+       {
+        "label": "d)",
+        "text": "Find out the MatchID of matches played by Team 2 and not won by it."
+       },
+       {
+        "label": "e)",
+        "text": "In the TEAM relation, change the name of the relation to T_DATA. Also change the attributes TeamID and TeamName to T_ID and T_NAME respectively."
+       }
+      ],
+      "page": 30
+     },
+     {
+      "number": "7",
+      "text": "Differentiate between the following commands:",
+      "type": "short",
+      "parts": [
+       {
+        "label": "a)",
+        "text": "ALTER and UPDATE"
+       },
+       {
+        "label": "b)",
+        "text": "DELETE and DROP"
+       }
+      ],
+      "page": 30
+     },
+     {
+      "number": "8",
+      "text": "Create a database called STUDENT_PROJECT having the following tables. Choose appropriate data type and apply necessary constraints.\n\nTable: STUDENT\nRollNo Name Stream Section\n* The values in Stream column can be either Science, Commerce, or Humanities.\n* The values in Section column can be either I or II.\n\nTable: PROJECT_ASSIGNED\nRegistrationID ProjectID AssignDate RegistrationID\n\nTable: PROJECT\nProjectID ProjectName SubmissionDate TeamSize",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "a)",
+        "text": "Populate these tables with appropriate data."
+       },
+       {
+        "label": "b)",
+        "text": "Write SQL queries for the following."
+       },
+       {
+        "label": "c)",
+        "text": "Find the names of students in Science Stream."
+       },
+       {
+        "label": "d)",
+        "text": "What will be the primary keys of the three tables?"
+       },
+       {
+        "label": "e)",
+        "text": "What are the foreign keys of the three relations?"
+       },
+       {
+        "label": "f)",
+        "text": "Find names of all the students studying in class ‘Commerce stream’ and are guided by same teacher, even if they are assigned different projects."
+       }
+      ],
+      "page": 31
+     },
+     {
+      "number": "9",
+      "text": "An organization ABC maintains a database EMPDEPENDENT to record the following details about its employees and their dependents.\n\nEMPLOYEE(AadhaarNo, Name, Address, Department, EmpID)\nDEPENDENT(EmpID, DependentName, Relationship)\nUse the EMP-DEPENDENT database to answer the following SQL queries:",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "a)",
+        "text": "Find the names of employees with their dependent names."
+       },
+       {
+        "label": "b)",
+        "text": "Find employee details working in a department, say, ‘PRODUCTION’."
+       },
+       {
+        "label": "c)",
+        "text": "Find employee names having no dependent"
+       },
+       {
+        "label": "d)",
+        "text": "Find names of employees working in a department, say, ‘SALES’ and having exactly two dependents."
+       }
+      ],
+      "page": 31
+     },
+     {
+      "number": "10",
+      "text": "A shop called Wonderful Garments that sells school uniforms maintain a database SCHOOL_UNIFORM as shown below. It consisted of two relations — UNIFORM and PRICE. They made UniformCode as the primary key for UNIFORM relation. Further, they used UniformCode and Size as composite keys for PRICE relation. By analysing the database schema and database state, specify SQL queries to rectify the following anomalies.",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "a)",
+        "text": "The PRICE relation has an attribute named Price. In order to avoid confusion, write SQL query to change the name of the relation PRICE to COST."
+       },
+       {
+        "label": "b)",
+        "text": "M/S Wonderful Garments also keeps handkerchiefs of red color, medium size of `100 each. Insert this record in COST table."
+       },
+       {
+        "label": "c)",
+        "text": "When you used the above query to insert data, you were able to enter the values for handkerchief without entering its details in the UNIFORM relation. Make a provision so that the data can be entered in COST table only if it is already there in UNIFROM table."
+       },
+       {
+        "label": "d)",
+        "text": "Further, you should be able to assign a new UCode to an item only if it has a valid UName. Write a query to add appropriate constraint to the SCHOOL_ UNIFORM database."
+       },
+       {
+        "label": "e)",
+        "text": "ALTER table to add the constraint that price of an item is always greater than zero."
+       }
+      ],
+      "page": 32
+     }
+    ],
+    "page": 27
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 10,
+   "total": 10,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "keww113.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "English",
+  "chapter_no": 13,
+  "chapter_title": "About the Poet",
+  "page_from": 2,
+  "page_to": 2,
+  "question_count": 8,
+  "sections": [
+   {
+    "heading": "UNDERSTANDING THE POEM",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What does the bird in the poem announce? How is this related to the title, ‘Coming’?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "2",
+      "text": "Why is the speaker’s childhood described as ‘a forgotten boredom’?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "3",
+      "text": "What causes the element of surprise when the child comes on the scene of ‘adult reconciling’?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "4",
+      "text": "What two things are compared in the poem?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "5",
+      "text": "How do you respond to these lines? Light, chill and yellow, Bathes the serene Foreheads of houses",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "6",
+      "text": "Comment on the use of the phrase ‘fresh-peeled voice’.",
+      "type": "short",
+      "page": 2
+     }
+    ],
+    "page": 2
+   },
+   {
+    "heading": "TRY THIS OUT",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The song of a bird is often the first sign of spring. Do you know the bird that signals the advent of vasant or spring in our country?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "2",
+      "text": "Do you know of other spring poems? How is this poem different from them?",
+      "type": "short",
+      "page": 2
+     }
+    ],
+    "page": 2
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 8,
+   "total": 8,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "keww120.pdf",
+  "curriculum": "CBSE",
+  "grade": 11,
+  "subject": "English",
+  "chapter_no": 20,
+  "chapter_title": "Bout the Poet",
+  "page_from": 2,
+  "page_to": 3,
+  "question_count": 12,
+  "sections": [
+   {
+    "heading": "UNDERSTANDING THE POEM",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Identify the lines that reveal the critical tone of the poet towards the felling of the tree.",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "2",
+      "text": "Identify the words that help you understand the nature of the poet’s father.",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "3",
+      "text": "‘Trees are sacred my grandmother used to say’— what does the poet imply by this line?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "4",
+      "text": "‘No trees except the one which grows and seethes in one’s dreams’— why is the phrase ‘grows and seethes’ used?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "5",
+      "text": "How does the banyan tree stand out as different from other trees? What details of the tree does the poet highlight in the poem?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "6",
+      "text": "What does the reference to raw mythology imply?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "7",
+      "text": "‘Whose roots lay deeper than our lives’— what aspect of human behaviour does this line reflect?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "8",
+      "text": "Comment on the contemporary concern that the poem echoes.",
+      "type": "short",
+      "page": 2
+     }
+    ],
+    "page": 2
+   },
+   {
+    "heading": "TRY THIS OUT",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Most of us have had this experience of seeing trees in our neighbourhood being mercilessly cut down in order to build a house or a public building or to widen a road. Describe any such experience you have had of the felling of a tree you were attached to, with reasons for your special attachment to the tree.",
+      "type": "long",
+      "page": 3
+     },
+     {
+      "number": "2",
+      "text": "Find out the equivalents for sheoga, oudumber and neem in your language and English and the equivalent of banyan in your language.",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "3",
+      "text": "The adjective ‘scraggy’ is used to describe ‘roots’ in the poem. Find out two other items which could be described as ‘scraggy’: scraggy…………….",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "4",
+      "text": "Use the following adjectives to describe suitable items\n\nraw\n\naerial\n\nsacred",
+      "type": "activity",
+      "page": 3
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 12,
+   "total": 12,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ }
+]

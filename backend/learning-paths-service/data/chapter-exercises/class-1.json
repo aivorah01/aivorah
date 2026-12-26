@@ -1,0 +1,650 @@
+[
+ {
+  "pdf_file": "aejm108.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "Mathematics",
+  "chapter_no": 8,
+  "chapter_title": "Fun with Numbers (Numbers 21 to 99)",
+  "page_from": 13,
+  "page_to": 13,
+  "question_count": 1,
+  "sections": [
+   {
+    "heading": "Look at the Picture",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Let us Talk",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "A",
+        "text": "Observe and discuss what is happening in the picture."
+       },
+       {
+        "label": "B",
+        "text": "What are the different things which you see in the given picture?"
+       },
+       {
+        "label": "C",
+        "text": "How many houses are there?"
+       },
+       {
+        "label": "D",
+        "text": "How many people are there in the picture?"
+       },
+       {
+        "label": "E",
+        "text": "Guess how many lines are used to draw the leaves of a tree."
+       },
+       {
+        "label": "F",
+        "text": "Do you know the special name for this type of painting?"
+       },
+       {
+        "label": "G",
+        "text": "Which part of India is famous for ‘Warli’ painting?"
+       }
+      ],
+      "page": 13,
+      "hasFigure": true
+     }
+    ],
+    "page": 13
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 1,
+   "total": 1,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "aejm110.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "Mathematics",
+  "chapter_no": 10,
+  "chapter_title": "How do I Spend my Day? (Time)",
+  "page_from": 4,
+  "page_to": 6,
+  "question_count": 8,
+  "sections": [
+   {
+    "heading": "Let us Do",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Guess the time of the day by looking at the picture. Discuss with your friends what you do during that time.",
+      "type": "short",
+      "page": 4,
+      "hasFigure": true
+     },
+     {
+      "number": "2",
+      "text": "Colour the activity that usually takes longer time.",
+      "type": "activity",
+      "page": 4
+     }
+    ],
+    "page": 4
+   },
+   {
+    "heading": "Exercises",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Look at the above pictures and discuss the differences among summer, winter, spring and monsoon seasons.",
+      "type": "short",
+      "page": 5,
+      "hasFigure": true
+     },
+     {
+      "number": "2",
+      "text": "Match the objects with the season.",
+      "type": "match",
+      "table": {
+       "headers": [
+        "Object",
+        "Season"
+       ],
+       "rows": [
+        [
+         "",
+         "Monsoon"
+        ],
+        [
+         "",
+         "Spring"
+        ],
+        [
+         "",
+         "Summer"
+        ],
+        [
+         "",
+         "Winter"
+        ]
+       ]
+      },
+      "page": 5
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "Let us Talk",
+    "questions": [
+     {
+      "number": "A",
+      "text": "What do you like to eat in the summer season?",
+      "type": "short",
+      "page": 6
+     },
+     {
+      "number": "B",
+      "text": "What do you like to wear in the winter season?",
+      "type": "short",
+      "page": 6
+     }
+    ],
+    "page": 6
+   },
+   {
+    "heading": "Let us Do",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the name of the seasons and match them with the pictures.",
+      "type": "activity",
+      "table": {
+       "headers": [
+        "Season",
+        "Picture"
+       ],
+       "rows": [
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ]
+       ]
+      },
+      "page": 6,
+      "hasFigure": true
+     }
+    ],
+    "page": 6
+   },
+   {
+    "heading": "Project Work",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Ask children to draw or stick pictures of their favourite food items during different seasons and local festivals which are celebrated during these seasons.",
+      "type": "activity",
+      "page": 6
+     }
+    ],
+    "page": 6
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 8,
+   "total": 8,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "aejm111.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "Mathematics",
+  "chapter_no": 11,
+  "chapter_title": "How Many Times? (Multiplication)",
+  "page_from": 4,
+  "page_to": 4,
+  "question_count": 1,
+  "sections": [
+   {
+    "heading": "Project Work",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Draw a cycle wheel. Ask your friends or find out how many cycles you have at home. Find out the total number of wheels in all the cycles.",
+      "type": "activity",
+      "page": 4
+     }
+    ],
+    "page": 4
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 1,
+   "total": 1,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "aejm112.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "Mathematics",
+  "chapter_no": 12,
+  "chapter_title": "How Much Can We Spend? (Money)",
+  "page_from": 3,
+  "page_to": 5,
+  "question_count": 5,
+  "sections": [
+   {
+    "heading": "Find the total amount and tick ü the correct option.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Find the total amount and tick ü the correct option.",
+      "type": "activity",
+      "page": 3
+     }
+    ],
+    "page": 3
+   },
+   {
+    "heading": "Fill or draw the amount in different combinations using the given currency.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Fill or draw the amount in different combinations using the given currency.",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "20"
+       },
+       {
+        "label": "(b)",
+        "text": "10"
+       },
+       {
+        "label": "(c)",
+        "text": "13"
+       },
+       {
+        "label": "(d)",
+        "text": "8"
+       }
+      ],
+      "page": 4
+     }
+    ],
+    "page": 4
+   },
+   {
+    "heading": "Match the same amount by drawing a line.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Match the same amount by drawing a line.",
+      "type": "match",
+      "page": 5
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "Saving money is a good habit. Discuss.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Saving money is a good habit. Discuss.",
+      "type": "short",
+      "page": 5
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "Project Work",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Try to make your own gullak with a spare box at your home with the help of your siblings or elders. Ask children to form different combinations for a given amount using play money.",
+      "type": "activity",
+      "page": 5
+     }
+    ],
+    "page": 5
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 5,
+   "total": 5,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "aejm113.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "Mathematics",
+  "chapter_no": 13,
+  "chapter_title": "So Many Toys (Data Handling)",
+  "page_from": 9,
+  "page_to": 9,
+  "question_count": 3,
+  "sections": [
+   {
+    "heading": "S.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Sarita has four coins of different values.\nWhat is the minimum number of coins used to spend exactly `49?",
+      "type": "short",
+      "page": 9
+     }
+    ],
+    "page": 9
+   },
+   {
+    "heading": "T.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Find out the value of orange\n+\n=8\n+\n=10\n=",
+      "type": "short",
+      "page": 9
+     }
+    ],
+    "page": 9
+   },
+   {
+    "heading": "U.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Choose 3 balls in such a way that their sum will be 15.\nChoose 3 balls to get a maximum score.\nChoose 3 balls to get a minimum score.\n*Hint: Try to solve by rotating the balls.",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(i)",
+        "text": "Choose 3 balls in such a way that their sum will be 15."
+       },
+       {
+        "label": "(ii)",
+        "text": "Choose 3 balls to get a maximum score."
+       },
+       {
+        "label": "(iii)",
+        "text": "Choose 3 balls to get a minimum score."
+       }
+      ],
+      "page": 9
+     }
+    ],
+    "instructions": "Let us play the ball game.*",
+    "page": 9
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 3,
+   "total": 3,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "aemr101.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "English",
+  "chapter_no": 1,
+  "chapter_title": "My Family and Me Two Little Hands O",
+  "page_from": 14,
+  "page_to": 14,
+  "question_count": 3,
+  "sections": [
+   {
+    "heading": "Notice the initial sounds of the words in each row. Find the odd one out.",
+    "questions": [
+     {
+      "number": "1",
+      "text": "bag, cap, balloon",
+      "type": "short",
+      "page": 14
+     },
+     {
+      "number": "2",
+      "text": "apple, ant, clock",
+      "type": "short",
+      "page": 14
+     },
+     {
+      "number": "3",
+      "text": "egg, dog, drum",
+      "type": "short",
+      "page": 14
+     }
+    ],
+    "page": 14
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 3,
+   "total": 3,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "aemr103.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "English",
+  "chapter_no": 2,
+  "chapter_title": "Life Around Us Picture Time",
+  "page_from": 6,
+  "page_to": 7,
+  "question_count": 4,
+  "sections": [
+   {
+    "heading": "Let us do",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Circle the word “little” in the poem wherever you find it.",
+      "type": "activity",
+      "page": 6
+     },
+     {
+      "number": "2",
+      "text": "Notice the rhyming words— five‑alive, tree‑knee in the two songs you have read. Make rhyming words for Ten by using letters from the help box.",
+      "type": "activity",
+      "page": 6
+     },
+     {
+      "number": "3",
+      "text": "Do you know any other number rhyme? Ask your parents or elders at home. It could be in any language. Share it in class.",
+      "type": "activity",
+      "page": 6
+     },
+     {
+      "number": "4",
+      "text": "Match the animals with their names",
+      "type": "match",
+      "table": {
+       "headers": [
+        "Animal"
+       ],
+       "rows": [
+        [
+         "Lion"
+        ],
+        [
+         "Monkey"
+        ],
+        [
+         "Fish"
+        ],
+        [
+         "Elephant"
+        ],
+        [
+         "Frog"
+        ],
+        [
+         "Rabbit"
+        ]
+       ]
+      },
+      "page": 7
+     }
+    ],
+    "page": 6
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 4,
+   "total": 4,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "aemr106.pdf",
+  "curriculum": "CBSE",
+  "grade": 1,
+  "subject": "English",
+  "chapter_no": 3,
+  "chapter_title": "Food Fun with Pictures",
+  "page_from": 11,
+  "page_to": 13,
+  "question_count": 2,
+  "sections": [
+   {
+    "heading": "Let us write",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the words in the space below",
+      "type": "activity",
+      "parts": [
+       {
+        "label": "(a)",
+        "text": "yellow mango"
+       },
+       {
+        "label": "(b)",
+        "text": "red apple"
+       },
+       {
+        "label": "(c)",
+        "text": "yellow banana"
+       },
+       {
+        "label": "(d)",
+        "text": "green guava"
+       },
+       {
+        "label": "(e)",
+        "text": "purple brinjal"
+       },
+       {
+        "label": "(f)",
+        "text": "brown potato"
+       },
+       {
+        "label": "(g)",
+        "text": "orange carrot"
+       },
+       {
+        "label": "(h)",
+        "text": "white radish"
+       }
+      ],
+      "page": 11
+     }
+    ],
+    "page": 11
+   },
+   {
+    "heading": "Exercises",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Fill in the blanks. Two have been done for you.",
+      "type": "fill_blank",
+      "parts": [
+       {
+        "label": "1",
+        "text": "Are these onions? Yes, they are. These are onions."
+       },
+       {
+        "label": "2",
+        "text": "Are these tomatoes? No, they are not. These are brinjals."
+       },
+       {
+        "label": "3",
+        "text": "Are these potatoes? ________, they are not. These are __________."
+       },
+       {
+        "label": "4",
+        "text": "Are these carrots? ________, they are. These are __________."
+       },
+       {
+        "label": "5",
+        "text": "Are these roses? ________, they are not. These are __________."
+       },
+       {
+        "label": "6",
+        "text": "Are these pumpkins? _________, they are not. These are __________."
+       },
+       {
+        "label": "7",
+        "text": "Are these mangoes? _________, they are not. These are __________."
+       },
+       {
+        "label": "8",
+        "text": "Are these cauliflower? _________, they are. They are __________."
+       },
+       {
+        "label": "9",
+        "text": "Is this a cabbage? _________, it is. This is a __________."
+       }
+      ],
+      "page": 13
+     }
+    ],
+    "page": 13
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 2,
+   "total": 2,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ }
+]

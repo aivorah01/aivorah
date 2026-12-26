@@ -1,0 +1,1038 @@
+[
+ {
+  "pdf_file": "leac102.pdf",
+  "curriculum": "CBSE",
+  "grade": 12,
+  "subject": "Accountancy",
+  "chapter_no": 2,
+  "chapter_title": "Reconstitution of a Partnership Firm – Admission",
+  "page_from": 59,
+  "page_to": 59,
+  "question_count": 2,
+  "sections": [
+   {
+    "heading": "Checklist to Check your Understanding",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Test your Understanding – I 1. (a), 2 (a), 3. (b).",
+      "type": "activity",
+      "page": 59
+     },
+     {
+      "number": "2",
+      "text": "Test your Understanding – II 1. (c), 2. (b), 3. (c), 4. (b), 5. (b).",
+      "type": "activity",
+      "page": 59
+     }
+    ],
+    "page": 59
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 2,
+   "total": 2,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "leac104.pdf",
+  "curriculum": "CBSE",
+  "grade": 12,
+  "subject": "Accountancy",
+  "chapter_no": 4,
+  "chapter_title": "Dissolution of Partnership Firm",
+  "page_from": 37,
+  "page_to": 37,
+  "question_count": 26,
+  "sections": [
+   {
+    "heading": "Test your Understanding – I",
+    "questions": [
+     {
+      "number": "1",
+      "text": "True",
+      "type": "true_false",
+      "page": 37
+     },
+     {
+      "number": "2",
+      "text": "True",
+      "type": "true_false",
+      "page": 37
+     },
+     {
+      "number": "3",
+      "text": "True",
+      "type": "true_false",
+      "page": 37
+     },
+     {
+      "number": "4",
+      "text": "False",
+      "type": "true_false",
+      "page": 37
+     },
+     {
+      "number": "5",
+      "text": "True",
+      "type": "true_false",
+      "page": 37
+     },
+     {
+      "number": "6",
+      "text": "True",
+      "type": "true_false",
+      "page": 37
+     },
+     {
+      "number": "7",
+      "text": "True",
+      "type": "true_false",
+      "page": 37
+     },
+     {
+      "number": "8",
+      "text": "False",
+      "type": "true_false",
+      "page": 37
+     }
+    ],
+    "page": 37
+   },
+   {
+    "heading": "Test your Understanding – II",
+    "questions": [
+     {
+      "number": "1",
+      "text": "(c)",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "2",
+      "text": "(d)",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "3",
+      "text": "(b)",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "4",
+      "text": "(b)",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "5",
+      "text": "(c)",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "6",
+      "text": "(a)",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "7",
+      "text": "(b)",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "8",
+      "text": "(c)",
+      "type": "short",
+      "page": 37
+     }
+    ],
+    "page": 37
+   },
+   {
+    "heading": "Test your Understanding – III",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Debit, Realisation",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "2",
+      "text": "External, Credit, Realisation",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "3",
+      "text": "Capital Accounts, Profit sharing ratio",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "4",
+      "text": "Credited",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "5",
+      "text": "Debited",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "6",
+      "text": "Creditor",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "7",
+      "text": "Pay, Realisation",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "8",
+      "text": "Realisation, Capital",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "9",
+      "text": "Not recorded",
+      "type": "short",
+      "page": 37
+     },
+     {
+      "number": "10",
+      "text": "Capital",
+      "type": "short",
+      "page": 37
+     }
+    ],
+    "page": 37
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 26,
+   "total": 26,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "lebt111.pdf",
+  "curriculum": "CBSE",
+  "grade": 12,
+  "subject": "Biotechnology",
+  "chapter_no": 11,
+  "chapter_title": "Bioremediation",
+  "page_from": 35,
+  "page_to": 36,
+  "question_count": 16,
+  "sections": [
+   {
+    "heading": "EXERCISES",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which microorganisms are used in sewage water treatment and what is their role?",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "2",
+      "text": "Explain as to how biological oxygen demand represents the condition of sewage water?",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "3",
+      "text": "How does any toxic substance get biomagnified among organisms? Explain in brief.",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "4",
+      "text": "What are xenobiotic compounds? How do these compounds affect the productivity of soil?",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "5",
+      "text": "Discuss the process of aerobic and anaerobic decomposition of sewage waste water treatment.",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "6",
+      "text": "What are the different types of solid wastes produced?",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "7",
+      "text": "Discuss the role of different microorganisms in the process of composting of solid waste.",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "8",
+      "text": "How are pesticides harmful for non-target organisms?",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "9",
+      "text": "Briefly explain as to how microorganisms can bioremediate toxic pesticides into harmless and non-toxic compounds.",
+      "type": "short",
+      "page": 35
+     },
+     {
+      "number": "10",
+      "text": "Which of the following compounds can be removed from waste water during treatment using lime?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Organic compound"
+       },
+       {
+        "label": "(b)",
+        "text": "Phosphorous salts"
+       },
+       {
+        "label": "(c)",
+        "text": "Ammonia"
+       },
+       {
+        "label": "(d)",
+        "text": "Urea"
+       }
+      ],
+      "page": 36
+     },
+     {
+      "number": "11",
+      "text": "Maximum decomposition of water takes place during:",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Primary treatment only"
+       },
+       {
+        "label": "(b)",
+        "text": "Primary and Secondary treatment both"
+       },
+       {
+        "label": "(c)",
+        "text": "Secondary treatment only"
+       },
+       {
+        "label": "(d)",
+        "text": "Secondary and tertiary treatment both"
+       }
+      ],
+      "page": 36
+     },
+     {
+      "number": "12",
+      "text": "Which enzyme is mainly responsible for hydrolytic breakdown of pesticides?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Peroxidase"
+       },
+       {
+        "label": "(b)",
+        "text": "Oxidare"
+       },
+       {
+        "label": "(c)",
+        "text": "Cytochrome P/450"
+       },
+       {
+        "label": "(d)",
+        "text": "Esterase"
+       }
+      ],
+      "page": 36
+     },
+     {
+      "number": "13",
+      "text": "Which of the following is not a strategy of bioremediation?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Sludge digestion"
+       },
+       {
+        "label": "(b)",
+        "text": "Composting"
+       },
+       {
+        "label": "(c)",
+        "text": "Slury bioreactor"
+       },
+       {
+        "label": "(d)",
+        "text": "Biopiles"
+       }
+      ],
+      "page": 36
+     },
+     {
+      "number": "14",
+      "text": "Assertion: Bioremediation is a process through which toxic pesticides can be completely removed. Reason: Microorganisms can be used for bioremediation of toxic chemicals.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Both assertion and reason are true and the reason is correct explanation of assertion."
+       },
+       {
+        "label": "(b)",
+        "text": "Both assertion and reason are true but the reason is not the correct explanation of the assertion."
+       },
+       {
+        "label": "(c)",
+        "text": "Assertion is true but reason is false."
+       },
+       {
+        "label": "(d)",
+        "text": "Both assertion and reason are false."
+       }
+      ],
+      "page": 36
+     },
+     {
+      "number": "15",
+      "text": "On the basis of the colour coding and type of container for disposal of health care waste, choose the correct match:",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Yellow — recyclable plastic waste"
+       },
+       {
+        "label": "(b)",
+        "text": "Red — metallic body"
+       },
+       {
+        "label": "(c)",
+        "text": "White — sharp metals, needle, syringes"
+       },
+       {
+        "label": "(d)",
+        "text": "Blue — general health care waste"
+       }
+      ],
+      "page": 36
+     },
+     {
+      "number": "16",
+      "text": "What is the basis of classifying organisms into four risk groups?",
+      "type": "short",
+      "page": 36
+     }
+    ],
+    "page": 35
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 16,
+   "total": 16,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "lebt113.pdf",
+  "curriculum": "CBSE",
+  "grade": 12,
+  "subject": "Biotechnology",
+  "chapter_no": 13,
+  "chapter_title": "Entrepreneurship",
+  "page_from": 18,
+  "page_to": 20,
+  "question_count": 21,
+  "sections": [
+   {
+    "heading": "EXERCISES",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Define the term ‘entrepreneurship’. Describe its importance.",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "2",
+      "text": "What are the qualities of an entrepreneur?",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "3",
+      "text": "Differentiate between entrepreneur and intrapreneur.",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "4",
+      "text": "What are the steps of preparing a feasibility report?",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "5",
+      "text": "Define a ‘start-up’. What are the sources of funds for a new venture?",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "6",
+      "text": "Elaborate the significance of a Biotechnology Entrepreneur.",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "7",
+      "text": "Identify the similarities and differences between General Entrepreneur and Biotechnology Entrepreneur.",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "8",
+      "text": "Explain the process of starting a Biotech Enterprise.",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "9",
+      "text": "Explain the concept of IPR and aspect of IPR in Biotechnology.",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "10",
+      "text": "Explain the role of IPR in Biotechnology Enterprise.",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "11",
+      "text": "What are the three central criteria for grant of Patents of any scientific inventions?",
+      "type": "short",
+      "page": 18
+     },
+     {
+      "number": "12",
+      "text": "‘Angel’ usually provide what type of financing?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Debt"
+       },
+       {
+        "label": "(b)",
+        "text": "Equity"
+       },
+       {
+        "label": "(c)",
+        "text": "Stock Sales"
+       },
+       {
+        "label": "(d)",
+        "text": "None of the above"
+       }
+      ],
+      "page": 18
+     },
+     {
+      "number": "13",
+      "text": "A patent is granted for a specified amount of time because of the assumption:",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "That during this time, the firm will cover its development costs"
+       },
+       {
+        "label": "(b)",
+        "text": "That firm will earn a sufficient profit during this period"
+       },
+       {
+        "label": "(c)",
+        "text": "To limit the monopoly of the firm"
+       },
+       {
+        "label": "(d)",
+        "text": "That it will stimulate the idea and development of a better product"
+       }
+      ],
+      "page": 18
+     },
+     {
+      "number": "14",
+      "text": "A short-term, internal source of funds can be obtained by reducing all of the following EXCEPT ______________.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "short-term assets"
+       },
+       {
+        "label": "(b)",
+        "text": "cash"
+       },
+       {
+        "label": "(c)",
+        "text": "fixed assets"
+       },
+       {
+        "label": "(d)",
+        "text": "Inventory"
+       }
+      ],
+      "page": 18
+     },
+     {
+      "number": "15",
+      "text": "A typical researcher entrepreneur usually ___________.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "is highly creative and enjoys the process of research"
+       },
+       {
+        "label": "(b)",
+        "text": "does not encourage change"
+       },
+       {
+        "label": "(c)",
+        "text": "is not willing to take risk"
+       },
+       {
+        "label": "(d)",
+        "text": "dislikes change"
+       }
+      ],
+      "page": 19
+     },
+     {
+      "number": "16",
+      "text": "Which of the following elements is NOT an important element of the financial data and projections section of a business plan?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "SWOT analysis"
+       },
+       {
+        "label": "(b)",
+        "text": "Projected income statements"
+       },
+       {
+        "label": "(c)",
+        "text": "Break-even analysis"
+       },
+       {
+        "label": "(d)",
+        "text": "Cost controls"
+       }
+      ],
+      "page": 19
+     },
+     {
+      "number": "17",
+      "text": "Which of the following cannot be covered under the copyright protection?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Computer software"
+       },
+       {
+        "label": "(b)",
+        "text": "Computer hardware"
+       },
+       {
+        "label": "(c)",
+        "text": "Poems and songs"
+       },
+       {
+        "label": "(d)",
+        "text": "Models and sculpture"
+       }
+      ],
+      "page": 19
+     },
+     {
+      "number": "18",
+      "text": "Which of the following is false?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A business plan is often prepared by an existing company to ensure that growth is properly managed."
+       },
+       {
+        "label": "(b)",
+        "text": "A business plan is usually not required when obtaining finance for a startup."
+       },
+       {
+        "label": "(c)",
+        "text": "If a business plan is completed for a start-up, it may help the entrepreneur avoid costly mistakes."
+       },
+       {
+        "label": "(d)",
+        "text": "All of the above."
+       }
+      ],
+      "page": 19
+     },
+     {
+      "number": "19",
+      "text": "Which of the statements is/are true with respect to entrepreneurship?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Only (i)"
+       },
+       {
+        "label": "(b)",
+        "text": "Only (i) and (ii)"
+       },
+       {
+        "label": "(c)",
+        "text": "Only (i) and (iii)"
+       },
+       {
+        "label": "(d)",
+        "text": "(i), (ii) and (iii) are true"
+       }
+      ],
+      "parts": [
+       {
+        "label": "(i)",
+        "text": "Entrepreneur is an individual who undertakes an activity foreseeing business opportunity."
+       },
+       {
+        "label": "(ii)",
+        "text": "He/She organises resources needed for starting the enterprise and also bears the risk involved in the process."
+       },
+       {
+        "label": "(iii)",
+        "text": "There are three prominent roles that an entrepreneur fulfils that of an innovator, organiser and a risk bearer."
+       }
+      ],
+      "page": 19
+     },
+     {
+      "number": "20",
+      "text": "Seed capital assistance is ______________________.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "a long-term assistance."
+       },
+       {
+        "label": "(b)",
+        "text": "initial assistance"
+       },
+       {
+        "label": "(c)",
+        "text": "a help for the purchase of seeds."
+       },
+       {
+        "label": "(d)",
+        "text": "a short-term assistance."
+       }
+      ],
+      "page": 20
+     },
+     {
+      "number": "21",
+      "text": "Which one of the following is a pioneering initiative of India to prevent misappropriation of country’s traditional medicinal knowledge at International Patent Offices?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Traditional Knowledge Digital Library (TKDL)"
+       },
+       {
+        "label": "(b)",
+        "text": "National Digital Library of India (NDLI)"
+       },
+       {
+        "label": "(c)",
+        "text": "Digital Library of Open Access Books (DOAB)"
+       },
+       {
+        "label": "(d)",
+        "text": "Universal Digital Library"
+       }
+      ],
+      "page": 20
+     }
+    ],
+    "page": 18
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 21,
+   "total": 21,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "lefl112.pdf",
+  "curriculum": "CBSE",
+  "grade": 12,
+  "subject": "English",
+  "chapter_no": 12,
+  "chapter_title": "Chapter 12",
+  "page_from": 2,
+  "page_to": 3,
+  "question_count": 6,
+  "sections": [
+   {
+    "heading": "Think it out",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What will counting upto twelve and keeping still help us achieve?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "2",
+      "text": "Do you think the poet advocates total inactivity and death?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "3",
+      "text": "What is the ‘sadness’ that the poet refers to in the poem?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "4",
+      "text": "What symbol from Nature does the poet invoke to say that there can be life under apparent stillness?",
+      "type": "short",
+      "page": 2
+     }
+    ],
+    "page": 2
+   },
+   {
+    "heading": "Try this out",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Choose a quiet corner and keep still physically and mentally for about five minutes. Do you feel any change in your state of mind?",
+      "type": "activity",
+      "page": 3
+     },
+     {
+      "number": "2",
+      "text": "Notice the differing line lengths of the stanzas and the shift in thought from stanza to stanza.",
+      "type": "activity",
+      "page": 3
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 6,
+   "total": 6,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "lekl111.pdf",
+  "curriculum": "CBSE",
+  "grade": 12,
+  "subject": "English",
+  "chapter_no": 11,
+  "chapter_title": "90/Kaleidoscope Poetry",
+  "page_from": 3,
+  "page_to": 4,
+  "question_count": 9,
+  "sections": [
+   {
+    "heading": "Understanding the Poem",
+    "questions": [
+     {
+      "number": "1",
+      "text": "How do the shadows before noon differ from the shadows after noon? What do the two kinds of shadow represent?",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "2",
+      "text": "Love is described as light. What makes the poet talk about shadows?",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "3",
+      "text": "Comment on the use of the image of the shadows for the idea that the poet wants to convey.",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "4",
+      "text": "The poet seems to be addressing his beloved in the poem. What is the message he wishes to convey to her?",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "5",
+      "text": "Instead of ‘A Lecture Upon Love’ the poet calls the poem ‘A Lecture Upon the Shadow’. What is the effect that this has on our reading of the poem?",
+      "type": "short",
+      "page": 3
+     }
+    ],
+    "page": 3
+   },
+   {
+    "heading": "Language Work",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Notice the spelling of the following words: houres, noone, shadowes, clearnesse, Sunne, behinde. The ‘e’ that was used in Donne’s period got dropped from English orthography later. Pick out the other words in the poem that have this peculiar feature.",
+      "type": "short",
+      "page": 4
+     },
+     {
+      "number": "2",
+      "text": "Take note also that the apostrophe is not used for indicating the possessive form: loves philosophy.",
+      "type": "short",
+      "page": 4
+     },
+     {
+      "number": "3",
+      "text": "Examples from other poems from this period: • How neatly doe we give one onely name • To parents issue and the sunnes bright starre!",
+      "type": "short",
+      "page": 4
+     },
+     {
+      "number": "4",
+      "text": "Notice the adjectives in phrases such as ‘infant loves’ and ‘brave clearnesse’. What is the meaning of these adjectives (i) in isolation (ii) as part of these phrases.",
+      "type": "short",
+      "page": 4
+     }
+    ],
+    "page": 4
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 9,
+   "total": 9,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ },
+ {
+  "pdf_file": "lekl112.pdf",
+  "curriculum": "CBSE",
+  "grade": 12,
+  "subject": "English",
+  "chapter_no": 12,
+  "chapter_title": "Chapter 12",
+  "page_from": 2,
+  "page_to": 3,
+  "question_count": 7,
+  "sections": [
+   {
+    "heading": "Understanding the Poem",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why has the poet pitted the flight of Time against the ‘lazy leaden‑stepping hours’ and ‘the heavy Plummets pace’?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "2",
+      "text": "What are the things associated with the temporal and what are associated with the eternal?",
+      "type": "short",
+      "page": 2
+     },
+     {
+      "number": "3",
+      "text": "What guides human souls towards divinity? Who is the final winner in the race against Time?",
+      "type": "short",
+      "page": 2
+     }
+    ],
+    "page": 2
+   },
+   {
+    "heading": "Understanding the Poem",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why does Milton feel it is not necessary to put up a monument in stone for Shakespeare?",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "2",
+      "text": "What does the ‘weak witness of thy name’ refer to?",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "3",
+      "text": "How does Milton describe Shakespeare as the source of inspiration for all succeeding generations of poets?",
+      "type": "short",
+      "page": 3
+     },
+     {
+      "number": "4",
+      "text": "What is the best tribute that posterity has bestowed on Shakespeare?",
+      "type": "short",
+      "page": 3
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 7,
+   "total": 7,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ }
+]

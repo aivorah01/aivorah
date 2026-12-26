@@ -1,0 +1,48 @@
+[
+ {
+  "pdf_file": "cebu102.pdf",
+  "curriculum": "CBSE",
+  "grade": 3,
+  "subject": "Arts",
+  "chapter_no": 2,
+  "chapter_title": "Plants in Art",
+  "page_from": 8,
+  "page_to": 10,
+  "question_count": 2,
+  "sections": [
+   {
+    "heading": "ACTIVITY 6 Stories in Pictures",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Do you know any story about plants or trees? Draw and colour a picture telling the story.",
+      "type": "activity",
+      "page": 8
+     }
+    ],
+    "instructions": "Do you know any story about plants or trees? Draw and colour a picture telling the story.",
+    "page": 8
+   },
+   {
+    "heading": "ACTIVITY 7 Draw with Plant Motifs",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Pick your materials: plain paper, chart paper, waste rags, old newspaper or colour papers, thread, natural materials like petals that have fallen on the ground, and glue. Avoid plucking fresh plants! Discuss your ideas and choice of materials with your teacher and peer. You can make a greeting card or page border. Draw your ideas here.",
+      "type": "activity",
+      "page": 10
+     }
+    ],
+    "instructions": "Pick your materials: plain paper, chart paper, waste rags, old newspaper or colour papers, thread, natural materials like petals that have fallen on the ground, and glue. Avoid plucking fresh plants! Discuss your ideas and choice of materials with your teacher and peer. You can make a greeting card or page border. Draw your ideas here.",
+    "page": 10
+   }
+  ],
+  "verification": {
+   "script": "latin",
+   "matched": 2,
+   "total": 2,
+   "unmatched": [],
+   "numberingGaps": []
+  }
+ }
+]
