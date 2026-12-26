@@ -33,6 +33,8 @@ app.use('/school-admin', require('./routes/workspaceSettings'));
 app.use('/school-admin', require('./routes/dashboard'));
 app.use('/school-admin', require('./routes/people'));
 
+app.use('/school-access', require('./routes/schoolAccess'));
+
 // Mounted at /announcements, NOT /school-admin — most of its routes (active,
 // list, :id, seen, dismiss) are reader-facing and unauthenticated by design;
 // only the /admin/* routes need requireAdminScope, applied per-route inside

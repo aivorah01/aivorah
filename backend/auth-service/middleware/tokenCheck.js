@@ -37,6 +37,16 @@ function requireSelf(getEmail) {
   };
 }
 
+// Always enforced. The route takes the account from req.authEmail.
+async function requireSignIn(req, res, next) {
+  const { status, decoded } = await decodeBearer(req);
+  if (status === 'unconfigured') return res.status(500).json({ error: 'Auth is not configured on this server' });
+  const email = String(decoded?.email || '').toLowerCase().trim();
+  if (status !== 'ok' || !email) return res.status(401).json({ error: 'Sign in required' });
+  req.authEmail = email;
+  next();
+}
+
 // Always enforced: the delete flow already re-confirms the password/Google login first.
 const RECENT_LOGIN_SECONDS = 10 * 60;
 async function requireRecentSelf(req, res, next) {
@@ -55,4 +65,4 @@ async function requireRecentSelf(req, res, next) {
   next();
 }
 
-module.exports = { requireSelf, requireRecentSelf, decodeBearer };
+module.exports = { requireSelf, requireRecentSelf, requireSignIn, decodeBearer };

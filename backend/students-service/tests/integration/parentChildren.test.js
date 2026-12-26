@@ -181,7 +181,7 @@ describe('GET /parent/:parentEmail/children', () => {
       error: null,
     });
     mockSb.setTable('student_stats', {
-      data: [{ student_id: 'child-1', xp_points: 500, level: 2, current_streak: 4, study_time_minutes: 120, completed_topics: ['a', 'b'] }],
+      data: [{ student_id: 'child-1', xp_points: 500, level: 2, current_streak: 4, study_time_minutes: 120, completed_topics: ['a', 'b'], last_active_date: new Date().toISOString().split('T')[0] }],
       error: null,
     });
     global.fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ totalTopics: 17 }) });

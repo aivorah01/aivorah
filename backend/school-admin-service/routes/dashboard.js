@@ -166,6 +166,7 @@ router.get('/access-requests', async (req, res) => {
         age,
         isUnder14,
         parentConsentStatus,
+        requestedParentEmail: pref.requestedParentEmail || null, // typed by the requester, not linked
         userCreatedAt: u?.created_at || null,
         studentGrade: u?.grade || null,
         curriculum: normalizeCurriculum(u?.curriculum) || null,

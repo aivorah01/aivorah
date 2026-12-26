@@ -108,10 +108,8 @@ const TEAM = 'team@support.test'; // Aivorah team
     expect((await request(app).post(`/messages/${m.id}/react`).set(as(TARA)).send({ userEmail: TARA, emoji: '👍' })).status).toBe(401);
     expect((await request(app).get(`/messages/conversations?userEmail=${ASHA}&role=student`)).status).toBe(401);
     expect((await request(app).get(`/messages/contacts?userEmail=${ASHA}&role=teacher`)).status).toBe(401);
-    // An unverified teacher request still works but shows no child.
-    const names = (await request(app).get(`/messages/contacts?userEmail=${TARA}&role=teacher`)).body;
-    expect(names.some((c) => c.role === 'student')).toBe(false);
-    expect((await request(app).get(`/messages/unread-count?userEmail=${BALA}`)).body.latest.preview).toBe('');
+    expect((await request(app).get(`/messages/contacts?userEmail=${TARA}&role=teacher`)).status).toBe(401);
+    expect((await request(app).get(`/messages/unread-count?userEmail=${BALA}`)).status).toBe(401);
   });
 
   test('a student message uses the account name and role, sends no text over the live socket, and no files between students', async () => {
@@ -124,8 +122,12 @@ const TEAM = 'team@support.test'; // Aivorah team
     expect((await send(ASHA, TARA, file)).status).toBe(200);
   });
 
-  test('adults keep messaging as before, and a student can write to Aivorah', async () => {
-    expect((await send(TARA, PAVAN, {}, null)).status).toBe(200);
+  test('adults message each other signed in only, and a student can write to Aivorah', async () => {
+    expect((await send(TARA, PAVAN)).status).toBe(200);
+    for (const who of [null, UMA]) {
+      expect((await send(TARA, PAVAN, {}, who)).status).toBe(401);
+      expect((await thread(TARA, PAVAN, who)).status).toBe(401);
+    }
     expect((await send(ASHA, 'system@aivorah.com')).status).toBe(200);
   });
 

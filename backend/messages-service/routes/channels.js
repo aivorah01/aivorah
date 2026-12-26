@@ -4,12 +4,15 @@
  * table, so direct messaging is never touched.
  *   • posting 'staff_only' → only teachers/admins/managers post (broadcast).
  *   • posting 'members'    → any member posts (family channels).
- * Identity re-derived server-side via services/classAccess.getUserContext.
+ * The caller is the signed-in person; their role comes from services/classAccess.getUserContext.
  */
 const express = require('express');
 const router = express.Router();
 const supabase = require('../services/supabase');
 const { getUserContext } = require('../services/classAccess');
+const { readIdentity, requireSelf } = require('../services/messagePolicy');
+
+router.use(readIdentity, requireSelf);
 
 const STAFF_ROLES = ['teacher', 'school_admin', 'super_admin'];
 const isStaff = (role) => STAFF_ROLES.includes(role);

@@ -3,15 +3,15 @@ const router     = express.Router();
 const supabase   = require('../services/supabase');
 const { sendPush } = require('../services/push');
 const { pushToUser } = require('../services/realtime');
-const { readIdentity, isVerified, findPeople, needsSignIn, studentPairAllowed, isStudent } = require('../services/messagePolicy');
+const { readIdentity, requireSelf, isVerified, findPeople, needsSignIn, studentPairAllowed, isStudent } = require('../services/messagePolicy');
 const { nextPollMs } = require('../services/pollPace');
 const { keepFor } = require('../../shared/keepFor');
 const multer     = require('multer');
 const path       = require('path');
 const cloudinary = require('cloudinary').v2;
 
-// Anything that involves a student needs a verified sign-in (services/messagePolicy.js).
-router.use(readIdentity);
+// Everyone is who their sign-in says (services/messagePolicy.js). The clean-up route has its own key.
+router.use(readIdentity, (req, res, next) => (req.path === '/cleanup-system-notifs' ? next() : requireSelf(req, res, next)));
 const SIGN_IN = { error: 'Please sign in again to use messages.' };
 
 cloudinary.config({
@@ -704,14 +704,12 @@ Answer completely, not just the first click: if a feature has multiple sub-optio
   }
 });
 
-// Editing, deleting or reacting: refused when the message involves a student
-// and the caller is not verified, or is not one of the two people in it.
+// Editing, deleting or reacting: refused when the caller is not one of the two people in the message.
 async function messageNeedsSignIn(req, id, email) {
   const { data } = await supabase.from('messages').select('sender_email, recipient_email').eq('id', id).maybeSingle();
   if (!data?.sender_email) return false;
   const pair = [data.sender_email, data.recipient_email];
-  if (isVerified(req, email) && pair.includes(req.verifiedEmail)) return false;
-  return [...(await findPeople(pair)).values()].some(isStudent);
+  return !(isVerified(req, email) && pair.includes(req.verifiedEmail));
 }
 
 router.patch('/:id', async (req, res) => {
@@ -1094,9 +1092,8 @@ router.post('/', async (req, res) => {
 
     // Live-deliver over WebSocket if the recipient has an open connection,
     // bypassing the frontend's polling interval.
-    // The socket is not verified, so a message involving a student carries no text:
-    // the app then loads it through the signed-in thread request.
-    pushToUser(insertData.recipient_email, withStudent ? { type: 'message' } : { type: 'message', message: data });
+    // It carries no text: the app then loads the message through the signed-in thread request.
+    pushToUser(insertData.recipient_email, { type: 'message' });
 
     res.json(data);
   } catch (err) {

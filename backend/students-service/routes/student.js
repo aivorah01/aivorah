@@ -3,6 +3,7 @@ const router   = express.Router();
 const supabase = require('../services/supabase');
 const { normalizeGrade } = require('../services/gradeMatch');
 const { normalizeCurriculum, curriculumAliases } = require('../services/curriculum');
+const { shownStreak } = require('../services/streak');
 const { MANUAL_LINK, teacherClassKeys, classKey } = require('../services/teacherClasses');
 
 // ── GET /student/available-to-link?teacherEmail=xxx ────────
@@ -131,40 +132,20 @@ function normalise(row) {
   };
 }
 
-// Get or create student_stats row
-async function getOrCreate(studentId) {
-  let { data } = await supabase
+// This service only reads: the app of the student saves their activity
+// (leaderboard-service). A parent or teacher looking must not count as study.
+async function readStats(studentId) {
+  const { data, error } = await supabase
     .from('student_stats')
     .select('*')
     .eq('student_id', studentId)
     .maybeSingle();
-
-  if (!data) {
-    // Verify the user exists before inserting (avoids FK violation)
-    const { data: userExists } = await supabase
-      .from('users')
-      .select('id')
-      .eq('id', studentId)
-      .maybeSingle();
-
-    if (!userExists) {
-      // Return default stats object without persisting
-      return {
-        student_id: studentId, xp_points: 0, level: 1, current_streak: 0,
-        completed_topics: [], study_time_minutes: 0, today_study_minutes: 0,
-        today_xp: 0, assignments_done: 0, last_active_date: todayISO(),
-      };
-    }
-
-    const { data: created, error: createErr } = await supabase
-      .from('student_stats')
-      .insert({ student_id: studentId, last_active_date: todayISO() })
-      .select()
-      .single();
-    if (createErr) throw createErr;
-    data = created;
-  }
-  return data;
+  if (error) throw error;
+  return data || {
+    student_id: studentId, xp_points: 0, level: 1, current_streak: 0,
+    completed_topics: [], study_time_minutes: 0, today_study_minutes: 0,
+    today_xp: 0, assignments_done: 0, last_active_date: null,
+  };
 }
 
 // ── GET /student/leaderboard?limit=10&teacherEmail=xxx ──────
@@ -190,32 +171,15 @@ async function fetchTotalTopicsFromQdrant(curriculum, grade) {
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
-    let record = await getOrCreate(id);
-    const today = todayISO();
-
-    // Reset today's counters if new day; recalculate streak
-    if (record.last_active_date !== today) {
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      const yISO = yesterday.toISOString().split('T')[0];
-      const newStreak = record.last_active_date === yISO
-        ? (record.current_streak || 0) + 1
-        : 1;
-
-      const { data: updated } = await supabase
-        .from('student_stats')
-        .update({
-          today_study_minutes: 0,
-          today_xp:            0,
-          current_streak:      newStreak,
-          last_active_date:    today,
-          updated_at:          new Date().toISOString(),
-        })
-        .eq('student_id', id)
-        .select()
-        .single();
-      record = updated ?? record;
-    }
+    const saved = await readStats(id);
+    const activeToday = saved.last_active_date === todayISO();
+    const record = {
+      ...saved,
+      current_streak: shownStreak(saved),
+      // The saved "today" numbers belong to the last day the student was here.
+      today_study_minutes: activeToday ? saved.today_study_minutes : 0,
+      today_xp: activeToday ? saved.today_xp : 0,
+    };
 
     // Fetch user profile to get curriculum + grade for dynamic totalTopics
     const { data: userRow } = await supabase

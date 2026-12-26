@@ -1,5 +1,6 @@
 const express  = require('express');
 const router   = express.Router();
+const { shownStreak } = require('../services/streak');
 const supabase = require('../services/supabase');
 const Groq     = require('groq-sdk');
 const { randomUUID } = require('crypto');
@@ -151,7 +152,7 @@ router.get('/:parentEmail/children', async (req, res) => {
         totalTopics,
         xpPoints:         s.xp_points         ?? 0,
         level:            s.level             ?? 1,
-        currentStreak:    s.current_streak    ?? 0,
+        currentStreak:    shownStreak(s),
         studyTimeMinutes: s.study_time_minutes ?? 0,
         todayStudyMinutes: s.today_study_minutes ?? 0,
         topicsExplored:   s.topics_explored   ?? 0,
@@ -166,6 +167,43 @@ router.get('/:parentEmail/children', async (req, res) => {
     res.json(children);
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+// ── GET /parent/:parentEmail/children/:childId/learning-summary ───────────
+// The four numbers at the top of the parent's Learning Paths page.
+router.get('/:parentEmail/children/:childId/learning-summary', async (req, res) => {
+  try {
+    const { parentEmail, childId } = req.params;
+    const { data: link } = await supabase
+      .from('parent_children').select('child_id, users!parent_children_child_id_fkey(email)')
+      .eq('parent_email', parentEmail.toLowerCase()).eq('child_id', childId).maybeSingle();
+    if (!link) return res.status(403).json({ error: 'Not authorised.' });
+
+    const [stats, attempts, chats] = await Promise.all([
+      supabase.from('student_stats').select('study_time_minutes, completed_topics').eq('student_id', childId).maybeSingle(),
+      supabase.from('topic_attempts').select('topic, score, total_questions').eq('student_id', childId)
+        .order('created_at', { ascending: false }).limit(500),
+      supabase.from('analytics_events').select('id', { head: true, count: 'exact' })
+        .eq('event_type', 'ai_ask').eq('user_email', String(link.users?.email || '').toLowerCase()),
+    ]);
+    const failed = stats.error || attempts.error || chats.error;
+    if (failed) throw failed;
+
+    const rows = attempts.data || [];
+    // A finished topic is saved as an attempt with 0 questions; that is not a test.
+    const scores = rows.filter(a => (a.total_questions || 0) > 0 && a.score != null).map(a => Number(a.score));
+    const topics = new Set([...(stats.data?.completed_topics || []), ...rows.map(a => a.topic)]
+      .filter(Boolean).map(t => String(t).trim().toLowerCase()));
+    res.json({
+      totalMinutes: stats.data?.study_time_minutes ?? 0,
+      totalAIChats: chats.count ?? 0,
+      avgScore: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null,
+      topicCount: topics.size,
+    });
+  } catch (err) {
+    console.error('[learning-summary]', err.message);
+    res.status(500).json({ error: 'Could not load the learning summary' });
   }
 });
 
@@ -279,7 +317,7 @@ router.get('/:parentEmail/children/:childId/ai-report', async (req, res) => {
     );
 
     const xp                  = stats?.xp_points          ?? 0;
-    const streak               = stats?.current_streak     ?? 0;
+    const streak               = shownStreak(stats);
     const studyMinutes         = stats?.study_time_minutes ?? 0;
     const completedTopics      = stats?.completed_topics   ?? [];
     const assignmentsDone      = stats?.assignments_done   ?? 0;

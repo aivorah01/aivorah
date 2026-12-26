@@ -28,6 +28,7 @@ function makeSupabaseMock() {
       is: jest.fn(() => chain),
       order: jest.fn(() => chain),
       limit: jest.fn(() => chain),
+      range: jest.fn(() => chain),
       gte: jest.fn(() => chain),
       lte: jest.fn(() => chain),
       lt: jest.fn(() => chain),

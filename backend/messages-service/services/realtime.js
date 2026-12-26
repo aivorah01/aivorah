@@ -1,7 +1,19 @@
 const WebSocket = require('ws');
+const firebaseAdmin = require('./firebaseAdmin');
 
 // email (lowercased) -> Set<WebSocket>
 const connectionsByEmail = new Map();
+
+// Who is connected comes only from the Firebase sign-in. An email alone proves
+// nothing: anyone who knew one could listen in.
+async function signedInEmail(token) {
+  if (!firebaseAdmin || typeof token !== 'string') return null;
+  try {
+    return (await firebaseAdmin.auth().verifyIdToken(token)).email?.toLowerCase() || null;
+  } catch {
+    return null;
+  }
+}
 
 function attach(server) {
   const wss = new WebSocket.Server({ server, path: '/messages/realtime' });
@@ -10,15 +22,18 @@ function attach(server) {
     ws.isAlive = true;
     ws.on('pong', () => { ws.isAlive = true; });
 
-    ws.on('message', (raw) => {
+    ws.on('message', async (raw) => {
       let msg;
       try { msg = JSON.parse(raw); } catch { return; }
-      if (msg && msg.type === 'auth' && typeof msg.email === 'string') {
-        const email = msg.email.toLowerCase();
-        ws.email = email;
-        if (!connectionsByEmail.has(email)) connectionsByEmail.set(email, new Set());
-        connectionsByEmail.get(email).add(ws);
-      }
+      if (msg?.type !== 'auth' || ws.email || ws.checking) return;
+      ws.checking = true;
+      const email = await signedInEmail(msg.token);
+      ws.checking = false;
+      if (!email) return ws.close(4401, 'Sign in required');
+      if (ws.readyState !== WebSocket.OPEN) return; // left while we checked
+      ws.email = email;
+      if (!connectionsByEmail.has(email)) connectionsByEmail.set(email, new Set());
+      connectionsByEmail.get(email).add(ws);
     });
 
     ws.on('close', () => {

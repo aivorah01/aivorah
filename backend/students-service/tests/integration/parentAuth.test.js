@@ -25,7 +25,7 @@ const url = (path) => `/parent${path.replace(':parentEmail', 'parent@a.com').rep
 beforeEach(() => { mockSb.reset(); mockSb.supabase.from.mockClear(); });
 
 test('finds the parent routes, credentials included', () => {
-  expect(routes).toHaveLength(10);
+  expect(routes).toHaveLength(11);
   expect(routes).toContainEqual(['get', '/:parentEmail/children/:childId/credentials']);
 });
 

@@ -2,8 +2,8 @@
  * Who may message whom when a STUDENT is part of the conversation, and proof
  * that the caller really is the person they say they are.
  *
- * Adults' messages keep their existing rules. Anything that involves a child
- * needs a verified sign-in, and only these pairs are allowed:
+ * Every message route needs a verified sign-in. When a child is involved, only
+ * these pairs are allowed:
  *   student <-> student       same school, grade and section
  *   student <-> teacher       the teacher is linked to the student
  *   student <-> parent        the parent is linked to the student
@@ -26,6 +26,17 @@ async function readIdentity(req, _res, next) {
     } catch { /* treated as not signed in */ }
   }
   next();
+}
+
+/**
+ * Express middleware, after readIdentity: a request may only name the person who
+ * is signed in. Without it, anyone who knew an email could read or send as them.
+ */
+const CALLER_FIELDS = ['userEmail', 'senderEmail', 'parentEmail', 'email', 'adminEmail', 'creatorEmail'];
+function requireSelf(req, res, next) {
+  const named = CALLER_FIELDS.flatMap((f) => [req.query?.[f], req.body?.[f]]).filter(Boolean).map(clean);
+  if (req.verifiedEmail && named.every((email) => email === req.verifiedEmail)) return next();
+  return res.status(401).json({ error: 'Please sign in again to use messages.' });
 }
 
 const isVerified = (req, email) => !!req.verifiedEmail && req.verifiedEmail === clean(email);
@@ -69,4 +80,4 @@ async function studentPairAllowed(a, b) {
   return linked('parent_children', { parent_email: clean(other.email), child_id: student.id });
 }
 
-module.exports = { readIdentity, isVerified, findPeople, needsSignIn, studentPairAllowed, isStudent, clean };
+module.exports = { requireSelf, readIdentity, isVerified, findPeople, needsSignIn, studentPairAllowed, isStudent, clean };

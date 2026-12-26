@@ -1,5 +1,9 @@
 const http = require('http');
 const WebSocket = require('ws');
+// The token is the email; anything without an @ is refused, like a bad token.
+jest.mock('../../services/firebaseAdmin', () => ({
+  auth: () => ({ verifyIdToken: async (t) => { if (!t.includes('@')) throw new Error('bad token'); return { email: t }; } }),
+}));
 const { attach, pushToUser } = require('../../services/realtime');
 
 function waitFor(ws, event) {
@@ -28,8 +32,8 @@ describe('realtime messages service', () => {
     const wsB = new WebSocket(`ws://localhost:${port}/messages/realtime`);
     await Promise.all([waitFor(wsA, 'open'), waitFor(wsB, 'open')]);
 
-    wsA.send(JSON.stringify({ type: 'auth', email: 'a@x.com' }));
-    wsB.send(JSON.stringify({ type: 'auth', email: 'b@x.com' }));
+    wsA.send(JSON.stringify({ type: 'auth', token: 'a@x.com' }));
+    wsB.send(JSON.stringify({ type: 'auth', token: 'b@x.com' }));
     await new Promise((r) => setTimeout(r, 100));
 
     const gotA = waitFor(wsA, 'message');
@@ -46,6 +50,21 @@ describe('realtime messages service', () => {
 
     wsA.close();
     wsB.close();
+  });
+
+  test.each([
+    ['only an email', { email: 'a@x.com' }],
+    ['a bad token and an email', { token: 'junk', email: 'a@x.com' }],
+  ])('%s is not a sign-in: the connection is closed and hears nothing', async (_name, claim) => {
+    const ws = new WebSocket(`ws://localhost:${port}/messages/realtime`);
+    await waitFor(ws, 'open');
+    const heard = jest.fn();
+    ws.on('message', heard);
+    const closed = waitFor(ws, 'close');
+    ws.send(JSON.stringify({ type: 'auth', ...claim }));
+    expect(await closed).toBe(4401);
+    pushToUser('a@x.com', { type: 'message' });
+    expect(heard).not.toHaveBeenCalled();
   });
 
   test('pushToUser is a no-op when the recipient has no open connection', () => {

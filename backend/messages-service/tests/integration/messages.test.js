@@ -10,11 +10,12 @@ jest.mock('groq-sdk', () => jest.fn().mockImplementation(() => ({
 const mockVerify = jest.fn();
 jest.mock('../../services/firebaseAdmin', () => ({ auth: () => ({ verifyIdToken: mockVerify }) }));
 
-const request = require('supertest');
+const { signedIn: request } = require('../helpers/signedIn');
+const supertest = require('supertest');
 const app = require('../../index');
 const cloudinary = require('cloudinary').v2;
 
-beforeEach(() => { mockSb.reset(); jest.clearAllMocks(); require('../../routes/messages').__reset(); });
+beforeEach(() => { mockSb.reset(); jest.clearAllMocks(); mockVerify.mockImplementation(async (email) => ({ email })); require('../../routes/messages').__reset(); });
 
 describe('GET /messages/unread-count', () => {
   test('requires userEmail', async () => {
@@ -420,7 +421,10 @@ describe('GET /messages/contacts', () => {
 
     const res = await request(app).get('/messages/contacts?userEmail=p@x.com');
     expect(res.status).toBe(200);
-    expect(res.body).toEqual([expect.objectContaining({ email: 't@x.com', role: 'teacher', context: 'Teacher of Kiddo' })]);
+    expect(res.body).toEqual([
+      expect.objectContaining({ email: 't@x.com', role: 'teacher', context: 'Teacher of Kiddo' }),
+      expect.objectContaining({ email: 'c1@x.com', context: 'Your child' }),
+    ]);
   });
 
   test('a teacher sees parents of their students plus colleague staff', async () => {
@@ -445,6 +449,7 @@ describe('GET /messages/contacts', () => {
     mockSb.setTable('users', [
       { data: { id: 'a1', role: 'school_admin', school_id: 'sch1' }, error: null },
       { data: [{ id: 't1', name: 'Ms Teacher', email: 't@x.com', role: 'teacher' }], error: null },
+      { data: [], error: null },
     ]);
     const res = await request(app).get('/messages/contacts?userEmail=admin@x.com');
     expect(res.status).toBe(200);
@@ -498,6 +503,7 @@ describe('POST /messages/aivorah-reply', () => {
     mockSb.setTable('users', { data: [], error: null });
     const realFrom = mockSb.supabase.from.getMockImplementation();
     mockSb.supabase.from.mockImplementation((table) => (table !== 'messages' ? realFrom(table) : {
+      ...realFrom(table),
       insert: jest.fn((row) => { inserted = row; return Promise.resolve({ data: null, error: null }); }),
     }));
     const res = await request(app).post('/messages/aivorah-reply').send({
@@ -512,20 +518,26 @@ describe('POST /messages/aivorah-reply', () => {
   });
 });
 
-describe("a child's words in the bell", () => {
-  const latest = async (role, senderRole, signedIn) => {
-    require('../../routes/messages').__reset(); // the role changes between the calls
-    mockSb.setTable('users', { data: { id: 'u1', role, created_at: '2025-01-01' }, error: null });
-    mockSb.setTable('messages', { data: [{ id: 'm1', sender_name: 'A', sender_email: 'a@x.com', sender_role: senderRole, content: 'secret', created_at: '2026-01-03' }], error: null });
-    mockVerify.mockResolvedValue({ email: 'u@x.com' });
-    const req = request(app).get('/messages/notifications-summary?userEmail=u@x.com');
-    if (signedIn) req.set('Authorization', 'Bearer ok');
-    return (await req).body.latest.preview;
-  };
-  test('are shown only to a verified sign-in', async () => {
-    expect(await latest('student', 'teacher', false)).toBe('');
-    expect(await latest('teacher', 'student', false)).toBe('');
-    expect(await latest('student', 'teacher', true)).toBe('secret');
-    expect(await latest('parent', 'teacher', false)).toBe('secret');
+describe('every route needs the sign-in of the person it names', () => {
+  const ROUTES = [
+    ['get', '/messages/unread-count?userEmail=u@x.com'], ['get', '/messages/notifications-summary?userEmail=u@x.com'],
+    ['get', '/messages/thread?userEmail=u@x.com&otherEmail=o@x.com'], ['get', '/messages/conversations?userEmail=u@x.com&role=teacher'],
+    ['get', '/messages/contacts?userEmail=u@x.com&role=teacher'], ['patch', '/messages/read?userEmail=u@x.com&otherEmail=o@x.com'],
+    ['post', '/messages', { senderEmail: 'u@x.com', recipientEmail: 'o@x.com', content: 'hi' }],
+    ['patch', '/messages/m1', { senderEmail: 'u@x.com', content: 'hi' }], ['delete', '/messages/m1', { senderEmail: 'u@x.com' }],
+    ['post', '/messages/m1/react', { userEmail: 'u@x.com', emoji: 'x' }], ['post', '/messages/mark-read', { userEmail: 'u@x.com' }],
+    ['post', '/messages/mark-system-read', { userEmail: 'u@x.com' }], ['post', '/messages/aivorah-reply', { parentEmail: 'u@x.com', message: 'hi' }],
+    ['get', '/channels?email=u@x.com'], ['get', '/channels/c1/messages?email=u@x.com'], ['post', '/channels/c1/messages', { email: 'u@x.com', body: 'hi' }],
+  ];
+  test.each(ROUTES.map(([method, url, body]) => ({ method, url, body })))('$method $url', async ({ method, url, body }) => {
+    const call = () => { const r = supertest(app)[method](url); return body ? r.send(body) : r; };
+    expect((await call()).status).toBe(401);
+    expect((await call().set('Authorization', 'Bearer other@x.com')).status).toBe(401);
+    expect(mockSb.supabase.from).not.toHaveBeenCalled();
+  });
+
+  test('a message between two other people cannot be changed, even when signed in', async () => {
+    mockSb.setTable('messages', { data: { sender_email: 'a@x.com', recipient_email: 'b@x.com' }, error: null });
+    expect((await request(app).post('/messages/m1/react').send({ userEmail: 'u@x.com', emoji: 'x' })).status).toBe(401);
   });
 });
