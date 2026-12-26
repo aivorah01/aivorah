@@ -2,6 +2,7 @@
 const { CATEGORIES } = require('../services/content');
 
 const MAX_ITEMS_TO_AI = 60;
+const ENOUGH_ITEMS = 20; // with so many items, a very short choice is a poor answer, not a quiet day
 // 6 stories are published each day (STORIES_PER_DAY). The AI ranks up to 8:
 // the 2 extra are reserves for stories the source contradicts or that cannot
 // be written. India up to 3, World 2, Science 1, Economy 1, and one from
@@ -51,14 +52,21 @@ async function select(items, llm) {
   const report = { unsuitable: items.length - suitable.length, sentToAi: Math.min(suitable.length, MAX_ITEMS_TO_AI), selected: 0 };
   if (!suitable.length) return { picks: [], report };
   const batch = suitable.slice(0, MAX_ITEMS_TO_AI);
-  let answer;
+  const prompt = `${PROMPT_A}\n\nITEMS:\n${itemList(batch)}`;
+  let picks;
   try {
-    answer = await llm.json('select', `${PROMPT_A}\n\nITEMS:\n${itemList(batch)}`, { maxTokens: 2500 });
+    const first = (await llm.json('select', prompt, { maxTokens: 2500 }))?.selected;
+    picks = applyPicks(batch, first);
+    // On some days the AI answered with a single story out of 60: ask once more.
+    if (picks.length < STORIES_PER_DAY / 2 && batch.length >= ENOUGH_ITEMS) {
+      report.askedAgain = true;
+      const second = (await llm.json('select', prompt, { maxTokens: 2500 }).catch(() => null))?.selected;
+      picks = applyPicks(batch, [first, second].flatMap((s) => (Array.isArray(s) ? s : [])));
+    }
   } catch (err) {
     report.error = `AI selection failed: ${err.message}`;
     return { picks: [], report };
   }
-  const picks = applyPicks(batch, answer?.selected);
   report.selected = picks.length;
   return { picks, report };
 }

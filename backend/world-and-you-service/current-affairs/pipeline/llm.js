@@ -3,7 +3,7 @@
 // write: 6 stories, each may need one retry. quiz: one question per story,
 // up to 7 stories per call, both age groups, one retry each (42 stories a week).
 const MAX_WAIT_MS = 65 * 1000;
-const BUDGET = { select: 1, verify: 8, write: 12, quiz: 24 };
+const BUDGET = { select: 2, verify: 8, write: 12, quiz: 24 };
 
 // Nobody waits for the pipeline, so when every model is at its limit for this
 // minute it waits and asks again. A daily limit is not waited for.

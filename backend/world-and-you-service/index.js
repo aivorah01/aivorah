@@ -22,7 +22,7 @@ const PORT = process.env.PORT || 3010;
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Aivorah World & You service running on http://localhost:${PORT}`);
-    startPrewarm();
+    startBackground();
   });
 }
 
@@ -47,5 +47,10 @@ function startPrewarm() {
   if (typeof timer.unref === 'function') timer.unref();
 }
 
-app.startBackground = startPrewarm; // also called by the combined server (../server.js)
+function startBackground() {
+  startPrewarm();
+  require('./current-affairs/scheduler').startSchedule();
+}
+
+app.startBackground = startBackground; // also called by the combined server (../server.js)
 module.exports = app;

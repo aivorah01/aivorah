@@ -150,6 +150,6 @@ function lengthWarnings(row) {
 module.exports = {
   wordCount, LENGTH_LIMITS, lengthWarnings,
   AGE_GROUPS, AGE_GROUP_NAMES, CATEGORIES, normalizeAgeGroup,
-  localDate, isDateString, addDays, daysBetween, quizWeekStart, quizStoryWindow, quizDueDate,
+  TIME_ZONE, localDate, isDateString, addDays, daysBetween, quizWeekStart, quizStoryWindow, quizDueDate,
   toStory, readTimeSeconds, isUuid,
 };

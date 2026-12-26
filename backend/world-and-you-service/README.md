@@ -109,7 +109,7 @@ To rebuild the data from the PDF:
    fewer stories. A second run for the same day only fills what is missing up
    to 6 (e.g. after an admin took one down).
 
-AI calls per run are capped (selection 1, checks 8, writing 12; quiz 24 a week).
+AI calls per run are capped (selection 2, checks 8, writing 12; quiz 24 a week).
 
 **Weekly quiz** (`quizGen.js`): the quiz of week_start S (a Sunday) uses the
 **published** stories dated S-7 to S-1 (6 a day, up to 42). For each age group
@@ -162,6 +162,12 @@ Actions): `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `GROQ_API_KEY`. Without them
 the job fails at once with `missing settings: …` naming each one. A run whose
 AI step fails also fails the job, rather than passing with no stories. Both
 workflows can also be started by hand from the Actions tab.
+
+**In the server** (`current-affairs/scheduler.js`): every 30 minutes the running
+service checks what is missing and runs only that: today's stories (fewer than
+3), tomorrow's (from 17:00, fewer than 6) and the week's quiz (from 03:00 on
+Sunday, no questions). At most 2 tries for each job and date. `CA_SCHEDULE=off`
+turns it off. AI models and their order: `services/aiText.js`.
 
 **Admin (no approval)**
 
