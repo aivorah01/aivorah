@@ -31,11 +31,11 @@ if (require.main === module) {
 // wait for the AI. Runs in the background; requests are served meanwhile.
 function startPrewarm() {
   if (process.env.PREWARM === 'off') return;
-  const { prewarmWorldDaily, ALL_GRADES } = require('./services/world');
+  const { prewarmWorldDaily, ALL_GRADES, indiaToday } = require('./services/world');
   const { prewarmDailyTidbits } = require('./services/dailyTidbit');
   let lastDay = '';
   const run = () => {
-    const day = new Date().toDateString();
+    const day = indiaToday().toDateString();
     if (day === lastDay) return;
     lastDay = day;
     Promise.all([prewarmWorldDaily(), prewarmDailyTidbits(ALL_GRADES)])

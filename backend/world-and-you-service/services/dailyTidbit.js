@@ -1,29 +1,7 @@
-const Groq  = require('groq-sdk');
 const axios = require('axios');
 const { within, fallbackGKFact } = require('./fastReply');
 const { bookGKFact } = require('./gkBookFact');
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-
-// openai/gpt-oss-20b is a *reasoning* model: it thinks before it answers and
-// that thinking counts against the token limit. With the old limits (5, 160,
-// 400 tokens) it usually ran out before writing the answer, so `content` came
-// back empty or cut off: the comprehension quiz failed ~4 times in 5 ("Could
-// not load quiz"), and current affairs silently fell back to the raw, adult
-// news headline. Keep the thinking short and leave room for the answer.
-const MODEL = 'openai/gpt-oss-20b';
-const REASONING_BUDGET = 1024;
-
-async function complete(messages, { temperature, maxTokens }) {
-  const resp = await groq.chat.completions.create({
-    model: MODEL,
-    messages,
-    temperature,
-    reasoning_effort: 'low',
-    max_completion_tokens: maxTokens + REASONING_BUDGET,
-  });
-  return String(resp?.choices?.[0]?.message?.content || '').trim();
-}
+const { complete } = require('./aiText');
 
 // The JSON value in a model reply: tolerates ```json fences and words around it.
 function extractJSON(raw) {
@@ -439,7 +417,7 @@ Respond ONLY with a valid JSON array — no markdown, no explanation:
 }
 
 module.exports = {
-  complete,
+
   computeLevel,
   extractJSON,
   getDailyTidbit,

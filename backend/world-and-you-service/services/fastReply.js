@@ -55,10 +55,13 @@ const CHALLENGES = {
   ],
 };
 
-function fallbackChallenge(grade, date = new Date()) {
+function gradeBand(grade) {
   const n = gradeNumber(grade);
-  const band = n <= 2 ? 'young' : n <= 5 ? 'primary' : n <= 8 ? 'middle' : 'senior';
-  const list = CHALLENGES[band];
+  return n <= 2 ? 'young' : n <= 5 ? 'primary' : n <= 8 ? 'middle' : 'senior';
+}
+
+function fallbackChallenge(grade, date = new Date()) {
+  const list = CHALLENGES[gradeBand(grade)];
   return list[date.getDate() % list.length];
 }
 
@@ -66,4 +69,4 @@ function fallbackGKFact(date = new Date()) {
   return GK_FACTS[date.getDate() % GK_FACTS.length];
 }
 
-module.exports = { FAST_REPLY_MS, within, gradeNumber, fallbackChallenge, fallbackGKFact };
+module.exports = { FAST_REPLY_MS, within, gradeNumber, gradeBand, fallbackChallenge, fallbackGKFact };

@@ -5,16 +5,19 @@ jest.mock('groq-sdk', () => jest.fn().mockImplementation(() => ({
 jest.mock('axios');
 const axios = require('axios');
 
-const { getWorldDaily, prewarmWorldDaily, __reset } = require('../../services/world');
+const { getWorldDaily, prewarmWorldDaily, indiaToday, ALL_GRADES, __reset } = require('../../services/world');
 const onThisDay = require('../../services/onThisDay');
+const aiText = require('../../services/aiText');
 
 const NOW = new Date('2026-11-12T09:00:00');
 
 function groqResponse(content) {
   return { choices: [{ message: { content } }] };
 }
-const challengeReply = (q = 'Why is the sky blue?', a = 'Light scattering.') =>
-  groqResponse(JSON.stringify({ question: q, answer: a }));
+// One reply holds a puzzle for every grade of the band.
+const ALL = ['Nursery', 'LKG', 'UKG', ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)];
+const challengeReply = (q = 'Why is the sky blue?', a = 'Light scattering.', grades = ALL) =>
+  groqResponse(JSON.stringify({ challenges: grades.map((grade) => ({ grade, question: q, answer: a })) }));
 
 // Wikipedia's "selected" feed for 12 November (shape of the real API).
 const WIKI_SELECTED = {
@@ -37,6 +40,7 @@ function mockWikipedia(data = WIKI_SELECTED) {
 beforeEach(() => {
   jest.clearAllMocks();
   __reset();
+  aiText.__reset();
   onThisDay.__reset();
   mockWikipedia();
 });
@@ -124,7 +128,7 @@ describe('speed: a student never waits for the AI', () => {
     expect(result.date).toBe('November 12');
   });
 
-  test('prewarm prepares every grade in the background, two at a time', async () => {
+  test('prewarm prepares all 15 grades with 4 AI requests, two at a time', async () => {
     let running = 0;
     let peak = 0;
     mockGroqCreate.mockImplementation(async () => {
@@ -133,13 +137,31 @@ describe('speed: a student never waits for the AI', () => {
       running -= 1;
       return challengeReply();
     });
-    await prewarmWorldDaily({ grades: ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4'], now: NOW });
+    await prewarmWorldDaily({ now: NOW });
     expect(mockGroqCreate).toHaveBeenCalledTimes(4);
     expect(peak).toBe(2);
     mockGroqCreate.mockClear();
-    const cached = await getWorldDaily('Grade 3', { now: NOW });
-    expect(cached.partial).toBeUndefined();
+    for (const grade of ALL_GRADES) expect((await getWorldDaily(grade, { now: NOW })).partial).toBeUndefined();
     expect(mockGroqCreate).not.toHaveBeenCalled();
+  });
+
+  test('a failing AI is not asked again by every visitor', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    mockGroqCreate.mockResolvedValue(groqResponse('not json'));
+    for (let i = 0; i < 5; i += 1) expect((await getWorldDaily('Grade 6', { now: NOW })).partial).toBe(true);
+    expect(mockGroqCreate).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
+  test('"Class 6" gets the content of Grade 6', async () => {
+    mockGroqCreate.mockResolvedValueOnce(challengeReply());
+    const first = await getWorldDaily('Grade 6', { now: NOW });
+    expect(await getWorldDaily('Class 6', { now: NOW })).toBe(first);
+  });
+
+  test('the day changes at midnight in India, not at 5:30 in the morning', () => {
+    const day = indiaToday(new Date('2026-12-26T21:00:00Z')); // 27 December, 2:30 in India
+    expect([day.getMonth() + 1, day.getDate()]).toEqual([12, 27]);
   });
 });
 

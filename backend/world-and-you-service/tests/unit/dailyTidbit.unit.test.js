@@ -10,6 +10,7 @@ const mockBookGKFact = jest.fn(() => null);
 jest.mock('../../services/gkBookFact', () => ({ bookGKFact: (...args) => mockBookGKFact(...args) }));
 const BOOK = { date: '2026-11-16', gk: { fact: 'Today is National Legal Services Day! Free legal help since 1987.', category: 'Important Day', eventName: 'National Legal Services Day', eventDate: '11-16' } };
 
+const { __reset: resetModels } = require('../../services/aiText');
 const {
   computeLevel,
   getDailyTidbit,
@@ -23,6 +24,8 @@ function groqResponse(content) {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockGroqCreate.mockReset();
+  resetModels();
   delete process.env.NEWS_API_KEY;
 });
 
@@ -163,9 +166,7 @@ describe('generateComprehensionQuiz — reasoning-model replies', () => {
   });
 
   test('two unusable replies in a row -> an error (the route answers 500)', async () => {
-    mockGroqCreate
-      .mockResolvedValueOnce(groqResponse('[{"question":"Cut off mid-'))
-      .mockResolvedValueOnce(groqResponse(''));
+    mockGroqCreate.mockResolvedValue(groqResponse('[{"question":"Cut off mid-'));
     await expect(generateComprehensionQuiz(ARTICLE)).rejects.toThrow();
     expect(mockGroqCreate).toHaveBeenCalledTimes(2);
   });
@@ -273,7 +274,7 @@ describe('getDailyTidbit — AI fallback when the book has nothing', () => {
   });
 
   test('an AI error also answers with a checked fact instead of failing', async () => {
-    mockGroqCreate.mockRejectedValueOnce(new Error('rate limited'));
+    mockGroqCreate.mockRejectedValue(new Error('rate limited'));
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     const result = await getDailyTidbit('Grade 5 Error', false);
     expect(result).toMatchObject({ partial: true, currentAffairs: null });

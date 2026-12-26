@@ -1,8 +1,7 @@
-const Groq = require('groq-sdk');
 const { getOnThisDay } = require('./onThisDay');
-const { within, fallbackChallenge, fallbackGKFact } = require('./fastReply');
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const { within, gradeNumber, gradeBand, fallbackChallenge, fallbackGKFact } = require('./fastReply');
+const { complete } = require('./aiText');
+const { localDate } = require('../current-affairs/services/content');
 
 // GET /world/daily: On This Day (Wikipedia) + Fun Challenge (AI) per grade.
 //
@@ -14,12 +13,23 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 //   - only the Fun Challenge uses the AI, and a request never waits for it more
 //     than FAST_REPLY_MS — a ready-made puzzle is sent instead (partial: true)
 //     while the AI finishes in the background and fills the cache;
-//   - prewarmWorldDaily() prepares every grade when the service starts.
+//   - prewarmWorldDaily() prepares every grade when the service starts;
+//   - one AI request writes the puzzles of a whole band of grades (4 requests
+//     for all 15 grades, not 15), because the AI allows only 100 a day per model
+//     and every restart prepares them again.
 // Current affairs moved to the Current Affairs tab (aivorah-current-affairs-
 // service), so this endpoint no longer generates them (currentAffairs: []).
 
 const cache = {};    // `${date}_${grade}` -> full data
-const pending = {};  // `${date}_${grade}` -> in-flight generation
+const pending = {};  // `${date}_${band}` -> in-flight puzzles of that band
+const askAgainAt = {}; // `${date}_${band}` -> time of the next try, so a failing AI is not asked by every visitor
+const RETRY_AFTER_MS = 10 * 60 * 1000;
+
+// Today in India as a local Date: the server's clock is UTC, so the page kept
+// yesterday's date and events until 5:30 in the morning.
+function indiaToday(now = new Date()) {
+  return new Date(`${localDate(now)}T12:00:00`);
+}
 
 function todayKey(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -65,25 +75,25 @@ function parseJSONObject(raw) {
   return JSON.parse(match[0]);
 }
 
-async function generateChallenge(grade) {
-  const info = gradeInfo(grade);
-  const resp = await groq.chat.completions.create({
-    model: 'openai/gpt-oss-20b',
-    messages: [{
-      role: 'user',
-      content: `You are Ms. Zara, a warm teacher for ${grade} students (age ${info.age}). Style: ${info.tone}.
-Write ONE thinking question with its answer. ${challengeDifficultyHint(grade)}
-Do not mention any age or grade in the question. Make sure the answer is correct.
-Respond ONLY with JSON: {"question":"...","answer":"..."}`,
-    }],
-    temperature: 0.7,
-    // gpt-oss-20b is a reasoning model: keep its thinking short so it answers.
-    reasoning_effort: 'low',
-    max_tokens: 1200,
-  });
-  const parsed = parseJSONObject(resp.choices?.[0]?.message?.content);
-  if (!parsed.question || !parsed.answer) throw new Error('Challenge without question/answer');
-  return { question: String(parsed.question), answer: String(parsed.answer) };
+const gradesOf = (band) => ALL_GRADES.filter((g) => gradeBand(g) === band);
+
+// One puzzle for each grade: { 'Grade 3': { question, answer }, ... }. A grade
+// the AI left out or got wrong is simply missing.
+async function generateChallenges(grades) {
+  const lines = grades.map((g) => `- "${g}" (age ${gradeInfo(g).age}): ${gradeInfo(g).tone}. ${challengeDifficultyHint(g)}`);
+  const raw = await complete([{
+    role: 'user',
+    content: `You are Ms. Zara, a warm teacher. Write ONE thinking question with its answer for EACH of these grades:
+${lines.join('\n')}
+Every grade gets a different question. Do not mention any age or grade in a question. Make sure each answer is correct.
+Respond ONLY with JSON, one entry per grade: {"challenges":[{"grade":"${grades[0]}","question":"...","answer":"..."}]}`,
+  }], { temperature: 0.7, maxTokens: 400 + 250 * grades.length });
+  const found = {};
+  for (const c of parseJSONObject(raw).challenges || []) {
+    if (grades.includes(c?.grade) && c.question && c.answer) found[c.grade] = { question: String(c.question), answer: String(c.answer) };
+  }
+  if (!Object.keys(found).length) throw new Error('No usable challenge in the AI reply');
+  return found;
 }
 
 function assemble(grade, date, onThisDay, funChallenge, partial) {
@@ -99,28 +109,39 @@ function assemble(grade, date, onThisDay, funChallenge, partial) {
   };
 }
 
-// Full content for a grade (AI challenge). Shared by every request for that
-// grade+day while it runs; cached when it succeeds.
-function generate(grade, date) {
-  const key = `${todayKey(date)}_${grade}`;
+// "Class 6" or an unknown grade gets the content of a known one.
+function knownGrade(grade) {
+  if (GRADE_INFO[grade]) return grade;
+  const named = `Grade ${gradeNumber(grade)}`;
+  return GRADE_INFO[named] ? named : 'Grade 3';
+}
+
+// Prepares every grade of the band that has no content yet, with one AI
+// request shared by all requests for that band while it runs.
+function generateBand(band, date) {
+  const key = `${todayKey(date)}_${band}`;
   if (!pending[key]) {
-    pending[key] = Promise.all([getOnThisDay(date), generateChallenge(grade)])
-      .then(([onThisDay, challenge]) => {
-        const data = assemble(grade, date, onThisDay, challenge, false);
-        cache[key] = data;
-        return data;
+    const grades = gradesOf(band).filter((g) => !cache[`${todayKey(date)}_${g}`]);
+    if (!grades.length || askAgainAt[key] > Date.now()) return Promise.resolve();
+    askAgainAt[key] = Date.now() + RETRY_AFTER_MS;
+    pending[key] = Promise.all([getOnThisDay(date), generateChallenges(grades)])
+      .then(([onThisDay, challenges]) => {
+        for (const [grade, challenge] of Object.entries(challenges)) {
+          cache[`${todayKey(date)}_${grade}`] = assemble(grade, date, onThisDay, challenge, false);
+        }
       })
       .finally(() => { delete pending[key]; });
   }
   return pending[key];
 }
 
-async function getWorldDaily(grade, { now = new Date(), fastReplyMs } = {}) {
+async function getWorldDaily(askedGrade, { now = indiaToday(), fastReplyMs } = {}) {
+  const grade = knownGrade(askedGrade);
   const key = `${todayKey(now)}_${grade}`;
   if (cache[key]) return cache[key];
 
-  const result = await within(generate(grade, now), fastReplyMs);
-  if (result.done && !result.error) return result.value;
+  const result = await within(generateBand(gradeBand(grade), now), fastReplyMs);
+  if (cache[key]) return cache[key];
   if (result.error) console.warn(`[world/daily] AI challenge failed for ${grade}:`, result.error.message);
 
   // AI slow or failed: answer now with real On This Day + a ready-made puzzle.
@@ -130,19 +151,19 @@ async function getWorldDaily(grade, { now = new Date(), fastReplyMs } = {}) {
 
 // Prepare today's content for every grade, a few at a time, so the first
 // students of the day (or after a restart) get it instantly.
-async function prewarmWorldDaily({ grades = ALL_GRADES, concurrency = 2, now = new Date() } = {}) {
-  const queue = grades.filter((g) => !cache[`${todayKey(now)}_${g}`]);
+async function prewarmWorldDaily({ grades = ALL_GRADES, concurrency = 2, now = indiaToday() } = {}) {
+  const queue = [...new Set(grades.filter((g) => !cache[`${todayKey(now)}_${g}`]).map(gradeBand))];
   const worker = async () => {
     while (queue.length) {
-      const grade = queue.shift();
-      try { await generate(grade, now); } catch (e) { console.warn(`[world/daily] prewarm ${grade}:`, e.message); }
+      const band = queue.shift();
+      try { await generateBand(band, now); } catch (e) { console.warn(`[world/daily] prewarm ${band}:`, e.message); }
     }
   };
   await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, worker));
 }
 
 function __reset() {
-  for (const k of Object.keys(cache)) delete cache[k];
+  for (const store of [cache, askAgainAt]) for (const k of Object.keys(store)) delete store[k];
 }
 
-module.exports = { getWorldDaily, prewarmWorldDaily, ALL_GRADES, __reset };
+module.exports = { getWorldDaily, prewarmWorldDaily, ALL_GRADES, indiaToday, __reset };
