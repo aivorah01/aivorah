@@ -32,3 +32,24 @@ test('a CBSE request reads the books stored under NCERT, same grade and subject'
   expect(last[0]).toBe('aivorah_curriculum_chunks_v1');
   expect(filterOf(last)).toMatchObject({ curriculum: 'NCERT', grade: 7, subject: 'Computer Science' });
 });
+
+test('an unknown chapter name still finds the same subject in an NCERT request', async () => {
+  jest.spyOn(client, 'query').mockImplementation(async (_collection, request) => {
+    const tags = Object.fromEntries(request.filter.must.map((m) => [m.key, m.match.value]));
+    return { points: tags.topic ? [] : [point] };
+  });
+  const { source } = await searchGrounding({ vector: VECTOR, curriculum: 'NCERT', grade: '7', subject: 'Science', topic: 'My own chapter' });
+  expect(source).toMatchObject({ curriculum: 'NCERT', grade: 7, subject: 'Science' });
+});
+
+test('sameSubject never searches without the subject', async () => {
+  const query = jest.spyOn(client, 'query').mockResolvedValue({ points: [] });
+  const found = await searchGrounding({ vector: VECTOR, curriculum: 'CBSE', grade: 'Grade 7', subject: 'Science', topic: 'Heat', sameSubject: true });
+  expect(found).toEqual({ chunks: [], source: null });
+  expect(query).toHaveBeenCalled();
+  for (const call of query.mock.calls) expect(filterOf(call).subject).toBe('Science');
+
+  query.mockClear();
+  await searchGrounding({ vector: VECTOR, curriculum: 'CBSE', grade: 'Grade 7', sameSubject: true });
+  expect(query).not.toHaveBeenCalled();
+});

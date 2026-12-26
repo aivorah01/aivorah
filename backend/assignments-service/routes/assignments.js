@@ -2807,14 +2807,16 @@ Respond ONLY as JSON: {"text":"...student-facing...","teacherSummary":"...teache
       var textbookContext = "";
       try {
         var _embed = require("../services/embeddings").embed;
-        var _searchContent = require("../services/qdrant").searchContent;
+        var _searchGrounding = require("../services/qdrant").searchGrounding;
         var ragQuery = [assignment.subject, assignment.chapter, assignment.title, assignment.grade, assignment.curriculum].filter(Boolean).join(" ");
         var ragVector = await _embed(ragQuery);
-        var ragResults = await _searchContent({
+        var { chunks: ragResults } = await _searchGrounding({
           vector: ragVector,
           curriculum: assignment.curriculum || undefined,
           grade: assignment.grade || undefined,
           subject: assignment.subject || undefined,
+          topic: assignment.chapter || undefined,
+          sameSubject: true,
           limit: 8,
         });
         if (ragResults.length > 0) {

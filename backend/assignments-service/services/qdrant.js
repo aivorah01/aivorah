@@ -79,8 +79,10 @@ async function searchContent({ vector, curriculum, grade, subject, topic, limit 
 //   2. IB PYP → its BASE standard (CBSE then NCERT) for the same grade+subject
 //      (per product rule "IB follows the NCERT/CBSE base standard")
 //   3. relax subject, then curriculum, as a last resort (still same grade)
+// With `sameSubject` step 3 is left out: marking must not use another subject's text.
 // Returns { chunks, source } — chunks empty only when nothing is ingested at all.
-async function searchGrounding({ vector, curriculum, grade, subject, topic, limit = 6 }) {
+async function searchGrounding({ vector, curriculum, grade, subject, topic, limit = 6, sameSubject = false }) {
+  if (sameSubject && !subject) return { chunks: [], source: null };
   const rawCurr = String(curriculum || '').trim();
   const norm = /ncert/i.test(rawCurr) ? 'NCERT'
     : /ib[\s_]*pyp/i.test(rawCurr) ? 'IB PYP'
@@ -102,9 +104,13 @@ async function searchGrounding({ vector, curriculum, grade, subject, topic, limi
     // look there before relaxing the subject.
     attempts.push({ collection: COLLECTION, curriculum: 'NCERT', grade: parseInt(gradeNum, 10), subject });
   }
-  // Relax subject, then curriculum (keep grade), on the primary collection.
-  attempts.push({ collection: primary.collection, curriculum: primary.qdrantCurriculum, grade: primary.qdrantGrade });
-  attempts.push({ collection: primary.collection, grade: primary.qdrantGrade });
+  // The chapter name may not match a stored topic: same subject, any topic.
+  if (subject) attempts.push({ collection: primary.collection, curriculum: primary.qdrantCurriculum, grade: primary.qdrantGrade, subject });
+  if (!sameSubject) {
+    // Relax subject, then curriculum (keep grade), on the primary collection.
+    attempts.push({ collection: primary.collection, curriculum: primary.qdrantCurriculum, grade: primary.qdrantGrade });
+    attempts.push({ collection: primary.collection, grade: primary.qdrantGrade });
+  }
 
   for (const a of attempts) {
     try {
