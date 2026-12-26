@@ -121,3 +121,51 @@ describe('CBSE Class 6 books', () => {
     }
   });
 });
+
+describe('CBSE Class 7 books', () => {
+  const rows = require('../../data/unit-content/cbse-class7-sections.json');
+
+  test('lists each subject once, from its current NCERT book', () => {
+    const books = Object.fromEntries(subjectsFor(7).map((s) => [s.subject, s.books]));
+    expect(Object.keys(books).sort()).toEqual(['Arts', 'Computer Science', 'English', 'Hindi', 'Mathematics', 'Physical Education and Well Being', 'Sanskrit', 'Science', 'Social Science', 'Vocational Education']);
+    expect(books).toMatchObject({
+      Arts: ['Kriti'], English: ['Poorvi'], Mathematics: ['Ganita Prakash'], Science: ['Curiosity'], Hindi: ['मल्हार (Malhar)'],
+      'Social Science': ['Exploring Society: India and Beyond'], 'Physical Education and Well Being': ['Khel Yatra'],
+      Sanskrit: ['दीपकम् (Deepakam)'], 'Vocational Education': ['Kaushal Bodh'],
+    });
+  });
+
+  test('every subject has all its chapters, in order and with a real name', () => {
+    const count = { Arts: 20, 'Computer Science': 17, English: 5, Hindi: 10, Mathematics: 15, 'Physical Education and Well Being': 6, Sanskrit: 13, Science: 12, 'Social Science': 20, 'Vocational Education': 7 };
+    for (const [subject, n] of Object.entries(count)) {
+      const chapters = chaptersFor(7, subject);
+      expect(chapters.map((c) => c.chapter)).toEqual(Array.from({ length: n }, (_, i) => i + 1));
+      expect(chapters.filter((c) => c.placeholder)).toEqual([]);
+      expect(new Set(chapters.map((c) => c.title)).size).toBe(n);
+    }
+  });
+
+  test('the Kaushal Bodh PDFs stay in the physical_education folder, where they are stored', () => {
+    expect(chaptersFor(7, 'Vocational Education')[0]).toMatchObject({ pdfFile: 'gekb101.pdf', title: 'Plant Nursery' });
+    expect(bookPathFor('gekb101.pdf')).toBe('grade7/physical_education/gekb101.pdf');
+    expect(chaptersFor(7, 'Physical Education and Well Being').every((c) => c.pdfFile.startsWith('geky'))).toBe(true);
+  });
+
+  test('every Hindi, Sanskrit and Computer Science unit and the two new Arts chapters have ready lessons that pass the loader checks', () => {
+    expect(require('../../scripts/load-unit-sections.cjs').problemsIn(rows)).toEqual([]);
+    const units = ['Hindi', 'Sanskrit', 'Computer Science'].flatMap((s) => chaptersFor(7, s))
+      .concat(chaptersFor(7, 'Arts').filter((c) => ['gekr111.pdf', 'gekr112.pdf'].includes(c.pdfFile)));
+    expect([...new Set(rows.map((r) => r.pdf_file))].sort()).toEqual(units.map((u) => u.pdfFile).sort());
+    for (const u of units) {
+      const mine = rows.filter((r) => r.pdf_file === u.pdfFile);
+      expect(mine.every((r) => r.grade === 7 && r.subject === u.subject && r.unit_no === u.chapter && r.unit_title === u.title)).toBe(true);
+    }
+  });
+
+  test('Computer Science is 5 units with no book, then the 12 chapters of the CBSE handbook', () => {
+    const units = chaptersFor(7, 'Computer Science');
+    expect(units.slice(0, 5).every((c) => c.noBook && bookPathFor(c.pdfFile) === null)).toBe(true);
+    expect(units.slice(5).every((c) => c.book === 'Computational Thinking and Artificial Intelligence')).toBe(true);
+    expect(bookPathFor('g7ct112.pdf')).toBe('grade7/computer_science/g7ct112.pdf');
+  });
+});

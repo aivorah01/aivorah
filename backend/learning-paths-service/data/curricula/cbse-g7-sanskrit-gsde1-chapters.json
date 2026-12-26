@@ -1,0 +1,140 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 7",
+ "subject": "Sanskrit",
+ "code": "gsde1",
+ "book": "दीपकम् (Deepakam)",
+ "imageSubject": "Sanskrit",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "gsde101.pdf",
+   "title": "वन्दे भारतमातरम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde101.pdf",
+   "pdfFiles": [
+    "gsde101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "gsde102.pdf",
+   "title": "नित्यं पिबामः सुभाषितरसम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde102.pdf",
+   "pdfFiles": [
+    "gsde102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "gsde103.pdf",
+   "title": "मित्राय नमः",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde103.pdf",
+   "pdfFiles": [
+    "gsde103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "gsde104.pdf",
+   "title": "न लभ्यते चेत् आम्लं द्राक्षाफलम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde104.pdf",
+   "pdfFiles": [
+    "gsde104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "gsde105.pdf",
+   "title": "सेवा हि परमो धर्मः",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde105.pdf",
+   "pdfFiles": [
+    "gsde105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "gsde106.pdf",
+   "title": "क्रीडाम वयं श्लोकान्त्याक्षरीम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde106.pdf",
+   "pdfFiles": [
+    "gsde106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "gsde107.pdf",
+   "title": "ईशावास्यम् इदं सर्वम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde107.pdf",
+   "pdfFiles": [
+    "gsde107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "gsde108.pdf",
+   "title": "हितं मनोहारि च दुर्लभं वचः",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde108.pdf",
+   "pdfFiles": [
+    "gsde108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "gsde109.pdf",
+   "title": "अन्नाद् भवन्ति भूतानि",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde109.pdf",
+   "pdfFiles": [
+    "gsde109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "gsde110.pdf",
+   "title": "दशमः कः ?",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde110.pdf",
+   "pdfFiles": [
+    "gsde110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "gsde111.pdf",
+   "title": "द्वीपेषु रम्यः द्वीपोऽण्डमानः",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde111.pdf",
+   "pdfFiles": [
+    "gsde111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "gsde112.pdf",
+   "title": "वीराङ्गना पन्नाधाया",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde112.pdf",
+   "pdfFiles": [
+    "gsde112.pdf"
+   ]
+  },
+  {
+   "chapter": 13,
+   "pdfFile": "gsde113.pdf",
+   "title": "वर्णमात्रा-परिचयः",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/sanskrit/gsde113.pdf",
+   "pdfFiles": [
+    "gsde113.pdf"
+   ]
+  }
+ ]
+}

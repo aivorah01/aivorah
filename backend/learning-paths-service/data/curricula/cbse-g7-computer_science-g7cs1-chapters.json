@@ -1,0 +1,51 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 7",
+ "subject": "Computer Science",
+ "code": "g7cs1",
+ "source": "edurev-platform curriculum-audit/additional-subjects-2026.json",
+ "note": "CBSE does not prescribe one common Computer textbook for Classes 6-8, so these are learning units with no book. The CBSE handbook on computational thinking and AI follows them (cbse-g7-computer_science-g7ct1-chapters.json).",
+ "imageSubject": "Computer_Science",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "g7cs101.pdf",
+   "title": "Spreadsheets and Data",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "g7cs102.pdf",
+   "title": "Presentations and Multimedia",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "g7cs103.pdf",
+   "title": "Algorithms and Programming",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "g7cs104.pdf",
+   "title": "Networks and the Internet",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "g7cs105.pdf",
+   "title": "Responsible Digital Citizenship",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  }
+ ]
+}

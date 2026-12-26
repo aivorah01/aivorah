@@ -1,0 +1,79 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 7",
+ "subject": "Vocational Education",
+ "code": "gekb1",
+ "imageSubject": "Vocational_Education",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "gekb101.pdf",
+   "title": "Plant Nursery",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/physical_education/gekb101.pdf",
+   "pdfFiles": [
+    "gekb101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "gekb102.pdf",
+   "title": "School Habitat Garden",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/physical_education/gekb102.pdf",
+   "pdfFiles": [
+    "gekb102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "gekb103.pdf",
+   "title": "Tie and Dye",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/physical_education/gekb103.pdf",
+   "pdfFiles": [
+    "gekb103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "gekb104.pdf",
+   "title": "AI Assistant",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/physical_education/gekb104.pdf",
+   "pdfFiles": [
+    "gekb104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "gekb105.pdf",
+   "title": "Storytime with Puppets",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/physical_education/gekb105.pdf",
+   "pdfFiles": [
+    "gekb105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "gekb106.pdf",
+   "title": "Family Health Handbook",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/physical_education/gekb106.pdf",
+   "pdfFiles": [
+    "gekb106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "gekb107.pdf",
+   "title": "Planning for Kaushal Mela",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/physical_education/gekb107.pdf",
+   "pdfFiles": [
+    "gekb107.pdf"
+   ]
+  }
+ ]
+}

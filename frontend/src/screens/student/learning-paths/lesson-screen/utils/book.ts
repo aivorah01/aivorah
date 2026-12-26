@@ -64,6 +64,7 @@ export function bookTitleFor(grade: string, subject: string): string {
     'vocational education': 'Kaushal Bodh',
     'computer science': 'Computational Thinking and Artificial Intelligence',
   };
+  const G7: Record<string, string> = { ...G6, arts: 'Kriti' };
   // Checked before 'science', or Computer Science would be labelled with the Science book's name.
   const key = s.includes('computer') ? 'computer science'
     : s.includes('social') ? 'social science'
@@ -71,5 +72,6 @@ export function bookTitleFor(grade: string, subject: string): string {
     : s.includes('math') ? 'mathematics'
     : s.includes('english') ? 'english' : s;
   if (g === '6' && G6[key]) return G6[key];
+  if (g === '7' && G7[key]) return G7[key];
   return `${grade} ${subject} Textbook`;
 }

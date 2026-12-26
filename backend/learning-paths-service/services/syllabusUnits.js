@@ -148,16 +148,19 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
   // "Chapter N" name gives way to the book's first section title.
   try {
     const { sectionsByPdf } = require('./curriculum/bookSections');
-    const bySection = await sectionsByPdf(subject, units.map((u) => u.pdfFile).filter(Boolean));
+    // A unit with no textbook keeps the topics it has; its sections are used only when it has none (Class 7 Computer Science).
+    const sectionKey = (u) => u.pdfFile || (u.pending ? u.practiceFile : null);
+    const bySection = await sectionsByPdf(subject, units.map(sectionKey).filter(Boolean));
     units = units.map((u) => {
-      const secs = bySection.get(String(u.pdfFile || '').toLowerCase());
+      const key = String(sectionKey(u) || '').toLowerCase();
+      const secs = bySection.get(key);
       if (!secs || !secs.length) return u;
       const placeholder = /^chapter\s*\d+$/i.test(String(u.title || '').trim());
       return {
         ...u,
         ...(placeholder ? { title: secs[0].title } : {}),
         // pdfFile: section titles repeat across units, so a lesson asks for this unit's section.
-        topics: secs.map((x) => ({ name: x.title, kind: 'section', page: x.page, pdfFile: String(u.pdfFile).toLowerCase() })),
+        topics: secs.map((x) => ({ name: x.title, kind: 'section', page: u.pdfFile ? x.page : null, pdfFile: key })),
         pending: false,
       };
     });

@@ -6,9 +6,29 @@
  "imageSubject": "Fine_Arts",
  "chapters": [
   {
+   "chapter": 1,
+   "pdfFile": "gekr101.pdf",
+   "title": "Understanding Emotions",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/fine_arts/gekr101.pdf",
+   "pdfFiles": [
+    "gekr101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "gekr102.pdf",
+   "title": "Say More without Speech — Mime",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/fine_arts/gekr102.pdf",
+   "pdfFiles": [
+    "gekr102.pdf"
+   ]
+  },
+  {
    "chapter": 3,
    "pdfFile": "gekr103.pdf",
-   "title": "Let’s Design — Stage Technicals",
+   "title": "Let’s Design — Stage Technicals 2",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr103.pdf",
    "pdfFiles": [
@@ -18,7 +38,7 @@
   {
    "chapter": 4,
    "pdfFile": "gekr104.pdf",
-   "title": "Harikathe",
+   "title": "Story of India’s Storytelling Tradition",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr104.pdf",
    "pdfFiles": [
@@ -28,7 +48,7 @@
   {
    "chapter": 5,
    "pdfFile": "gekr105.pdf",
-   "title": "Some Common Musical Terms",
+   "title": "Making Music",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr105.pdf",
    "pdfFiles": [
@@ -48,7 +68,7 @@
   {
    "chapter": 7,
    "pdfFile": "gekr107.pdf",
-   "title": "Chapter 7",
+   "title": "Ragas and Talas/Taal",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr107.pdf",
    "pdfFiles": [
@@ -58,7 +78,7 @@
   {
    "chapter": 8,
    "pdfFile": "gekr108.pdf",
-   "title": "Folk Songs and Community",
+   "title": "The Music of the People",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr108.pdf",
    "pdfFiles": [
@@ -66,9 +86,19 @@
    ]
   },
   {
+   "chapter": 9,
+   "pdfFile": "gekr109.pdf",
+   "title": "Performance",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/fine_arts/gekr109.pdf",
+   "pdfFiles": [
+    "gekr109.pdf"
+   ]
+  },
+  {
    "chapter": 10,
    "pdfFile": "gekr110.pdf",
-   "title": "The Curricular Goals and Competencies Are Given Below",
+   "title": "Dance and Sculpture",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr110.pdf",
    "pdfFiles": [
@@ -77,22 +107,22 @@
   },
   {
    "chapter": 11,
-   "pdfFile": "gekr101.pdf",
-   "title": "Chapter 11",
+   "pdfFile": "gekr111.pdf",
+   "title": "Dance Vocabulary and Techniques",
    "kind": "Non-fiction",
-   "bookPath": "grade7/fine_arts/gekr101.pdf",
+   "bookPath": "grade7/fine_arts/gekr111.pdf",
    "pdfFiles": [
-    "gekr101.pdf"
-   ],
-   "subtopics": [
-    {
-     "section": "11.1",
-     "title": "Identifies and expresses action, expression, and dialogu"
-    },
-    {
-     "section": "11.2",
-     "title": "Can build stories independently, connecting the various emotio"
-    }
+    "gekr111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "gekr112.pdf",
+   "title": "Dance, You and Creativity",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/fine_arts/gekr112.pdf",
+   "pdfFiles": [
+    "gekr112.pdf"
    ]
   },
   {
@@ -108,7 +138,7 @@
   {
    "chapter": 14,
    "pdfFile": "gekr114.pdf",
-   "title": "N At Ya",
+   "title": "Natya",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr114.pdf",
    "pdfFiles": [
@@ -128,7 +158,7 @@
   {
    "chapter": 16,
    "pdfFile": "gekr116.pdf",
-   "title": "Chapter 16",
+   "title": "Nature’s Palette",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr116.pdf",
    "pdfFiles": [
@@ -138,7 +168,7 @@
   {
    "chapter": 17,
    "pdfFile": "gekr117.pdf",
-   "title": "Chapter 17",
+   "title": "How You Feel",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr117.pdf",
    "pdfFiles": [
@@ -148,7 +178,7 @@
   {
    "chapter": 18,
    "pdfFile": "gekr118.pdf",
-   "title": "Threading Stories",
+   "title": "Textiles and Traditions",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr118.pdf",
    "pdfFiles": [
@@ -158,7 +188,7 @@
   {
    "chapter": 19,
    "pdfFile": "gekr119.pdf",
-   "title": "Calligraphy",
+   "title": "The Art of Calligraphy",
    "kind": "Non-fiction",
    "bookPath": "grade7/fine_arts/gekr119.pdf",
    "pdfFiles": [
@@ -173,58 +203,6 @@
    "bookPath": "grade7/fine_arts/gekr120.pdf",
    "pdfFiles": [
     "gekr120.pdf"
-   ]
-  },
-  {
-   "chapter": 22,
-   "pdfFile": "gekr102.pdf",
-   "title": "Circle Time",
-   "kind": "Non-fiction",
-   "bookPath": "grade7/fine_arts/gekr102.pdf",
-   "pdfFiles": [
-    "gekr102.pdf"
-   ],
-   "subtopics": [
-    {
-     "section": "22.1",
-     "title": "Understands the uniqueness of mime and its difference and simi"
-    },
-    {
-     "section": "22.2",
-     "title": "Can visualise objects accurately in shape, size and weight, an"
-    },
-    {
-     "section": "22.3",
-     "title": "Can bring in stories from personal experience to interpret in"
-    },
-    {
-     "section": "22.4",
-     "title": "Uses the advantages of mime and its universality to perform on"
-    },
-    {
-     "section": "22.5",
-     "title": "Can put together group performance integrating music and humou"
-    }
-   ]
-  },
-  {
-   "chapter": 33,
-   "pdfFile": "gekr109.pdf",
-   "title": "Performance",
-   "kind": "Non-fiction",
-   "bookPath": "grade7/fine_arts/gekr109.pdf",
-   "pdfFiles": [
-    "gekr109.pdf"
-   ],
-   "subtopics": [
-    {
-     "section": "33.1",
-     "title": "Participates willingly in the final performance with confidenc"
-    },
-    {
-     "section": "33.2",
-     "title": "Maintains a journal through the preparation period"
-    }
    ]
   }
  ]

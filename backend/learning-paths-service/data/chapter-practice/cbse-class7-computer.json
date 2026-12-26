@@ -1,0 +1,1207 @@
+{
+ "g7cs101.pdf": {
+  "curriculum": "CBSE",
+  "grade": 7,
+  "subject": "Computer Science",
+  "chapterNo": 1,
+  "chapterTitle": "Spreadsheets and Data",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the name of the cell in column D and row 7?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "7D"
+       },
+       {
+        "label": "(b)",
+        "text": "D7"
+       },
+       {
+        "label": "(c)",
+        "text": "DD7"
+       },
+       {
+        "label": "(d)",
+        "text": "Row D"
+       }
+      ],
+      "answer": "(b) D7. The letter of the column comes first."
+     },
+     {
+      "number": "2",
+      "text": "Which formula adds the numbers from B2 to B6?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "=ADD(B2,B6)"
+       },
+       {
+        "label": "(b)",
+        "text": "SUM(B2:B6)"
+       },
+       {
+        "label": "(c)",
+        "text": "=SUM(B2:B6)"
+       },
+       {
+        "label": "(d)",
+        "text": "=B2:B6"
+       }
+      ],
+      "answer": "(c) =SUM(B2:B6). A formula must start with the = sign."
+     },
+     {
+      "number": "3",
+      "text": "What does a filter do to the rows that do not match?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "It deletes them"
+       },
+       {
+        "label": "(b)",
+        "text": "It hides them"
+       },
+       {
+        "label": "(c)",
+        "text": "It colours them red"
+       },
+       {
+        "label": "(d)",
+        "text": "It moves them to a new file"
+       }
+      ],
+      "answer": "(b) It hides them"
+     },
+     {
+      "number": "4",
+      "text": "Which function finds the smallest number?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "MAX"
+       },
+       {
+        "label": "(b)",
+        "text": "COUNT"
+       },
+       {
+        "label": "(c)",
+        "text": "SUM"
+       },
+       {
+        "label": "(d)",
+        "text": "MIN"
+       }
+      ],
+      "answer": "(d) MIN"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Every formula begins with the sign ……… .",
+      "type": "fill_blank",
+      "answer": "="
+     },
+     {
+      "number": "2",
+      "text": "A group of cells such as A1:A5 is called a ……… .",
+      "type": "fill_blank",
+      "answer": "range"
+     },
+     {
+      "number": "3",
+      "text": "In a spreadsheet the sign for multiplication is ……… .",
+      "type": "fill_blank",
+      "answer": "*"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "B2 has 40 and B3 has 25. What will =B2-B3 and =B2*2 show?",
+      "type": "short",
+      "answer": "=B2-B3 shows 15 and =B2*2 shows 80."
+     },
+     {
+      "number": "2",
+      "text": "Why is it better to use cell names in a formula than to type the numbers?",
+      "type": "short",
+      "answer": "If a number in a cell changes, the answer changes by itself. With typed numbers you would have to change the formula."
+     },
+     {
+      "number": "3",
+      "text": "What can go wrong if you sort only one column of a table?",
+      "type": "short",
+      "answer": "The values in that column move but the others do not, so names and numbers no longer match."
+     },
+     {
+      "number": "4",
+      "text": "What is the difference between sorting and filtering?",
+      "type": "short",
+      "answer": "Sorting changes the order of the rows. Filtering shows only the rows that match and hides the rest."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Explain how you would make a sheet for a class picnic fund with 30 students. Say which columns and formulas you would use.",
+      "type": "long",
+      "answer": "Make columns for name, amount paid and date, with one student in each row. Use =SUM for the total collected, =COUNT for how many have paid, and subtract the total from the amount needed to see what is left. Filter the empty cells to find who has not paid."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the highest temperature of each day for a week in a sheet. Find the average, the highest and the lowest value. Make a line graph with a title.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Why does my cell show ##### ?",
+    "answer": "The column is too narrow for the number. Make it wider."
+   },
+   {
+    "question": "Which chart should I use?",
+    "answer": "Use bars to compare, a line to show change over time and a pie to show parts of a whole."
+   },
+   {
+    "question": "Why does a formula start with = ?",
+    "answer": "The equal sign tells the spreadsheet to work something out. Without it, the cell shows the words you typed."
+   },
+   {
+    "question": "What happens to a total when I change a number?",
+    "answer": "A formula works out the answer again by itself, so the total changes at once."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Spreadsheets and Data”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g7cs102.pdf": {
+  "curriculum": "CBSE",
+  "grade": 7,
+  "subject": "Computer Science",
+  "chapterNo": 2,
+  "chapterTitle": "Presentations and Multimedia",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which slide is the easiest to follow?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "One with a long paragraph"
+       },
+       {
+        "label": "(b)",
+        "text": "One with one idea and a clear picture"
+       },
+       {
+        "label": "(c)",
+        "text": "One with ten colours"
+       },
+       {
+        "label": "(d)",
+        "text": "One with very small letters"
+       }
+      ],
+      "answer": "(b) One with one idea and a clear picture"
+     },
+     {
+      "number": "2",
+      "text": "The change from one slide to the next is called",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "animation"
+       },
+       {
+        "label": "(b)",
+        "text": "a layout"
+       },
+       {
+        "label": "(c)",
+        "text": "a transition"
+       },
+       {
+        "label": "(d)",
+        "text": "a theme"
+       }
+      ],
+      "answer": "(c) a transition"
+     },
+     {
+      "number": "3",
+      "text": "Which file holds a video?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": ".png"
+       },
+       {
+        "label": "(b)",
+        "text": ".mp3"
+       },
+       {
+        "label": "(c)",
+        "text": ".txt"
+       },
+       {
+        "label": "(d)",
+        "text": ".mp4"
+       }
+      ],
+      "answer": "(d) .mp4"
+     },
+     {
+      "number": "4",
+      "text": "How should you make a picture bigger without spoiling its shape?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Pull a corner"
+       },
+       {
+        "label": "(b)",
+        "text": "Pull the left side"
+       },
+       {
+        "label": "(c)",
+        "text": "Pull the top"
+       },
+       {
+        "label": "(d)",
+        "text": "Cut it"
+       }
+      ],
+      "answer": "(a) Pull a corner"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Text, pictures, sound, video and animation used together are called ……… .",
+      "type": "fill_blank",
+      "answer": "multimedia"
+     },
+     {
+      "number": "2",
+      "text": "The people who listen to your talk are your ……… .",
+      "type": "fill_blank",
+      "answer": "audience"
+     },
+     {
+      "number": "3",
+      "text": "The right of a maker over their own work is called ……… .",
+      "type": "fill_blank",
+      "answer": "copyright"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why should you plan on paper before you make slides?",
+      "type": "short",
+      "answer": "A plan helps you to choose the main points and their order. It also saves time later."
+     },
+     {
+      "number": "2",
+      "text": "What is the difference between animation and transition?",
+      "type": "short",
+      "answer": "Animation moves one thing on a slide. A transition is the change from one slide to the next."
+     },
+     {
+      "number": "3",
+      "text": "You found a photo on the internet for your project. What must you do before you use it?",
+      "type": "short",
+      "answer": "Check that you are allowed to use it, and write the name of the maker or the source on the slide."
+     },
+     {
+      "number": "4",
+      "text": "Change this slide text into a short point: \"Trees are very important because they give us oxygen and shade.\"",
+      "type": "short",
+      "answer": "For example: \"Trees: oxygen and shade\"."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write six tips for a good presentation. Include tips for the slides and for speaking.",
+      "type": "long",
+      "answer": "For the slides: one idea on each, few words, big letters, clear colours, pictures that help, and credit for the sources. For speaking: practise, look at the audience, speak slowly, do not read the slides and keep to the time."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make a five-slide presentation on a festival of your state. Use one picture you took or drew, one short sound and a last slide with your sources.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How many words should a slide have?",
+    "answer": "There is no fixed rule, but fewer than about 25 words is easy to read."
+   },
+   {
+    "question": "Are many effects good?",
+    "answer": "No. Too many effects take attention away from your idea. One simple transition is enough."
+   },
+   {
+    "question": "Can I use any picture from the internet?",
+    "answer": "No. Use your own pictures or ones that are free to use, and write where they came from."
+   },
+   {
+    "question": "How do I get ready to speak?",
+    "answer": "Practise aloud with a clock, look at the listeners and use the slide only as a help for your memory."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Presentations and Multimedia”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g7cs103.pdf": {
+  "curriculum": "CBSE",
+  "grade": 7,
+  "subject": "Computer Science",
+  "chapterNo": 3,
+  "chapterTitle": "Algorithms and Programming",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which shape asks a question in a flowchart?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Oval"
+       },
+       {
+        "label": "(b)",
+        "text": "Rectangle"
+       },
+       {
+        "label": "(c)",
+        "text": "Diamond"
+       },
+       {
+        "label": "(d)",
+        "text": "Arrow"
+       }
+      ],
+      "answer": "(c) Diamond"
+     },
+     {
+      "number": "2",
+      "text": "Steps that repeat in a program make a",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "loop"
+       },
+       {
+        "label": "(b)",
+        "text": "bug"
+       },
+       {
+        "label": "(c)",
+        "text": "variable"
+       },
+       {
+        "label": "(d)",
+        "text": "file"
+       }
+      ],
+      "answer": "(a) loop"
+     },
+     {
+      "number": "3",
+      "text": "score is 5. After the step \"add 3 to score\", what is its value?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "5"
+       },
+       {
+        "label": "(c)",
+        "text": "53"
+       },
+       {
+        "label": "(d)",
+        "text": "8"
+       }
+      ],
+      "answer": "(d) 8"
+     },
+     {
+      "number": "4",
+      "text": "A program runs but gives a wrong answer. Which kind of mistake is it?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Syntax error"
+       },
+       {
+        "label": "(b)",
+        "text": "Logic error"
+       },
+       {
+        "label": "(c)",
+        "text": "Power error"
+       },
+       {
+        "label": "(d)",
+        "text": "No error"
+       }
+      ],
+      "answer": "(b) Logic error"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Clear steps in the right order that solve a problem are called an ……… .",
+      "type": "fill_blank",
+      "answer": "algorithm"
+     },
+     {
+      "number": "2",
+      "text": "A named place that keeps a value in a program is a ……… .",
+      "type": "fill_blank",
+      "answer": "variable"
+     },
+     {
+      "number": "3",
+      "text": "Finding and removing mistakes in a program is called ……… .",
+      "type": "fill_blank",
+      "answer": "debugging"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Put these steps for sending a letter in the right order: put on a stamp, write the letter, post it, put it in an envelope.",
+      "type": "short",
+      "answer": "Write the letter, put it in an envelope, put on a stamp, post it."
+     },
+     {
+      "number": "2",
+      "text": "Give one everyday example each of sequence, choice and loop.",
+      "type": "short",
+      "answer": "Sequence: wear socks and then shoes. Choice: if it rains, take an umbrella. Loop: climb one stair again and again until you reach the top."
+     },
+     {
+      "number": "3",
+      "text": "In Scratch, \"repeat 4 (move 50, turn 90 degrees)\" is run. Which shape does the cat walk? What must change for a triangle?",
+      "type": "short",
+      "answer": "It walks a square. For a triangle repeat 3 times and turn 120 degrees."
+     },
+     {
+      "number": "4",
+      "text": "What will this Python program show? age = 12, then: if age >= 18: print(\"Can vote\"), else: print(\"Too young to vote\")",
+      "type": "short",
+      "answer": "Too young to vote. 12 is less than 18, so the else part runs."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write an algorithm that takes three numbers and shows their average. Test it with 4, 6 and 8.",
+      "type": "long",
+      "answer": "Start. Read A, B and C. Add them and call the sum S. Divide S by 3 and call it M. Show M. Stop. Test: 4 + 6 + 8 = 18 and 18 ÷ 3 = 6, so it shows 6."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Draw a flowchart that checks if a number is even or odd. Then make it in Scratch or Python and test it with five numbers.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Which language should I learn first?",
+    "answer": "Scratch is a good start because you join blocks. After that Python is easy to read and write."
+   },
+   {
+    "question": "Is it bad to have bugs?",
+    "answer": "No. Every programmer makes mistakes. Finding and fixing them is part of the work."
+   },
+   {
+    "question": "What is the difference between an algorithm and a program?",
+    "answer": "An algorithm is the list of steps in plain words. A program is the same steps written in a language the computer can follow."
+   },
+   {
+    "question": "When should I use a loop?",
+    "answer": "Use a loop when the same steps must be done again and again."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Algorithms and Programming”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g7cs104.pdf": {
+  "curriculum": "CBSE",
+  "grade": 7,
+  "subject": "Computer Science",
+  "chapterNo": 4,
+  "chapterTitle": "Networks and the Internet",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The computers of one school building are joined in a",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "WAN"
+       },
+       {
+        "label": "(b)",
+        "text": "LAN"
+       },
+       {
+        "label": "(c)",
+        "text": "DNS"
+       },
+       {
+        "label": "(d)",
+        "text": "URL"
+       }
+      ],
+      "answer": "(b) LAN"
+     },
+     {
+      "number": "2",
+      "text": "Which device sends data the right way between networks?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Router"
+       },
+       {
+        "label": "(b)",
+        "text": "Scanner"
+       },
+       {
+        "label": "(c)",
+        "text": "Speaker"
+       },
+       {
+        "label": "(d)",
+        "text": "Monitor"
+       }
+      ],
+      "answer": "(a) Router"
+     },
+     {
+      "number": "3",
+      "text": "What changes the name of a site into a number that computers use?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A browser"
+       },
+       {
+        "label": "(b)",
+        "text": "A search engine"
+       },
+       {
+        "label": "(c)",
+        "text": "A printer"
+       },
+       {
+        "label": "(d)",
+        "text": "DNS"
+       }
+      ],
+      "answer": "(d) DNS"
+     },
+     {
+      "number": "4",
+      "text": "What does https in a web address show?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "The page is always true"
+       },
+       {
+        "label": "(b)",
+        "text": "The page is free"
+       },
+       {
+        "label": "(c)",
+        "text": "Data is protected on its way"
+       },
+       {
+        "label": "(d)",
+        "text": "The page is new"
+       }
+      ],
+      "answer": "(c) Data is protected on its way"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Data travels on the internet in small pieces called ……… .",
+      "type": "fill_blank",
+      "answer": "packets"
+     },
+     {
+      "number": "2",
+      "text": "A program that opens web pages is called a ……… .",
+      "type": "fill_blank",
+      "answer": "browser (web browser)"
+     },
+     {
+      "number": "3",
+      "text": "A computer that keeps web pages and sends them when asked is a ……… .",
+      "type": "fill_blank",
+      "answer": "server"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Give two differences between a LAN and a WAN.",
+      "type": "short",
+      "answer": "A LAN covers a small place such as a school, and a WAN covers cities or countries. A LAN is usually owned by one home or office, while a WAN joins many networks."
+     },
+     {
+      "number": "2",
+      "text": "Your phone shows full Wi-Fi signal but pages do not open. Explain why this can happen.",
+      "type": "short",
+      "answer": "The Wi-Fi joins the phone only to the router. The router itself may have lost its internet connection."
+     },
+     {
+      "number": "3",
+      "text": "What is the difference between the internet and the web?",
+      "type": "short",
+      "answer": "The internet is the network that joins computers. The web is the collection of pages that we open over the internet."
+     },
+     {
+      "number": "4",
+      "text": "Make this search better: \"weather\".",
+      "type": "short",
+      "answer": "For example: \"weather in Hyderabad tomorrow\". It gives the place and the time."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Explain in five steps what happens after you type a web address and press Enter.",
+      "type": "long",
+      "answer": "The browser reads the address. DNS finds the number of the server. The browser asks the server for the page. The server sends the page in packets. The browser joins the packets and shows the page."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Draw a map of the network in your home or school. Show the modem, the router and every device. Mark which ones use a cable and which ones use Wi-Fi.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can we use a network without the internet?",
+    "answer": "Yes. Two computers in one room can share files and a printer without the internet."
+   },
+   {
+    "question": "How do I know if a website is right?",
+    "answer": "See who made it, check the date and compare the fact with another good source."
+   },
+   {
+    "question": "Is Wi-Fi the same as the internet?",
+    "answer": "No. Wi-Fi joins your device to a nearby network without a wire. The internet is the worldwide network it can then reach."
+   },
+   {
+    "question": "What does a router do?",
+    "answer": "It joins your network to other networks and sends each piece of data on the right way."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Networks and the Internet”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g7cs105.pdf": {
+  "curriculum": "CBSE",
+  "grade": 7,
+  "subject": "Computer Science",
+  "chapterNo": 5,
+  "chapterTitle": "Responsible Digital Citizenship",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A message says \"Your account will close today. Send your OTP.\" What is it most likely to be?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A greeting"
+       },
+       {
+        "label": "(b)",
+        "text": "Phishing"
+       },
+       {
+        "label": "(c)",
+        "text": "An update"
+       },
+       {
+        "label": "(d)",
+        "text": "A backup"
+       }
+      ],
+      "answer": "(b) Phishing. It hurries you and asks for a secret code."
+     },
+     {
+      "number": "2",
+      "text": "Which password is the strongest?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "meena123"
+       },
+       {
+        "label": "(b)",
+        "text": "987654"
+       },
+       {
+        "label": "(c)",
+        "text": "Cloud-Pencil-7-Mango"
+       },
+       {
+        "label": "(d)",
+        "text": "password1"
+       }
+      ],
+      "answer": "(c) Cloud-Pencil-7-Mango. It is long and mixed."
+     },
+     {
+      "number": "3",
+      "text": "What is plagiarism?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Showing someone's work as your own"
+       },
+       {
+        "label": "(b)",
+        "text": "Saving a file twice"
+       },
+       {
+        "label": "(c)",
+        "text": "Writing the source of a photo"
+       },
+       {
+        "label": "(d)",
+        "text": "Making a poster"
+       }
+      ],
+      "answer": "(a) Showing someone's work as your own"
+     },
+     {
+      "number": "4",
+      "text": "You see a hurtful post about a classmate. What is the best thing to do?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Share it with friends"
+       },
+       {
+        "label": "(b)",
+        "text": "Add a funny comment"
+       },
+       {
+        "label": "(c)",
+        "text": "Do nothing"
+       },
+       {
+        "label": "(d)",
+        "text": "Do not share it, and tell a grown-up you trust"
+       }
+      ],
+      "answer": "(d) Do not share it, and tell a grown-up you trust"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The marks you leave online are called your digital ……… .",
+      "type": "fill_blank",
+      "answer": "footprint"
+     },
+     {
+      "number": "2",
+      "text": "A harmful program is called ……… .",
+      "type": "fill_blank",
+      "answer": "malware"
+     },
+     {
+      "number": "3",
+      "text": "A second copy of a file kept in a safe place is a ……… .",
+      "type": "fill_blank",
+      "answer": "backup"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write three signs that show a message may be fake.",
+      "type": "short",
+      "answer": "Any three: it hurries you, it offers a prize, it asks for a password or OTP, it has a strange address, or it has many spelling mistakes."
+     },
+     {
+      "number": "2",
+      "text": "Why should you use a different password for each account?",
+      "type": "short",
+      "answer": "If one password is stolen, the other accounts stay safe."
+     },
+     {
+      "number": "3",
+      "text": "Why should you ask before you post a photo of a friend?",
+      "type": "short",
+      "answer": "The photo belongs to your friend's private life. Your friend has the right to say no."
+     },
+     {
+      "number": "4",
+      "text": "You used an AI tool to get ideas for homework. What are the honest things to do?",
+      "type": "short",
+      "answer": "Follow the teacher's rule, check the facts, write the answer in your own words and say that you used the tool."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Your friend clicked a strange link and typed a password. Write what your friend should do now, step by step.",
+      "type": "long",
+      "answer": "Tell a parent or teacher at once. Change the password from a safe device, and change it on other accounts that used the same one. Turn on two-step login. Check the account for things your friend did not do. If money is lost, a grown-up should call 1930 quickly."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make a poster with five rules for a safe and kind internet. Use one drawing for each rule and put it up in your class.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can I delete everything I posted?",
+    "answer": "You can delete your own post, but someone may have saved it. So think before you post."
+   },
+   {
+    "question": "How much screen time is too much?",
+    "answer": "There is no single number for everyone. If screens take away your sleep, play or study, it is too much. Make a plan with your parents."
+   },
+   {
+    "question": "What makes a strong password?",
+    "answer": "It is long, it is not your name or birthday, and it is different for every account. Share it only with a parent."
+   },
+   {
+    "question": "What should I do if someone is unkind to me online?",
+    "answer": "Do not answer. Keep a copy of the message, block the person and tell an adult you trust."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Responsible Digital Citizenship”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ }
+}

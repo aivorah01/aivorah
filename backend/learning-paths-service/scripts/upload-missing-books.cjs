@@ -2,7 +2,7 @@
 // Dry run by default. Additive only: never overwrites an existing file.
 // Usage: node scripts/upload-missing-books.cjs --grades 8 [--write] [--shrink] [--out <report.json>] [--from <folder>]
 // --from: take a chapter PDF from this folder when it is there, instead of ncert.nic.in. Needed for books that are not
-// NCERT's, such as the CBSE handbook of Class 6 Computer Science (split it with scripts/split-ctai-handbook.py first).
+// NCERT's, such as the CBSE handbooks of Class 6 and 7 Computer Science (split them with scripts/split-ctai-handbook.py first).
 require('dotenv').config();
 const fs = require('fs');
 const os = require('os');

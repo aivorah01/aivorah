@@ -1,4 +1,4 @@
-// Class 6 practice kept with the code: data/chapter-practice/cbse-class6.json through services/chapterPractice/store.js.
+// Class 6 and 7 practice kept with the code: data/chapter-practice/cbse-class*.json through services/chapterPractice/store.js.
 jest.mock('../../services/qdrant', () => ({ client: { scroll: jest.fn() } }));
 const { client } = require('../../services/qdrant');
 const store = require('../../services/chapterPractice/store');
@@ -6,6 +6,9 @@ const { findQuestion, normalizeExercises, numberingGaps, questionKey } = require
 const data = require('../../data/chapter-practice/cbse-class6.json');
 const computer = require('../../data/chapter-practice/cbse-class6-computer.json');
 const handbook = require('../../data/chapter-practice/cbse-class6-ctai.json');
+const class7 = require('../../data/chapter-practice/cbse-class7.json');
+const computer7 = require('../../data/chapter-practice/cbse-class7-computer.json');
+const handbook7 = require('../../data/chapter-practice/cbse-class7-ctai.json');
 
 const chapterList = (file) => require(`../../data/curricula/${file}`).chapters.map((c) => c.pdfFile);
 const PDFS = [
@@ -27,7 +30,7 @@ test('the five Computer Science units with no textbook carry their own questions
   expect(p.chapter).toMatchObject({ subject: 'Computer Science', no_book: true, page_from: null });
 });
 
-test.each(Object.entries({ ...data, ...computer, ...handbook }))('%s is in the stored shape and every question can be answered', (pdf, c) => {
+test.each(Object.entries({ ...data, ...computer, ...handbook, ...class7, ...computer7, ...handbook7 }))('%s is in the stored shape and every question can be answered', (pdf, c) => {
   const norm = normalizeExercises({ sections: c.sections });
   const plain = c.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, ...q }) => q) }));
   expect(norm.sections).toEqual(plain); // nothing cut, dropped or merged, so answers stay with their questions
@@ -55,6 +58,16 @@ test('every chapter of the CBSE computer handbook has its exercises, on pages of
   const p = await store.getPractice('f6ct111.pdf');
   expect(p.chapter).toMatchObject({ subject: 'Computer Science', chapter_no: 16, reworded: true });
   expect(p.chapter.no_book).toBeUndefined();
+});
+
+test('Class 7 Sanskrit, Hindi, Computer Science and the two new Arts chapters have practice', async () => {
+  expect(Object.keys(class7)).toEqual([
+    ...chapterList('cbse-g7-sanskrit-gsde1-chapters.json'), ...chapterList('cbse-g7-hindi-ghml1-chapters.json'), 'gekr111.pdf', 'gekr112.pdf',
+  ]);
+  expect(Object.keys(computer7)).toEqual(chapterList('cbse-g7-computer_science-g7cs1-chapters.json'));
+  expect(Object.keys(handbook7)).toEqual(chapterList('cbse-g7-computer_science-g7ct1-chapters.json'));
+  expect((await store.getPractice('g7cs103.pdf')).chapter).toMatchObject({ grade: 7, no_book: true, page_from: null });
+  expect((await store.getPractice('g7ct101.pdf')).chapter).toMatchObject({ grade: 7, chapter_no: 6, reworded: true });
 });
 
 test('a chapter kept with the code opens without asking Qdrant', async () => {

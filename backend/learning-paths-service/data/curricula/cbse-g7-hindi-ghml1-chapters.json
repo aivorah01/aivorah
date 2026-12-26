@@ -1,0 +1,110 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 7",
+ "subject": "Hindi",
+ "code": "ghml1",
+ "book": "मल्हार (Malhar)",
+ "imageSubject": "Hindi",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "ghml101.pdf",
+   "title": "माँ, कह एक कहानी",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml101.pdf",
+   "pdfFiles": [
+    "ghml101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "ghml102.pdf",
+   "title": "तीन बुद्धिमान",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml102.pdf",
+   "pdfFiles": [
+    "ghml102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "ghml103.pdf",
+   "title": "फूल और काँटा",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml103.pdf",
+   "pdfFiles": [
+    "ghml103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "ghml104.pdf",
+   "title": "पानी रे पानी",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml104.pdf",
+   "pdfFiles": [
+    "ghml104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "ghml105.pdf",
+   "title": "नहीं होना बीमार",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml105.pdf",
+   "pdfFiles": [
+    "ghml105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "ghml106.pdf",
+   "title": "गिरिधर कविराय की कुंडलिया",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml106.pdf",
+   "pdfFiles": [
+    "ghml106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "ghml107.pdf",
+   "title": "वर्षा-बहार",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml107.pdf",
+   "pdfFiles": [
+    "ghml107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "ghml108.pdf",
+   "title": "बिरजू महाराज से साक्षात्कार",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml108.pdf",
+   "pdfFiles": [
+    "ghml108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "ghml109.pdf",
+   "title": "चिड़िया",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml109.pdf",
+   "pdfFiles": [
+    "ghml109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "ghml110.pdf",
+   "title": "मीरा के पद",
+   "kind": "Non-fiction",
+   "bookPath": "grade7/hindi/ghml110.pdf",
+   "pdfFiles": [
+    "ghml110.pdf"
+   ]
+  }
+ ]
+}

@@ -63,7 +63,7 @@ export default function ChapterExercisesScreen({ navigation, route }: any) {
             {chapterTitle ? `Chapter ${chapterNo}: ${chapterTitle}` : title}
           </Text>
           <Text style={[styles.meta, { color: colors.textMuted }]}>
-            {data.noBook ? 'Practice questions on the lessons of this chapter' : data.reworded ? 'The exercises of this chapter in your CBSE handbook, in simple words' : isIcse ? 'Practice from your ICSE study material' : 'The questions from the end of this chapter in your NCERT textbook'}{data.pageFrom ? ` (pages ${data.pageFrom}${data.pageTo && data.pageTo !== data.pageFrom ? `-${data.pageTo}` : ''} of the chapter)` : ''}. Write your answer and Aivorah will check it.
+            {data.noBook ? 'Practice questions on the lessons of this chapter' : data.reworded ? 'The exercises of this chapter in your textbook, in simple words' : isIcse ? 'Practice from your ICSE study material' : 'The questions from the end of this chapter in your NCERT textbook'}{data.pageFrom ? ` (pages ${data.pageFrom}${data.pageTo && data.pageTo !== data.pageFrom ? `-${data.pageTo}` : ''} of the chapter)` : ''}. Write your answer and Aivorah will check it.
           </Text>
           <Text testID="exercises-progress" style={[styles.meta, { color: colors.textMuted }]}>{answered} of {total} answered</Text>
         </View>

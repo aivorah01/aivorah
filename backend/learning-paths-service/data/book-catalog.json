@@ -790,6 +790,7 @@
   "hidden": false
  },
  "gepr1": {
+  "title": "Poorvi",
   "grade": 7,
   "subject": "English",
   "chapters": 5,
@@ -797,10 +798,11 @@
   "hidden": false
  },
  "gekr1": {
+  "title": "Kriti",
   "grade": 7,
   "subject": "Arts",
-  "chapters": 18,
-  "withLessons": 0,
+  "chapters": 20,
+  "withLessons": 20,
   "hidden": false
  },
  "ghdv1": {
@@ -808,16 +810,17 @@
   "subject": "Hindi",
   "chapters": 18,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "ghvs1": {
   "grade": 7,
   "subject": "Hindi",
   "chapters": 15,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "gegp1": {
+  "title": "Ganita Prakash",
   "grade": 7,
   "subject": "Mathematics",
   "chapters": 8,
@@ -825,6 +828,7 @@
   "hidden": false
  },
  "gegp2": {
+  "title": "Ganita Prakash",
   "grade": 7,
   "subject": "Mathematics",
   "chapters": 7,
@@ -832,20 +836,23 @@
   "hidden": false
  },
  "gekb1": {
+  "title": "Kaushal Bodh",
   "grade": 7,
-  "subject": "Physical Education and Well Being",
+  "subject": "Vocational Education",
   "chapters": 7,
-  "withLessons": 0,
+  "withLessons": 7,
   "hidden": false
  },
  "geky1": {
+  "title": "Khel Yatra",
   "grade": 7,
   "subject": "Physical Education and Well Being",
   "chapters": 6,
-  "withLessons": 0,
+  "withLessons": 6,
   "hidden": false
  },
  "gecu1": {
+  "title": "Curiosity",
   "grade": 7,
   "subject": "Science",
   "chapters": 12,
@@ -853,6 +860,7 @@
   "hidden": false
  },
  "gees1": {
+  "title": "Exploring Society: India and Beyond",
   "grade": 7,
   "subject": "Social Science",
   "chapters": 12,
@@ -860,6 +868,7 @@
   "hidden": false
  },
  "gees2": {
+  "title": "Exploring Society: India and Beyond",
   "grade": 7,
   "subject": "Social Science",
   "chapters": 8,
@@ -1281,6 +1290,41 @@
   "subject": "Computer Science",
   "chapters": 14,
   "withLessons": 14,
+  "hidden": false,
+  "rank": 2
+ },
+ "ghml1": {
+  "title": "मल्हार (Malhar)",
+  "grade": 7,
+  "subject": "Hindi",
+  "chapters": 10,
+  "withLessons": 10,
+  "hidden": false,
+  "rank": 1
+ },
+ "gsde1": {
+  "title": "दीपकम् (Deepakam)",
+  "grade": 7,
+  "subject": "Sanskrit",
+  "chapters": 13,
+  "withLessons": 13,
+  "hidden": false
+ },
+ "g7cs1": {
+  "title": "Computer Science learning units (Class 7)",
+  "grade": 7,
+  "subject": "Computer Science",
+  "chapters": 5,
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 1
+ },
+ "g7ct1": {
+  "title": "Computational Thinking and Artificial Intelligence",
+  "grade": 7,
+  "subject": "Computer Science",
+  "chapters": 12,
+  "withLessons": 12,
   "hidden": false,
   "rank": 2
  }

@@ -1,37 +1,44 @@
-"""Splits the CBSE Class 6 handbook "Computational Thinking and Artificial Intelligence" into its 14 chapter PDFs.
+"""Splits a CBSE handbook "Computational Thinking and Artificial Intelligence" (Class 6 or 7) into its chapter PDFs.
 
-CBSE publishes it as one file:
+CBSE publishes each handbook as one file:
 https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri6SH_2026-27.pdf
+https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri7SH_2026-27.pdf
 
     pip install pypdf
-    python scripts/split-ctai-handbook.py CTAI_Pri6SH_2026-27.pdf <output folder>
+    python scripts/split-ctai-handbook.py 7 CTAI_Pri7SH_2026-27.pdf <output folder>
 
-Then: node scripts/upload-missing-books.cjs --grades 6 --from <output folder> --write
+Then: node scripts/upload-missing-books.cjs --grades 7 --from <output folder> --write
 """
 import sys
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-# First and last PDF page of each chapter: Part 1 (computational thinking) is 1-10, Part 2 (AI) is 11-14.
-CHAPTERS = [(12, 14), (15, 17), (18, 20), (21, 25), (26, 30), (31, 34), (35, 36),
-            (37, 40), (41, 44), (45, 47), (49, 60), (61, 70), (71, 76), (77, 83)]
+# For each class: the file prefix, the pages of the edition, and the first and last PDF page of each chapter.
+# Class 6: Part 1 (computational thinking) is 1-10, Part 2 (AI) is 11-14. Class 7: Part 1 is 1-8, Part 2 is 9-12.
+HANDBOOKS = {
+    "6": ("f6ct1", 84, [(12, 14), (15, 17), (18, 20), (21, 25), (26, 30), (31, 34), (35, 36),
+                        (37, 40), (41, 44), (45, 47), (49, 60), (61, 70), (71, 76), (77, 83)]),
+    "7": ("g7ct1", 86, [(13, 15), (16, 18), (19, 24), (25, 27), (28, 30), (31, 38), (39, 41),
+                        (42, 44), (46, 57), (58, 64), (65, 74), (75, 84)]),
+}
 
 
-def main(source, out):
+def main(grade, source, out):
+    prefix, pages, chapters = HANDBOOKS[grade]
     reader = PdfReader(source)
-    if len(reader.pages) != 84:
-        sys.exit(f"Expected the 84-page first edition, found {len(reader.pages)} pages. Check the page ranges.")
+    if len(reader.pages) != pages:
+        sys.exit(f"Expected the {pages}-page edition, found {len(reader.pages)} pages. Check the page ranges.")
     Path(out).mkdir(parents=True, exist_ok=True)
-    for number, (first, last) in enumerate(CHAPTERS, 1):
+    for number, (first, last) in enumerate(chapters, 1):
         writer = PdfWriter()
         for page in range(first - 1, last):
             writer.add_page(reader.pages[page])
         writer.compress_identical_objects()
-        writer.write(str(Path(out) / f"f6ct1{number:02d}.pdf"))
+        writer.write(str(Path(out) / f"{prefix}{number:02d}.pdf"))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4 or sys.argv[1] not in HANDBOOKS:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])
