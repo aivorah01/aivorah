@@ -4,6 +4,8 @@ const supabase   = require('../services/supabase');
 const { sendPush } = require('../services/push');
 const { pushToUser } = require('../services/realtime');
 const { readIdentity, isVerified, findPeople, needsSignIn, studentPairAllowed, isStudent } = require('../services/messagePolicy');
+const { nextPollMs } = require('../services/pollPace');
+const { keepFor } = require('../../shared/keepFor');
 const multer     = require('multer');
 const path       = require('path');
 const cloudinary = require('cloudinary').v2;
@@ -147,7 +149,12 @@ router.get('/unread-count', async (req, res) => {
   }
 });
 
-// ── GET /messages/notifications-summary?userEmail=&studentId=&since= ──────────
+// Every open app asks for the summary every few seconds. Who the person is and who
+// teaches them is remembered for a moment; messages and events are always read fresh.
+const summaryPeople = keepFor(90_000);
+const summaryTeachers = keepFor(90_000);
+
+// ── GET /messages/notifications-summary?userEmail=&studentId=&since=&v2= ──────
 // Returns unread message count (real chat only) + new assignment/challenge counts
 // + notification items fetched directly from the assignments table (Google Classroom style).
 router.get('/notifications-summary', async (req, res) => {
@@ -163,11 +170,11 @@ router.get('/notifications-summary', async (req, res) => {
 
     // Resolve userId + curriculum/grade/school for this user
     let userId = null, studentCurriculum = null, studentGrade = null, studentSchool = null, userRole = null;
-    const { data: uRow } = await supabase
+    const uRow = await summaryPeople.get(userEmail, async () => (await supabase
       .from('users')
       .select('id, curriculum, grade, school, role, created_at')
       .eq('email', userEmail)
-      .maybeSingle();
+      .maybeSingle()).data);
     if (uRow) {
       userId = studentId || uRow.id;
       studentCurriculum = uRow.curriculum || null;
@@ -214,16 +221,19 @@ router.get('/notifications-summary', async (req, res) => {
     // broadcast must only notify that teacher's own students (mirrors /assignments).
     let studentTeacherIds = [];
     if (isStudent && userId) {
-      const { data: tlinks } = await supabase
+      const tlinks = await summaryTeachers.get(userId, async () => (await supabase
         .from('teacher_student')
         .select('teacher_id')
-        .eq('student_id', userId);
+        .eq('student_id', userId)).data);
       studentTeacherIds = [...new Set((tlinks || []).map(l => l.teacher_id).filter(Boolean))];
     }
 
+    // v2=1: this app shows assignments and challenges from /notifications and
+    // ignores the ones here, so they are not read.
+    const fromBell = req.query.v2 === '1';
     let personalAssignQ = null;
     let classAssignQ = null;
-    if (isStudent && userId) {
+    if (isStudent && userId && !fromBell) {
       personalAssignQ = supabase
         .from('assignments')
         .select('id, title, subject, type, created_at, created_by_id, student_id')
@@ -256,7 +266,7 @@ router.get('/notifications-summary', async (req, res) => {
 
     // 3. New challenges — fetch the actual rows so each can deep-link to its challenge
     let challengeQ = null;
-    if (isStudent && userId) {
+    if (isStudent && userId && !fromBell) {
       challengeQ = supabase
         .from('challenge_assignments')
         .select('id, challenge_id, assigned_by_id, assigned_by_role, created_at')
@@ -497,7 +507,7 @@ router.get('/notifications-summary', async (req, res) => {
       .sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0))
       .slice(0, 20);
 
-    res.json({ messages: msgCount, assignments: assignCount, challenges: challengeCount, events: eventCount + portfolioItems.length + taskItems.length, latest, notificationItems });
+    res.json({ messages: msgCount, assignments: assignCount, challenges: challengeCount, events: eventCount + portfolioItems.length + taskItems.length, latest, notificationItems, pollMs: nextPollMs(userEmail) });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -822,7 +832,8 @@ router.get('/conversations', async (req, res) => {
       .from('messages')
       .select('*')
       .or(`sender_email.eq.${userEmail},recipient_email.eq.${userEmail}`)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(1000);
 
     if (error) return res.status(500).json({ error: error.message });
 
@@ -910,9 +921,11 @@ router.get('/thread', async (req, res) => {
         `and(sender_email.eq.${userEmail},recipient_email.eq.${otherEmail}),` +
         `and(sender_email.eq.${otherEmail},recipient_email.eq.${userEmail})`
       )
-      .order('created_at', { ascending: true });
+      .order('created_at', { ascending: false }) // the newest 1,000, not the oldest
+      .limit(1000);
 
     if (error) return res.status(500).json({ error: error.message });
+    data?.reverse();
 
     // Resolve each reply's quoted original (snippet + sender), so the client
     // can render a Toddle/WhatsApp-style quote strip without a second round trip.
@@ -1186,4 +1199,5 @@ router.delete('/:id', async (req, res) => {
 
 // ── POST /messages/aivorah-reply ────────────────────────
 // Parent sends a message to Aivorah; get an AI response back.
+router.__reset = () => { summaryPeople.clear(); summaryTeachers.clear(); };
 module.exports = router;

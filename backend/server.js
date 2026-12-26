@@ -8,6 +8,9 @@
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const http = require('http');
 
+// Before the services load: they take fetch when they make their Supabase client.
+globalThis.fetch = require('./shared/bigReads').bigReads(globalThis.fetch, process.env.SUPABASE_URL);
+
 const PORT = process.env.PORT || 4000;
 
 // Services call each other through this same server.

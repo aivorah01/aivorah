@@ -6,6 +6,7 @@ const cloudinary = require('cloudinary').v2;
 const router = express.Router();
 const supabase = require('../services/supabase');
 const { requireAdminScope, canManageAnnouncement } = require('../services/adminScope');
+const { keepFor } = require('../../shared/keepFor');
 const {
   notifyAnnouncement, clearAnnouncementNotifications, sweepDueAnnouncements, isLiveForReaders,
 } = require('../services/announcementNotifications');
@@ -28,6 +29,14 @@ const upload = multer({
     if (validExt && validMime) return cb(null, true);
     cb(new Error('Only images (JPG, PNG, GIF, WebP) and PDFs are allowed'));
   },
+});
+
+// Every open app asks for the live announcements; the list is the same for everyone
+// (who may see which is decided per person below). Any change here empties it.
+const liveList = keepFor(15_000);
+router.use((req, res, next) => {
+  if (req.method !== 'GET') { liveList.clear(); res.on('finish', liveList.clear); }
+  next();
 });
 
 async function getUserContext(email) {
@@ -244,7 +253,7 @@ router.get('/active', async (req, res) => {
     const taughtByTeacherIds = await getTaughtByTeacherIds(userCtx);
     const now = new Date();
 
-    const { items, targetsMap } = await fetchAnnouncementsWithTargets(['published', 'scheduled']);
+    const { items, targetsMap } = await liveList.get('live', () => fetchAnnouncementsWithTargets(['published', 'scheduled']));
     const matched = items
       .filter((a) => isLiveForReaders(a, now))
       .filter((a) => matchesAudience(targetsMap.get(a.id), userCtx, taughtByTeacherIds))
@@ -640,4 +649,5 @@ router.post('/:id/dismiss', async (req, res) => {
   }
 });
 
+router.__reset = liveList.clear;
 module.exports = router;

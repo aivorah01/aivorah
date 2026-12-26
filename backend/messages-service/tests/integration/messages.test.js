@@ -14,7 +14,7 @@ const request = require('supertest');
 const app = require('../../index');
 const cloudinary = require('cloudinary').v2;
 
-beforeEach(() => { mockSb.reset(); jest.clearAllMocks(); });
+beforeEach(() => { mockSb.reset(); jest.clearAllMocks(); require('../../routes/messages').__reset(); });
 
 describe('GET /messages/unread-count', () => {
   test('requires userEmail', async () => {
@@ -514,6 +514,7 @@ describe('POST /messages/aivorah-reply', () => {
 
 describe("a child's words in the bell", () => {
   const latest = async (role, senderRole, signedIn) => {
+    require('../../routes/messages').__reset(); // the role changes between the calls
     mockSb.setTable('users', { data: { id: 'u1', role, created_at: '2025-01-01' }, error: null });
     mockSb.setTable('messages', { data: [{ id: 'm1', sender_name: 'A', sender_email: 'a@x.com', sender_role: senderRole, content: 'secret', created_at: '2026-01-03' }], error: null });
     mockVerify.mockResolvedValue({ email: 'u@x.com' });

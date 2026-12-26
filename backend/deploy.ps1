@@ -43,11 +43,13 @@ if (-not $CheckOnly) {
   try {
     $lines = foreach ($k in $vars.Keys) { "${k}: $(ConvertTo-Json ([string]$vars[$k]) -Compress)" }
     [IO.File]::WriteAllLines($yaml, [string[]]$lines, (New-Object Text.UTF8Encoding $false))
-    # One instance: live chat connections are kept in memory (messages-service/services/realtime.js).
+    # Concurrency 1000 (Cloud Run's most): every open Messages page holds one connection,
+    # and with one instance anything above the limit is refused.
+    # One instance always on, so the first person of the day does not wait. One at most: live chat connections are kept in memory (messages-service/services/realtime.js).
     # CPU stays on between requests so queued uploads keep processing.
     & gcloud run deploy $Name --source $PSScriptRoot --project $ProjectId --region $Region `
       --allow-unauthenticated --env-vars-file $yaml --memory 4Gi --cpu 2 --no-cpu-throttling `
-      --concurrency 250 --timeout 3600 --min-instances 0 --max-instances 1 --labels app=aivorah --quiet
+      --concurrency 1000 --timeout 3600 --min-instances 1 --max-instances 1 --labels app=aivorah --quiet
     if ($LASTEXITCODE -ne 0) { throw 'Deploy failed. See the message above.' }
   } finally {
     if (Test-Path -LiteralPath $yaml) { Remove-Item -LiteralPath $yaml -Force } # it holds secrets

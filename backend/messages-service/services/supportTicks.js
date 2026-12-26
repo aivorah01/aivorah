@@ -2,18 +2,20 @@
  * Ticks on support messages: sent, delivered (the other side's app is open, or
  * was opened since) and seen (they opened the ticket).
  *
- * The app calls /notifications every 8 s while it is open; that is what "online"
+ * The app calls /notifications every 8 s while it is open (less often when many
+ * people are online, see pollPace.js); that is what "online"
  * means here. Kept in memory: the backend runs as one instance. After a restart
  * everyone counts as newly online, which only costs one extra update each.
  */
 const supabase = require('./supabase');
+const { currentPaceMs } = require('./pollPace');
 const { getAllowedAdminEmails } = require('../../platform-admin-service/middleware/auth');
 
 const ONLINE_MS = 20000;
 const TEAM = 'team';
 const lastCall = new Map(); // user id, or TEAM -> time of the last call
 
-const isOnline = (who) => Date.now() - (lastCall.get(who) || 0) < ONLINE_MS;
+const isOnline = (who) => Date.now() - (lastCall.get(who) || 0) < Math.max(ONLINE_MS, currentPaceMs() * 2);
 
 async function run(query) {
   const { data, error } = await query;

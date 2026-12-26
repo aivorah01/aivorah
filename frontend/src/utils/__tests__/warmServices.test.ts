@@ -20,6 +20,12 @@ describe('warmServices', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://b.onrender.com/health', expect.anything());
   });
 
+  test('services on one server get one ping', () => {
+    warmServices(['https://one.run.app/auth', 'https://one.run.app/messages']);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith('https://one.run.app/health', expect.anything());
+  });
+
   test('does not ping the same service again within 8 minutes', () => {
     jest.useFakeTimers();
     jest.setSystemTime(new Date('2026-11-07T10:00:00Z'));

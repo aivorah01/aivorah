@@ -1,3 +1,4 @@
+import { pollDue } from './pollPace';
 import PARENTAL_CONTROLS_SERVER_URL from '../config/parentalControlsServerUrl';
 
 export const SCREEN_TIME_POLL_MS = 15 * 1000;
@@ -12,6 +13,7 @@ interface Poller {
   timer: ReturnType<typeof setInterval>;
   last?: { data: any; at: number };
   inFlight: boolean;
+  askedAt: number;
 }
 
 // Visited screens stay mounted behind the current one, so a timer per screen
@@ -22,6 +24,7 @@ const pollers = new Map<string, Poller>();
 function refresh(email: string, poller: Poller) {
   if (poller.inFlight) return;
   poller.inFlight = true;
+  poller.askedAt = Date.now();
   fetch(`${PARENTAL_CONTROLS_SERVER_URL}/parent/screen-time-status/${encodeURIComponent(email)}`)
     .then((r) => r.json())
     .then((data) => {
@@ -40,8 +43,9 @@ export function subscribeScreenTimeStatus(email: string, listener: Listener): ()
   if (!poller) {
     const created: Poller = {
       listeners: new Set(),
-      timer: setInterval(() => refresh(email, created), SCREEN_TIME_POLL_MS),
+      timer: setInterval(() => { if (pollDue(created.askedAt, SCREEN_TIME_POLL_MS)) refresh(email, created); }, SCREEN_TIME_POLL_MS),
       inFlight: false,
+      askedAt: 0,
     };
     poller = created;
     pollers.set(email, poller);

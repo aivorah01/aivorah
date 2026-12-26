@@ -1516,26 +1516,16 @@ router.get('/', async (req, res) => {
   // Round 1 — these lookups only need userId, so they run at the same time
   // (each Supabase round trip from Render costs ~0.25-0.6s):
   //  - the student's curriculum, grade, school, and join date (for filtering)
-  //  - every class-wide assignment (student_id is null), but ONLY the columns
-  //    the eligibility rule reads. Loading them with select('*') pulled the
-  //    questions/worksheet content of every class-wide assignment on the
-  //    platform (MBs) on each request; full rows are fetched below only for
-  //    this student's candidates.
   //  - which teachers this student is linked to: a teacher's "All students"
   //    assignment must only reach the students under that teacher — not every
   //    student in the curriculum+grade across the whole school
   //  - this student's submissions, so each assignment shows their own score
   const [
     { data: uData },
-    { data: classWide, error },
     { data: tlinks },
     { data: subs },
   ] = await Promise.all([
     supabase.from('users').select('curriculum, grade, school, created_at').eq('id', userId).single(),
-    supabase
-      .from('assignments')
-      .select(CLASS_ELIGIBILITY_COLUMNS)
-      .is('student_id', null),
     supabase
       .from('teacher_student')
       .select('teacher_id')
@@ -1552,10 +1542,24 @@ router.get('/', async (req, res) => {
   const studentSchool = uData?.school || null;
   const studentJoinedAt = uData?.created_at || null;
 
-  if (error) return res.status(500).json({ error: error.message });
-
   const studentTeacherIds = new Set();
   (tlinks || []).forEach(l => { if (l.teacher_id) studentTeacherIds.add(l.teacher_id); });
+
+  // Class-wide assignments (student_id is null) that can be for this student, and
+  // ONLY the columns the eligibility rule reads; full rows are fetched below for the
+  // ones that pass. The grade and teacher are narrowed in the database: reading every
+  // class-wide assignment on the platform for each student does not scale, and
+  // stopped at the first 1,000. The rule below stays the one that decides.
+  const quoted = v => `"${String(v).replace(/(["\\])/g, '\\$1')}"`;
+  let classQuery = supabase.from('assignments').select(CLASS_ELIGIBILITY_COLUMNS).is('student_id', null);
+  classQuery = studentGrade
+    ? classQuery.or(`grade.is.null,grade.eq."",grade.eq.${quoted(studentGrade)}`)
+    : classQuery.or('grade.is.null,grade.eq.""');
+  classQuery = studentTeacherIds.size > 0
+    ? classQuery.or(`created_by_role.is.null,created_by_role.neq.teacher,created_by_id.in.(${[...studentTeacherIds].join(',')})`)
+    : classQuery.or('created_by_role.is.null,created_by_role.neq.teacher');
+  const { data: classWide, error } = await classQuery;
+  if (error) return res.status(500).json({ error: error.message });
 
   // Class-wide items go through the same rule notification fan-out uses.
   // First pass without the creator's school (that check can only remove an
@@ -1567,7 +1571,7 @@ router.get('/', async (req, res) => {
     : [];
   const candidateIds = candidates.map(a => a.id);
 
-  // Round 2 — in parallel:
+  // Round 3 — in parallel:
   //  - full rows for this student's personal assignments + class-wide
   //    candidates, still ordered by due date in the database
   //  - school scoping: a class-wide assignment must not cross schools, so look

@@ -16,8 +16,10 @@ const lastPing = new Map<string, number>();
 export function warmServices(baseUrls: string[]): void {
   if (Platform.OS !== 'web' || typeof fetch !== 'function') return;
   const now = Date.now();
-  for (const base of new Set(baseUrls)) {
-    if (!/^https:\/\//.test(base)) continue; // local dev services never sleep
+  // Services that share one server (https://host/auth, https://host/messages) need one ping.
+  const servers = new Set(baseUrls.map((base) => /^https:\/\/[^/]+/.exec(base)?.[0]));
+  for (const base of servers) {
+    if (!base) continue; // local dev services never sleep
     const last = lastPing.get(base);
     if (last && now - last < WARM_INTERVAL_MS) continue;
     lastPing.set(base, now);

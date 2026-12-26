@@ -5,6 +5,7 @@ import { useAuth } from './AuthContext';
 import PROFILE_SERVER_URL from '../config/profileServerUrl';
 import MESSAGES_SERVER_URL from '../config/messagesServerUrl';
 import SCHOOL_ADMIN_SERVER_URL from '../config/schoolAdminServerUrl';
+import { pollDue, serverInTrouble, setServerPace } from '../services/pollPace';
 import {
   V2Notification, NotificationsUnavailableError,
   fetchNotifications, fetchUnreadCount, markNotificationRead as apiMarkRead, markAllNotificationsRead,
@@ -118,6 +119,7 @@ async function pollV2(): Promise<V2Poll> {
 const POLL_INTERVAL_MS  = 8000; // 8s — was 15s; push notifications don't exist on web (see
 // pushNotifications.ts), so this poll is the ONLY way the web app learns about a new
 // challenge/assignment — 15s made that delay noticeable ("challenge notification is slow").
+// With very many people online the server asks for a slower pace (services/pollPace.ts).
 const TOAST_AUTO_HIDE_MS = 5000;
 const STALE_GUARD_MS    = 5000;
 
@@ -236,6 +238,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   // Newest createdAt seen so far — anything newer is what "just arrived".
   const watermarkRef     = useRef(0);
   const pollRef          = useRef<ReturnType<typeof setInterval> | null>(null);
+  const lastPollAtRef    = useRef(0);
   const toastTimerRef    = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pollIdRef        = useRef(0);
   const markReadInFlight = useRef(false);
@@ -247,6 +250,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       if (!user?.email) return;
       if (markReadInFlight.current && !allowDuringMarkRead) return;
 
+      lastPollAtRef.current = Date.now();
       const id = ++pollIdRef.current;
       const v2Promise = v2ModeRef.current !== 'unavailable' ? pollV2() : null;
 
@@ -276,22 +280,29 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       if (since) params.set('since', since);
       if (challengeSince) params.set('challengeSince', challengeSince);
       if (eventSince) params.set('eventSince', eventSince);
+      // Assignments and challenges come from V2 then; the server need not read them here too.
+      const wasV2 = v2ModeRef.current === 'on';
+      if (wasV2) params.set('v2', '1');
 
       let res: Response;
       try {
         res = await fetch(`${MESSAGES_SERVER_URL}/messages/notifications-summary?${params}`);
       } catch (err) {
         if (__DEV__) console.warn('[NotifCtx] fetch failed:', err);
+        serverInTrouble();
         if (id === pollIdRef.current) setFeedStatus('error');
         return;
       }
 
+      if (res.status === 429 || res.status >= 500) serverInTrouble();
       if (id !== pollIdRef.current) return; // stale
       if (!res.ok) { if (__DEV__) console.warn('[NotifCtx] non-ok response:', res.status); setFeedStatus('error'); return; }
 
       let data: any;
       try { data = await res.json(); } catch { return; }
       if (id !== pollIdRef.current) return;
+
+      setServerPace(data.pollMs);
 
       const msgCount     = typeof data.messages    === 'number' && data.messages    >= 0 ? Math.floor(data.messages)    : 0;
       const assignCount  = typeof data.assignments === 'number' && data.assignments >= 0 ? Math.floor(data.assignments) : 0;
@@ -418,7 +429,8 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       prevAssignRef.current    = assignCount;
       prevChallengeRef.current = effChallengeCount;
       prevEventRef.current     = effEventCount;
-      hasBaselineRef.current   = true;
+      // V2 just stopped: this answer had no assignments, so the next one is the new baseline.
+      hasBaselineRef.current   = !(wasV2 && v2ModeRef.current === 'unavailable');
 
       setUnreadCount(allowMsg ? msgCount : 0);
       setUnreadEvents(allowAssign ? effEventCount : 0);
@@ -503,10 +515,15 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       } catch {}
       void poll({ reason: 'initial', allowDuringMarkRead: true });
     })();
-    pollRef.current = setInterval(() => void poll({ reason: 'interval' }), POLL_INTERVAL_MS);
+    const pollIfDue = () => { if (pollDue(lastPollAtRef.current)) void poll({ reason: 'interval' }); };
+    pollRef.current = setInterval(pollIfDue, POLL_INTERVAL_MS);
+    // A hidden tab asks less often, so look again as soon as it is back.
+    const web = typeof document !== 'undefined';
+    if (web) document.addEventListener('visibilitychange', pollIfDue);
 
     return () => {
       if (pollRef.current) clearInterval(pollRef.current);
+      if (web) document.removeEventListener('visibilitychange', pollIfDue);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     };
   }, [user, poll]);

@@ -267,7 +267,7 @@ describe('GET /assignments — deny by default (no owner / no audience means not
 });
 
 describe('GET /assignments — student list speed', () => {
-  test('the profile, assignments, teacher links and submissions are requested together, before the creator lookup', async () => {
+  test('the profile, teacher links and submissions are requested together, then only the class-wide assignments that can be for this student', async () => {
     mockSb.setTable('users', [
       { data: usersRow({ curriculum: 'IB PYP', grade: 'Grade 4' }), error: null },
       { data: [{ id: TEACHER_UUID, school: null }], error: null },
@@ -284,7 +284,7 @@ describe('GET /assignments — student list speed', () => {
 
     expect(res.status).toBe(200);
     const tables = mockSb.supabase.from.mock.calls.map(c => c[0]);
-    expect(tables.slice(0, 4)).toEqual(['users', 'assignments', 'teacher_student', 'assignment_submissions']);
+    expect(tables.slice(0, 4)).toEqual(['users', 'teacher_student', 'assignment_submissions', 'assignments']);
     // The student's own score still comes through on the class-wide assignment.
     expect(res.body.find(a => a.id === 'a2').score).toBe(80);
   });
