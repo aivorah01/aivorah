@@ -12,6 +12,8 @@ const { AGE_GROUPS, TIME_ZONE, localDate, addDays, quizWeekStart, quizStoryWindo
 const { check } = require('./services/db');
 const { STORIES_PER_DAY } = require('./pipeline/select');
 
+// The first day it fills. 27 December 2026 was left empty on purpose.
+const FIRST_DAY = '2026-12-28';
 const LOOK_EVERY_MS = 30 * 60 * 1000;
 const FIRST_LOOK_MS = 2 * 60 * 1000;
 const MIN_TODAY = 3;
@@ -31,16 +33,17 @@ async function dueJobs(supabase, now = new Date()) {
   const today = localDate(now);
   const hour = hourInIndia(now);
   const jobs = [];
-  if (await storyCount(supabase, today) < MIN_TODAY) jobs.push({ key: `daily ${today}`, kind: 'daily', date: today, daysAhead: 0 });
+  const started = today >= FIRST_DAY;
+  if (started && await storyCount(supabase, today) < MIN_TODAY) jobs.push({ key: `daily ${today}`, kind: 'daily', date: today, daysAhead: 0 });
   const week = quizWeekStart(today);
-  if (today !== week || hour >= QUIZ_HOUR) {
+  if (started && (today !== week || hour >= QUIZ_HOUR)) {
     const { from, to } = quizStoryWindow(week);
     const questions = check(await supabase.from('ca_quiz_questions').select('age_group').eq('week_start', week).eq('status', 'published')) || [];
     const empty = Object.keys(AGE_GROUPS).some((age) => !questions.some((q) => q.age_group === age));
     if (empty && await storyCount(supabase, from, to)) jobs.push({ key: `quiz ${week}`, kind: 'quiz', date: week });
   }
   const tomorrow = addDays(today, 1);
-  if (hour >= EVENING_HOUR && await storyCount(supabase, tomorrow) < STORIES_PER_DAY) jobs.push({ key: `daily ${tomorrow}`, kind: 'daily', date: tomorrow, daysAhead: 1 });
+  if (tomorrow >= FIRST_DAY && hour >= EVENING_HOUR && await storyCount(supabase, tomorrow) < STORIES_PER_DAY) jobs.push({ key: `daily ${tomorrow}`, kind: 'daily', date: tomorrow, daysAhead: 1 });
   return jobs;
 }
 
