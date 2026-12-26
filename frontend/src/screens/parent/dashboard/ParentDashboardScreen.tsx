@@ -46,7 +46,7 @@ export default function ParentDashboardScreen({ navigation, route }: any) {
 
   const {
     children, selectedChild, setSelectedChild, childrenLoading,
-    assignments, weeklyActivity, subjectPerf, attendanceSummary,
+    assignments, weeklyActivity, weekTotals, subjectPerf, attendanceSummary,
   } = useParentDashboardData({ parentEmail, route, navigation, isB2B });
 
   const [credsChild, setCredsChild] = useState<ChildData | null>(null);
@@ -139,9 +139,11 @@ export default function ParentDashboardScreen({ navigation, route }: any) {
   const tasksTotal = child.totalTopics && child.totalTopics > 0 ? child.totalTopics : null;
   const activityMax = Math.max(...weeklyActivity, 120);
 
-  // Derived AI insight data
-  const weeklyProgressPct = Math.min(100, Math.round((child.studyTimeMinutes / (7 * 120)) * 100));
-  const insightTopic = child.lastLesson || (child.completedTopics[child.completedTopics.length - 1]) || 'Learning Basics';
+  // This week, Monday to today, against the 2-hour daily goal shown in Activity Overview.
+  const weekMinutes = weeklyActivity.reduce((sum, m) => sum + m, 0);
+  const weekActiveDays = weeklyActivity.filter(m => m > 0).length;
+  const weeklyProgressPct = Math.min(100, Math.round((weekMinutes / (7 * 120)) * 100));
+  const insightTopic = child.lastLesson || (child.completedTopics[child.completedTopics.length - 1]) || '';
 
   // Badges
   const badges = [
@@ -212,6 +214,7 @@ export default function ParentDashboardScreen({ navigation, route }: any) {
             {!!child.id && <AIWeeklyInsightCard
               child={child}
               weeklyProgressPct={weeklyProgressPct}
+              week={weekTotals && { minutes: weekMinutes, activeDays: weekActiveDays, topics: weekTotals.topics }}
               insightTopic={insightTopic}
               isWide={isWide}
               // Quick in-place peek (ReportModal) rather than navigating
@@ -241,6 +244,7 @@ export default function ParentDashboardScreen({ navigation, route }: any) {
               <WeeklySnapshotStats
                 child={child}
                 weeklyStudyH={weeklyStudyH}
+                week={weekTotals && { minutes: weekMinutes, xp: weekTotals.xp }}
                 tasksDone={tasksDone}
                 tasksTotal={tasksTotal}
                 isB2B={isB2B}

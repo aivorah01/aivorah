@@ -96,6 +96,11 @@ export default function AccessRequestAuditModal({
               <Text style={[styles.auditSectionTitle, { color: colors.textDim }]}>
                 LINKED PARENT / GUARDIAN VERIFICATION
               </Text>
+              {!!selectedAuditRequest.requestedParentEmail && (
+                <Text style={[styles.auditDataEmail, { color: colors.textMuted, marginBottom: 8 }]}>
+                  Parent email typed in the request (not linked): {selectedAuditRequest.requestedParentEmail}
+                </Text>
+              )}
               {selectedAuditRequest.parents && selectedAuditRequest.parents.length > 0 ? (
                 selectedAuditRequest.parents.map((p, i) => (
                   <View

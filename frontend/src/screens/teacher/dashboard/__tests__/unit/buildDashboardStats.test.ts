@@ -95,6 +95,26 @@ describe('buildDashboardStats — inactive students (3+ days)', () => {
   });
 });
 
+describe('buildDashboardStats — Pending tile', () => {
+  const totals = { totalAssignmentsAssigned: 0, totalSubmissions: 0, totalChallengesAssigned: 0, totalChallengesCompleted: 0 };
+
+  test('no assignments given: no student is called late', () => {
+    const stats = buildDashboardStats([student()], { assignments: [{ id: 's1', name: 'A', assigned: 0, submitted: 0 }], challenges: [], totals }, [], GOLD);
+    expect(stats.assignmentTiles[0].title).toBe('No Assignments Yet');
+    expect(stats.assignmentTiles[0].body).not.toMatch(/submitted/);
+  });
+
+  test('counts only students who were given work and sent nothing', () => {
+    const assignments = [
+      { id: 's1', name: 'A', assigned: 2, submitted: 0 },
+      { id: 's2', name: 'B', assigned: 0, submitted: 0 },
+      { id: 's3', name: 'C', assigned: 1, submitted: 1 },
+    ];
+    const stats = buildDashboardStats([student(), student(), student()], { assignments, challenges: [], totals: { ...totals, totalAssignmentsAssigned: 3 } }, [], GOLD);
+    expect(stats.assignmentTiles[0].body).toBe("1 student hasn't submitted yet.");
+  });
+});
+
 describe('buildDashboardStats — insight tiles, fully populated (positive-content branches)', () => {
   const insights = {
     assignments: [

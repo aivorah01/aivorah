@@ -8,7 +8,7 @@ const child: any = { id: 'c1', name: 'Asha', grade: 'Grade 5', xpPoints: 0, comp
 
 function renderCard(summary: any) {
   return render(
-    <WeeklySnapshotStats child={child} weeklyStudyH="0h" tasksDone={0} tasksTotal={0} isB2B
+    <WeeklySnapshotStats child={child} week={null} weeklyStudyH="0h" tasksDone={0} tasksTotal={0} isB2B
       attendanceSummary={{ summary, history: [] }} onViewAttendanceHistory={jest.fn()} colors={colors} s={s} />,
   );
 }

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import SERVER_URL from '../../../../config/serverUrl';
 import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 
 interface UseQuizGenerationArgs {
@@ -93,45 +92,6 @@ export function useQuizGeneration({
       return true;
     };
 
-    const fallbackToNcertQuiz = async () => {
-      try {
-        const topic = chapter.trim() || subject.trim();
-        const fallbackPath = subject.toLowerCase().includes('science') ? '/ncert/science-quiz' : '/ncert/quiz';
-        const fallbackRes = await fetch(`${SERVER_URL}${fallbackPath}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic, context: teacherNotes.trim() }),
-        });
-        const fallbackData = await fallbackRes.json().catch(() => null);
-        if (!fallbackRes.ok || !Array.isArray(fallbackData?.questions)) return false;
-
-        const mapped = fallbackData.questions
-          .slice(0, quizCount)
-          .map((q: any, i: number) => {
-            const options = Array.isArray(q.options) ? q.options.map((o: any) => String(o)) : [];
-            const idx = typeof q.correct === 'number' ? q.correct : Number(q.correct);
-            const validIdx = Number.isInteger(idx) && idx >= 0 && idx < options.length;
-            const correct = validIdx ? options[idx] : (typeof q.correct === 'string' ? q.correct : (options[0] || ''));
-            return {
-              id: q.id || `q${i + 1}`,
-              question: String(q.question || ''),
-              type: 'mcq',
-              options,
-              correct,
-              hint: q.hint || '',
-              explanation: q.explanation || '',
-            };
-          })
-          .filter((q: any) => q.question);
-
-        if (mapped.length === 0) return false;
-        applyQuestions(mapped);
-        return true;
-      } catch {
-        return false;
-      }
-    };
-
     try {
       const res = await fetch(`${ASSIGNMENTS_SERVER_URL}/assignments/generate-quiz`, {
         method: 'POST',
@@ -143,16 +103,9 @@ export function useQuizGeneration({
         if (applyQuestions(data.questions)) return;
       }
 
-      // Some local servers expose /ncert/quiz but not /assignments/generate-quiz.
-      if (res.status === 404 || !data) {
-        const recovered = await fallbackToNcertQuiz();
-        if (recovered) return;
-      }
-
       setFormError(data?.error || 'Could not generate quiz. Check chapter/topic.');
     } catch {
-      const recovered = await fallbackToNcertQuiz();
-      if (!recovered) setFormError('Network error generating quiz.');
+      setFormError('Network error generating quiz.');
     } finally {
       setGeneratingQuiz(false);
     }

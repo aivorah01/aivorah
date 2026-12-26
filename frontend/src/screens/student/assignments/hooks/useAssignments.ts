@@ -3,7 +3,6 @@ import { Alert, Platform } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useStudentData } from '../../../../context/StudentDataContext';
 import { useNotification } from '../../../../context/NotificationContext';
-import SERVER_URL from '../../../../config/serverUrl';
 import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 import type { Assignment, QuizQuestion } from '../types';
 import { normalizeCurriculum } from '../../../../utils/curriculum';
@@ -107,21 +106,6 @@ async function hydrateQuizQuestions(item: Assignment): Promise<QuizQuestion[]> {
     if (primaryRes.ok && Array.isArray(primaryData?.questions)) {
       const normalized = normalizeQuizQuestions(primaryData.questions);
       if (normalized.length > 0) return normalized;
-    }
-  } catch {
-    // fallback below
-  }
-
-  try {
-    const fallbackPath = item.subject?.toLowerCase().includes('science') ? '/ncert/science-quiz' : '/ncert/quiz';
-    const fallbackRes = await fetch(`${SERVER_URL}${fallbackPath}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ topic, context: '' }),
-    });
-    const fallbackData = await fallbackRes.json().catch(() => null);
-    if (fallbackRes.ok && Array.isArray(fallbackData?.questions)) {
-      return normalizeQuizQuestions(fallbackData.questions);
     }
   } catch {
     // no-op

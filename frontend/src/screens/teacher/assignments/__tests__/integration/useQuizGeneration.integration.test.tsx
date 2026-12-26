@@ -90,24 +90,13 @@ describe('useQuizGeneration integration', () => {
     expect(screen.getByTestId('count').props.children).toBe('0');
   });
 
-  test('a 404 from generate-quiz falls back to the NCERT quiz endpoint and still populates questions', async () => {
-    global.fetch = jest.fn().mockImplementation((url: string) => {
-      if (String(url).includes('/assignments/generate-quiz')) {
-        return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
-      }
-      if (String(url).includes('/ncert/quiz')) {
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({ questions: [{ question: 'NCERT Q1', options: ['X', 'Y'], correct: 0 }] }),
-        });
-      }
-      throw new Error('unexpected url: ' + url);
-    }) as any;
+  test('a 404 from generate-quiz shows an error and calls nothing else', async () => {
+    global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 404, json: () => Promise.resolve(null) }) as any;
     const user = userEvent.setup();
     await render(<Harness />);
     await user.press(screen.getByTestId('generate'));
-    await waitFor(() => expect(screen.getByTestId('count').props.children).toBe('1'));
-    expect(screen.getByTestId('q0-correct').props.children).toBe('X');
+    await waitFor(() => expect(screen.getByTestId('error').props.children).toMatch(/Could not generate/));
+    expect(global.fetch).toHaveBeenCalledTimes(1);
   });
 
   test('empty chapter and subject blocks generation before any network call', async () => {

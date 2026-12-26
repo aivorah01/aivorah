@@ -57,22 +57,20 @@ export function useParentLearningData(parentEmail: string, targetChildId?: strin
     if (!child) { setLoading(false); return; }
     setLoading(true);
     try {
-      const stats = await fetchStudentStats(child.id);
+      const [stats, report, subs] = await Promise.all([
+        fetchStudentStats(child.id),
+        fetchChildReport(parentEmail, child.id),
+        fetchCurriculumSubjects(childGrade, childCurriculum),
+      ]);
       setCompletedTopics(stats.completedTopics);
-
-      if (child.email) {
-        const report = await fetchChildReport(child.email);
-        setAnalyticsReport(report);
-      }
-
-      const subs = await fetchCurriculumSubjects(childGrade, childCurriculum);
+      setAnalyticsReport(report);
       setSubjects(subs);
       setSubjects(await withSyllabusTopics(subs, childCurriculum, childGrade));
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [child, childGrade, childCurriculum]);
+  }, [child, childGrade, childCurriculum, parentEmail]);
 
   // Reset analytics when child switches, then fetch fresh data — clears the
   // previous child's report immediately so it's never shown for the wrong

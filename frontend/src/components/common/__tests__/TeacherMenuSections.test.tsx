@@ -1,6 +1,6 @@
 // Teacher menu order (web sidebar and phone drawer):
 // MENU: Dashboard, Students · CLASS: My Classes, Attendance, Schedule, Timetable ·
-// RESOURCES: School Policies, Portfolio · MANAGE. Student reports open from My Classes, not from the menu.
+// RESOURCES: School Policies · MANAGE. Student reports open from My Classes, not from the menu.
 import React from 'react';
 import { Platform } from 'react-native';
 import { render, screen, fireEvent } from '@testing-library/react-native';
@@ -28,7 +28,7 @@ const TEACHER = { email: 't@x.com', role: 'teacher', roles: ['teacher'], schoolI
 const SECTIONS: [string, string[]][] = [
   ['MENU', ['Dashboard', 'Students']],
   ['CLASS', ['My Classes', 'Attendance', 'Schedule', 'Timetable']],
-  ['RESOURCES', ['School Policies', 'Portfolio']],
+  ['RESOURCES', ['School Policies']],
   ['MANAGE', ['Assignments', 'Challenges', 'Curriculum Upload', 'Learning Paths', 'Messages', 'Professional Development']],
 ];
 const ALL_LABELS = [...SECTIONS.flatMap(([h, items]) => [h, ...items]), 'SYSTEM', 'TEACHING DEVELOPMENT', 'Resources',
@@ -76,7 +76,6 @@ describe('web sidebar', () => {
 
   test.each([
     ['School Policies', 'Resources'],
-    ['Portfolio', 'TeacherPortfolio'],
     ['My Classes', 'MyClasses'],
     ['Timetable', 'Timetable'],
   ])('%s opens %s', async (label, route) => {
@@ -109,24 +108,15 @@ describe('phone drawer', () => {
     }
   });
 
-  test('Portfolio opens its screen', async () => {
-    const os = Platform.OS;
-    Object.defineProperty(Platform, 'OS', { get: () => 'web', configurable: true });
-    try {
-      const navigation = nav();
-      await render(<DrawerContent state={{ routes: [{ name: 'TeacherDashboard' }], index: 0 }} navigation={navigation} />);
-      fireEvent.press(screen.getByText('Portfolio'));
-      expect(navigation.navigate).toHaveBeenCalledWith('TeacherPortfolio', undefined);
-    } finally {
-      Object.defineProperty(Platform, 'OS', { get: () => os, configurable: true });
-    }
+  test('the menu does not offer the Portfolio page, which has no content yet', async () => {
+    await render(<Sidebar currentScreen="TeacherDashboard" onNavigate={jest.fn()} />);
+    expect(screen.queryByText('Portfolio')).toBeNull();
   });
 
   test('on the phone app, sections with no allowed screens get no heading', async () => {
     Object.defineProperty(Platform, 'OS', { get: () => 'ios', configurable: true });
     await render(<DrawerContent state={{ routes: [{ name: 'TeacherDashboard' }], index: 0 }} navigation={nav()} />);
-    // RESOURCES now renders on mobile because School Policies (Resources) is allowed;
-    // only that one item appears since Portfolio stays web-only.
+    // RESOURCES now renders on mobile because School Policies (Resources) is allowed.
     expect(screen.getByText('RESOURCES')).toBeTruthy();
     expect(screen.getByText('School Policies')).toBeTruthy();
     expect(screen.queryByText('Student Report')).toBeNull();

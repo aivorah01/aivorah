@@ -61,7 +61,7 @@ export default function SettingsScreen({ navigation, route }: any) {
   const photo = useProfilePhoto(user?.email, (user as any)?.photoUrl ?? null, updateUser);
   const profileFields = useProfileFields(user, updateUser, closeModal);
   const passwordChange = usePasswordChange(user, updateUser, closeModal);
-  const recoveryEmail = useRecoveryEmail(user?.email, closeModal);
+  const recoveryEmail = useRecoveryEmail(closeModal);
   const deleteAccount = useDeleteAccount(isPasswordUser, isGoogleUser, logout);
   const notifPrefs = useNotificationPrefs(user?.email, triggerPoll, clearUnreadAssignments, clearUnreadChallenges, muteCategory, recoveryEmail.setRecoverySaved);
 

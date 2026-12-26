@@ -11,6 +11,8 @@ export function useParentDashboardData({
   const [childrenLoading, setChildrenLoading] = useState(true);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [weeklyActivity, setWeeklyActivity] = useState<number[]>([0, 0, 0, 0, 0, 0, 0]);
+  // XP and finished topics since Monday; null until the answer is here.
+  const [weekTotals, setWeekTotals] = useState<{ xp: number; topics: number } | null>(null);
   const [subjectPerf, setSubjectPerf] = useState<{ subject: string; avgScore: number; attempts: number }[]>([]);
   const [attendanceSummary, setAttendanceSummary] = useState<any>(null);
 
@@ -62,11 +64,18 @@ export function useParentDashboardData({
     if (!selectedChild.id) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resets + kicks off data fetches below on selected-child change, external sync
     setWeeklyActivity([0, 0, 0, 0, 0, 0, 0]);
+    setWeekTotals(null);
+    let stale = false; // another child was chosen before this answer came
     fetchWeeklyActivity(selectedChild.id)
       .then(data => {
-        if (data?.days) {
+        if (data?.days && !stale) {
           const m: Record<string, number> = {};
-          (data.days as { day: string; studyMinutes: number }[]).forEach(d => { m[d.day] = d.studyMinutes; });
+          const days = data.days as { day: string; studyMinutes: number; xp?: number; topicsCompleted?: number }[];
+          days.forEach(d => { m[d.day] = d.studyMinutes; });
+          setWeekTotals({
+            xp: days.reduce((sum, d) => sum + (d.xp ?? 0), 0),
+            topics: days.reduce((sum, d) => sum + (d.topicsCompleted ?? 0), 0),
+          });
           setWeeklyActivity(WEEK_DAYS_ORDER.map(d => m[d] ?? 0));
         }
       }).catch(() => {});
@@ -92,11 +101,12 @@ export function useParentDashboardData({
         })
         .catch(() => {});
     }
+    return () => { stale = true; };
   }, [selectedChild.id]);
 
   return {
     children, selectedChild, setSelectedChild, childrenLoading,
-    assignments, weeklyActivity, subjectPerf,
+    assignments, weeklyActivity, weekTotals, subjectPerf,
     attendanceSummary,
   };
 }

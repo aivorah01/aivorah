@@ -64,7 +64,8 @@ export function buildDashboardStats(students: any[], insights: any, activityFeed
   const challStats = insights?.challenges || [];
 
   const studentsWithSubmissions = assignStats.filter((s: any) => s.submitted > 0).length;
-  const studentsWithNoSubmissions = totalStudents - studentsWithSubmissions;
+  // Only students who were given work can be late with it.
+  const studentsWithNoSubmissions = assignStats.filter((s: any) => s.assigned > 0 && !(s.submitted > 0)).length;
   const classAvgScore = totals.classAvgScore;
   const topAssignStudent = [...assignStats].sort((a: any, b: any) => (b.avgScore || 0) - (a.avgScore || 0))[0];
 
@@ -126,9 +127,11 @@ export function buildDashboardStats(students: any[], insights: any, activityFeed
       icon: 'clipboard', color: gold,
       stat: `${studentsWithNoSubmissions}`,
       label: 'Pending',
-      title: studentsWithNoSubmissions > 0 ? 'Not Started' : 'All Submitted',
-      body: studentsWithNoSubmissions > 0
-        ? `${studentsWithNoSubmissions} student${studentsWithNoSubmissions !== 1 ? 's' : ''} haven't submitted yet.`
+      title: totalAssignmentsAssigned === 0 ? 'No Assignments Yet' : studentsWithNoSubmissions > 0 ? 'Not Started' : 'All Submitted',
+      body: totalAssignmentsAssigned === 0
+        ? 'Give your class its first assignment.'
+        : studentsWithNoSubmissions > 0
+        ? `${studentsWithNoSubmissions} student${studentsWithNoSubmissions !== 1 ? 's haven\'t' : ' hasn\'t'} submitted yet.`
         : 'Everyone has submitted. Assign next chapter.',
       screen: 'TeacherAssignments',
     },

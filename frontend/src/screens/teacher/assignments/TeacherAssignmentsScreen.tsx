@@ -24,7 +24,6 @@ import { daysUntil, formatDate } from './utils/helpers';
 import { useTeacherCurriculumGrade } from './hooks/useTeacherCurriculumGrade';
 import { useBulkUpload } from './hooks/useBulkUpload';
 import { useUploadWorksheet } from './hooks/useUploadWorksheet';
-import { useQuizLibrary } from './hooks/useQuizLibrary';
 import { useTeacherScope } from './hooks/useTeacherScope';
 import { MyLibrary } from './components/MyLibrary';
 import { saveLibraryTemplate } from './services/libraryService';
@@ -33,12 +32,10 @@ import { useIBGeneration } from './hooks/useIBGeneration';
 import { useQuizGeneration } from './hooks/useQuizGeneration';
 import { useAssignmentsList } from './hooks/useAssignmentsList';
 import { useAssignmentDetail } from './hooks/useAssignmentDetail';
-import { QuizLibraryPreviewModal } from './components/QuizLibraryPreviewModal';
 import { AssignmentDetailModal } from './components/AssignmentDetailModal';
 import { DeleteAssignmentConfirm } from './components/DeleteAssignmentConfirm';
 import { FullscreenImageViewer } from './components/FullscreenImageViewer';
 import { StudentPreviewOverlay } from './components/StudentPreviewOverlay';
-import { ReuseQuizModal } from './components/ReuseQuizModal';
 import { InteractiveQuizPreviewModal } from './components/InteractiveQuizPreviewModal';
 import { AIReportModal } from './components/AIReportModal';
 import { PreviewModal } from './components/PreviewModal';
@@ -126,9 +123,6 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
   const [reportAssignment, setReportAssignment] = useState<Assignment | null>(null);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
   const [studentPreviewHtml, setStudentPreviewHtml] = useState<string | null>(null);
-  const [showReuseQuizModal, setShowReuseQuizModal] = useState(false);
-  const [savedQuizzes, setSavedQuizzes] = useState<any[]>([]);
-  const [loadingSavedQuizzes, setLoadingSavedQuizzes] = useState(false);
 
   // IB PYP fields
   // No hardcoded default — an arbitrary starting language (e.g. always "Telugu")
@@ -231,22 +225,15 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per Assign click (nonce)
   }, [assignWorksheet?.nonce]));
 
-  const {
-    librarySubject, setLibrarySubject, libraryGrade, setLibraryGrade,
-    libraryQuizzes, libraryLoading, libraryLoaded,
-    libraryPreviewQuiz, setLibraryPreviewQuiz, libraryPreviewLoading,
-    openLibraryPreview,
-  } = useQuizLibrary({ activeTab, teacherEmail });
-  // Library: "My Library" (this teacher's own saved assignments) or the
-  // school's shared quiz bank - both limited to the grades/subjects they teach.
-  const [libraryView, setLibraryView] = useState<'mine' | 'school'>('mine');
+  // Library: this teacher's own saved assignments, limited to the grades/subjects they teach.
+  const [librarySubject, setLibrarySubject] = useState('');
+  const [libraryGrade, setLibraryGrade] = useState('');
   const [libraryRevision, setLibraryRevision] = useState(0);
   const teacherScope = useTeacherScope(teacherEmail, (user as any)?.teaches);
   const librarySubjects = teacherScope.subjects.length
     ? [...SUBJECTS.filter((x) => teacherScope.subjects.includes(x)), ...teacherScope.subjects.filter((x) => !SUBJECTS.includes(x))]
     : SUBJECTS;
   const libraryGrades = teacherScope.grades.length ? teacherScope.grades : ALL_GRADES;
-  const schoolQuizzes = libraryQuizzes.filter((q: any) => teacherScope.allows(q.grade, q.subject));
 
   const {
     taskSteps, setTaskSteps, generatingSteps, stepsError,
@@ -378,7 +365,6 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
       setShowModal(false);
       setShowPreview(false);
       resetForm();
-      setLibraryView('mine');
       setActiveTab('Quiz Library');
       showToast({ title: 'Template saved to My Library', type: 'success' });
     } catch (err) {
@@ -432,7 +418,6 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
     setType('assignment'); setQuestions(['']); setSuccessCriteria(['']); setTaskSteps([]); setQuizQuestions([]); setTeacherNotes(''); setFormError(''); setRequireReasoning('optional');
     setAssignTo('all'); setSelectedStudent(null); setStudentSearch('');
     setCreateMode('choose');
-    setShowReuseQuizModal(false); setSavedQuizzes([]);
     setSelectedLanguage(''); setUnitOfInquiry(''); setIbPurpose('');
     setIbLearningOutcomes(['']); setIbWordBank([]); setIbStamps([]);
     setIbCentralIdea(''); setIbLinesOfInquiry([]); setIbLearnerProfile(''); setIbAtlSkill(''); setIbKeyConcept('');
@@ -483,8 +468,8 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
                 <Feather name="zap" size={18} color={gold} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.textMain }}>Save time. Reuse a saved quiz!</Text>
-                <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2 }}>Tap to explore Quiz Library and assign in seconds.</Text>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.textMain }}>Save time. Reuse a saved assignment!</Text>
+                <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2 }}>Tap to open your Library and assign in seconds.</Text>
               </View>
               <Feather name="chevron-right" size={16} color={gold} />
             </TouchableOpacity>
@@ -518,31 +503,16 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
           {/* ── QUIZ LIBRARY TAB ── */}
           {activeTab === 'Quiz Library' && (
             <View style={{ flex: 1 }}>
-              {/* My Library (private) / School Library (shared bank) */}
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 16, paddingTop: 14 }} accessibilityRole="tablist">
-                {([['mine', 'My Library'], ['school', 'School Library']] as const).map(([key, label]) => (
-                  <TouchableOpacity
-                    key={key}
-                    testID={`library-view-${key}`}
-                    style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10, borderWidth: 1.5, borderColor: libraryView === key ? gold : colors.borderColor, backgroundColor: libraryView === key ? gold + '20' : 'transparent' }}
-                    onPress={() => { setLibraryView(key); setActiveTab('Quiz Library'); }}
-                    activeOpacity={0.75}
-                    accessibilityRole="tab"
-                    accessibilityState={{ selected: libraryView === key }}
-                  >
-                    <Feather name={key === 'mine' ? 'lock' : 'users'} size={13} color={libraryView === key ? gold : colors.textDim} />
-                    <Text style={{ fontSize: 13, fontWeight: '700', color: libraryView === key ? gold : colors.textDim }}>{label}</Text>
-                  </TouchableOpacity>
-                ))}
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingTop: 14 }}>
+                <Feather name="lock" size={13} color={gold} />
+                <Text style={{ fontSize: 13, fontWeight: '700', color: gold }}>My Library</Text>
               </View>
               <Text style={{ paddingHorizontal: 16, paddingTop: 6, fontSize: 13, color: colors.textMuted }}>
-                {libraryView === 'mine'
-                  ? 'Your private collection of reusable assignment templates.'
-                  : 'Quizzes shared in your school, for the grades and subjects you teach.'}
+                Your private collection of reusable assignment templates.
               </Text>
 
               {/* Subject + Grade filters: only what this teacher teaches */}
-              {(libraryView === 'school' || Platform.OS !== 'web') && <View style={{ paddingHorizontal: 16, paddingTop: 10, gap: 10 }}>
+              {Platform.OS !== 'web' && <View style={{ paddingHorizontal: 16, paddingTop: 10, gap: 10 }}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
                   {['', ...librarySubjects].map((s) => (
                     <TouchableOpacity
@@ -571,90 +541,19 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
 
               {/* Results */}
               <View style={{ marginTop: 10, paddingHorizontal: 16, flex: 1 }}>
-                {libraryView === 'mine' ? (
-                  <MyLibrary
-                    key={`${teacherEmail}:${libraryRevision}`}
-                    active={activeTab === 'Quiz Library' && libraryView === 'mine'}
-                    teacherEmail={teacherEmail}
-                    students={students}
-                    scope={teacherScope}
-                    subject={librarySubject}
-                    grade={libraryGrade}
-                    colors={colors}
-                    gold={gold}
-                    styles={styles}
-                    onAssigned={(row) => setAssignments(prev => [row, ...prev])}
-                  />
-                ) : libraryLoading ? (
-                  <ActivityIndicator color={colors.accentYellow} style={{ marginTop: 32 }} />
-                ) : libraryLoaded && schoolQuizzes.length === 0 ? (
-                  <View style={styles.empty}>
-                    <Feather name="inbox" size={36} color={colors.textDim} />
-                    <Text style={styles.emptyTitle}>No quizzes found</Text>
-                    <Text style={styles.emptyText}>No saved quizzes match these filters.</Text>
-                    <TouchableOpacity
-                      style={[styles.createBtn, { marginTop: 16, paddingHorizontal: 20 }]}
-                      onPress={() => { setActiveTab('All'); setShowModal(true); }}
-                      activeOpacity={0.85}
-                    >
-                      <Feather name="plus" size={15} color={colors.onPrimary} />
-                      <Text style={styles.createBtnText}>Create New Quiz</Text>
-                    </TouchableOpacity>
-                  </View>
-                ) : (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-                  {schoolQuizzes.map((q) => {
-                    const subjectColor = SUBJECT_COLORS[q.subject] || gold;
-                    const questionCount = q.quiz_data?.tasks?.reduce((s: number, t: any) => s + (t.questions?.length || 0), 0) || 0;
-                    return (
-                      <TouchableOpacity key={q.id} style={[styles.card, { width: '47.5%', minWidth: 280 }]} activeOpacity={0.85} onPress={() => openLibraryPreview(q)}>
-                        <View style={[styles.cardAccent, { backgroundColor: subjectColor }]} />
-                        <View style={styles.cardBody}>
-                          <View style={styles.cardTop}>
-                            <View style={{ flex: 1 }}>
-                              <View style={styles.cardMeta}>
-                                <View style={[styles.typePill, { backgroundColor: subjectColor + '20', borderColor: subjectColor + '50' }]}>
-                                  <Text style={[styles.typeText, { color: subjectColor }]}>quiz</Text>
-                                </View>
-                                {q.subject ? <Text style={styles.subjectLabel}>{q.subject}</Text> : null}
-                                {q.grade ? <Text style={styles.subjectLabel}>{q.grade}</Text> : null}
-                              </View>
-                              <Text style={styles.cardTitle}>{q.title}</Text>
-                              <Text style={[styles.cardChapter, { marginTop: 2 }]}>
-                                {questionCount > 0 ? `${questionCount} questions` : 'Interactive quiz'}{q.created_at ? ` · ${q.created_at.slice(0, 10)}` : ''}
-                              </Text>
-                            </View>
-                            <TouchableOpacity
-                              style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10, backgroundColor: subjectColor, alignItems: 'center', justifyContent: 'center' }}
-                              activeOpacity={0.8}
-                              onPress={() => {
-                                // Pre-load quiz, open the wizard at Step 3, AND open the same
-                                // Preview/Edit Answers screen the normal upload flow uses —
-                                // previously this only set wizard state and never opened that
-                                // modal, so a reused-from-library quiz landed on a bare "assign"
-                                // step with no way to edit answers/hints before publishing.
-                                setInteractiveQuiz({ ...q.quiz_data, _editMode: false });
-                                setSubject(q.subject || 'Mathematics');
-                                setGrade(q.grade || defaultGrade);
-                                setCurriculum(q.curriculum || teacherCurriculum);
-                                setChapter(q.chapter || '');
-                                setTitle(q.title || '');
-                                setCreateMode('upload');
-                                setUploadStep(3);
-                                setShowModal(true);
-                                setShowInteractivePreview(true);
-                                uploadScrollRef.current?.scrollTo({ y: 0, animated: false });
-                              }}
-                            >
-                              <Text style={{ fontSize: 13, fontWeight: '700', color: colors.onPrimary }}>Assign</Text>
-                            </TouchableOpacity>
-                          </View>
-                        </View>
-                      </TouchableOpacity>
-                    );
-                  })}
-                  </View>
-                )}
+                <MyLibrary
+                  key={`${teacherEmail}:${libraryRevision}`}
+                  active={activeTab === 'Quiz Library'}
+                  teacherEmail={teacherEmail}
+                  students={students}
+                  scope={teacherScope}
+                  subject={librarySubject}
+                  grade={libraryGrade}
+                  colors={colors}
+                  gold={gold}
+                  styles={styles}
+                  onAssigned={(row) => setAssignments(prev => [row, ...prev])}
+                />
               </View>
             </View>
           )}
@@ -760,35 +659,6 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
           ))}
         </ScrollView>
 
-        {/* Quiz Library Preview Modal */}
-        {libraryPreviewQuiz && (
-          <QuizLibraryPreviewModal
-            quiz={libraryPreviewQuiz}
-            loading={libraryPreviewLoading}
-            colors={colors}
-            gold={gold}
-            styles={styles}
-            onClose={() => setLibraryPreviewQuiz(null)}
-            onAssign={(q) => {
-              setLibraryPreviewQuiz(null);
-              // Same fix as the card grid's Assign button — actually open the
-              // Preview/Edit Answers screen, not just wizard state, so answers
-              // and hints are editable before publishing a reused quiz.
-              setInteractiveQuiz({ ...q.quiz_data, _editMode: false });
-              setSubject(q.subject || 'Mathematics');
-              setGrade(q.grade || defaultGrade);
-              setCurriculum(q.curriculum || teacherCurriculum);
-              setChapter(q.chapter || '');
-              setTitle(q.title || '');
-              setCreateMode('upload');
-              setUploadStep(3);
-              setShowModal(true);
-              setShowInteractivePreview(true);
-              uploadScrollRef.current?.scrollTo({ y: 0, animated: false });
-            }}
-          />
-        )}
-
         <DeleteAssignmentConfirm
           title={pendingDelete ? pendingDelete.title : null}
           colors={colors}
@@ -833,18 +703,6 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
         {studentPreviewHtml && (
           <StudentPreviewOverlay html={studentPreviewHtml} colors={colors} onClose={() => setStudentPreviewHtml(null)} />
         )}
-        {/* Reuse Quiz Modal */}
-        <ReuseQuizModal
-          visible={showReuseQuizModal}
-          loading={loadingSavedQuizzes}
-          quizzes={savedQuizzes}
-          subject={subject}
-          colors={colors}
-          gold={gold}
-          onClose={() => setShowReuseQuizModal(false)}
-          setInteractiveQuiz={setInteractiveQuiz}
-        />
-
         {/* Interactive Quiz Preview Modal — unified server-rendered HTML + edit mode.
             Also reused for bulk-upload items (see editingBulkItemId) so the SAME
             Preview/Edit Answers screen works for both flows, not a duplicate. */}
@@ -994,8 +852,7 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
                       interactiveQuiz={interactiveQuiz} generatingInteractiveQuiz={generatingInteractiveQuiz}
                       generateInteractiveQuiz={generateInteractiveQuiz} setShowInteractivePreview={setShowInteractivePreview}
                       teacherEmail={teacherEmail}
-                      setLoadingSavedQuizzes={setLoadingSavedQuizzes} setShowReuseQuizModal={setShowReuseQuizModal}
-                      setSavedQuizzes={setSavedQuizzes} setStudentPreviewHtml={setStudentPreviewHtml}
+                      setStudentPreviewHtml={setStudentPreviewHtml}
                       assignTo={assignTo} setAssignTo={setAssignTo}
                       selectedStudent={selectedStudent} setSelectedStudent={setSelectedStudent}
                       studentSearch={studentSearch} setStudentSearch={setStudentSearch}

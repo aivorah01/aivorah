@@ -37,7 +37,6 @@ import { lessonScreenParams } from '../utils/lessonNavigation';
 import { isCbseCurriculum } from '../../../utils/curriculum';
 import { isPassingScore, isMasteryScore } from '../utils/masteryRules';
 import { useDashboardData } from './hooks/useDashboardData';
-import type { CurriculumTopic, CurriculumData } from './types';
 import { BRAND, PASTEL, SUBJECT_COLORS, SUBJECT_ICONS, applyStudentBrand } from './constants';
 import { getGreeting, normalizeSearchText } from './utils/dashboardHelpers';
 import { RingChart } from './components/common/icons';
@@ -129,10 +128,7 @@ export default function DashboardScreen({ navigation, route }: any) {
   const [lessonSubjectFilter, setLessonSubjectFilter] = useState<string>('');
 
   const {
-    curriculum,
     loading,
-    error,
-    setError,
     upcomingDeadlines,
     perfData,
     subjectChapters,
@@ -141,8 +137,6 @@ export default function DashboardScreen({ navigation, route }: any) {
     noContentGrade,
   } = useDashboardData({
     childOverride,
-    childCurriculum,
-    isIBPYP,
     studentGrade,
     learningPathCurriculum,
     studentId,
@@ -413,13 +407,13 @@ export default function DashboardScreen({ navigation, route }: any) {
 
   // Animations
   useEffect(() => {
-    if (loading || !curriculum) return;
+    if (loading) return;
     heroAnim.setValue(0); bodyAnim.setValue(0);
     Animated.parallel([
       Animated.timing(heroAnim, { toValue: 1, duration: 560, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
       Animated.timing(bodyAnim, { toValue: 1, duration: 720, delay: 150, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
     ]).start();
-  }, [loading, error, curriculum]);
+  }, [loading]);
 
   useEffect(() => {
     const loop = Animated.loop(Animated.sequence([
@@ -433,15 +427,6 @@ export default function DashboardScreen({ navigation, route }: any) {
   // ─────────────────────────────────────────────────────────
   // Render
   // ─────────────────────────────────────────────────────────
-  const dashboardError = error !== '' && (
-    <View style={[styles.stateCenter, { paddingVertical: 12 }, isMobile && !childOverride && styles.mobileError]}>
-      <Text style={[styles.stateSub, { color: BRAND.red }]}>{error} — showing your last known curriculum.</Text>
-      <TouchableOpacity style={styles.retryBtn} onPress={() => setError('')} activeOpacity={0.82}>
-        <Feather name="refresh-cw" size={13} color="#fff" />
-        <Text style={styles.retryText}>Retry</Text>
-      </TouchableOpacity>
-    </View>
-  );
   return (
     <ScreenLayout>
       <View style={styles.screen}>
@@ -476,137 +461,133 @@ export default function DashboardScreen({ navigation, route }: any) {
                     curriculum prefetch (fired in AuthContext right after setUser)
                     rarely wins the race against React Navigation mounting this
                     screen a moment later — defeating the whole point of prefetching. */}
-                {!mobileTitle && dashboardError}
-                {curriculum ? (
-                  <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollPad} showsVerticalScrollIndicator={false}>
-                    <View style={[styles.pageWrap, contentMax ? { maxWidth: contentMax } : undefined]}>
-                      {mobileTitle}
-                      {mobileTitle && dashboardError}
+                <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollPad} showsVerticalScrollIndicator={false}>
+                  <View style={[styles.pageWrap, contentMax ? { maxWidth: contentMax } : undefined]}>
+                    {mobileTitle}
 
-                      <Animated.View style={{
-                        opacity: heroAnim,
-                        transform: [{ translateY: heroAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }],
-                      }}>
-                        <DashboardOverview
+                    <Animated.View style={{
+                      opacity: heroAnim,
+                      transform: [{ translateY: heroAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }],
+                    }}>
+                      <DashboardOverview
+                        colors={colors}
+                        isDark={isDark}
+                        compactTop={!!mobileTitle}
+                        goals={GOALS}
+                        masteryLine={masteryLine}
+                        stats={stats}
+                        levelProgress={levelProgress}
+                        maxLevel={maxLevel}
+                        weekXP={weekXP}
+                        resume={resumeRef ? { ref: resumeRef, onOpen: () => openLesson(resumeRef) } : null}
+                        cta={pathComplete
+                          ? { label: 'Explore Challenges', icon: 'trophy', onPress: () => navigation.navigate('Challenges') }
+                          : !resumeRef
+                            ? { label: 'Start Learning', icon: 'play', onPress: () => navigation.navigate('LearningPaths') }
+                            : null}
+                      />
+                    </Animated.View>
+
+                    {/* ══ BODY ══════════════════════════════════════ */}
+                    <Animated.View style={[styles.body, {
+                      opacity: bodyAnim,
+                      transform: [{ translateY: bodyAnim.interpolate({ inputRange: [0, 1], outputRange: [28, 0] }) }],
+                    }]}>
+
+                      {/* ── WEEK AT A GLANCE ─────────────────────────
+                          Right after Study Goal / XP / Resume. Only on the student's
+                          own dashboard (a parent viewing a child has it on theirs). */}
+                      {!childOverride && <WeekAtAGlanceCard role="student" navigation={navigation} />}
+
+                      {/* ── MY LEARNING PATHS ─────────────────────────
+                          Web-only widget (native builds resume from the Resume card
+                          in the overview row above). Website Redesign, Phase 3: sits
+                          right under the overview row, as on the board. */}
+                      {Platform.OS === 'web' && continueLearning && (
+                        <ContinueLearningCard
                           colors={colors}
                           isDark={isDark}
-                          compactTop={!!mobileTitle}
-                          goals={GOALS}
-                          masteryLine={masteryLine}
-                          stats={stats}
-                          levelProgress={levelProgress}
-                          maxLevel={maxLevel}
-                          weekXP={weekXP}
-                          resume={resumeRef ? { ref: resumeRef, onOpen: () => openLesson(resumeRef) } : null}
-                          cta={pathComplete
-                            ? { label: 'Explore Challenges', icon: 'trophy', onPress: () => navigation.navigate('Challenges') }
-                            : !resumeRef
-                              ? { label: 'Start Learning', icon: 'play', onPress: () => navigation.navigate('LearningPaths') }
-                              : null}
-                        />
-                      </Animated.View>
-
-                      {/* ══ BODY ══════════════════════════════════════ */}
-                      <Animated.View style={[styles.body, {
-                        opacity: bodyAnim,
-                        transform: [{ translateY: bodyAnim.interpolate({ inputRange: [0, 1], outputRange: [28, 0] }) }],
-                      }]}>
-
-                        {/* ── WEEK AT A GLANCE ─────────────────────────
-                            Right after Study Goal / XP / Resume. Only on the student's
-                            own dashboard (a parent viewing a child has it on theirs). */}
-                        {!childOverride && <WeekAtAGlanceCard role="student" navigation={navigation} />}
-
-                        {/* ── MY LEARNING PATHS ─────────────────────────
-                            Web-only widget (native builds resume from the Resume card
-                            in the overview row above). Website Redesign, Phase 3: sits
-                            right under the overview row, as on the board. */}
-                        {Platform.OS === 'web' && continueLearning && (
-                          <ContinueLearningCard
-                            colors={colors}
-                            isDark={isDark}
-                            continueLearning={continueLearning}
-                            chapterDone={chapterProgress.find(c => c.subject === continueLearning.current.subject && c.chapterIndex === continueLearning.current.chapter.chapterIndex)?.doneCount ?? 0}
-                            quizScore={perfForTopic(mergedPerf, continueLearning.current.topic.name, continueLearning.current.subject)?.avgScore ?? null}
-                            studentGrade={studentGrade}
-                            onOpen={openLesson}
-                            onViewAll={() => navigation.navigate('LearningPaths')}
-                          />
-                        )}
-
-                        <GoalsCard
-                          styles={styles}
-                          isMobile={isMobile}
-                          isDark={isDark}
-                          goals={GOALS}
-                          cardBorder={cardBorder}
-                          goalText={goalText}
-                          goalMutedText={goalMutedText}
-                          goalDimText={goalDimText}
-                          goalRingTrack={goalRingTrack}
-                          navigation={navigation}
-                        />
-
-                        <PerformanceCard
-                          styles={styles}
-                          colors={colors}
-                          isDark={isDark}
-                          cardBg={cardBg}
-                          cardBorder={cardBorder}
-                          avgScore={avgScore}
-                          masteredTopics={masteredTopics}
-                          topicsGoal={topicsGoal}
-                          consistency={consistency}
-                          bestTopic={bestTopic}
-                          bestChapter={bestChapter}
-                          weeklyConsistency={weeklyConsistency}
-                          barSubjects={barSubjects}
-                          barSubjectFilter={effectiveBarSubjectFilter}
-                          setBarSubjectFilter={setBarSubjectFilter}
-                          barTopics={barTopics}
-                          perfInsight={perfInsight}
-                        />
-
-                        {/* ── QUICK ACTIONS ── hidden in parent child-view mode ──
-                            Mobile-only scope (Android/iOS native): Quick Actions is a
-                            web-only convenience grid. It stays visible on web at every
-                            viewport size (desktop, tablet, mobile-browser, TV) so the
-                            published site behavior is unchanged; native app builds hide
-                            it entirely. */}
-                        {Platform.OS === 'web' && !childOverride && (
-                          <QuickActionsGrid styles={styles} colors={colors} isDark={isDark} cardBg={cardBg} navigation={navigation} />
-                        )}
-
-
-                        {/* ── AI COACH BANNER ─────────────────────────── */}
-                        <AICoachBanner styles={styles} pulseAnim={pulseAnim} navigation={navigation} />
-
-                        {/* ── PROGRESS SNAPSHOT ───────────────────────── */}
-                        {/* ── LEARNING PATH ───────────────────────────── */}
-                        <LearningPathCard
-                          styles={styles}
-                          colors={colors}
-                          isDark={isDark}
-                          cardBg={cardBg}
-                          cardBorder={cardBorder}
-                          subtleBg={subtleBg}
-                          noContentGrade={noContentGrade}
+                          continueLearning={continueLearning}
+                          chapterDone={chapterProgress.find(c => c.subject === continueLearning.current.subject && c.chapterIndex === continueLearning.current.chapter.chapterIndex)?.doneCount ?? 0}
+                          quizScore={perfForTopic(mergedPerf, continueLearning.current.topic.name, continueLearning.current.subject)?.avgScore ?? null}
                           studentGrade={studentGrade}
-                          topicsGoal={topicsGoal}
-                          learningPathCurriculum={learningPathCurriculum}
-                          lessonSubjects={lessonSubjects}
-                          effectiveLessonSubjectFilter={effectiveLessonSubjectFilter}
-                          setLessonSubjectFilter={setLessonSubjectFilter}
-                          filteredChapterRows={filteredChapterRows}
-                          searchQuery={searchQuery}
-                          navigation={navigation}
+                          onOpen={openLesson}
+                          onViewAll={() => navigation.navigate('LearningPaths')}
                         />
+                      )}
 
-                        <View style={{ height: 36 }} />
-                      </Animated.View>
-                    </View>
-                  </ScrollView>
-                ) : mobileTitle}
+                      <GoalsCard
+                        styles={styles}
+                        isMobile={isMobile}
+                        isDark={isDark}
+                        goals={GOALS}
+                        cardBorder={cardBorder}
+                        goalText={goalText}
+                        goalMutedText={goalMutedText}
+                        goalDimText={goalDimText}
+                        goalRingTrack={goalRingTrack}
+                        navigation={navigation}
+                      />
+
+                      <PerformanceCard
+                        styles={styles}
+                        colors={colors}
+                        isDark={isDark}
+                        cardBg={cardBg}
+                        cardBorder={cardBorder}
+                        avgScore={avgScore}
+                        masteredTopics={masteredTopics}
+                        topicsGoal={topicsGoal}
+                        consistency={consistency}
+                        bestTopic={bestTopic}
+                        bestChapter={bestChapter}
+                        weeklyConsistency={weeklyConsistency}
+                        barSubjects={barSubjects}
+                        barSubjectFilter={effectiveBarSubjectFilter}
+                        setBarSubjectFilter={setBarSubjectFilter}
+                        barTopics={barTopics}
+                        perfInsight={perfInsight}
+                      />
+
+                      {/* ── QUICK ACTIONS ── hidden in parent child-view mode ──
+                          Mobile-only scope (Android/iOS native): Quick Actions is a
+                          web-only convenience grid. It stays visible on web at every
+                          viewport size (desktop, tablet, mobile-browser, TV) so the
+                          published site behavior is unchanged; native app builds hide
+                          it entirely. */}
+                      {Platform.OS === 'web' && !childOverride && (
+                        <QuickActionsGrid styles={styles} colors={colors} isDark={isDark} cardBg={cardBg} navigation={navigation} />
+                      )}
+
+
+                      {/* ── AI COACH BANNER ─────────────────────────── */}
+                      <AICoachBanner styles={styles} pulseAnim={pulseAnim} navigation={navigation} />
+
+                      {/* ── PROGRESS SNAPSHOT ───────────────────────── */}
+                      {/* ── LEARNING PATH ───────────────────────────── */}
+                      <LearningPathCard
+                        styles={styles}
+                        colors={colors}
+                        isDark={isDark}
+                        cardBg={cardBg}
+                        cardBorder={cardBorder}
+                        subtleBg={subtleBg}
+                        noContentGrade={noContentGrade}
+                        studentGrade={studentGrade}
+                        topicsGoal={topicsGoal}
+                        learningPathCurriculum={learningPathCurriculum}
+                        lessonSubjects={lessonSubjects}
+                        effectiveLessonSubjectFilter={effectiveLessonSubjectFilter}
+                        setLessonSubjectFilter={setLessonSubjectFilter}
+                        filteredChapterRows={filteredChapterRows}
+                        searchQuery={searchQuery}
+                        navigation={navigation}
+                      />
+
+                      <View style={{ height: 36 }} />
+                    </Animated.View>
+                  </View>
+                </ScrollView>
 
             </>
           )}
@@ -634,12 +615,9 @@ export const makeStyles = (c: AppColors, isMobile: boolean, isDark: boolean) => 
 
   // State screens
   stateCenter:   { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 32 },
-  mobileError:   { flex: 0 },
   stateIconWrap: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', backgroundColor: BRAND.indigo + '18' },
   stateTitle:    { fontSize: 18, fontWeight: '700', color: c.textMain, fontFamily: fonts.serif },
   stateSub:      { fontSize: 13, color: c.textMuted, textAlign: 'center', lineHeight: 20 },
-  retryBtn:      { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: BRAND.violet, paddingHorizontal: 22, paddingVertical: 12, borderRadius: 12, marginTop: 6 },
-  retryText:     { fontSize: 14, fontWeight: '700', color: '#fff' },
 
   // ── Hero ──────────────────────────────────────────────
   // Website Redesign, Phase 3: welcome panel on the card surface, shapes in the corner.

@@ -4,9 +4,9 @@ import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 
 export default function ProfileHeroCard({
-  firstName, userName, photoUri, onPickPhoto, onEdit, colors, s,
+  firstName, userName, emailVerified, photoUri, onPickPhoto, onEdit, colors, s,
 }: {
-  firstName: string; userName: string; photoUri: string | null;
+  firstName: string; userName: string; emailVerified: boolean; photoUri: string | null;
   onPickPhoto: () => void; onEdit: () => void; colors: AppColors; s: any;
 }) {
   return (
@@ -26,14 +26,10 @@ export default function ProfileHeroCard({
           <Text style={s.heroWelcome}>Welcome back,</Text>
           <Text style={s.heroName}>{userName}</Text>
           <View style={s.heroTags}>
-            <View style={s.heroTag}>
+            {emailVerified && <View style={s.heroTag}>
               <Feather name="check-circle" size={11} color={colors.accentGreen} />
               <Text style={[s.heroTagText, { color: colors.accentGreen }]}>Verified Account</Text>
-            </View>
-            <View style={[s.heroTag, { borderColor: colors.accentYellow + '40' }]}>
-              <Feather name="star" size={11} color={colors.accentYellow} />
-              <Text style={[s.heroTagText, { color: colors.accentYellow }]}>Premium Member</Text>
-            </View>
+            </View>}
           </View>
         </View>
       </View>

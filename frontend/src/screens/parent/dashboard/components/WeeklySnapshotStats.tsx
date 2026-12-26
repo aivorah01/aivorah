@@ -3,13 +3,15 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { fonts } from '../../../../theme';
 import type { AppColors } from '../../../../theme';
+import { formatStudyTime } from '../utils/dashboardHelpers';
 import type { ChildData } from '../types';
 
 export default function WeeklySnapshotStats({
-  child, weeklyStudyH, tasksDone, tasksTotal, isB2B, attendanceSummary,
+  child, weeklyStudyH, week, tasksDone, tasksTotal, isB2B, attendanceSummary,
   onViewAttendanceHistory, colors, s,
 }: {
-  child: ChildData; weeklyStudyH: string; tasksDone: number; tasksTotal: number | null;
+  child: ChildData; weeklyStudyH: string;
+  week: { minutes: number; xp: number } | null; tasksDone: number; tasksTotal: number | null;
   isB2B: boolean; attendanceSummary: any; onViewAttendanceHistory: () => void;
   colors: AppColors; s: any;
 }) {
@@ -24,9 +26,7 @@ export default function WeeklySnapshotStats({
           <View style={s.statInfo}>
             <Text style={s.statLabel}>Learning Journey</Text>
             <Text style={s.statValue}>{weeklyStudyH}</Text>
-            {child.currentStreak > 0 && (
-              <Text style={s.statSub}>↑ {child.currentStreak * 2}% this week</Text>
-            )}
+            {week && <Text style={s.statSub}>{formatStudyTime(week.minutes)} this week</Text>}
           </View>
         </View>
 
@@ -62,9 +62,7 @@ export default function WeeklySnapshotStats({
               <Text style={s.statValue}>{child.xpPoints.toLocaleString()}</Text>
               <Text style={s.statXP}>XP</Text>
             </View>
-            {child.xpPoints > 0 && (
-              <Text style={s.statSub}>↑ {Math.min(child.xpPoints, 150)} this week</Text>
-            )}
+            {week && <Text style={s.statSub}>+{week.xp.toLocaleString()} this week</Text>}
           </View>
         </View>
 

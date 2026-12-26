@@ -1,4 +1,3 @@
-import SERVER_URL from '../../../../config/serverUrl';
 import STUDENTS_SERVER_URL from '../../../../config/studentsServerUrl';
 import LEARNING_PATHS_SERVER_URL from '../../../../config/learningPathsServerUrl';
 import LEADERBOARD_SERVICE_URL from '../../../../config/leaderboardServiceUrl';
@@ -26,13 +25,11 @@ export async function fetchStudentStats(childId: string): Promise<{ completedTop
   return { completedTopics: data.completedTopics ?? [], topicsExplored: data.topicsExplored ?? 0 };
 }
 
-// Stays on the monolith - no dedicated analytics service exists yet, and
-// this is the only consumer; extracting a service for a single endpoint
-// would be premature (see docs/SERVICE_MAP.md decision notes).
-export async function fetchChildReport(childEmail: string): Promise<ChildReport | null> {
+// Study time, AI questions, average test score and topics, from students-service.
+export async function fetchChildReport(parentEmail: string, childId: string): Promise<ChildReport | null> {
   try {
-    const data = await fetch(`${SERVER_URL}/analytics/child-report?childEmail=${encodeURIComponent(childEmail)}`).then(r => r.json());
-    return data && !data.error ? data : null;
+    const res = await fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(parentEmail)}/children/${encodeURIComponent(childId)}/learning-summary`);
+    return res.ok ? await res.json() : null;
   } catch {
     return null;
   }

@@ -52,7 +52,7 @@ function jsonRes(url: string) {
   if (url.includes('/insights')) {
     return Promise.resolve({
       json: async () => ({
-        assignments: [], challenges: [],
+        assignments: [{ id: 's1', name: 'Aarav Sharma', assigned: 2, submitted: 2 }, { id: 's2', name: 'Bela Rao', assigned: 2, submitted: 0 }], challenges: [],
         totals: { totalAssignmentsAssigned: 4, totalSubmissions: 2, totalChallengesAssigned: 2, totalChallengesCompleted: 1 },
       }),
     });
@@ -202,7 +202,7 @@ describe('TeacherDashboardScreen', () => {
     await render(<TeacherDashboardScreen navigation={navigation} />);
     await waitFor(() => expect(screen.getByText('AI Teaching Insights')).toBeTruthy());
 
-    // studentsWithNoSubmissions > 0 here, so the tile's rendered title is "Not Started".
+    // Bela Rao has work and sent nothing, so the tile's title is "Not Started".
     await user.press(screen.getByText('Not Started'));
 
     await waitFor(() => expect(screen.getByText('No Assignments Submitted Yet')).toBeTruthy());

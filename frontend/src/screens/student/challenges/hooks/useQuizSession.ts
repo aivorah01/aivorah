@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
-import SERVER_URL from '../../../../config/serverUrl';
+import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
+import { normalizeCurriculum } from '../../../../utils/curriculum';
 import CHALLENGES_SERVER_URL from '../../../../config/challengesServerUrl';
 import type { Challenge, Question } from '../types';
 import { isQuestionCorrect } from '../utils/quizScoring';
@@ -94,8 +95,7 @@ export function useQuizSession({
       // their MCQs pre-authored and stored in aivorah-challenges-service —
       // check there first so these serve instantly with zero AI-generation
       // latency. Only challenges without predefined questions (legacy /
-      // AI-generated ones) fall through to the monolith's live-generation
-      // endpoint below.
+      // AI-generated ones) fall through to live generation below.
       let qs: Question[] = [];
       try {
         const predefRes = await fetch(`${CHALLENGES_SERVER_URL}/challenges/${ch.id}/questions`);
@@ -115,17 +115,16 @@ export function useQuizSession({
 
       if (qs.length === 0) {
         // Fetch quiz questions
-        const qRes = await fetch(`${SERVER_URL}/ncert/quiz`, {
+        const qRes = await fetch(`${ASSIGNMENTS_SERVER_URL}/assignments/generate-quiz`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            topic: ch.topic,
+            chapter: ch.topic,
             count: ch.questionCount,
+            curriculum: normalizeCurriculum(ch.curriculum) || 'CBSE',
             grade: ch.grade || grade,
             subject: ch.subject || 'Mathematics',
             difficulty: ch.difficulty || 'Easy',
-            challengeType: ch.type || '',
-            challengeId: ch.id || '',
           }),
         });
         if (qRes.ok) {
@@ -133,8 +132,8 @@ export function useQuizSession({
           qs = (Array.isArray(data.questions) ? data.questions : []).map((q: any) => ({
             ...q,
             options: q.options ?? [],
-            // server returns `correct` as index (0-3); map to the option string for comparison
-            answer: q.options?.[q.correct] ?? q.answer ?? '',
+            // `correct` is the option's own text here (predefined questions use its index)
+            answer: (typeof q.correct === 'number' ? q.options?.[q.correct] : q.correct) ?? '',
             type: q.type || 'mcq',
             acceptAnswers: q.acceptAnswers ?? null,
           }));

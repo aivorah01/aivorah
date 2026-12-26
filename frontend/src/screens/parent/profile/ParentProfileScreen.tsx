@@ -95,6 +95,7 @@ export default function ParentProfileScreen({ navigation }: any) {
             <ProfileHeroCard
               firstName={firstName}
               userName={user?.name ?? 'Parent'}
+              emailVerified={user?.emailVerified === true}
               photoUri={photoUri}
               onPickPhoto={pickPhoto}
               onEdit={openEdit}

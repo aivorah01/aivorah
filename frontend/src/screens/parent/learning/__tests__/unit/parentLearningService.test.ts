@@ -53,22 +53,23 @@ describe('parentLearningService', () => {
   describe('fetchChildReport', () => {
     it('returns the report on success', async () => {
       (fetch as jest.Mock).mockResolvedValueOnce({
+        ok: true,
         json: jest.fn().mockResolvedValueOnce({ totalMinutes: 30, totalAIChats: 2 }),
       });
-      const res = await parentLearningService.fetchChildReport('kid@test.com');
-      expect(fetch).toHaveBeenCalledWith(`${SERVER_URL}/analytics/child-report?childEmail=kid%40test.com`);
+      const res = await parentLearningService.fetchChildReport('p@test.com', 'c1');
+      expect(fetch).toHaveBeenCalledWith(`${STUDENTS_SERVER_URL}/parent/p%40test.com/children/c1/learning-summary`);
       expect(res).toEqual({ totalMinutes: 30, totalAIChats: 2 });
     });
 
     it('returns null when the response has an error', async () => {
-      (fetch as jest.Mock).mockResolvedValueOnce({ json: jest.fn().mockResolvedValueOnce({ error: 'boom' }) });
-      const res = await parentLearningService.fetchChildReport('kid@test.com');
+      (fetch as jest.Mock).mockResolvedValueOnce({ ok: false, json: jest.fn().mockResolvedValueOnce({ error: 'boom' }) });
+      const res = await parentLearningService.fetchChildReport('p@test.com', 'c1');
       expect(res).toBeNull();
     });
 
     it('returns null when the request throws', async () => {
       (fetch as jest.Mock).mockRejectedValueOnce(new Error('network'));
-      const res = await parentLearningService.fetchChildReport('kid@test.com');
+      const res = await parentLearningService.fetchChildReport('p@test.com', 'c1');
       expect(res).toBeNull();
     });
   });

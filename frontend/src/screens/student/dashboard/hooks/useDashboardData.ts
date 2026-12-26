@@ -1,11 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { curriculumCacheKey, getMemoryCurriculum, getMemorySubjectChapters } from '../../../../utils/curriculumPrefetch';
-import { parseIBPYPCurriculum, parseNCERTCurriculum, FALLBACK_CURRICULUM } from '../utils/curriculumParsers';
+import { subjectsCacheKey, getMemorySubjectChapters } from '../../../../utils/curriculumPrefetch';
 import {
-  fetchCurriculum,
-  fetchNcertChapters,
-  fetchCurriculumSubjects,
   fetchUpcomingDeadlines,
   fetchPerformance,
   fetchLearningPathSubjects,
@@ -13,27 +8,7 @@ import {
   fetchWeeklyActivity,
 } from '../services/dashboardService';
 import type { SubjectSyllabusData, WeeklyDay } from '../../utils/learningPathProgress';
-import type { CurriculumData, CurriculumTopic, PerfData, SubjectChapters, UpcomingDeadline } from '../types';
-import { monolithContentCurriculum, isSyllabusOnlyCurriculum } from '../../../../utils/curriculum';
-
-// Reshapes a /curriculum/subjects response (per-subject topic lists, used by
-// the Learning Path screen) into the flat CurriculumData shape this hook's
-// consumers expect — used for IB DP, which has no equivalent flat /curriculum
-// endpoint on the monolith (its data lives in Qdrant, not there).
-function curriculumFromSubjects(data: { subjects?: { subject: string; topics: { topic: string; unit: string; grade?: string }[] }[] }, grade: string): CurriculumData {
-  const topics: CurriculumTopic[] = (data.subjects || []).flatMap((s) =>
-    s.topics.map((t) => ({ grade: t.grade || grade, subject: s.subject, unit: t.unit || 'General', topic: t.topic, content_type: 'text' }))
-  );
-  const grouped: CurriculumData['grouped'] = {};
-  topics.forEach((t) => {
-    if (!grouped[t.grade]) grouped[t.grade] = {};
-    if (!grouped[t.grade][t.subject]) grouped[t.grade][t.subject] = [];
-    grouped[t.grade][t.subject].push({ topic: t.topic, unit: t.unit });
-  });
-  return { grades: [grade], topics, grouped, totalTopics: topics.length };
-}
-
-const CACHE_TTL = 5 * 60 * 1000; // 5 min
+import type { PerfData, SubjectChapters, UpcomingDeadline } from '../types';
 
 interface ChildOverride {
   curriculum: string;
@@ -42,8 +17,6 @@ interface ChildOverride {
 
 interface UseDashboardDataParams {
   childOverride?: ChildOverride;
-  childCurriculum?: string;
-  isIBPYP: boolean;
   studentGrade: string;
   // Curriculum exactly as the Learning Paths screen sends it ('CBSE' for
   // CBSE/NCERT, otherwise the profile value) — subjects and per-subject
@@ -61,8 +34,6 @@ interface UseDashboardDataParams {
 // same "refetch on screen focus" for performance data.
 export function useDashboardData({
   childOverride,
-  childCurriculum,
-  isIBPYP,
   studentGrade,
   learningPathCurriculum,
   studentId,
@@ -70,78 +41,14 @@ export function useDashboardData({
   navigation,
 }: UseDashboardDataParams) {
   const noContentGrade = ['Nursery', 'LKG', 'UKG'].includes(studentGrade);
-  // IB DP and IB MYP have no flat /curriculum endpoint on the monolith (their
-  // content lives in Qdrant via aivorah-learning-paths-service) — the effects
-  // below route them through fetchCurriculumSubjects + curriculumFromSubjects
-  // instead of fetchCurriculum, so they never silently fall back to the
-  // static Class 3 mock curriculum.
-  const isIBDP = /^ib.?dp$/i.test((childCurriculum ?? '').trim());
-  const isIBMYP = /^ib.?myp$/i.test((childCurriculum ?? '').trim());
-  // ICSE + Cambridge (every grade): syllabus-only boards served by the service.
-  const needsLearningPathsService = isIBDP || isIBMYP || isSyllabusOnlyCurriculum(childCurriculum);
-  const CACHE_KEY = curriculumCacheKey(isIBPYP, studentGrade, childCurriculum);
-  const prefetchedCurriculum = !childOverride ? getMemoryCurriculum(CACHE_KEY) : undefined;
-  const prefetchedSubjects = !childOverride ? getMemorySubjectChapters(CACHE_KEY) : undefined;
+  const prefetchedSubjects = getMemorySubjectChapters(subjectsCacheKey(learningPathCurriculum, studentGrade));
 
-  const [curriculum, setCurriculum] = useState<CurriculumData>(() => {
-    if (prefetchedCurriculum) {
-      return prefetchedCurriculum.type === 'ibpyp'
-        ? parseIBPYPCurriculum(prefetchedCurriculum.data)
-        : parseNCERTCurriculum(prefetchedCurriculum.data);
-    }
-    return FALLBACK_CURRICULUM;
-  });
-  const [loading, setLoading] = useState(!prefetchedCurriculum);
-  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(!prefetchedSubjects);
   const [upcomingDeadlines, setUpcomingDeadlines] = useState<UpcomingDeadline[]>([]);
   const [perfData, setPerfData] = useState<PerfData>({ topics: {}, avgScore: null });
   const [subjectChapters, setSubjectChapters] = useState<SubjectChapters[]>(prefetchedSubjects ?? []);
   const [syllabi, setSyllabi] = useState<Record<string, SubjectSyllabusData>>({});
   const [weeklyDays, setWeeklyDays] = useState<WeeklyDay[]>([]);
-
-  // ── Curriculum (cache-first, falls back to static data if the server is down) ──
-  useEffect(() => {
-    (async () => {
-      try {
-        if (needsLearningPathsService) {
-          // No cache path — this is Qdrant-backed, not the legacy monolith
-          // /curriculum cache scheme above, and there's no stale-cache risk
-          // worth the extra complexity here yet.
-          const subjectsData = await fetchCurriculumSubjects(childCurriculum!, studentGrade);
-          setCurriculum(curriculumFromSubjects(subjectsData, studentGrade));
-          setLoading(false);
-          return;
-        }
-
-        const isGrade3 = studentGrade === 'Grade 3' || studentGrade === 'Class 3';
-        const useUnified = childOverride || isIBPYP || !isGrade3;
-
-        const cached = await AsyncStorage.getItem(CACHE_KEY);
-        if (cached) {
-          const { data, ts, type } = JSON.parse(cached);
-          setCurriculum((childOverride || type === 'ibpyp') ? parseIBPYPCurriculum(data) : parseNCERTCurriculum(data));
-          setLoading(false);
-          if (Date.now() - ts < CACHE_TTL) return;
-        }
-
-        let data: any;
-        if (useUnified) {
-          const curricParam = isIBPYP ? 'IB_PYP' : monolithContentCurriculum(childCurriculum);
-          data = await fetchCurriculum(curricParam, studentGrade);
-          setCurriculum(parseIBPYPCurriculum(data));
-          await AsyncStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now(), type: 'ibpyp' }));
-        } else {
-          data = await fetchNcertChapters();
-          setCurriculum(parseNCERTCurriculum(data));
-          await AsyncStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now(), type: 'ncert' }));
-        }
-        setLoading(false);
-      } catch {
-        setCurriculum(FALLBACK_CURRICULUM);
-        setLoading(false);
-      }
-    })();
-  }, [studentGrade, childCurriculum, childOverride?.curriculum, childOverride?.grade, needsLearningPathsService]);
 
   // ── Real chapter counts + names across all subjects for this grade ──
   useEffect(() => {
@@ -150,6 +57,7 @@ export function useDashboardData({
       // also owns the async fetch path below for other grades
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSubjectChapters([]);
+      setLoading(false);
       return;
     }
     // Same endpoint + curriculum value as the Learning Paths screen
@@ -164,7 +72,8 @@ export function useDashboardData({
           chapters: (s.chapters?.length ? s.chapters.map((c: any) => c.title) : s.units?.map((u: any) => (typeof u === 'string' ? u : u?.title)).filter(Boolean)) || [],
         })));
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [learningPathCurriculum, studentGrade, noContentGrade]);
 
@@ -218,10 +127,7 @@ export function useDashboardData({
   }, [navigation, fetchProgressData]);
 
   return {
-    curriculum,
     loading,
-    error,
-    setError,
     upcomingDeadlines,
     perfData,
     subjectChapters,

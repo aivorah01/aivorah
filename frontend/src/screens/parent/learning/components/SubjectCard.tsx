@@ -3,7 +3,6 @@ import { StyleSheet } from 'react-native';
 import { fonts } from '../../../../theme';
 import StudentSubjectCard from '../../../student/learning-paths/components/SubjectCard';
 import type { SubjectData } from '../../../student/learning-paths/types';
-import type { ChildReport } from '../types';
 
 // Same card the student sees on Learning Paths; tapping opens the details panel instead of navigating.
 export default function SubjectCard({
@@ -11,7 +10,6 @@ export default function SubjectCard({
 }: {
   sub: any;
   completedSet: Set<string>;
-  analyticsReport?: ChildReport | null;
   isExpanded: boolean;
   onToggle: () => void;
   width?: `${number}%` | number;

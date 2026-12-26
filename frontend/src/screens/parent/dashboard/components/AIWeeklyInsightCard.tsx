@@ -4,49 +4,58 @@ import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 import type { ChildData } from '../types';
 import CircleProgress from './common/CircleProgress';
+import { formatStudyTime } from '../utils/dashboardHelpers';
 
+const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+// Only what was recorded: every line is a number from this week or from the child's record.
 export default function AIWeeklyInsightCard({
-  child, weeklyProgressPct, insightTopic, isWide, onViewReport, colors, s,
+  child, weeklyProgressPct, week, insightTopic, isWide, onViewReport, colors, s,
 }: {
   child: ChildData; weeklyProgressPct: number; insightTopic: string;
+  week: { minutes: number; activeDays: number; topics: number } | null;
   isWide: boolean; onViewReport: () => void; colors: AppColors; s: any;
 }) {
   if (!child.id) return null;
+  const studied = !!week && week.minutes > 0;
+  const facts = week ? [
+    { done: studied, text: studied ? `Studied on ${count(week.activeDays, 'day')} this week` : 'No study time this week yet' },
+    { done: week.topics > 0, text: week.topics > 0 ? `${count(week.topics, 'topic')} finished this week` : 'No topic finished this week yet' },
+    { done: child.assignmentsDone > 0, text: child.assignmentsDone > 0 ? `${count(child.assignmentsDone, 'assignment')} done so far` : 'No assignment done yet' },
+  ] : [];
 
   return (
     <View style={[s.insightCard, isWide && { flex: 1 }]}>
       <View style={s.insightHeader}>
         <View style={s.insightPill}>
           <Feather name="zap" size={11} color={colors.accentYellow} />
-          <Text style={s.insightPillText}>AI Weekly Insight</Text>
+          <Text style={s.insightPillText}>Weekly Insight</Text>
         </View>
       </View>
 
       <View style={s.insightBody}>
         <View style={{ flex: 1 }}>
           <Text style={s.insightHeadline}>
-            <Text style={{ color: colors.textMain }}>{child.name} is progressing well in </Text>
-            <Text style={{ color: colors.accentYellow, fontWeight: '700' }}>{insightTopic}</Text>
-            <Text style={{ color: colors.textMain }}>.</Text>
+            {!week ? (
+              <Text style={{ color: colors.textMain }}>{child.name}&apos;s week so far</Text>
+            ) : studied ? (
+              <>
+                <Text style={{ color: colors.textMain }}>{child.name} studied </Text>
+                <Text style={{ color: colors.accentYellow, fontWeight: '700' }}>{formatStudyTime(week.minutes)}</Text>
+                <Text style={{ color: colors.textMain }}> this week.</Text>
+              </>
+            ) : (
+              <Text style={{ color: colors.textMain }}>{child.name} has not studied this week yet.</Text>
+            )}
           </Text>
 
           <View style={s.insightBullets}>
-            <View style={s.insightBulletRow}>
-              <Feather name="check-circle" size={13} color={colors.accentYellow} />
-              <Text style={s.insightBulletText}>Learning consistency
-                <Text style={{ color: colors.accentYellow }}>{child.currentStreak > 0 ? `  +${Math.min(child.currentStreak * 6, 32)}% this week` : ''}</Text>
-              </Text>
-            </View>
-            <View style={s.insightBulletRow}>
-              <Feather name="check-circle" size={13} color={colors.accentYellow} />
-              <Text style={s.insightBulletText}>
-                {child.assignmentsDone > 0 ? 'Assignments completed on time' : 'Exploring learning paths'}
-              </Text>
-            </View>
-            <View style={s.insightBulletRow}>
-              <Feather name="alert-triangle" size={13} color={colors.accentYellow} />
-              <Text style={s.insightBulletText}>Needs more practice sessions</Text>
-            </View>
+            {facts.map((fact) => (
+              <View key={fact.text} style={s.insightBulletRow}>
+                <Feather name={fact.done ? 'check-circle' : 'circle'} size={13} color={fact.done ? colors.accentYellow : colors.textDim} />
+                <Text style={s.insightBulletText}>{fact.text}</Text>
+              </View>
+            ))}
           </View>
 
           <View style={s.insightRec}>
@@ -54,8 +63,8 @@ export default function AIWeeklyInsightCard({
             <View style={s.insightRecRow}>
               <Feather name="book-open" size={14} color={colors.textMuted} />
               <Text style={s.insightRecText}>
-                Spend 15 minutes on{'\n'}
-                <Text style={{ color: colors.textMain, fontWeight: '600' }}>&quot;{insightTopic}&quot;</Text>
+                {insightTopic ? <>Spend 15 minutes on{'\n'}
+                <Text style={{ color: colors.textMain, fontWeight: '600' }}>&quot;{insightTopic}&quot;</Text></> : 'Choose a first topic together in Learning Paths'}
               </Text>
             </View>
           </View>

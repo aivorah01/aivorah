@@ -32,7 +32,7 @@ export default function ParentAssignmentsScreen({ navigation, route }: any) {
   const {
     children, selectedIdx, setSelectedIdx, child,
     activeFilter, setActiveFilter, filtered, assignments, assignmentsChildId,
-    loading, completed, pending, totalStudyMins, completionPct, onTrackPct,
+    loading, completed, pending, totalStudyMins, completionPct,
     showModal, setShowModal, reportAssignment, setReportAssignment,
     detailAssignment, setDetailAssignment,
     title, setTitle, subject, setSubject, subjectOptions,
@@ -121,9 +121,6 @@ export default function ParentAssignmentsScreen({ navigation, route }: any) {
               <View style={styles.glanceStat}>
                 <Text style={styles.glanceStatLabel}>Study Time</Text>
                 <Text style={styles.glanceStatValue}>{Math.floor(totalStudyMins / 60)}.{Math.floor((totalStudyMins % 60) / 6)}<Text style={styles.glanceStatTotal}>h</Text></Text>
-                {onTrackPct !== null && (
-                  <Text style={[styles.glanceStatNote, { color: colors.accentBlue }]}>{onTrackPct}% on track</Text>
-                )}
               </View>
             </View>
           </View>

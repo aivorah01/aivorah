@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import SERVER_URL from '../../../../config/serverUrl';
+import AUTH_SERVER_URL from '../../../../config/authServerUrl';
 
-export function useRecoveryEmail(userEmail: string | undefined, closeModal: () => void) {
+export function useRecoveryEmail(closeModal: () => void) {
   const [recoveryEmail, setRecoveryEmail] = useState('');
   const [recoveryError, setRecoveryError] = useState('');
   const [recoverySaved, setRecoverySaved] = useState('');
@@ -24,10 +24,10 @@ export function useRecoveryEmail(userEmail: string | undefined, closeModal: () =
     if (!emailRegex.test(recoveryEmail.trim())) { setRecoveryError('Please enter a valid email address.'); return; }
     setRecoverySending(true);
     try {
-      const res = await fetch(`${SERVER_URL}/user/recovery-email/send-code`, {
+      const res = await fetch(`${AUTH_SERVER_URL}/user/recovery-email/send-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: userEmail, recoveryEmail: recoveryEmail.trim() }),
+        body: JSON.stringify({ recoveryEmail: recoveryEmail.trim() }),
       });
       if (!res.ok) { const d = await res.json(); setRecoveryError(d.error || 'Failed to send code.'); return; }
       setRecoveryStep('otp');
@@ -43,10 +43,10 @@ export function useRecoveryEmail(userEmail: string | undefined, closeModal: () =
     if (!recoveryOtp.trim()) { setRecoveryError('Please enter the verification code.'); return; }
     setModalLoading(true);
     try {
-      const res = await fetch(`${SERVER_URL}/user/recovery-email`, {
+      const res = await fetch(`${AUTH_SERVER_URL}/user/recovery-email`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: userEmail, otp: recoveryOtp.trim() }),
+        body: JSON.stringify({ otp: recoveryOtp.trim() }),
       });
       const data = await res.json();
       if (!res.ok) { setRecoveryError(data.error || 'Verification failed.'); return; }

@@ -10,10 +10,9 @@ import { View, Text, Modal, TouchableOpacity, StyleSheet, ScrollView, Platform, 
 import ActivityIndicator from '../../../components/common/AivorahLoader';
 import { Feather } from '@expo/vector-icons';
 import { useTheme } from '../../../context/ThemeContext';
-import { useAuth } from '../../../context/AuthContext';
 import { spacing, radius, fonts } from '../../../theme';
 import type { AppColors } from '../../../theme';
-import SERVER_URL from '../../../config/serverUrl';
+import SCHOOL_ADMIN_SERVER_URL from '../../../config/schoolAdminServerUrl';
 
 type School = { id: string; name: string };
 type GradeStruct = { name: string; sections: string[] };
@@ -21,8 +20,6 @@ type GradeStruct = { name: string; sections: string[] };
 export default function ConnectSchoolModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  const { user } = useAuth();
-  const email = user?.email || '';
 
   const [schools, setSchools] = useState<School[]>([]);
   const [loadingSchools, setLoadingSchools] = useState(false);
@@ -44,7 +41,7 @@ export default function ConnectSchoolModal({ visible, onClose }: { visible: bool
     setGrade(''); setSection(''); setOpenPicker(null); setStructure([]);
     if (!schoolId) return;
     setLoadingStructure(true);
-    fetch(`${SERVER_URL}/user/school-structure?schoolId=${encodeURIComponent(schoolId)}`)
+    fetch(`${SCHOOL_ADMIN_SERVER_URL}/school-access/structure?schoolId=${encodeURIComponent(schoolId)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Could not load grades'))))
       .then((data) => setStructure(Array.isArray(data?.grades) ? data.grades : []))
       .catch(() => setStructure([]))
@@ -59,7 +56,7 @@ export default function ConnectSchoolModal({ visible, onClose }: { visible: bool
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resets + kicks off data fetch below on modal open, external sync
     setSchoolId(null); setGrade(''); setSection(''); setParentEmail(''); setError(''); setDone(null);
     setLoadingSchools(true);
-    fetch(`${SERVER_URL}/user/schools`)
+    fetch(`${SCHOOL_ADMIN_SERVER_URL}/school-access/schools`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Could not load schools'))))
       .then((data) => setSchools(Array.isArray(data) ? data : []))
       .catch((e) => setError(e?.message || 'Could not load schools'))
@@ -70,10 +67,10 @@ export default function ConnectSchoolModal({ visible, onClose }: { visible: bool
     if (!schoolId) { setError('Please choose your school first.'); return; }
     setSubmitting(true); setError('');
     try {
-      const res = await fetch(`${SERVER_URL}/user/request-school-access`, {
+      const res = await fetch(`${SCHOOL_ADMIN_SERVER_URL}/school-access/request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, schoolId, grade: grade.trim() || undefined, section: section.trim() || undefined, parentEmail: parentEmail.trim() || undefined }),
+        body: JSON.stringify({ schoolId, grade: grade.trim() || undefined, section: section.trim() || undefined, parentEmail: parentEmail.trim() || undefined }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || 'Failed to submit request');
@@ -192,7 +189,7 @@ export default function ConnectSchoolModal({ visible, onClose }: { visible: bool
                 )
               )}
 
-              <Text style={styles.fieldLabel}>Parent / Guardian Email (For Family Portal Verification)</Text>
+              <Text style={styles.fieldLabel}>Parent / Guardian Email (the school will see it)</Text>
               <TextInput
                 style={styles.input}
                 placeholder="parent@example.com (Required if < 14, Optional if 14+)"

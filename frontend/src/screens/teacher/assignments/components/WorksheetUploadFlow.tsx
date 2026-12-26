@@ -7,7 +7,6 @@ import type { StudentItem } from '../types';
 
 const IS_WEB = Platform.OS === 'web';
 import { generateQuizHTMLPreview } from '../utils/quizHtml';
-import SERVER_URL from '../../../../config/serverUrl';
 import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 import { AssignmentCommonFields } from './AssignmentCommonFields';
 import { AssignToPicker } from './AssignToPicker';
@@ -43,9 +42,6 @@ export function WorksheetUploadFlow(props: {
   interactiveQuiz: any; generatingInteractiveQuiz: boolean; generateInteractiveQuiz: () => void;
   setShowInteractivePreview: (v: boolean) => void;
   teacherEmail: string;
-  setLoadingSavedQuizzes: (v: boolean) => void;
-  setShowReuseQuizModal: (v: boolean) => void;
-  setSavedQuizzes: (v: any[]) => void;
   setStudentPreviewHtml: (html: string) => void;
   assignTo: 'all' | 'specific'; setAssignTo: (v: 'all' | 'specific') => void;
   selectedStudent: StudentItem | null; setSelectedStudent: (s: StudentItem | null) => void;
@@ -64,7 +60,7 @@ export function WorksheetUploadFlow(props: {
     curriculum, setCurriculum, effectiveCurriculum, curriculumOptions, teacherCurriculum,
     chapter, setChapter, topicsLoading, availableTopics, dueDate, setDueDate,
     interactiveQuiz, generatingInteractiveQuiz, generateInteractiveQuiz, setShowInteractivePreview,
-    teacherEmail, setLoadingSavedQuizzes, setShowReuseQuizModal, setSavedQuizzes, setStudentPreviewHtml,
+    teacherEmail, setStudentPreviewHtml,
     assignTo, setAssignTo, selectedStudent, setSelectedStudent, studentSearch, setStudentSearch,
     students, studentsLoaded, formError, colors, gold, styles, preparedName,
   } = props;
@@ -171,30 +167,6 @@ export function WorksheetUploadFlow(props: {
       {/* ── Generate Interactive Quiz (Step 2 of upload wizard) ── */}
       {uploadStep === 2 && docFiles.length > 0 && !extractingQuestions && (
         <View style={{ gap: 12 }}>
-          {/* Reuse saved quiz */}
-          {!interactiveQuiz && !generatingInteractiveQuiz && (
-            <TouchableOpacity
-              style={{ padding: 14, borderRadius: 12, borderWidth: 1.5, borderColor: colors.textDim + '40', backgroundColor: 'transparent', flexDirection: 'row', alignItems: 'center', gap: 10 }}
-              onPress={async () => {
-                setLoadingSavedQuizzes(true);
-                setShowReuseQuizModal(true);
-                try {
-                  const params = new URLSearchParams();
-                  if (subject) params.set('subject', subject);
-                  if (grade) params.set('grade', grade);
-                  if (teacherEmail) params.set('teacherId', teacherEmail);
-                  const res = await fetch(`${SERVER_URL}/quiz/list?${params.toString()}`);
-                  const d = await res.json();
-                  setSavedQuizzes(d.quizzes || []);
-                } catch { setSavedQuizzes([]); }
-                setLoadingSavedQuizzes(false);
-              }}
-              activeOpacity={0.8}
-            >
-              <Feather name="copy" size={18} color={colors.textDim} />
-              <Text style={{ fontSize: 13, fontWeight: '600', color: colors.textDim }}>Reuse a saved quiz</Text>
-            </TouchableOpacity>
-          )}
           <TouchableOpacity
             style={{ padding: 16, borderRadius: 14, borderWidth: 1.5,
               borderColor: interactiveQuiz ? colors.accentGreen + '60' : gold + '60',

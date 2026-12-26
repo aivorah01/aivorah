@@ -11,8 +11,8 @@ function jsonRes(data: any, ok = true) {
 
 const mockCloseModal = jest.fn();
 
-function Harness({ userEmail = 'a@a.com' }: { userEmail?: string }) {
-  const h = useRecoveryEmail(userEmail, mockCloseModal);
+function Harness() {
+  const h = useRecoveryEmail(mockCloseModal);
   return (
     <>
       <Text testID="recoveryError">{h.recoveryError}</Text>
@@ -70,7 +70,7 @@ describe('useRecoveryEmail — send code', () => {
 
     await waitFor(() => expect(screen.getByTestId('recoveryStep').props.children).toBe('otp'));
     expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/user/recovery-email/send-code'), expect.objectContaining({
-      body: JSON.stringify({ email: 'a@a.com', recoveryEmail: 'backup@b.com' }),
+      body: JSON.stringify({ recoveryEmail: 'backup@b.com' }),
     }));
   });
 

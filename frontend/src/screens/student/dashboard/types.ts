@@ -1,18 +1,3 @@
-export interface CurriculumTopic {
-  grade: string;
-  subject: string;
-  unit: string;
-  topic: string;
-  content_type: string;
-}
-
-export interface CurriculumData {
-  grades: string[];
-  topics: CurriculumTopic[];
-  grouped: Record<string, Record<string, { topic: string; unit: string }[]>>;
-  totalTopics: number;
-}
-
 export interface UpcomingDeadline {
   id: string;
   title: string;

@@ -74,9 +74,9 @@ describe('useQuizSession — starting a challenge', () => {
     expect(global.fetch).not.toHaveBeenCalled();
   });
 
-  test('fetches real quiz questions and maps server option-index answers to the option string', async () => {
+  test('fetches real quiz questions from live generation', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B', 'C'], correct: 1 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B', 'C'], correct: 1 }] });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -89,15 +89,15 @@ describe('useQuizSession — starting a challenge', () => {
     expect(screen.getByTestId('visible').props.children).toBe('true');
   });
 
-  test('a curated challenge with predefined questions serves them directly, never calling the monolith live-generation endpoint', async () => {
-    const ncertQuizMock = jest.fn();
+  test('a curated challenge with predefined questions serves them directly, never calling live generation', async () => {
+    const liveQuizMock = jest.fn();
     global.fetch = jest.fn((url: string) => {
       if (url.includes('/challenges/c1/questions')) {
         return jsonRes([
           { question: 'Predefined Q1', options: ['A', 'B', 'C', 'D'], correct: 2, explanation: 'Because.', questionType: 'mcq' },
         ]);
       }
-      if (url.includes('/ncert/quiz')) { ncertQuizMock(); return jsonRes({ questions: [] }); }
+      if (url.includes('/assignments/generate-quiz')) { liveQuizMock(); return jsonRes({ questions: [] }); }
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -107,13 +107,13 @@ describe('useQuizSession — starting a challenge', () => {
 
     await waitFor(() => expect(screen.getByTestId('loading').props.children).toBe('false'));
     expect(screen.getByTestId('questionsCount').props.children).toBe(1);
-    expect(ncertQuizMock).not.toHaveBeenCalled();
+    expect(liveQuizMock).not.toHaveBeenCalled();
   });
 
   test('a challenge with no predefined questions falls back to the live-generation endpoint', async () => {
     global.fetch = jest.fn((url: string) => {
       if (url.includes('/challenges/c1/questions')) return jsonRes([]);
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Generated Q1', options: ['A', 'B'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Generated Q1', options: ['A', 'B'], correct: 0 }] });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -128,7 +128,7 @@ describe('useQuizSession — starting a challenge', () => {
   test('auto-assigns an unassigned challenge before fetching questions, capturing the real new assignmentId', async () => {
     global.fetch = jest.fn((url: string, opts: any) => {
       if (url.includes('/challenges/assign')) return jsonRes({ id: 'new-asg-99' });
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [] });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -142,7 +142,7 @@ describe('useQuizSession — starting a challenge', () => {
   test('a failed auto-assign alerts and closes the quiz instead of letting an unsubmittable quiz open (Bug 2)', async () => {
     global.fetch = jest.fn((url: string) => {
       if (url.includes('/challenges/assign')) return jsonRes({}, false);
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [] });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -155,7 +155,7 @@ describe('useQuizSession — starting a challenge', () => {
     expect(screen.getByTestId('visible').props.children).toBe('false');
     expect(screen.getByTestId('assignmentId').props.children).toBe('null');
     // The question-fetch never runs once assign has failed — nothing to answer.
-    expect(global.fetch).not.toHaveBeenCalledWith(expect.stringContaining('/ncert/quiz'), expect.anything());
+    expect(global.fetch).not.toHaveBeenCalledWith(expect.stringContaining('/assignments/generate-quiz'), expect.anything());
   });
 
   test('a network error during start alerts and closes the quiz, not a silent failure (Bug 2)', async () => {
@@ -175,7 +175,7 @@ describe('useQuizSession — timer', () => {
   test('a positive timeLimitMinutes starts a real countdown in seconds', async () => {
     jest.useFakeTimers({ advanceTimers: true });
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
       return jsonRes({});
     }) as any;
 
@@ -198,7 +198,7 @@ describe('useQuizSession — timer', () => {
 
   test('a zero timeLimitMinutes never sets a countdown', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [] });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -213,7 +213,7 @@ describe('useQuizSession — timer', () => {
   test('the timer reaching 0 auto-submits the real quiz with whatever answers exist so far', async () => {
     jest.useFakeTimers({ advanceTimers: true });
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B'], correct: 0 }] });
       if (url.includes('/complete')) return jsonRes({ score: 0, xpAwarded: 0 });
       return jsonRes({});
     }) as any;
@@ -257,7 +257,7 @@ describe('useQuizSession — submitting', () => {
 
   test('scores real answers, posts the real score, awards XP, and reports completion', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B'], correct: 0 }, { question: 'Q2', options: ['A', 'B'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B'], correct: 0 }, { question: 'Q2', options: ['A', 'B'], correct: 0 }] });
       if (url.includes('/complete')) return jsonRes({ score: 50, xpAwarded: 50 });
       if (url.includes('/leaderboard')) return jsonRes({ leaderboard: [{ id: 's1', xp: 50 }] });
       return jsonRes({});
@@ -278,7 +278,7 @@ describe('useQuizSession — submitting', () => {
 
   test('a zero xpAwarded still completes the challenge (counter must go up even with no XP)', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B'], correct: 1 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A', 'B'], correct: 1 }] });
       if (url.includes('/complete')) return jsonRes({ score: 0, xpAwarded: 0 });
       return jsonRes({});
     }) as any;
@@ -296,7 +296,7 @@ describe('useQuizSession — submitting', () => {
 
   test('a leaderboard fetch failure after submit is swallowed, result still shows', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
       if (url.includes('/complete')) return jsonRes({ score: 100, xpAwarded: 100 });
       if (url.includes('/leaderboard')) return Promise.reject(new Error('down'));
       return jsonRes({});
@@ -314,7 +314,7 @@ describe('useQuizSession — submitting', () => {
 
   test('a non-ok /complete response alerts the student instead of silently doing nothing (Bug 2)', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
       if (url.includes('/complete')) return jsonRes({}, false);
       return jsonRes({});
     }) as any;
@@ -333,7 +333,7 @@ describe('useQuizSession — submitting', () => {
 
   test('a network error during submit alerts instead of silently doing nothing (Bug 2)', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
       if (url.includes('/complete')) return Promise.reject(new Error('down'));
       return jsonRes({});
     }) as any;
@@ -358,7 +358,7 @@ describe('useQuizSession — allAnswered', () => {
 
   test('is true only once every question has a non-blank answer', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }, { question: 'Q2', options: ['A'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }, { question: 'Q2', options: ['A'], correct: 0 }] });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();
@@ -377,7 +377,7 @@ describe('useQuizSession — allAnswered', () => {
 describe('useQuizSession — closing', () => {
   test('closeQuiz resets visibility, active challenge, and questions', async () => {
     global.fetch = jest.fn((url: string) => {
-      if (url.includes('/ncert/quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
+      if (url.includes('/assignments/generate-quiz')) return jsonRes({ questions: [{ question: 'Q1', options: ['A'], correct: 0 }] });
       return jsonRes({});
     }) as any;
     const user = userEvent.setup();

@@ -186,7 +186,6 @@ export function useParentAssignments() {
   }).length;
   const totalStudyMins = childStats?.studyTimeMinutes ?? 0;
   const completionPct = assignments.length > 0 ? Math.round((completed / assignments.length) * 100) : 0;
-  const onTrackPct = childStats ? Math.round(((childStats.currentStreak ?? 0) / 7) * 100) : null;
 
   function resetForm() {
     setTitle(''); setChapter(''); setDueDate(''); setNote('');
@@ -258,7 +257,7 @@ export function useParentAssignments() {
   return {
     parentEmail, children, selectedIdx, setSelectedIdx, child,
     activeFilter, setActiveFilter, filtered, assignments, assignmentsChildId,
-    loading, completed, pending, overdue, totalStudyMins, completionPct, onTrackPct,
+    loading, completed, pending, overdue, totalStudyMins, completionPct,
     showModal, setShowModal, reportAssignment, setReportAssignment,
     detailAssignment, setDetailAssignment,
     title, setTitle, subject: effectiveSubject, setSubject, subjectOptions: effectiveSubjectOptions,

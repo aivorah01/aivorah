@@ -37,6 +37,7 @@ export interface AccessRequest {
   age?: number | null;
   isUnder14?: boolean;
   parents: AccessRequestParent[];
+  requestedParentEmail?: string | null; // typed in the request; not linked to the student
   created_at: string;
   phone?: string | null;
 }

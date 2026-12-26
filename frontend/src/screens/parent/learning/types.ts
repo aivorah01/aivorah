@@ -7,24 +7,11 @@ export interface Child {
   school?: string;
 }
 
-export interface TopicAnalytics {
-  subject: string;
-  grade: string;
-  aiChats: number;
-  avgScore: number | null;
-  quizCount: number;
-  minutesSpent: number;
-  lastActivity: string;
-  hasActivity: boolean;
-}
-
 export interface ChildReport {
-  childEmail: string;
   totalMinutes: number;
   totalAIChats: number;
   avgScore: number | null;
   topicCount: number;
-  topics: Record<string, TopicAnalytics>;
 }
 
 export interface SubjectMeta {

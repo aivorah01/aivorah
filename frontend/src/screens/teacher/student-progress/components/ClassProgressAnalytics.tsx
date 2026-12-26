@@ -251,7 +251,8 @@ function makeStyles(colors: AppColors) {
     panel: { backgroundColor: colors.cardDark, borderColor: colors.borderColor, borderWidth: 1, borderRadius: 15, padding: 16, gap: 10 },
     columns: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     stack: { gap: 12 },
-    column: { flexGrow: 1, flexBasis: 0, minWidth: 0, gap: 10 },
+    // minWidth: rows wrap their button below instead of squeezing a name to one letter per line.
+    column: { flexGrow: 1, flexBasis: 0, minWidth: 140, gap: 10 },
     controls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 },
     row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingVertical: 5 },
     barRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },
