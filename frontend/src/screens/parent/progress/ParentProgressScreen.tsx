@@ -7,6 +7,7 @@ import { spacing, radius, fonts } from '../../../theme';
 import Header from '../../../components/common/Header';
 import ScreenLayout from '../../../components/common/ScreenLayout';
 import { useTheme } from '../../../context/ThemeContext';
+import type { SubjectProgress } from './services/parentProgressService';
 import { useParentProgress } from './hooks/useParentProgress';
 import { makeStyles, AV } from './styles';
 import PracticeSummary from '../../../features/practice/PracticeSummary';
@@ -72,8 +73,8 @@ export default function ParentProgressScreen({ navigation, route }: any) {
 
   // Derived data
   const completedTopics: string[] = stats?.completedTopics ?? [];
-  const totalTopics = stats?.totalTopics || completedTopics.length || 1;
-  const progressPct = Math.min(100, Math.round((completedTopics.length / totalTopics) * 100));
+  const totalTopics: number = stats?.totalTopics || 0; // 0: the syllabus could not be read
+  const progressPct = totalTopics ? Math.min(100, Math.round((completedTopics.length / totalTopics) * 100)) : 0;
   const actMax = 240; // full bar = 4 hours (240 min); goal line (2h) sits at the halfway mark
   const totalWeekMins = weekly.reduce((a, b) => a + b, 0);
   const topics: any[] = practiceInsights?.topics ?? [];
@@ -97,54 +98,15 @@ export default function ParentProgressScreen({ navigation, route }: any) {
     return list.slice(0, 4);
   }, [topics, stats, gold, goldLight]);
 
-  // Subject progress — derived from completedTopics + practice insights
-  const subjectProgress: any[] = useMemo(() => {
-    // Use server-provided subjectProgress if available
-    if (stats?.subjectProgress && Array.isArray(stats.subjectProgress)) {
-      return stats.subjectProgress;
-    }
-    // Derive: keyword-based topic → subject mapping
-    // Colors match LearningPathsScreen SUBJECT_META exactly
-    const SUBJECT_MAP: Record<string, { label: string; icon: string; color: string; gradFrom: string; gradTo: string; keywords: string[] }> = {
-      Mathematics:      { label: 'Mathematics',  icon: 'trending-up', color: '#BAA467', gradFrom: '#BAA467', gradTo: '#C9B078', keywords: ['addition','subtraction','multiplication','division','fraction','decimal','algebra','geometry','number','calculation','percentage','ratio','currency','barter','coins','money','weight','measurement','time','data','graph','symmetry','area','perimeter'] },
-      Science:          { label: 'Science',       icon: 'zap',         color: '#BAA467', gradFrom: '#BAA467', gradTo: '#C9B078', keywords: ['plant','animal','adaptation','habitat','living','force','energy','matter','light','sound','water','air','body','health','food','nutrition','environment','soil','rock','weather','electricity','magnet'] },
-      English:          { label: 'English',       icon: 'book-open',   color: '#BAA467', gradFrom: '#BAA467', gradTo: '#C9B078', keywords: ['reading','writing','grammar','poem','story','comprehension','vocabulary','verb','noun','adjective','adverb','sentence','paragraph','letter','punctuation','spelling','language','composition'] },
-      'Social Studies': { label: 'Social Studies', icon: 'globe',      color: '#BAA467', gradFrom: '#BAA467', gradTo: '#C9B078', keywords: ['history','geography','community','culture','map','country','economics','trade','government','citizen','society','family','festival','tradition','heritage','resource','agriculture','industry','transport','communication','continent','climate'] },
-    };
-    const subjectCounts: Record<string, { total: number; completed: number }> = {};
-    Object.keys(SUBJECT_MAP).forEach(s => { subjectCounts[s] = { total: 0, completed: 0 }; });
-
-    // Count completed topics per subject
-    completedTopics.forEach(topic => {
-      const lower = topic.toLowerCase();
-      for (const [subj, meta] of Object.entries(SUBJECT_MAP)) {
-        if (meta.keywords.some(k => lower.includes(k))) {
-          subjectCounts[subj].completed++;
-          subjectCounts[subj].total++;
-          return;
-        }
-      }
-      // Default unmatched to Mathematics
-      subjectCounts['Mathematics'].completed++;
-      subjectCounts['Mathematics'].total++;
-    });
-
-    // Use totalTopics split equally if no matches
-    const totalPerSubject = Math.max(1, Math.floor(totalTopics / 4));
-    return Object.entries(SUBJECT_MAP).map(([key, meta]) => {
-      const counts = subjectCounts[key];
-      const effectiveTotal = Math.max(counts.total, totalPerSubject);
-      const pct = Math.min(100, Math.round((counts.completed / effectiveTotal) * 100));
-      return { label: meta.label, icon: meta.icon, color: meta.color, gradFrom: meta.gradFrom, gradTo: meta.gradTo, pct, completed: counts.completed, total: effectiveTotal };
-    }).filter(s => s.completed > 0 || completedTopics.length === 0);
-  }, [stats, completedTopics, totalTopics]);
+  // Finished topics against the child's own syllabus (parentProgressService)
+  const subjectProgress: SubjectProgress[] = stats?.subjectProgress ?? [];
 
   // Achievements derived from stats
   const achievements: any[] = useMemo(() => {
     const list: any[] = [];
     if (completedTopics.length >= 1) list.push({ icon: 'star', color: gold, label: 'First Steps', sub: `Completed ${completedTopics.length} topic${completedTopics.length !== 1 ? 's' : ''}` });
     if ((stats?.currentStreak ?? 0) >= 2) list.push({ icon: 'activity', color: gold,  label: 'Streak Starter', sub: `${stats.currentStreak} day streak` });
-    if (completedTopics.length >= 5) list.push({ icon: 'zap',  color: goldLight, label: 'Quick Learner',  sub: `Completed ${completedTopics.length} topics` });
+    if (completedTopics.length >= 5) list.push({ icon: 'zap',  color: goldLight, label: '5 Topics Done',  sub: `Completed ${completedTopics.length} topics` });
     const perfect = topics.find(t => t.latestScore === 100);
     if (perfect) list.push({ icon: 'award', color: gold,  label: 'Perfect Score',  sub: `100% in ${perfect.topic}` });
     return list;
@@ -233,7 +195,7 @@ export default function ParentProgressScreen({ navigation, route }: any) {
                     </View>
                     <View>
                       <Text style={[styles.cardTitle, { color: colors.textMain }]}>Curriculum Progress</Text>
-                      <Text style={{ fontFamily: fonts.serif, fontSize: 10, color: colors.textDim }}>{completedTopics.length} of {totalTopics} topics completed</Text>
+                      <Text style={{ fontFamily: fonts.serif, fontSize: 10, color: colors.textDim }}>{totalTopics ? `${completedTopics.length} of ${totalTopics} topics completed` : `${completedTopics.length} topics completed`}</Text>
                     </View>
                   </View>
 
@@ -344,23 +306,23 @@ export default function ParentProgressScreen({ navigation, route }: any) {
 
                   {subjectProgress.length === 0 ? (
                     <View style={{ alignItems: 'center', paddingVertical: 12 }}>
-                      <Text style={{ fontFamily: fonts.serif, fontSize: 11, color: colors.textDim, textAlign: 'center' }}>Complete topics to see subject breakdown</Text>
+                      <Text style={{ fontFamily: fonts.serif, fontSize: 11, color: colors.textDim, textAlign: 'center' }}>Subject totals are not available</Text>
                     </View>
                   ) : (
                     subjectProgress.map((s, i) => (
                       <View key={s.label} style={{ marginBottom: i < subjectProgress.length - 1 ? 11 : 0 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                           <View style={[styles.subjectIcon, { backgroundColor: gold + '20', borderWidth: 1, borderColor: gold + '40' }]}>
-                            <Feather name={s.icon as any} size={13} color={gold} />
+                            <Feather name="book-open" size={13} color={gold} />
                           </View>
                           <Text style={{ flex: 1, fontFamily: fonts.serif, fontSize: 12, fontWeight: '600', color: colors.textMain }}>{s.label}</Text>
-                          <Text style={{ fontFamily: fonts.serif, fontSize: 12, fontWeight: '800', color: gold }}>{s.pct}%</Text>
+                          <Text style={{ fontFamily: fonts.serif, fontSize: 12, fontWeight: '800', color: gold }}>{s.completed}/{s.total} · {s.pct}%</Text>
                         </View>
                         <View style={[styles.subjTrack, { backgroundColor: isDark ? '#1E1A0E' : AV.sand, marginLeft: 38 }]}>
                           <LinearGradient
                             colors={[gold, goldLight]}
                             start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
-                            style={[styles.subjFill, { width: `${Math.max(s.pct, 3)}%` as any }]}
+                            style={[styles.subjFill, { width: `${s.pct}%` as any }]}
                           />
                         </View>
                       </View>
