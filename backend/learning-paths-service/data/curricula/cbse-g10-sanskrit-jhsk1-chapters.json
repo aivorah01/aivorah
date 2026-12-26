@@ -1,0 +1,110 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 10",
+ "subject": "Sanskrit",
+ "code": "jhsk1",
+ "book": "शेमुषी भाग 2 (Shemushi 2)",
+ "imageSubject": "Sanskrit",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "jhsk101.pdf",
+   "title": "शुचिपर्यावरणम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk101.pdf",
+   "pdfFiles": [
+    "jhsk101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "jhsk102.pdf",
+   "title": "बुद्धिर्बलवती सदा",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk102.pdf",
+   "pdfFiles": [
+    "jhsk102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "jhsk103.pdf",
+   "title": "शिशुलालनम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk103.pdf",
+   "pdfFiles": [
+    "jhsk103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "jhsk104.pdf",
+   "title": "जननी तुल्यवत्सला",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk104.pdf",
+   "pdfFiles": [
+    "jhsk104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "jhsk105.pdf",
+   "title": "सुभाषितानि",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk105.pdf",
+   "pdfFiles": [
+    "jhsk105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "jhsk106.pdf",
+   "title": "सौहार्दं प्रकृतेः शोभा",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk106.pdf",
+   "pdfFiles": [
+    "jhsk106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "jhsk107.pdf",
+   "title": "विचित्रः साक्षी",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk107.pdf",
+   "pdfFiles": [
+    "jhsk107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "jhsk108.pdf",
+   "title": "सूक्तयः",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk108.pdf",
+   "pdfFiles": [
+    "jhsk108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "jhsk109.pdf",
+   "title": "भूकम्पविभीषिका",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk109.pdf",
+   "pdfFiles": [
+    "jhsk109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "jhsk110.pdf",
+   "title": "अन्योक्तयः",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/sanskrit/jhsk110.pdf",
+   "pdfFiles": [
+    "jhsk110.pdf"
+   ]
+  }
+ ]
+}

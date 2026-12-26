@@ -7,24 +7,8 @@
  "chapters": [
   {
    "chapter": 1,
-   "pdfFile": "jess302.pdf",
-   "title": "Nationalism in India",
-   "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "1.1",
-     "title": "The Idea of Satyagraha"
-    }
-   ],
-   "bookPath": "grade10/social_science/jess302.pdf",
-   "pdfFiles": [
-    "jess302.pdf"
-   ]
-  },
-  {
-   "chapter": 2,
    "pdfFile": "jess301.pdf",
-   "title": "Events and Processes Section I",
+   "title": "The Rise of Nationalism in Europe",
    "kind": "Non-fiction",
    "bookPath": "grade10/social_science/jess301.pdf",
    "pdfFiles": [
@@ -46,9 +30,35 @@
    ]
   },
   {
+   "chapter": 2,
+   "pdfFile": "jess302.pdf",
+   "title": "Nationalism in India",
+   "kind": "Non-fiction",
+   "subtopics": [
+    {
+     "section": "1.1",
+     "title": "The Idea of Satyagraha"
+    }
+   ],
+   "bookPath": "grade10/social_science/jess302.pdf",
+   "pdfFiles": [
+    "jess302.pdf"
+   ]
+  },
+  {
    "chapter": 3,
+   "pdfFile": "jess303.pdf",
+   "title": "The Making of a Global World",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/social_science/jess303.pdf",
+   "pdfFiles": [
+    "jess303.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
    "pdfFile": "jess304.pdf",
-   "title": "The Age of Industrialisation the Age",
+   "title": "The Age of Industrialisation",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -67,6 +77,16 @@
    "bookPath": "grade10/social_science/jess304.pdf",
    "pdfFiles": [
     "jess304.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "jess305.pdf",
+   "title": "Print Culture and the Modern World",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/social_science/jess305.pdf",
+   "pdfFiles": [
+    "jess305.pdf"
    ]
   }
  ]

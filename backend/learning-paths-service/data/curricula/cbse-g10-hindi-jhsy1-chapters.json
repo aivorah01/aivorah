@@ -1,0 +1,40 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 10",
+ "subject": "Hindi",
+ "code": "jhsy1",
+ "book": "संचयन भाग 2 (Sanchayan 2)",
+ "imageSubject": "Hindi",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "jhsy101.pdf",
+   "title": "हरिहर काका",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/hindi/jhsy101.pdf",
+   "pdfFiles": [
+    "jhsy101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "jhsy102.pdf",
+   "title": "सपनों के-से दिन",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/hindi/jhsy102.pdf",
+   "pdfFiles": [
+    "jhsy102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "jhsy103.pdf",
+   "title": "टोपी शुक्ला",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/hindi/jhsy103.pdf",
+   "pdfFiles": [
+    "jhsy103.pdf"
+   ]
+  }
+ ]
+}

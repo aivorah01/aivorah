@@ -190,12 +190,6 @@
    "pdfFile": "jesc111.pdf",
    "title": "Electricity",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "11.1",
-     "title": "ELECTRIC CURRENT AND CIRCUIT"
-    }
-   ],
    "bookPath": "grade10/science/jesc111.pdf",
    "pdfFiles": [
     "jesc111.pdf"

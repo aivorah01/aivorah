@@ -1,0 +1,40 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 10",
+ "subject": "Hindi",
+ "code": "jhkr1",
+ "book": "कृतिका भाग 2 (Kritika 2)",
+ "imageSubject": "Hindi",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "jhkr101.pdf",
+   "title": "माता का अँचल",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/hindi/jhkr101.pdf",
+   "pdfFiles": [
+    "jhkr101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "jhkr102.pdf",
+   "title": "साना-साना हाथ जोड़ि",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/hindi/jhkr102.pdf",
+   "pdfFiles": [
+    "jhkr102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "jhkr103.pdf",
+   "title": "मैं क्यों लिखता हूँ?",
+   "kind": "Non-fiction",
+   "bookPath": "grade10/hindi/jhkr103.pdf",
+   "pdfFiles": [
+    "jhkr103.pdf"
+   ]
+  }
+ ]
+}

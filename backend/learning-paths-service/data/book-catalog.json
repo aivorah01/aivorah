@@ -14,62 +14,75 @@
   "hidden": false
  },
  "jeff1": {
+  "title": "First Flight",
   "grade": 10,
   "subject": "English",
   "chapters": 9,
   "withLessons": 9,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "jefp1": {
+  "title": "Footprints without Feet",
   "grade": 10,
   "subject": "English",
   "chapters": 9,
   "withLessons": 9,
-  "hidden": false
+  "hidden": false,
+  "rank": 2
  },
  "jewe2": {
+  "title": "Words and Expressions 2",
   "grade": 10,
   "subject": "English",
   "chapters": 7,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 3
  },
  "jhks1": {
+  "title": "क्षितिज भाग 2 (Kshitij 2)",
   "grade": 10,
   "subject": "Hindi",
   "chapters": 12,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 12,
+  "hidden": false,
+  "rank": 1
  },
  "jhsc1": {
   "grade": 10,
   "subject": "Hindi",
   "chapters": 13,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "jhsp1": {
+  "title": "स्पर्श भाग 2 (Sparsh 2)",
   "grade": 10,
   "subject": "Hindi",
   "chapters": 14,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 14,
+  "hidden": false,
+  "rank": 3
  },
  "jemh1": {
+  "title": "Mathematics",
   "grade": 10,
-  "subject": "Science",
+  "subject": "Mathematics",
   "chapters": 14,
-  "withLessons": 0,
+  "withLessons": 14,
   "hidden": false
  },
  "jehp1": {
+  "title": "Health and Physical Education",
   "grade": 10,
   "subject": "Health and Physical Education",
-  "chapters": 9,
-  "withLessons": 0,
+  "chapters": 10,
+  "withLessons": 10,
   "hidden": false
  },
  "jesc1": {
+  "title": "Science",
   "grade": 10,
   "subject": "Science",
   "chapters": 13,
@@ -77,32 +90,40 @@
   "hidden": false
  },
  "jess1": {
+  "title": "Contemporary India II",
   "grade": 10,
   "subject": "Social Science",
   "chapters": 7,
   "withLessons": 7,
-  "hidden": false
+  "hidden": false,
+  "rank": 2
  },
  "jess2": {
+  "title": "Understanding Economic Development",
   "grade": 10,
   "subject": "Social Science",
   "chapters": 5,
   "withLessons": 5,
-  "hidden": false
+  "hidden": false,
+  "rank": 4
  },
  "jess3": {
-  "grade": 10,
-  "subject": "Social Science",
-  "chapters": 3,
-  "withLessons": 3,
-  "hidden": false
- },
- "jess4": {
+  "title": "India and the Contemporary World II",
   "grade": 10,
   "subject": "Social Science",
   "chapters": 5,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 1
+ },
+ "jess4": {
+  "title": "Democratic Politics II",
+  "grade": 10,
+  "subject": "Social Science",
+  "chapters": 5,
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 3
  },
  "keac1": {
   "grade": 11,
@@ -1397,5 +1418,31 @@
   "withLessons": 6,
   "hidden": false,
   "rank": 2
+ },
+ "jhkr1": {
+  "title": "कृतिका भाग 2 (Kritika 2)",
+  "grade": 10,
+  "subject": "Hindi",
+  "chapters": 3,
+  "withLessons": 3,
+  "hidden": false,
+  "rank": 2
+ },
+ "jhsy1": {
+  "title": "संचयन भाग 2 (Sanchayan 2)",
+  "grade": 10,
+  "subject": "Hindi",
+  "chapters": 3,
+  "withLessons": 3,
+  "hidden": false,
+  "rank": 4
+ },
+ "jhsk1": {
+  "title": "शेमुषी भाग 2 (Shemushi 2)",
+  "grade": 10,
+  "subject": "Sanskrit",
+  "chapters": 10,
+  "withLessons": 10,
+  "hidden": false
  }
 }
