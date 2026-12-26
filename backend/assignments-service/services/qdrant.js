@@ -60,14 +60,15 @@ async function searchContent({ vector, curriculum, grade, subject, topic, limit 
   if (contentType) must.push({ key: 'content_type', match: { value: contentType } });
 
   const targetCollection = collection || COLLECTION;
-  const results = await client.search(targetCollection, {
-    vector,
+  // @qdrant/js-client-rest 1.19+ has no `.search()`; `.query()` replaces it.
+  const response = await client.query(targetCollection, {
+    query: vector,
     limit,
     filter: must.length > 0 ? { must } : undefined,
     with_payload: true,
   });
 
-  return results;
+  return response.points;
 }
 
 // Robust grounding retrieval used by assignment/quiz generation. Routes to the
@@ -95,6 +96,11 @@ async function searchGrounding({ vector, curriculum, grade, subject, topic, limi
     // IB PYP → CBSE base (same collection), then NCERT base.
     attempts.push({ collection: IB_COLLECTION, curriculum: 'CBSE', grade: gradeNum ? `Grade ${gradeNum}` : grade, subject });
     if (gradeNum) attempts.push({ collection: COLLECTION, curriculum: 'NCERT', grade: parseInt(gradeNum, 10), subject });
+  }
+  if (norm === 'CBSE' && gradeNum) {
+    // The CBSE books are stored under the NCERT tag with an integer grade, so
+    // look there before relaxing the subject.
+    attempts.push({ collection: COLLECTION, curriculum: 'NCERT', grade: parseInt(gradeNum, 10), subject });
   }
   // Relax subject, then curriculum (keep grade), on the primary collection.
   attempts.push({ collection: primary.collection, curriculum: primary.qdrantCurriculum, grade: primary.qdrantGrade });
