@@ -1,16 +1,15 @@
 {
  "curriculum": "CBSE",
  "grade": "Grade 9",
- "subject": "English",
+ "subject": "Arts",
  "code": "iemr1",
- "imageSubject": "English",
+ "imageSubject": "Fine_Arts",
  "chapters": [
   {
    "chapter": 1,
    "pdfFile": "iemr101.pdf",
-   "title": "Introduction to the History of Arts 3 Theatre",
+   "title": "Introduction to the History of Arts",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr101.pdf",
    "pdfFiles": [
     "iemr101.pdf"
@@ -21,7 +20,6 @@
    "pdfFile": "iemr102.pdf",
    "title": "The Stage Is Yours",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr102.pdf",
    "pdfFiles": [
     "iemr102.pdf"
@@ -30,7 +28,7 @@
   {
    "chapter": 3,
    "pdfFile": "iemr103.pdf",
-   "title": "Sky Blue",
+   "title": "Symbols and Metaphors on Stage",
    "kind": "Non-fiction",
    "bookPath": "grade9/english/iemr103.pdf",
    "pdfFiles": [
@@ -40,9 +38,8 @@
   {
    "chapter": 4,
    "pdfFile": "iemr104.pdf",
-   "title": "Creativity in L ight and S ound",
+   "title": "Creativity in Light and Sound",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr104.pdf",
    "pdfFiles": [
     "iemr104.pdf"
@@ -51,7 +48,7 @@
   {
    "chapter": 5,
    "pdfFile": "iemr105.pdf",
-   "title": "Indian",
+   "title": "From Vision to Performance: Direction and Acting",
    "kind": "Non-fiction",
    "bookPath": "grade9/english/iemr105.pdf",
    "pdfFiles": [
@@ -61,7 +58,7 @@
   {
    "chapter": 6,
    "pdfFile": "iemr106.pdf",
-   "title": "Classical",
+   "title": "Music and Us",
    "kind": "Non-fiction",
    "bookPath": "grade9/english/iemr106.pdf",
    "pdfFiles": [
@@ -71,9 +68,8 @@
   {
    "chapter": 7,
    "pdfFile": "iemr107.pdf",
-   "title": "The S cience of M usic",
+   "title": "The Science of Music",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr107.pdf",
    "pdfFiles": [
     "iemr107.pdf"
@@ -82,7 +78,7 @@
   {
    "chapter": 8,
    "pdfFile": "iemr108.pdf",
-   "title": "Rdgaand Tala",
+   "title": "Rāga and Tāla",
    "kind": "Non-fiction",
    "bookPath": "grade9/english/iemr108.pdf",
    "pdfFiles": [
@@ -104,7 +100,6 @@
    "pdfFile": "iemr110.pdf",
    "title": "Components of Dance",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr110.pdf",
    "pdfFiles": [
     "iemr110.pdf"
@@ -115,7 +110,6 @@
    "pdfFile": "iemr111.pdf",
    "title": "Dance as Visual Storytelling",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr111.pdf",
    "pdfFiles": [
     "iemr111.pdf"
@@ -126,7 +120,6 @@
    "pdfFile": "iemr112.pdf",
    "title": "Cultural Connections Through Dance",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr112.pdf",
    "pdfFiles": [
     "iemr112.pdf"
@@ -135,7 +128,7 @@
   {
    "chapter": 13,
    "pdfFile": "iemr113.pdf",
-   "title": "Audience",
+   "title": "Dance Choreography",
    "kind": "Non-fiction",
    "bookPath": "grade9/english/iemr113.pdf",
    "pdfFiles": [
@@ -147,7 +140,6 @@
    "pdfFile": "iemr114.pdf",
    "title": "Exploring the Fundamentals of Visual Arts",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr114.pdf",
    "pdfFiles": [
     "iemr114.pdf"
@@ -158,7 +150,6 @@
    "pdfFile": "iemr115.pdf",
    "title": "Mediums and Techniques in Visual Art",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr115.pdf",
    "pdfFiles": [
     "iemr115.pdf"
@@ -169,7 +160,6 @@
    "pdfFile": "iemr116.pdf",
    "title": "Visual Composition",
    "kind": "Non-fiction",
-   "needsTitleReview": false,
    "bookPath": "grade9/english/iemr116.pdf",
    "pdfFiles": [
     "iemr116.pdf"

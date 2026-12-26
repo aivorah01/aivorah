@@ -1,0 +1,1844 @@
+[
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh201.pdf",
+  "unit_no": 1,
+  "unit_title": "Propositions and their Converses",
+  "section_no": 1,
+  "section_title": "Propositions, Converses and Counterexamples",
+  "page_from": 1,
+  "page_to": 3,
+  "tutor": {
+   "intro": "We will turn an \"if X then Y\" sentence around, and check whether the new sentence is also true.",
+   "keyIdea": "The converse of \"if X then Y\" is \"if Y then X\". One counterexample is enough to show that a statement is false.",
+   "examples": [
+    {
+     "title": "Multiples of 6 and 3",
+     "problem": "Statement: if a number is a multiple of 6, then it is a multiple of 3. Write the converse and check both statements.",
+     "page": 2,
+     "steps": [
+      {
+       "say": "The statement is true because 6 has 3 inside it.",
+       "show": "6k = 3 × 2k"
+      },
+      {
+       "say": "Now swap the two parts to get the converse.",
+       "show": "If a number is a multiple of 3, then it is a multiple of 6."
+      },
+      {
+       "say": "Test a multiple of 3 that is odd.",
+       "show": "9 = 3 × 3, but 9 ÷ 6 is not a whole number"
+      },
+      {
+       "say": "So 9 is a counterexample and the converse is false.",
+       "show": "Statement: true. Converse: false."
+      }
+     ],
+     "answer": "The statement is true. The converse is false, and 9 is a counterexample.",
+     "why": "A true statement does not make its converse true. Each one needs its own check.",
+     "hint": "Try some odd multiples of 3.",
+     "yourTurn": {
+      "question": "Write the converse of \"if a number ends in 0, then it is a multiple of 5\" and say if it is true.",
+      "answer": "If a number is a multiple of 5, then it ends in 0. It is false, because 15 is a multiple of 5."
+     }
+    },
+    {
+     "title": "Rain and wet roads",
+     "problem": "Statement: if it rains, then the road is wet. Is the converse always true?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Name the two parts.",
+       "show": "X: it rains. Y: the road is wet."
+      },
+      {
+       "say": "Swap them.",
+       "show": "Converse: if the road is wet, then it has rained."
+      },
+      {
+       "say": "Look for a case where Y is true and X is false.",
+       "show": "A water tanker leaked on the road."
+      }
+     ],
+     "answer": "No. The road can be wet for another reason, so the converse is not always true.",
+     "why": "The leaking tanker makes \"the road is wet\" true and \"it has rained\" false.",
+     "hint": "Can a road get wet in another way?",
+     "yourTurn": {
+      "question": "Give a counterexample to \"if an animal has wings, then it can fly\".",
+      "answer": "An ostrich, because it has wings and cannot fly."
+     }
+    },
+    {
+     "title": "Area and congruence",
+     "problem": "Statement: if two triangles are congruent, then they have the same area. Is the converse true?",
+     "page": 3,
+     "steps": [
+      {
+       "say": "Congruent triangles fit on each other exactly, so the statement is true.",
+       "show": "Same shape and size give the same area"
+      },
+      {
+       "say": "The converse says: same area, so congruent. Find two different triangles with area 12 sq. units.",
+       "show": "½ × 6 × 4 = 12"
+      },
+      {
+       "say": "Take another base and height.",
+       "show": "½ × 8 × 3 = 12"
+      },
+      {
+       "say": "One right triangle has legs 6 and 4, the other has legs 8 and 3. They do not fit on each other.",
+       "show": "12 = 12, but the sides differ"
+      }
+     ],
+     "answer": "The converse is false.",
+     "why": "Different bases and heights can give the same product.",
+     "hint": "Find two pairs of numbers with the same product.",
+     "yourTurn": {
+      "question": "Is the converse of \"if two squares are congruent, then they have the same area\" true?",
+      "answer": "Yes, because squares with the same area have the same side."
+     }
+    }
+   ],
+   "section": "Propositions, Converses and Counterexamples",
+   "pages": [
+    1,
+    3
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh201.pdf",
+  "unit_no": 1,
+  "unit_title": "Propositions and their Converses",
+  "section_no": 2,
+  "section_title": "Numbers, the Baudhāyana–Pythagoras Converse and False Claims",
+  "page_from": 2,
+  "page_to": 7,
+  "tutor": {
+   "intro": "We will prove a pair of statements that are both true, and use counterexamples to test claims about primes.",
+   "keyIdea": "Prove each direction on its own. To break a claim, find one case where it fails.",
+   "examples": [
+    {
+     "title": "Odd number of factors",
+     "problem": "Show with 36 that a perfect square has an odd number of factors.",
+     "page": 2,
+     "steps": [
+      {
+       "say": "Write the factors in pairs.",
+       "show": "1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6"
+      },
+      {
+       "say": "In the last pair the same number comes twice, so we count it once.",
+       "show": "6 × 6 gives only 6"
+      },
+      {
+       "say": "Count the factors.",
+       "show": "4 pairs × 2 + 1 = 9"
+      }
+     ],
+     "answer": "36 has 9 factors, which is an odd number.",
+     "why": "Only one factor can pair with itself, so a square has pairs of factors plus one more.",
+     "hint": "Which factor pairs with itself?",
+     "yourTurn": {
+      "question": "How many factors does 49 have?",
+      "answer": "3, because they are 1, 7 and 49"
+     }
+    },
+    {
+     "title": "Is it a right triangle?",
+     "problem": "The sides of a triangle are 9 cm, 40 cm and 41 cm. Is it right-angled?",
+     "page": 4,
+     "steps": [
+      {
+       "say": "Square the two shorter sides and add.",
+       "show": "9² + 40² = 81 + 1600 = 1681"
+      },
+      {
+       "say": "Square the longest side.",
+       "show": "41² = 1681"
+      },
+      {
+       "say": "The two values are equal, so we use the converse of the theorem.",
+       "show": "9² + 40² = 41²"
+      }
+     ],
+     "answer": "Yes. The right angle is opposite the side of 41 cm.",
+     "why": "The converse says that if a² + b² = c², then the triangle has a right angle.",
+     "hint": "Compare the sum of two squares with the square of the longest side.",
+     "yourTurn": {
+      "question": "Is a triangle with sides 5, 6 and 8 right-angled?",
+      "answer": "No, because 25 + 36 = 61 and 8² = 64"
+     }
+    },
+    {
+     "title": "A claim about primes",
+     "problem": "Claim: every number of the form 4n + 1 is prime, where n is a positive integer. Test it.",
+     "page": 6,
+     "steps": [
+      {
+       "say": "Try n = 1.",
+       "show": "4 × 1 + 1 = 5, which is prime"
+      },
+      {
+       "say": "Try n = 2.",
+       "show": "4 × 2 + 1 = 9"
+      },
+      {
+       "say": "9 has a factor other than 1 and 9.",
+       "show": "9 = 3 × 3"
+      }
+     ],
+     "answer": "The claim is false. n = 2 is a counterexample.",
+     "why": "Some cases that work do not prove a claim. One case that fails breaks it.",
+     "hint": "Try the next small value of n.",
+     "yourTurn": {
+      "question": "Is 2ⁿ + 1 prime for every even n?",
+      "answer": "No, because n = 6 gives 65 = 5 × 13"
+     }
+    }
+   ],
+   "section": "Numbers, the Baudhāyana–Pythagoras Converse and False Claims",
+   "pages": [
+    2,
+    7
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh202.pdf",
+  "unit_no": 2,
+  "unit_title": "How Quantities Combine: Understanding Data",
+  "section_no": 1,
+  "section_title": "10.1 Average of Averages",
+  "page_from": 1,
+  "page_to": 3,
+  "tutor": {
+   "intro": "We will join groups of different sizes and find the average of all of them together.",
+   "keyIdea": "Combined average = total of all the values ÷ number of all the values.",
+   "examples": [
+    {
+     "title": "Two groups of different size",
+     "problem": "8 seniors have an average height of 165.5 cm and 3 juniors have an average height of 149.33 cm. Find the average height of all 11.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the total height of the seniors.",
+       "show": "165.5 × 8 = 1324"
+      },
+      {
+       "say": "Find the total height of the juniors.",
+       "show": "149.33 × 3 ≈ 448"
+      },
+      {
+       "say": "Add the totals and divide by the number of all the trainees.",
+       "show": "(1324 + 448) ÷ 11 = 1772 ÷ 11"
+      }
+     ],
+     "answer": "About 161.09 cm",
+     "why": "There are more seniors, so the combined average is closer to 165.5.",
+     "hint": "Turn each average back into a total first.",
+     "yourTurn": {
+      "question": "4 boys have an average mark of 10 and 6 girls have an average mark of 15. Find the combined average.",
+      "answer": "13, because (40 + 90) ÷ 10 = 13"
+     }
+    },
+    {
+     "title": "Groups of the same size",
+     "problem": "Jaspreet cycled 5 days in each of 3 weeks. Her weekly averages were 12.8, 15.8 and 18 minutes. Find the average for all the days.",
+     "page": 3,
+     "steps": [
+      {
+       "say": "Each week has the same number of days, so each average counts equally.",
+       "show": "5 days, 5 days, 5 days"
+      },
+      {
+       "say": "Add the three averages.",
+       "show": "12.8 + 15.8 + 18 = 46.6"
+      },
+      {
+       "say": "Divide by the number of weeks.",
+       "show": "46.6 ÷ 3"
+      }
+     ],
+     "answer": "About 15.53 minutes",
+     "why": "Equal groups have equal weight, so the simple average of averages works.",
+     "hint": "Do all the groups have the same size?",
+     "yourTurn": {
+      "question": "Two classes of 30 students each have averages 60 and 70. Find the combined average.",
+      "answer": "65, because the classes have the same size"
+     }
+    }
+   ],
+   "section": "10.1 Average of Averages",
+   "pages": [
+    1,
+    3
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh202.pdf",
+  "unit_no": 2,
+  "unit_title": "How Quantities Combine: Understanding Data",
+  "section_no": 2,
+  "section_title": "Mixtures and Weighted Average",
+  "page_from": 4,
+  "page_to": 8,
+  "tutor": {
+   "intro": "We will find how strong a mixture is, and see how some marks can count more than others.",
+   "keyIdea": "Weighted average = (w₁x₁ + w₂x₂ + …) ÷ (w₁ + w₂ + …).",
+   "examples": [
+    {
+     "title": "Mixing lemonade",
+     "problem": "500 mL of lemonade has 10% jaggery and 200 mL has 20% jaggery. What part of the mixture is jaggery?",
+     "page": 4,
+     "steps": [
+      {
+       "say": "Find the jaggery in the first one.",
+       "show": "500 × 0.1 = 50"
+      },
+      {
+       "say": "Find the jaggery in the second one.",
+       "show": "200 × 0.2 = 40"
+      },
+      {
+       "say": "Divide the total jaggery by the total mixture.",
+       "show": "90 ÷ 700 ≈ 0.129"
+      }
+     ],
+     "answer": "About 13%",
+     "why": "The larger amount is 10% strong, so the answer is closer to 10% than to 20%.",
+     "hint": "Is the answer more or less than 15%?",
+     "yourTurn": {
+      "question": "Equal amounts of 10% and 20% lemonade are mixed. How strong is the mixture?",
+      "answer": "15%, because the amounts are equal"
+     }
+    },
+    {
+     "title": "Weight of Batch C",
+     "problem": "Brass batch A is 200 kg with 70% copper. Batch B is 120 kg with 50% copper. Batch C has 45% copper. All three together have 55% copper. Find the weight of Batch C.",
+     "page": 5,
+     "steps": [
+      {
+       "say": "Let the weight of Batch C be y kg. Write the copper in each batch.",
+       "show": "140 + 60 + 0.45y"
+      },
+      {
+       "say": "The copper is also 55% of the total weight.",
+       "show": "0.55 × (320 + y)"
+      },
+      {
+       "say": "Make the two equal.",
+       "show": "176 + 0.55y = 200 + 0.45y"
+      },
+      {
+       "say": "Solve for y.",
+       "show": "0.1y = 24, so y = 240"
+      }
+     ],
+     "answer": "240 kg",
+     "why": "The same amount of copper is written in two ways, so the two are equal.",
+     "hint": "Write an equation for the total copper.",
+     "yourTurn": {
+      "question": "How much copper is in 80 kg of brass that is 60% copper?",
+      "answer": "48 kg, because 80 × 0.6 = 48"
+     }
+    },
+    {
+     "title": "Marks with weights",
+     "problem": "Rehmat scored 60% in internals, 64% in the project and 73% in the final exam. The weights are 3 : 2 : 5. Find the annual score.",
+     "page": 7,
+     "steps": [
+      {
+       "say": "Multiply each score by its weight.",
+       "show": "60 × 3 = 180, 64 × 2 = 128, 73 × 5 = 365"
+      },
+      {
+       "say": "Add the products.",
+       "show": "180 + 128 + 365 = 673"
+      },
+      {
+       "say": "Add the weights and divide.",
+       "show": "673 ÷ 10"
+      }
+     ],
+     "answer": "67.3%",
+     "why": "The final exam has the biggest weight, so it pulls the answer up.",
+     "hint": "The sum of the weights is the number to divide by.",
+     "yourTurn": {
+      "question": "Scores 80 and 50 have weights 1 and 2. Find the weighted average.",
+      "answer": "60, because (80 + 100) ÷ 3 = 60"
+     }
+    }
+   ],
+   "section": "Mixtures and Weighted Average",
+   "pages": [
+    4,
+    8
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh202.pdf",
+  "unit_no": 2,
+  "unit_title": "How Quantities Combine: Understanding Data",
+  "section_no": 3,
+  "section_title": "10.2 Stacked and 100% Stacked Bar Charts",
+  "page_from": 11,
+  "page_to": 23,
+  "tutor": {
+   "intro": "We will make the numbers for a 100% stacked bar and learn what such a chart can and cannot tell us.",
+   "keyIdea": "Share in % = part ÷ total × 100. Shares do not tell us the actual numbers.",
+   "examples": [
+    {
+     "title": "Making a 100% stacked bar",
+     "problem": "In 2005 a house used these units: lighting 360, cooling 300, kitchen 120, other 220. Find each share.",
+     "page": 17,
+     "steps": [
+      {
+       "say": "Find the total.",
+       "show": "360 + 300 + 120 + 220 = 1000"
+      },
+      {
+       "say": "Find the share of lighting.",
+       "show": "360 ÷ 1000 × 100 = 36%"
+      },
+      {
+       "say": "Do the same for the others.",
+       "show": "30%, 12% and 22%"
+      },
+      {
+       "say": "Check that the shares add up to 100%.",
+       "show": "36 + 30 + 12 + 22 = 100"
+      }
+     ],
+     "answer": "Lighting 36%, cooling 30%, kitchen 12%, other 22%",
+     "why": "The full bar always stands for 100%, so every part is a share of the total.",
+     "hint": "Find the total first.",
+     "yourTurn": {
+      "question": "A family spends ₹6,000 on food out of ₹20,000. What share is food?",
+      "answer": "30%, because 6000 ÷ 20000 × 100 = 30"
+     }
+    },
+    {
+     "title": "What can we not say?",
+     "problem": "Fatima's garden had 50% of its flowers in summer. Naveen's garden had 40% of its flowers in summer. Can we say that Fatima had more summer flowers?",
+     "page": 17,
+     "steps": [
+      {
+       "say": "Suppose both gardens had 100 flowers.",
+       "show": "50 and 40, so Fatima has more"
+      },
+      {
+       "say": "Now suppose Fatima had 100 flowers and Naveen had 200.",
+       "show": "50% of 100 = 50 and 40% of 200 = 80"
+      },
+      {
+       "say": "The answer changes when the totals change.",
+       "show": "50 > 40, but 50 < 80"
+      }
+     ],
+     "answer": "No. We need the total number of flowers in each garden.",
+     "why": "A 100% stacked bar shows shares and hides the totals.",
+     "hint": "Try two different totals for Naveen's garden.",
+     "yourTurn": {
+      "question": "Which chart shows totals: a stacked bar chart or a 100% stacked bar chart?",
+      "answer": "A stacked bar chart, because its bars have different lengths"
+     }
+    }
+   ],
+   "section": "10.2 Stacked and 100% Stacked Bar Charts",
+   "pages": [
+    11,
+    23
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh203.pdf",
+  "unit_no": 3,
+  "unit_title": "The World of Algorithms",
+  "section_no": 1,
+  "section_title": "11.1 Algorithms: Adding and Listing Divisors",
+  "page_from": 1,
+  "page_to": 5,
+  "tutor": {
+   "intro": "We will follow the steps of an algorithm exactly, first for adding and then for finding all the divisors of a number.",
+   "keyIdea": "An algorithm is a clear list of steps that always leads to the answer.",
+   "examples": [
+    {
+     "title": "Adding with a carry",
+     "problem": "Use the addition algorithm to find 473 + 695.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Add the units digits.",
+       "show": "3 + 5 = 8, carry 0"
+      },
+      {
+       "say": "Add the tens digits.",
+       "show": "7 + 9 + 0 = 16, write 6, carry 1"
+      },
+      {
+       "say": "Add the hundreds digits and the carry.",
+       "show": "4 + 6 + 1 = 11, write 1, carry 1"
+      },
+      {
+       "say": "No digits are left, so write the carry on the left.",
+       "show": "1168"
+      }
+     ],
+     "answer": "1168",
+     "why": "Ten units make one ten and ten tens make one hundred. The carry moves the new group to its place.",
+     "hint": "Start from the right and keep the carry.",
+     "yourTurn": {
+      "question": "In 58 + 67, what is the carry from the units column?",
+      "answer": "1, because 8 + 7 = 15"
+     }
+    },
+    {
+     "title": "List of divisors",
+     "problem": "Run the algorithm to find the divisors of 12.",
+     "page": 4,
+     "steps": [
+      {
+       "say": "Start with an empty list.",
+       "show": "[ ]"
+      },
+      {
+       "say": "Check 1, 2, 3 and 4. Each divides 12.",
+       "show": "[1, 2, 3, 4]"
+      },
+      {
+       "say": "5 does not divide 12, but 6 does.",
+       "show": "[1, 2, 3, 4, 6]"
+      },
+      {
+       "say": "7 to 11 do not divide 12. The last one, 12, does.",
+       "show": "[1, 2, 3, 4, 6, 12]"
+      }
+     ],
+     "answer": "[1, 2, 3, 4, 6, 12]",
+     "why": "We check every number from 1 to 12 in order, so we miss nothing and the list is in order.",
+     "hint": "Which numbers from 1 to 12 leave no remainder?",
+     "yourTurn": {
+      "question": "Write the list of divisors of 15.",
+      "answer": "[1, 3, 5, 15]"
+     }
+    }
+   ],
+   "section": "11.1 Algorithms: Adding and Listing Divisors",
+   "pages": [
+    1,
+    5
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh203.pdf",
+  "unit_no": 3,
+  "unit_title": "The World of Algorithms",
+  "section_no": 2,
+  "section_title": "11.2 Finding the gcd with Lists",
+  "page_from": 5,
+  "page_to": 9,
+  "tutor": {
+   "intro": "We will find the greatest common divisor from two lists, and then make the method shorter.",
+   "keyIdea": "gcd is the largest number that is in both lists of divisors.",
+   "examples": [
+    {
+     "title": "gcd of 375 and 825",
+     "problem": "Find gcd(375, 825) by comparing the lists of divisors.",
+     "page": 7,
+     "steps": [
+      {
+       "say": "List the divisors of 375.",
+       "show": "[1, 3, 5, 15, 25, 75, 125, 375]"
+      },
+      {
+       "say": "List the divisors of 825.",
+       "show": "[1, 3, 5, 11, 15, 25, 33, 55, 75, 165, 275, 825]"
+      },
+      {
+       "say": "Keep only the numbers that are in both lists.",
+       "show": "[1, 3, 5, 15, 25, 75]"
+      },
+      {
+       "say": "The list is in order, so take the last number.",
+       "show": "75"
+      }
+     ],
+     "answer": "75",
+     "why": "Every common divisor is in the new list, and the last one is the largest.",
+     "hint": "Look at each divisor of 375 and check if it is in the second list.",
+     "yourTurn": {
+      "question": "Find gcd(12, 18) from the lists.",
+      "answer": "6, because the common divisors are 1, 2, 3 and 6"
+     }
+    },
+    {
+     "title": "The method without lists",
+     "problem": "Find gcd(8, 12) by keeping only the most recent common divisor.",
+     "page": 9,
+     "steps": [
+      {
+       "say": "A common divisor cannot be larger than the smaller number.",
+       "show": "Check 2 to 8 only"
+      },
+      {
+       "say": "Start with 1. Then 2 divides both, so change it to 2.",
+       "show": "8 ÷ 2 = 4, 12 ÷ 2 = 6"
+      },
+      {
+       "say": "3 does not divide 8. 4 divides both, so change it to 4.",
+       "show": "8 ÷ 4 = 2, 12 ÷ 4 = 3"
+      },
+      {
+       "say": "5, 6, 7 and 8 do not divide both numbers.",
+       "show": "It stays 4"
+      }
+     ],
+     "answer": "4",
+     "why": "When we find a larger common divisor, we do not need the old one.",
+     "hint": "Go from 2 up to the smaller number.",
+     "yourTurn": {
+      "question": "What is the largest number we need to check for gcd(20, 45)?",
+      "answer": "20, because it is the smaller number"
+     }
+    }
+   ],
+   "section": "11.2 Finding the gcd with Lists",
+   "pages": [
+    5,
+    9
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh203.pdf",
+  "unit_no": 3,
+  "unit_title": "The World of Algorithms",
+  "section_no": 3,
+  "section_title": "Euclid and Āryabhaṭa: Faster Ways",
+  "page_from": 10,
+  "page_to": 14,
+  "tutor": {
+   "intro": "We will find the gcd by taking away again and again, and then by division, which is much faster.",
+   "keyIdea": "gcd(m, n) = gcd(n, m − n), and also gcd(m, n) = gcd(n, remainder of m ÷ n).",
+   "examples": [
+    {
+     "title": "Euclid's subtraction",
+     "problem": "Find gcd(60, 16) by subtraction.",
+     "page": 11,
+     "steps": [
+      {
+       "say": "Take the smaller number away while we can.",
+       "show": "60 − 16 = 44, 44 − 16 = 28, 28 − 16 = 12"
+      },
+      {
+       "say": "Now the pair is 16 and 12.",
+       "show": "16 − 12 = 4"
+      },
+      {
+       "say": "The pair is 12 and 4.",
+       "show": "12 − 4 = 8, 8 − 4 = 4, 4 − 4 = 0"
+      },
+      {
+       "say": "One number is 0, so the other is the gcd.",
+       "show": "gcd(4, 0) = 4"
+      }
+     ],
+     "answer": "4",
+     "why": "A number that divides both m and n also divides m − n, so the common divisors stay the same.",
+     "hint": "Always take the smaller number from the larger one.",
+     "yourTurn": {
+      "question": "Find gcd(21, 14) by subtraction.",
+      "answer": "7, because 21 − 14 = 7 and 14 − 7 = 7"
+     }
+    },
+    {
+     "title": "Āryabhaṭa's division",
+     "problem": "Find gcd(825, 375) by division.",
+     "page": 13,
+     "steps": [
+      {
+       "say": "Divide the larger number by the smaller one.",
+       "show": "825 = 375 × 2 + 75"
+      },
+      {
+       "say": "Now divide 375 by the remainder.",
+       "show": "375 = 75 × 5 + 0"
+      },
+      {
+       "say": "The remainder is 0, so we stop.",
+       "show": "gcd(75, 0) = 75"
+      }
+     ],
+     "answer": "75",
+     "why": "One division does the work of many subtractions.",
+     "hint": "Use the remainder as the next divisor.",
+     "yourTurn": {
+      "question": "Find gcd(99, 2) by division.",
+      "answer": "1, because 99 = 2 × 49 + 1 and 2 = 1 × 2 + 0"
+     }
+    },
+    {
+     "title": "Counting the steps",
+     "problem": "How many subtractions of 2 are needed to go from 99 to 1? How many divisions are needed?",
+     "page": 12,
+     "steps": [
+      {
+       "say": "Each subtraction makes the number 2 smaller.",
+       "show": "99 − 2k = 1"
+      },
+      {
+       "say": "Solve for k.",
+       "show": "2k = 98, so k = 49"
+      },
+      {
+       "say": "One division by 2 gives the same remainder.",
+       "show": "99 ÷ 2 = 49, remainder 1"
+      }
+     ],
+     "answer": "49 subtractions, but only 1 division",
+     "why": "The work in subtraction grows with the value of the number. In division it grows with the number of digits.",
+     "hint": "How many 2s are there in 98?",
+     "yourTurn": {
+      "question": "How many times can 7 be taken away from 50?",
+      "answer": "7 times, and 1 is left"
+     }
+    }
+   ],
+   "section": "Euclid and Āryabhaṭa: Faster Ways",
+   "pages": [
+    10,
+    14
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh204.pdf",
+  "unit_no": 4,
+  "unit_title": "Quadrilaterals",
+  "section_no": 1,
+  "section_title": "12.1 What Is a Quadrilateral?",
+  "page_from": 1,
+  "page_to": 6,
+  "tutor": {
+   "intro": "We will see which four-sided figures count as quadrilaterals and use the sum of their angles.",
+   "keyIdea": "The four internal angles add up to 360°. If all are less than 180°, the figure is convex.",
+   "examples": [
+    {
+     "title": "The fourth angle",
+     "problem": "Three angles of a quadrilateral are 70°, 95° and 110°. Find the fourth angle. Is the figure convex?",
+     "page": 4,
+     "steps": [
+      {
+       "say": "Add the three angles.",
+       "show": "70° + 95° + 110° = 275°"
+      },
+      {
+       "say": "Take the sum from 360°.",
+       "show": "360° − 275° = 85°"
+      },
+      {
+       "say": "Compare each angle with 180°.",
+       "show": "70°, 95°, 110° and 85° are all less than 180°"
+      }
+     ],
+     "answer": "85°, and the quadrilateral is convex",
+     "why": "A dent needs an angle of more than 180°. There is no such angle here.",
+     "hint": "All four angles make a full turn.",
+     "yourTurn": {
+      "question": "Three angles are 30°, 40° and 50°. Find the fourth. Is the figure convex?",
+      "answer": "240°, so it is not convex"
+     }
+    },
+    {
+     "title": "Naming the parts",
+     "problem": "In quadrilateral ABCD, name the sides next to AB, the side opposite AB and the two diagonals.",
+     "page": 4,
+     "steps": [
+      {
+       "say": "Go round the figure in order.",
+       "show": "AB, BC, CD, DA"
+      },
+      {
+       "say": "Sides next to AB share A or B.",
+       "show": "DA and BC"
+      },
+      {
+       "say": "The side that shares no vertex is opposite.",
+       "show": "CD"
+      },
+      {
+       "say": "A diagonal joins vertices that are not neighbours.",
+       "show": "AC and BD"
+      }
+     ],
+     "answer": "Next to AB: BC and DA. Opposite: CD. Diagonals: AC and BD.",
+     "why": "The order of the letters tells us which vertices are neighbours.",
+     "hint": "Which sides have the letter A or B in their names?",
+     "yourTurn": {
+      "question": "Is ACBD another name for the quadrilateral ABCD?",
+      "answer": "No, because A and C are not neighbours"
+     }
+    }
+   ],
+   "section": "12.1 What Is a Quadrilateral?",
+   "pages": [
+    1,
+    6
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh204.pdf",
+  "unit_no": 4,
+  "unit_title": "Quadrilaterals",
+  "section_no": 2,
+  "section_title": "12.2 Tests for a Parallelogram",
+  "page_from": 6,
+  "page_to": 10,
+  "tutor": {
+   "intro": "We will use tests for parallelograms, so that we do not have to check both pairs of parallel sides.",
+   "keyIdea": "Equal opposite sides, equal opposite angles, diagonals that bisect each other, or one pair of equal and parallel sides: each one is enough.",
+   "examples": [
+    {
+     "title": "Diagonals that bisect",
+     "problem": "The diagonals of ABCD meet at E. EA = EC = 5 cm and EB = ED = 7 cm. Show that ABCD is a parallelogram.",
+     "page": 9,
+     "steps": [
+      {
+       "say": "Compare triangles AED and CEB.",
+       "show": "EA = EC and ED = EB"
+      },
+      {
+       "say": "The angles at E are vertically opposite.",
+       "show": "∠AED = ∠CEB"
+      },
+      {
+       "say": "So the triangles are congruent.",
+       "show": "△AED ≅ △CEB (SAS)"
+      },
+      {
+       "say": "Then the angles at A and C are equal, so the lines are parallel. The same works for the other pair.",
+       "show": "AD ‖ BC and AB ‖ DC"
+      }
+     ],
+     "answer": "ABCD is a parallelogram.",
+     "why": "Congruent triangles give equal alternate angles, and equal alternate angles give parallel lines.",
+     "hint": "Look for two triangles that meet at E.",
+     "yourTurn": {
+      "question": "The diagonals of a quadrilateral bisect each other and one angle is 90°. What is it?",
+      "answer": "A rectangle, because it is a parallelogram with a right angle"
+     }
+    },
+    {
+     "title": "Angles of a parallelogram",
+     "problem": "One angle of a parallelogram is 65°. Find the other three angles.",
+     "page": 7,
+     "steps": [
+      {
+       "say": "Adjacent angles add up to 180°.",
+       "show": "180° − 65° = 115°"
+      },
+      {
+       "say": "Opposite angles are equal.",
+       "show": "65° and 65°, 115° and 115°"
+      },
+      {
+       "say": "Check the sum.",
+       "show": "65° + 115° + 65° + 115° = 360°"
+      }
+     ],
+     "answer": "115°, 65° and 115°",
+     "why": "A side cuts two parallel sides, so the two angles on the same side add up to 180°.",
+     "hint": "Find the angle next to it first.",
+     "yourTurn": {
+      "question": "Opposite angles of a quadrilateral are 80°, 80° and 100°, 100°. Is it a parallelogram?",
+      "answer": "Yes, because the opposite angles are equal"
+     }
+    },
+    {
+     "title": "Finding x and y",
+     "problem": "The opposite sides of a quadrilateral are 2x + 1 and 9, and y − 3 and 6. For which x and y is it a parallelogram?",
+     "page": 8,
+     "steps": [
+      {
+       "say": "Opposite sides must be equal.",
+       "show": "The first pair gives 2x + 1 = 9"
+      },
+      {
+       "say": "Solve for x.",
+       "show": "2x = 8, so x = 4"
+      },
+      {
+       "say": "Do the same for the other pair.",
+       "show": "y − 3 = 6, so y = 9"
+      }
+     ],
+     "answer": "x = 4 and y = 9",
+     "why": "If both pairs of opposite sides are equal, the figure is a parallelogram.",
+     "hint": "Make two equations, one for each pair.",
+     "yourTurn": {
+      "question": "AB is parallel to DC and AB = DC = 6 cm. Is ABCD a parallelogram?",
+      "answer": "Yes, because one pair of opposite sides is equal and parallel"
+     }
+    }
+   ],
+   "section": "12.2 Tests for a Parallelogram",
+   "pages": [
+    6,
+    10
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh204.pdf",
+  "unit_no": 4,
+  "unit_title": "Quadrilaterals",
+  "section_no": 3,
+  "section_title": "12.3 The Midpoint Theorem and Medians",
+  "page_from": 11,
+  "page_to": 19,
+  "tutor": {
+   "intro": "We will join midpoints in triangles and quadrilaterals and use the special facts about them.",
+   "keyIdea": "The segment that joins the midpoints of two sides is parallel to the third side and half as long.",
+   "examples": [
+    {
+     "title": "Half the third side",
+     "problem": "In △ABC, P and Q are the midpoints of AB and AC. BC = 14 cm. Find PQ.",
+     "page": 13,
+     "steps": [
+      {
+       "say": "P and Q are midpoints, so we can use the Midpoint Theorem.",
+       "show": "PQ ‖ BC"
+      },
+      {
+       "say": "PQ is half of BC.",
+       "show": "PQ = 14 ÷ 2"
+      }
+     ],
+     "answer": "7 cm",
+     "why": "The small triangle at the top is a half-size copy of the big one.",
+     "hint": "Which side is not touched by P and Q?",
+     "yourTurn": {
+      "question": "PQ joins two midpoints and is 9 cm long. How long is the third side?",
+      "answer": "18 cm, because 2 × 9 = 18"
+     }
+    },
+    {
+     "title": "Triangle of midpoints",
+     "problem": "A triangle has sides 8 cm, 10 cm and 12 cm. Find the perimeter of the triangle made by joining the three midpoints.",
+     "page": 17,
+     "steps": [
+      {
+       "say": "Each new side is half of one old side.",
+       "show": "4 cm, 5 cm and 6 cm"
+      },
+      {
+       "say": "Add the three sides.",
+       "show": "4 + 5 + 6"
+      }
+     ],
+     "answer": "15 cm",
+     "why": "Every side is halved, so the perimeter is halved too. The old perimeter is 30 cm.",
+     "hint": "Use the theorem three times.",
+     "yourTurn": {
+      "question": "The perimeter of a triangle is 48 cm. What is the perimeter of its triangle of midpoints?",
+      "answer": "24 cm, because it is half"
+     }
+    },
+    {
+     "title": "The centroid",
+     "problem": "A median CP of △ABC is 12 cm long. The medians meet at M. Find CM and MP.",
+     "page": 16,
+     "steps": [
+      {
+       "say": "The meeting point divides the median in the ratio 2 : 1.",
+       "show": "CM : MP = 2 : 1"
+      },
+      {
+       "say": "There are 3 equal parts.",
+       "show": "12 ÷ 3 = 4"
+      },
+      {
+       "say": "The longer part is next to the vertex.",
+       "show": "CM = 2 × 4 and MP = 1 × 4"
+      }
+     ],
+     "answer": "CM = 8 cm and MP = 4 cm",
+     "why": "The three medians always meet at one point, and it is twice as far from the vertex as from the side.",
+     "hint": "Divide the median into 3 equal parts.",
+     "yourTurn": {
+      "question": "M is the centroid and MP = 5 cm. How long is the whole median?",
+      "answer": "15 cm, because 5 is one of 3 equal parts"
+     }
+    }
+   ],
+   "section": "12.3 The Midpoint Theorem and Medians",
+   "pages": [
+    11,
+    19
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh204.pdf",
+  "unit_no": 4,
+  "unit_title": "Quadrilaterals",
+  "section_no": 4,
+  "section_title": "12.4 Tiling the Plane",
+  "page_from": 19,
+  "page_to": 24,
+  "tutor": {
+   "intro": "We will check with angles if copies of a shape can cover the floor with no gaps.",
+   "keyIdea": "The angles around a point add up to 360°.",
+   "examples": [
+    {
+     "title": "Any quadrilateral can tile",
+     "problem": "The angles of a quadrilateral are 60°, 80°, 100° and 120°. Can four copies fit round a point?",
+     "page": 20,
+     "steps": [
+      {
+       "say": "Put a different angle of each copy at the point.",
+       "show": "60° + 80° + 100° + 120°"
+      },
+      {
+       "say": "Add the angles.",
+       "show": "360°"
+      },
+      {
+       "say": "A full turn is 360°, so there is no gap and no overlap.",
+       "show": "360° = 360°"
+      }
+     ],
+     "answer": "Yes. Four copies fit exactly round the point.",
+     "why": "The angles of every quadrilateral add up to 360°, so this works for all of them.",
+     "hint": "Use each angle once.",
+     "yourTurn": {
+      "question": "How many copies of a square meet at a point in a tiling?",
+      "answer": "4, because 4 × 90° = 360°"
+     }
+    },
+    {
+     "title": "Regular pentagons",
+     "problem": "Show that regular pentagons cannot tile the plane.",
+     "page": 24,
+     "steps": [
+      {
+       "say": "Find one angle of a regular pentagon.",
+       "show": "(5 − 2) × 180° ÷ 5 = 108°"
+      },
+      {
+       "say": "Try three pentagons at a point.",
+       "show": "3 × 108° = 324°, a gap of 36°"
+      },
+      {
+       "say": "Try four pentagons.",
+       "show": "4 × 108° = 432°, more than 360°"
+      }
+     ],
+     "answer": "They cannot tile the plane, because 360 is not a multiple of 108.",
+     "why": "Three leave a gap and four overlap.",
+     "hint": "Compare multiples of 108° with 360°.",
+     "yourTurn": {
+      "question": "Can regular hexagons tile the plane? One angle is 120°.",
+      "answer": "Yes, because 3 × 120° = 360°"
+     }
+    }
+   ],
+   "section": "12.4 Tiling the Plane",
+   "pages": [
+    19,
+    24
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh205.pdf",
+  "unit_no": 5,
+  "unit_title": "Two Variables, One Line",
+  "section_no": 1,
+  "section_title": "13.1 Linear Equations and Their Solutions",
+  "page_from": 1,
+  "page_to": 10,
+  "tutor": {
+   "intro": "We will write a situation as an equation with two unknowns and find pairs of numbers that fit it.",
+   "keyIdea": "Standard form: ax + by + c = 0. A solution is a pair (x, y) that makes the equation true.",
+   "examples": [
+    {
+     "title": "Mangoes and bananas",
+     "problem": "Mangoes cost ₹60 per kg and bananas cost ₹50 per kg. Radha pays ₹280. Write an equation and check if 3 kg of mangoes and 2 kg of bananas fit.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Let x be the kilograms of mangoes and y the kilograms of bananas.",
+       "show": "Cost: 60x and 50y"
+      },
+      {
+       "say": "The two costs together make 280.",
+       "show": "60x + 50y = 280"
+      },
+      {
+       "say": "Put x = 3 and y = 2.",
+       "show": "60 × 3 + 50 × 2 = 180 + 100 = 280"
+      }
+     ],
+     "answer": "60x + 50y = 280, and (3, 2) is a solution",
+     "why": "The left side and the right side both stand for the money paid.",
+     "hint": "Multiply each price by its amount.",
+     "yourTurn": {
+      "question": "Write 60x + 50y = 280 in standard form.",
+      "answer": "60x + 50y − 280 = 0"
+     }
+    },
+    {
+     "title": "Finding solutions",
+     "problem": "Find three solutions of 2x + y = 7.",
+     "page": 5,
+     "steps": [
+      {
+       "say": "Put x = 0.",
+       "show": "0 + y = 7, so y = 7"
+      },
+      {
+       "say": "Put x = 1.",
+       "show": "2 + y = 7, so y = 5"
+      },
+      {
+       "say": "Put x = 3.",
+       "show": "6 + y = 7, so y = 1"
+      }
+     ],
+     "answer": "(0, 7), (1, 5) and (3, 1)",
+     "why": "We can choose any x and find its y, so there are infinitely many solutions.",
+     "hint": "Choose a value for x and solve for y.",
+     "yourTurn": {
+      "question": "Is (4, 3) a solution of 5x − 6y = 2?",
+      "answer": "Yes, because 20 − 18 = 2"
+     }
+    },
+    {
+     "title": "Finding unknown numbers",
+     "problem": "(−3, 4) is a solution of 3ax + 4y = −2 and of 2x + by = 14. Find a and b.",
+     "page": 8,
+     "steps": [
+      {
+       "say": "Put x = −3 and y = 4 in the first equation.",
+       "show": "−9a + 16 = −2"
+      },
+      {
+       "say": "Solve for a.",
+       "show": "−9a = −18, so a = 2"
+      },
+      {
+       "say": "Put the same values in the second equation.",
+       "show": "−6 + 4b = 14"
+      },
+      {
+       "say": "Solve for b.",
+       "show": "4b = 20, so b = 5"
+      }
+     ],
+     "answer": "a = 2 and b = 5",
+     "why": "A solution must make the equation true, so we can put its values in.",
+     "hint": "Put the pair into each equation.",
+     "yourTurn": {
+      "question": "(2, 1) is a solution of kx + 3y = 11. Find k.",
+      "answer": "4, because 2k + 3 = 11"
+     }
+    }
+   ],
+   "section": "13.1 Linear Equations and Their Solutions",
+   "pages": [
+    1,
+    10
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh205.pdf",
+  "unit_no": 5,
+  "unit_title": "Two Variables, One Line",
+  "section_no": 2,
+  "section_title": "13.3 Slope and the Slope-Intercept Form",
+  "page_from": 10,
+  "page_to": 19,
+  "tutor": {
+   "intro": "We will measure how steep a line is and read its slope from its equation.",
+   "keyIdea": "Slope = rise ÷ run. In y = mx + d, m is the slope and d is where the line cuts the y-axis.",
+   "examples": [
+    {
+     "title": "Slope from two points",
+     "problem": "A line passes through (1, 2) and (4, 5). Find its slope.",
+     "page": 13,
+     "steps": [
+      {
+       "say": "Find the rise.",
+       "show": "5 − 2 = 3"
+      },
+      {
+       "say": "Find the run.",
+       "show": "4 − 1 = 3"
+      },
+      {
+       "say": "Divide the rise by the run.",
+       "show": "3 ÷ 3 = 1"
+      }
+     ],
+     "answer": "1",
+     "why": "For every 1 unit to the right, the line goes up 1 unit.",
+     "hint": "Subtract the y-values first and then the x-values.",
+     "yourTurn": {
+      "question": "Find the slope of the line through (−4, 5) and (−1, 2).",
+      "answer": "−1, because (2 − 5) ÷ (−1 + 4) = −3 ÷ 3"
+     }
+    },
+    {
+     "title": "Slope from an equation",
+     "problem": "Find the slope and the y-intercept of 5x + y = 3.",
+     "page": 15,
+     "steps": [
+      {
+       "say": "Keep y alone on the left.",
+       "show": "y = −5x + 3"
+      },
+      {
+       "say": "Compare with y = mx + d.",
+       "show": "m = −5 and d = 3"
+      },
+      {
+       "say": "Check with x = 0 and x = 1.",
+       "show": "y = 3 and y = −2, a fall of 5"
+      }
+     ],
+     "answer": "Slope −5 and y-intercept 3",
+     "why": "The number with x tells us how much y changes when x grows by 1.",
+     "hint": "Take 5x to the other side.",
+     "yourTurn": {
+      "question": "What is the slope of 3x + 2y = 12?",
+      "answer": "−3/2, because y = −(3/2)x + 6"
+     }
+    },
+    {
+     "title": "A ramp",
+     "problem": "A ramp must rise 1 cm for every 12 cm of length along the ground. The stairs are 18 cm high. How long must the ramp be along the ground?",
+     "page": 19,
+     "steps": [
+      {
+       "say": "Write the slope of the ramp.",
+       "show": "1/12"
+      },
+      {
+       "say": "The rise is 18 cm. Let the run be x cm.",
+       "show": "18/x = 1/12"
+      },
+      {
+       "say": "Solve for x.",
+       "show": "x = 18 × 12 = 216"
+      }
+     ],
+     "answer": "216 cm",
+     "why": "The slope must stay the same, so 18 times the rise needs 18 times the run.",
+     "hint": "How many times 1 cm is 18 cm?",
+     "yourTurn": {
+      "question": "What is the slope of a ramp that rises 2.5 m over 4 m?",
+      "answer": "0.625, because 2.5 ÷ 4 = 0.625"
+     }
+    }
+   ],
+   "section": "13.3 Slope and the Slope-Intercept Form",
+   "pages": [
+    10,
+    19
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh205.pdf",
+  "unit_no": 5,
+  "unit_title": "Two Variables, One Line",
+  "section_no": 3,
+  "section_title": "13.5 Solving a Pair of Equations",
+  "page_from": 20,
+  "page_to": 28,
+  "tutor": {
+   "intro": "We will find the one pair of numbers that fits two equations, by substitution and by elimination.",
+   "keyIdea": "Substitution: write one unknown with the other. Elimination: make one unknown disappear.",
+   "examples": [
+    {
+     "title": "Tickets at an exhibition",
+     "problem": "2 adult and 3 child tickets cost ₹600. 3 adult and 2 child tickets cost ₹700. Find the price of each ticket.",
+     "page": 20,
+     "steps": [
+      {
+       "say": "Let an adult ticket be ₹x and a child ticket ₹y.",
+       "show": "2x + 3y = 600 and 3x + 2y = 700"
+      },
+      {
+       "say": "Multiply the first by 3 and the second by 2.",
+       "show": "6x + 9y = 1800 and 6x + 4y = 1400"
+      },
+      {
+       "say": "Subtract.",
+       "show": "5y = 400, so y = 80"
+      },
+      {
+       "say": "Put y = 80 in the first equation.",
+       "show": "2x = 600 − 240 = 360, so x = 180"
+      }
+     ],
+     "answer": "Adult ticket ₹180 and child ticket ₹80",
+     "why": "The x terms are equal, so they go away when we subtract.",
+     "hint": "Make the numbers with x the same.",
+     "yourTurn": {
+      "question": "Solve x + y = 25 and x − y = 11.",
+      "answer": "x = 18 and y = 7"
+     }
+    },
+    {
+     "title": "Angles of a triangle",
+     "problem": "Two angles of a triangle are x° and y° with y = 4x. The third angle is 50°. Find the angles.",
+     "page": 23,
+     "steps": [
+      {
+       "say": "The angles add up to 180°.",
+       "show": "x + y + 50 = 180"
+      },
+      {
+       "say": "Put 4x in place of y.",
+       "show": "x + 4x + 50 = 180"
+      },
+      {
+       "say": "Solve for x.",
+       "show": "5x = 130, so x = 26"
+      },
+      {
+       "say": "Find y.",
+       "show": "y = 4 × 26 = 104"
+      }
+     ],
+     "answer": "26°, 104° and 50°",
+     "why": "y is already written with x, so substitution is quick.",
+     "hint": "Use the sum of the angles.",
+     "yourTurn": {
+      "question": "Solve y = 2x and x + y = 12.",
+      "answer": "x = 4 and y = 8"
+     }
+    },
+    {
+     "title": "A two-digit number",
+     "problem": "A two-digit number and its reverse add up to 66. The digits differ by 2. Find the numbers.",
+     "page": 25,
+     "steps": [
+      {
+       "say": "Let the larger digit be x and the smaller digit y.",
+       "show": "(10x + y) + (10y + x) = 66"
+      },
+      {
+       "say": "Put like terms together.",
+       "show": "11x + 11y = 66, so x + y = 6"
+      },
+      {
+       "say": "Use the difference.",
+       "show": "x − y = 2"
+      },
+      {
+       "say": "Add the two equations.",
+       "show": "2x = 8, so x = 4 and y = 2"
+      }
+     ],
+     "answer": "42 and its reverse 24",
+     "why": "The tens digit counts ten times, so the number is 10x + y.",
+     "hint": "Write the number with its place values.",
+     "yourTurn": {
+      "question": "The digits of a number add up to 9 and differ by 1. The tens digit is larger. Find the number.",
+      "answer": "54, because 5 + 4 = 9 and 5 − 4 = 1"
+     }
+    }
+   ],
+   "section": "13.5 Solving a Pair of Equations",
+   "pages": [
+    20,
+    28
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh205.pdf",
+  "unit_no": 5,
+  "unit_title": "Two Variables, One Line",
+  "section_no": 4,
+  "section_title": "13.6 One, None or Many: Graphs of Two Lines",
+  "page_from": 25,
+  "page_to": 36,
+  "tutor": {
+   "intro": "We will tell from the numbers in two equations if their lines meet, never meet or are the same line.",
+   "keyIdea": "Compare a₁/a₂, b₁/b₂ and c₁/c₂. Different first two: one solution. All equal: infinitely many. Only the first two equal: none.",
+   "examples": [
+    {
+     "title": "Parallel lines",
+     "problem": "How many solutions do x + 2y − 4 = 0 and 2x + 4y − 12 = 0 have?",
+     "page": 30,
+     "steps": [
+      {
+       "say": "Compare the numbers with x.",
+       "show": "1/2"
+      },
+      {
+       "say": "Compare the numbers with y.",
+       "show": "2/4 = 1/2"
+      },
+      {
+       "say": "Compare the constants.",
+       "show": "−4/−12 = 1/3"
+      },
+      {
+       "say": "The first two are equal and the third is different.",
+       "show": "1/2 = 1/2 ≠ 1/3"
+      }
+     ],
+     "answer": "No solution. The lines are parallel.",
+     "why": "The lines have the same slope but cut the y-axis at different points, 2 and 3.",
+     "hint": "Work out the three ratios.",
+     "yourTurn": {
+      "question": "How many solutions do 2x + 3y = 9 and 4x + 6y = 18 have?",
+      "answer": "Infinitely many, because all three ratios are 1/2"
+     }
+    },
+    {
+     "title": "Lines that meet",
+     "problem": "Solve x + 3y = 6 and 2x − 3y = 12 and tell where the lines meet.",
+     "page": 29,
+     "steps": [
+      {
+       "say": "Find two points on the first line.",
+       "show": "(0, 2) and (6, 0)"
+      },
+      {
+       "say": "Find two points on the second line.",
+       "show": "(0, −4) and (3, −2)"
+      },
+      {
+       "say": "Draw both lines. They meet at one point.",
+       "show": "(6, 0)"
+      },
+      {
+       "say": "Check it in both equations.",
+       "show": "x + 3y = 6 + 0 and 2x − 3y = 12 − 0"
+      }
+     ],
+     "answer": "x = 6 and y = 0",
+     "why": "The point on both lines fits both equations.",
+     "hint": "Put y = 0 in each equation and see.",
+     "yourTurn": {
+      "question": "Do the lines y = 2x + 1 and y = 2x + 5 meet?",
+      "answer": "No, because both have slope 2 and different intercepts"
+     }
+    },
+    {
+     "title": "Finding p",
+     "problem": "For which values of p do 4x + py + 8 = 0 and 2x + 2y + 2 = 0 have exactly one solution?",
+     "page": 36,
+     "steps": [
+      {
+       "say": "For one solution the first two ratios must be different.",
+       "show": "4/2 ≠ p/2"
+      },
+      {
+       "say": "Simplify.",
+       "show": "2 ≠ p/2"
+      },
+      {
+       "say": "Multiply both sides by 2.",
+       "show": "p ≠ 4"
+      }
+     ],
+     "answer": "Every value of p except 4",
+     "why": "With p = 4 the lines have the same slope, so they do not cross at one point.",
+     "hint": "When are the two slopes the same?",
+     "yourTurn": {
+      "question": "What happens to the two lines when p = 4?",
+      "answer": "They are parallel, because 4/2 = 4/2 but 8/2 = 4"
+     }
+    }
+   ],
+   "section": "13.6 One, None or Many: Graphs of Two Lines",
+   "pages": [
+    25,
+    36
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh206.pdf",
+  "unit_no": 6,
+  "unit_title": "Math of Space: Surface Area and Volume",
+  "section_no": 1,
+  "section_title": "14.1 Cuboids and Cubes",
+  "page_from": 1,
+  "page_to": 4,
+  "tutor": {
+   "intro": "We will find how much a box holds and how much paper is needed to cover it.",
+   "keyIdea": "Cuboid: V = lwh, TSA = 2(lw + wh + hl). Cube: V = a³, TSA = 6a².",
+   "examples": [
+    {
+     "title": "Same volume, different surface",
+     "problem": "Cube A has side 6 cm. Cuboid B is 9 cm × 6 cm × 4 cm. Compare their volumes and surface areas.",
+     "page": 3,
+     "steps": [
+      {
+       "say": "Find the volumes.",
+       "show": "6³ = 216 and 9 × 6 × 4 = 216"
+      },
+      {
+       "say": "Find the surface area of the cube.",
+       "show": "6 × 6² = 216"
+      },
+      {
+       "say": "Find the surface area of the cuboid.",
+       "show": "2(54 + 24 + 36) = 228"
+      }
+     ],
+     "answer": "The volumes are equal, 216 cm³. The cuboid has 12 cm² more surface.",
+     "why": "For the same volume, a cube needs less material than other cuboids.",
+     "hint": "Use both formulas for each solid.",
+     "yourTurn": {
+      "question": "The volume of a cube is 64 cm³. Find its total surface area.",
+      "answer": "96 cm², because the side is 4 cm and 6 × 16 = 96"
+     }
+    },
+    {
+     "title": "Volume from three faces",
+     "problem": "Three faces of a cuboid that meet at a corner have areas 6 cm², 15 cm² and 10 cm². Find the volume.",
+     "page": 4,
+     "steps": [
+      {
+       "say": "Write the areas with l, w and h.",
+       "show": "lw = 6, wh = 15, hl = 10"
+      },
+      {
+       "say": "Multiply all three.",
+       "show": "l²w²h² = 6 × 15 × 10 = 900"
+      },
+      {
+       "say": "Take the square root.",
+       "show": "lwh = 30"
+      }
+     ],
+     "answer": "30 cm³",
+     "why": "Each length comes twice in the product, so the product is the square of the volume.",
+     "hint": "Multiply the three areas.",
+     "yourTurn": {
+      "question": "A cube of side 4 cm is cut into 1 cm cubes. How many cubes are there?",
+      "answer": "64, because 4 × 4 × 4 = 64"
+     }
+    },
+    {
+     "title": "The painted cube",
+     "problem": "A cube of side 5 cm is painted and cut into 1 cm cubes. How many small cubes have no paint?",
+     "page": 4,
+     "steps": [
+      {
+       "say": "The cubes with no paint are inside.",
+       "show": "Take off one layer on each side"
+      },
+      {
+       "say": "Find the side of the inner cube.",
+       "show": "5 − 2 = 3"
+      },
+      {
+       "say": "Find its volume.",
+       "show": "3 × 3 × 3 = 27"
+      }
+     ],
+     "answer": "27",
+     "why": "One layer is removed from both ends in every direction, so the side gets 2 cm shorter.",
+     "hint": "Think of the cube left when the outer layer is removed.",
+     "yourTurn": {
+      "question": "How many small cubes have exactly three painted faces?",
+      "answer": "8, because they are at the 8 corners"
+     }
+    }
+   ],
+   "section": "14.1 Cuboids and Cubes",
+   "pages": [
+    1,
+    4
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh206.pdf",
+  "unit_no": 6,
+  "unit_title": "Math of Space: Surface Area and Volume",
+  "section_no": 2,
+  "section_title": "14.2 Cylinders and Cones",
+  "page_from": 5,
+  "page_to": 12,
+  "tutor": {
+   "intro": "We will open up a cylinder and a cone to find their surface, and compare how much they hold.",
+   "keyIdea": "Cylinder: CSA = 2πrh, V = πr²h. Cone: CSA = πrl, V = ⅓πr²h, with l² = h² + r².",
+   "examples": [
+    {
+     "title": "Paper for a kaleidoscope",
+     "problem": "A cylinder is 25 cm long and its radius is 3.5 cm. Find the paper needed for the curved surface. Take π = 22/7.",
+     "page": 7,
+     "steps": [
+      {
+       "say": "Write the formula.",
+       "show": "CSA = 2πrh"
+      },
+      {
+       "say": "Put in the numbers.",
+       "show": "2 × 22/7 × 3.5 × 25"
+      },
+      {
+       "say": "Work it out.",
+       "show": "22 × 25 = 550"
+      }
+     ],
+     "answer": "550 cm²",
+     "why": "When the cylinder is cut open, it becomes a rectangle with sides 2πr and h.",
+     "hint": "2 × 3.5 = 7, and it goes with the 7 below.",
+     "yourTurn": {
+      "question": "Find the volume of a cylinder with radius 7 cm and height 10 cm. Take π = 22/7.",
+      "answer": "1540 cm³, because 22/7 × 49 × 10 = 1540"
+     }
+    },
+    {
+     "title": "Caps for a play",
+     "problem": "A cap is a cone with base radius 7 cm and height 24 cm. How much sheet is needed for 10 caps? Take π = 22/7.",
+     "page": 12,
+     "steps": [
+      {
+       "say": "Find the slant height.",
+       "show": "l² = 24² + 7² = 625, so l = 25"
+      },
+      {
+       "say": "Find the curved surface of one cap.",
+       "show": "22/7 × 7 × 25 = 550"
+      },
+      {
+       "say": "Multiply by 10.",
+       "show": "550 × 10 = 5500"
+      }
+     ],
+     "answer": "5500 cm²",
+     "why": "A cap has no base, so we use only the curved surface.",
+     "hint": "First find l.",
+     "yourTurn": {
+      "question": "A cone has height 16 cm and radius 12 cm. Find its slant height.",
+      "answer": "20 cm, because 256 + 144 = 400"
+     }
+    },
+    {
+     "title": "A turned triangle",
+     "problem": "A right triangle with sides 5 cm, 12 cm and 13 cm is turned about the side of 12 cm. Find the volume of the solid in terms of π.",
+     "page": 11,
+     "steps": [
+      {
+       "say": "The solid is a cone.",
+       "show": "h = 12 and r = 5"
+      },
+      {
+       "say": "Write the formula.",
+       "show": "V = ⅓πr²h"
+      },
+      {
+       "say": "Put in the numbers.",
+       "show": "⅓ × π × 25 × 12 = 100π"
+      }
+     ],
+     "answer": "100π cm³, about 314 cm³",
+     "why": "The side we turn about is the height, and the other short side is the radius.",
+     "hint": "Which side does not move?",
+     "yourTurn": {
+      "question": "A cylinder holds 90 cm³. How much does a cone with the same base and height hold?",
+      "answer": "30 cm³, because it is one third"
+     }
+    }
+   ],
+   "section": "14.2 Cylinders and Cones",
+   "pages": [
+    5,
+    12
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 9,
+  "book_code": "iemh2",
+  "pdf_file": "iemh206.pdf",
+  "unit_no": 6,
+  "unit_title": "Math of Space: Surface Area and Volume",
+  "section_no": 3,
+  "section_title": "14.4 Pyramids, Spheres and Estimates",
+  "page_from": 12,
+  "page_to": 24,
+  "tutor": {
+   "intro": "We will find the volume of pyramids and balls, and make sensible guesses with volumes.",
+   "keyIdea": "Pyramid: V = ⅓ × base area × height. Sphere: A = 4πr², V = 4/3 πr³. Hemisphere: CSA = 2πr², TSA = 3πr².",
+   "examples": [
+    {
+     "title": "A pyramid",
+     "problem": "A pyramid has a square base of side 6 m and a height of 5 m. Find its volume.",
+     "page": 13,
+     "steps": [
+      {
+       "say": "Find the area of the base.",
+       "show": "6 × 6 = 36"
+      },
+      {
+       "say": "Use the formula.",
+       "show": "⅓ × 36 × 5"
+      },
+      {
+       "say": "Work it out.",
+       "show": "12 × 5 = 60"
+      }
+     ],
+     "answer": "60 m³",
+     "why": "A pyramid holds one third of a box with the same base and height.",
+     "hint": "Find the area of the square first.",
+     "yourTurn": {
+      "question": "A pyramid has base area 30 cm² and height 10 cm. Find its volume.",
+      "answer": "100 cm³, because ⅓ × 30 × 10 = 100"
+     }
+    },
+    {
+     "title": "A bowl of water",
+     "problem": "A bowl is a hemisphere with radius 3.5 cm. How much water can it hold? Take π = 22/7.",
+     "page": 18,
+     "steps": [
+      {
+       "say": "A hemisphere is half of a sphere.",
+       "show": "V = 2/3 πr³"
+      },
+      {
+       "say": "Find r³.",
+       "show": "3.5 × 3.5 × 3.5 = 42.875"
+      },
+      {
+       "say": "Put in the numbers.",
+       "show": "2/3 × 22/7 × 42.875 ≈ 89.8"
+      }
+     ],
+     "answer": "About 89.8 cm³",
+     "why": "Half of 4/3 is 2/3.",
+     "hint": "Take half of the volume of the sphere.",
+     "yourTurn": {
+      "question": "Find the surface area of a sphere with radius 7 cm. Take π = 22/7.",
+      "answer": "616 cm², because 4 × 22/7 × 49 = 616"
+     }
+    },
+    {
+     "title": "Marbles for the crow",
+     "problem": "A glass has radius 4 cm. The water is 16 cm high and must rise to 20 cm. How many marbles of radius 1 cm are needed?",
+     "page": 24,
+     "steps": [
+      {
+       "say": "Find the space to fill.",
+       "show": "π × 4² × (20 − 16) = 64π"
+      },
+      {
+       "say": "Find the volume of one marble.",
+       "show": "4/3 × π × 1³ = 4π/3"
+      },
+      {
+       "say": "Divide.",
+       "show": "64π ÷ (4π/3) = 48"
+      }
+     ],
+     "answer": "48 marbles",
+     "why": "Each marble pushes up as much water as its own volume.",
+     "hint": "How much volume must be added to the glass?",
+     "yourTurn": {
+      "question": "A ball of dough has volume 900 cm³. One chapati needs about 30 cm³. How many chapatis can we make?",
+      "answer": "About 30, because 900 ÷ 30 = 30"
+     }
+    }
+   ],
+   "section": "14.4 Pyramids, Spheres and Estimates",
+   "pages": [
+    12,
+    24
+   ]
+  },
+  "model": "claude-opus-5-6"
+ }
+]

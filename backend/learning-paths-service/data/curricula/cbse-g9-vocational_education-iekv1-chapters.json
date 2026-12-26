@@ -1,15 +1,19 @@
 {
  "curriculum": "CBSE",
  "grade": "Grade 9",
- "subject": "Physical Education and Well Being",
+ "subject": "Vocational Education",
  "code": "iekv1",
- "imageSubject": "Physical_Education",
+ "imageSubject": "Vocational_Education",
  "chapters": [
   {
    "chapter": 1,
    "pdfFile": "iekv101.pdf",
-   "title": "Introduction to Agricultural Practices",
+   "title": "Agricultural Practices",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv101.pdf",
+   "pdfFiles": [
+    "iekv101.pdf"
+   ],
    "subtopics": [
     {
      "section": "1.2",
@@ -31,10 +35,6 @@
      "section": "1.6",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv101.pdf",
-   "pdfFiles": [
-    "iekv101.pdf"
    ]
   },
   {
@@ -42,6 +42,10 @@
    "pdfFile": "iekv102.pdf",
    "title": "Rooftop Gardening",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv102.pdf",
+   "pdfFiles": [
+    "iekv102.pdf"
+   ],
    "subtopics": [
     {
      "section": "2.2",
@@ -91,10 +95,6 @@
      "section": "2.13",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv102.pdf",
-   "pdfFiles": [
-    "iekv102.pdf"
    ]
   },
   {
@@ -102,6 +102,10 @@
    "pdfFile": "iekv103.pdf",
    "title": "Precision Farming",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv103.pdf",
+   "pdfFiles": [
+    "iekv103.pdf"
+   ],
    "subtopics": [
     {
      "section": "3.2",
@@ -151,16 +155,12 @@
      "section": "3.13",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv103.pdf",
-   "pdfFiles": [
-    "iekv103.pdf"
    ]
   },
   {
    "chapter": 4,
    "pdfFile": "iekv104.pdf",
-   "title": "Additional Vocations",
+   "title": "More Vocations with Life Forms",
    "kind": "Non-fiction",
    "bookPath": "grade9/physical_education/iekv104.pdf",
    "pdfFiles": [
@@ -172,6 +172,10 @@
    "pdfFile": "iekv105.pdf",
    "title": "Shaping Materials",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv105.pdf",
+   "pdfFiles": [
+    "iekv105.pdf"
+   ],
    "subtopics": [
     {
      "section": "5.2",
@@ -197,10 +201,6 @@
      "section": "5.7",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv105.pdf",
-   "pdfFiles": [
-    "iekv105.pdf"
    ]
   },
   {
@@ -208,6 +208,10 @@
    "pdfFile": "iekv106.pdf",
    "title": "Construction",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv106.pdf",
+   "pdfFiles": [
+    "iekv106.pdf"
+   ],
    "subtopics": [
     {
      "section": "6.2",
@@ -253,10 +257,6 @@
      "section": "6.12",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv106.pdf",
-   "pdfFiles": [
-    "iekv106.pdf"
    ]
   },
   {
@@ -264,6 +264,10 @@
    "pdfFile": "iekv107.pdf",
    "title": "Apparel",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv107.pdf",
+   "pdfFiles": [
+    "iekv107.pdf"
+   ],
    "subtopics": [
     {
      "section": "7.2",
@@ -313,16 +317,12 @@
      "section": "7.13",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv107.pdf",
-   "pdfFiles": [
-    "iekv107.pdf"
    ]
   },
   {
    "chapter": 8,
    "pdfFile": "iekv108.pdf",
-   "title": "Additional Vocations",
+   "title": "More Vocations with Machines and Materials",
    "kind": "Non-fiction",
    "bookPath": "grade9/physical_education/iekv108.pdf",
    "pdfFiles": [
@@ -334,6 +334,10 @@
    "pdfFile": "iekv109.pdf",
    "title": "Personal and Lifestyle Services",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv109.pdf",
+   "pdfFiles": [
+    "iekv109.pdf"
+   ],
    "subtopics": [
     {
      "section": "9.2",
@@ -363,10 +367,6 @@
      "section": "9.8",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv109.pdf",
-   "pdfFiles": [
-    "iekv109.pdf"
    ]
   },
   {
@@ -374,6 +374,10 @@
    "pdfFile": "iekv110.pdf",
    "title": "Healthcare",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv110.pdf",
+   "pdfFiles": [
+    "iekv110.pdf"
+   ],
    "subtopics": [
     {
      "section": "10.2",
@@ -415,10 +419,6 @@
      "section": "10.11",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv110.pdf",
-   "pdfFiles": [
-    "iekv110.pdf"
    ]
   },
   {
@@ -426,6 +426,10 @@
    "pdfFile": "iekv111.pdf",
    "title": "Tourism",
    "kind": "Non-fiction",
+   "bookPath": "grade9/physical_education/iekv111.pdf",
+   "pdfFiles": [
+    "iekv111.pdf"
+   ],
    "subtopics": [
     {
      "section": "11.2",
@@ -467,16 +471,12 @@
      "section": "11.11",
      "title": "Assess your learning"
     }
-   ],
-   "bookPath": "grade9/physical_education/iekv111.pdf",
-   "pdfFiles": [
-    "iekv111.pdf"
    ]
   },
   {
    "chapter": 12,
    "pdfFile": "iekv112.pdf",
-   "title": "Additional Vocations",
+   "title": "More Vocations in Human Services",
    "kind": "Non-fiction",
    "bookPath": "grade9/physical_education/iekv112.pdf",
    "pdfFiles": [

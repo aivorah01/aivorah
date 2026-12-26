@@ -1,0 +1,130 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 9",
+ "subject": "Hindi",
+ "code": "ihga1",
+ "book": "गंगा (Ganga)",
+ "imageSubject": "Hindi",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "ihga101.pdf",
+   "title": "दो बैलों की कथा",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga101.pdf",
+   "pdfFiles": [
+    "ihga101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "ihga102.pdf",
+   "title": "क्या लिखूँ?",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga102.pdf",
+   "pdfFiles": [
+    "ihga102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "ihga103.pdf",
+   "title": "संवादहीन",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga103.pdf",
+   "pdfFiles": [
+    "ihga103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "ihga104.pdf",
+   "title": "ऐसी भी बातें होती हैं",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga104.pdf",
+   "pdfFiles": [
+    "ihga104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "ihga105.pdf",
+   "title": "आखिरी चट्टान तक",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga105.pdf",
+   "pdfFiles": [
+    "ihga105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "ihga106.pdf",
+   "title": "रीढ़ की हड्डी",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga106.pdf",
+   "pdfFiles": [
+    "ihga106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "ihga107.pdf",
+   "title": "मैं और मेरा देश",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga107.pdf",
+   "pdfFiles": [
+    "ihga107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "ihga108.pdf",
+   "title": "पद",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga108.pdf",
+   "pdfFiles": [
+    "ihga108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "ihga109.pdf",
+   "title": "राम-लक्ष्मण-परशुराम संवाद",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga109.pdf",
+   "pdfFiles": [
+    "ihga109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "ihga110.pdf",
+   "title": "भारति, जय, विजयकरे!",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga110.pdf",
+   "pdfFiles": [
+    "ihga110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "ihga111.pdf",
+   "title": "झाँसी की रानी",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga111.pdf",
+   "pdfFiles": [
+    "ihga111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "ihga112.pdf",
+   "title": "घर की याद",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/hindi/ihga112.pdf",
+   "pdfFiles": [
+    "ihga112.pdf"
+   ]
+  }
+ ]
+}

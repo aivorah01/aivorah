@@ -1,0 +1,70 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 9",
+ "subject": "Mathematics",
+ "code": "iemh2",
+ "book": "Ganita Manjari, Part 2",
+ "imageSubject": "Mathematics",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "iemh201.pdf",
+   "title": "Propositions and their Converses",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/mathematics/iemh201.pdf",
+   "pdfFiles": [
+    "iemh201.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "iemh202.pdf",
+   "title": "How Quantities Combine: Understanding Data",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/mathematics/iemh202.pdf",
+   "pdfFiles": [
+    "iemh202.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "iemh203.pdf",
+   "title": "The World of Algorithms",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/mathematics/iemh203.pdf",
+   "pdfFiles": [
+    "iemh203.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "iemh204.pdf",
+   "title": "Quadrilaterals",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/mathematics/iemh204.pdf",
+   "pdfFiles": [
+    "iemh204.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "iemh205.pdf",
+   "title": "Two Variables, One Line",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/mathematics/iemh205.pdf",
+   "pdfFiles": [
+    "iemh205.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "iemh206.pdf",
+   "title": "Math of Space: Surface Area and Volume",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/mathematics/iemh206.pdf",
+   "pdfFiles": [
+    "iemh206.pdf"
+   ]
+  }
+ ]
+}

@@ -1027,6 +1027,7 @@
   "hidden": true
  },
  "iebe1": {
+  "title": "Kaveri",
   "grade": 9,
   "subject": "English",
   "chapters": 8,
@@ -1034,10 +1035,11 @@
   "hidden": false
  },
  "iemr1": {
+  "title": "Madhurima",
   "grade": 9,
-  "subject": "English",
+  "subject": "Arts",
   "chapters": 17,
-  "withLessons": 0,
+  "withLessons": 17,
   "hidden": false
  },
  "ihsc1": {
@@ -1045,27 +1047,31 @@
   "subject": "Hindi",
   "chapters": 13,
   "withLessons": 13,
-  "hidden": false
+  "hidden": true
  },
  "iemh1": {
+  "title": "Ganita Manjari, Part 1",
   "grade": 9,
   "subject": "Mathematics",
   "chapters": 8,
   "withLessons": 8,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "iehp1": {
+  "title": "Khel Praveen",
   "grade": 9,
   "subject": "Physical Education and Well Being",
   "chapters": 6,
-  "withLessons": 0,
+  "withLessons": 6,
   "hidden": false
  },
  "iekv1": {
+  "title": "Kaushal Vikas",
   "grade": 9,
-  "subject": "Physical Education and Well Being",
+  "subject": "Vocational Education",
   "chapters": 12,
-  "withLessons": 0,
+  "withLessons": 12,
   "hidden": false
  },
  "iest1": {
@@ -1078,6 +1084,7 @@
   "rank": 1
  },
  "iesc1": {
+  "title": "Exploration",
   "grade": 9,
   "subject": "Science",
   "chapters": 13,
@@ -1362,6 +1369,32 @@
   "subject": "Computer Science",
   "chapters": 11,
   "withLessons": 11,
+  "hidden": false,
+  "rank": 2
+ },
+ "ihga1": {
+  "title": "गंगा (Ganga)",
+  "grade": 9,
+  "subject": "Hindi",
+  "chapters": 12,
+  "withLessons": 12,
+  "hidden": false,
+  "rank": 1
+ },
+ "ihsh1": {
+  "title": "शारदा (Sharada)",
+  "grade": 9,
+  "subject": "Sanskrit",
+  "chapters": 16,
+  "withLessons": 16,
+  "hidden": false
+ },
+ "iemh2": {
+  "title": "Ganita Manjari, Part 2",
+  "grade": 9,
+  "subject": "Mathematics",
+  "chapters": 6,
+  "withLessons": 6,
   "hidden": false,
   "rank": 2
  }

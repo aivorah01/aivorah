@@ -1,0 +1,170 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 9",
+ "subject": "Sanskrit",
+ "code": "ihsh1",
+ "book": "शारदा (Sharada)",
+ "imageSubject": "Sanskrit",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "ihsh101.pdf",
+   "title": "सत्यं शिवं सुन्दरं संस्कृतम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh101.pdf",
+   "pdfFiles": [
+    "ihsh101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "ihsh102.pdf",
+   "title": "सुखस्य मूलं धर्मः धर्मस्य मूलम् अर्थः",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh102.pdf",
+   "pdfFiles": [
+    "ihsh102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "ihsh103.pdf",
+   "title": "आत्मवत्सर्वभूतेषु यः पश्यति सः पण्डितः",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh103.pdf",
+   "pdfFiles": [
+    "ihsh103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "ihsh104.pdf",
+   "title": "न खलु वयस्तेजसो हेतुः",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh104.pdf",
+   "pdfFiles": [
+    "ihsh104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "ihsh105.pdf",
+   "title": "एषा सा कृतकबुद्धिः मानवबुद्धेः सहकरी",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh105.pdf",
+   "pdfFiles": [
+    "ihsh105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "ihsh106.pdf",
+   "title": "मनःपूतं समाचरेत्",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh106.pdf",
+   "pdfFiles": [
+    "ihsh106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "ihsh107.pdf",
+   "title": "उपायं चिन्तयेत् प्राज्ञस्तथापायं च चिन्तयेत्",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh107.pdf",
+   "pdfFiles": [
+    "ihsh107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "ihsh108.pdf",
+   "title": "अन्नाद् आनन्दं प्रति",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh108.pdf",
+   "pdfFiles": [
+    "ihsh108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "ihsh109.pdf",
+   "title": "कृतं प्रतिकृतं भूयादेष धर्मः सनातनः",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh109.pdf",
+   "pdfFiles": [
+    "ihsh109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "ihsh110.pdf",
+   "title": "णमो अरिहन्ताणम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh110.pdf",
+   "pdfFiles": [
+    "ihsh110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "ihsh111.pdf",
+   "title": "वर्णोच्चारण-शिक्षा २",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh111.pdf",
+   "pdfFiles": [
+    "ihsh111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "ihsh112.pdf",
+   "title": "परिशिष्टम् १ अन्वयः",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh112.pdf",
+   "pdfFiles": [
+    "ihsh112.pdf"
+   ]
+  },
+  {
+   "chapter": 13,
+   "pdfFile": "ihsh113.pdf",
+   "title": "परिशिष्टम् २ समासः",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh113.pdf",
+   "pdfFiles": [
+    "ihsh113.pdf"
+   ]
+  },
+  {
+   "chapter": 14,
+   "pdfFile": "ihsh114.pdf",
+   "title": "परिशिष्टम् ३ वाच्यम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh114.pdf",
+   "pdfFiles": [
+    "ihsh114.pdf"
+   ]
+  },
+  {
+   "chapter": 15,
+   "pdfFile": "ihsh115.pdf",
+   "title": "परिशिष्टम् ४ शब्दरूपाणि",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh115.pdf",
+   "pdfFiles": [
+    "ihsh115.pdf"
+   ]
+  },
+  {
+   "chapter": 16,
+   "pdfFile": "ihsh116.pdf",
+   "title": "परिशिष्टम् ५ धातुरूपाणि",
+   "kind": "Non-fiction",
+   "bookPath": "grade9/sanskrit/ihsh116.pdf",
+   "pdfFiles": [
+    "ihsh116.pdf"
+   ]
+  }
+ ]
+}
