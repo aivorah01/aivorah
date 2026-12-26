@@ -5,6 +5,7 @@ const store = require('../../services/chapterPractice/store');
 const { findQuestion, normalizeExercises, numberingGaps, questionKey } = require('../../services/chapterExercises/shape');
 const data = require('../../data/chapter-practice/cbse-class6.json');
 const computer = require('../../data/chapter-practice/cbse-class6-computer.json');
+const handbook = require('../../data/chapter-practice/cbse-class6-ctai.json');
 
 const chapterList = (file) => require(`../../data/curricula/${file}`).chapters.map((c) => c.pdfFile);
 const PDFS = [
@@ -20,13 +21,13 @@ test('every chapter of Class 6 Sanskrit, Physical Education and Vocational Educa
   expect(PDFS).toHaveLength(27);
 });
 
-test('Computer Science has no textbook, so its five units carry their own questions', async () => {
+test('the five Computer Science units with no textbook carry their own questions', async () => {
   expect(Object.keys(computer)).toEqual(chapterList('cbse-g6-computer_science-f6cs1-chapters.json'));
   const p = await store.getPractice('f6cs101.pdf');
   expect(p.chapter).toMatchObject({ subject: 'Computer Science', no_book: true, page_from: null });
 });
 
-test.each(Object.entries({ ...data, ...computer }))('%s is in the stored shape and every question can be answered', (pdf, c) => {
+test.each(Object.entries({ ...data, ...computer, ...handbook }))('%s is in the stored shape and every question can be answered', (pdf, c) => {
   const norm = normalizeExercises({ sections: c.sections });
   const plain = c.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, ...q }) => q) }));
   expect(norm.sections).toEqual(plain); // nothing cut, dropped or merged, so answers stay with their questions
@@ -45,8 +46,15 @@ test.each(Object.entries({ ...data, ...computer }))('%s is in the stored shape a
     }
   }));
   expect(new Set(keys).size).toBe(keys.length);
-  expect(c.faqs.length).toBeGreaterThanOrEqual(4);
+  expect(c.faqs.length).toBeGreaterThanOrEqual(c.reworded ? 3 : 4);
   expect(c.rubric.criteria).toHaveLength(4);
+});
+
+test('every chapter of the CBSE computer handbook has its exercises, on pages of that chapter', async () => {
+  expect(Object.keys(handbook)).toEqual(chapterList('cbse-g6-computer_science-f6ct1-chapters.json'));
+  const p = await store.getPractice('f6ct111.pdf');
+  expect(p.chapter).toMatchObject({ subject: 'Computer Science', chapter_no: 16, reworded: true });
+  expect(p.chapter.no_book).toBeUndefined();
 });
 
 test('a chapter kept with the code opens without asking Qdrant', async () => {

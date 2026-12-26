@@ -5,7 +5,7 @@
  "code": "f6cs1",
  "imageSubject": "Computer_Science",
  "source": "edurev-platform curriculum-audit/additional-subjects-2026.json",
- "note": "CBSE does not prescribe one common Computer textbook for Classes 6-8, so these are learning units with no book.",
+ "note": "CBSE does not prescribe one common Computer textbook for Classes 6-8, so these are learning units with no book. The CBSE handbook on computational thinking and AI follows them (cbse-g6-computer_science-f6ct1-chapters.json).",
  "chapters": [
   {
    "chapter": 1,

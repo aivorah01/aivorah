@@ -81,11 +81,11 @@ describe('CBSE Class 6 books', () => {
     expect(bookPathFor('fekb101.pdf')).toBe('grade6/social_science/fekb101.pdf');
   });
 
-  test('every Hindi, Sanskrit, Physical Education and Vocational unit has ready lessons that pass the loader checks', () => {
+  test('every Hindi, Sanskrit, Physical Education, Vocational and Computer Science book unit has ready lessons that pass the loader checks', () => {
     const rows = require('../../data/unit-content/cbse-class6-sections.json');
     expect(require('../../scripts/load-unit-sections.cjs').problemsIn(rows)).toEqual([]);
-    for (const subject of ['Hindi', 'Sanskrit', 'Physical Education and Well Being', 'Vocational Education']) {
-      for (const u of chaptersFor(6, subject)) {
+    for (const subject of ['Hindi', 'Sanskrit', 'Physical Education and Well Being', 'Vocational Education', 'Computer Science']) {
+      for (const u of chaptersFor(6, subject).filter((c) => !c.noBook)) {
         const mine = rows.filter((r) => r.pdf_file === u.pdfFile);
         expect(mine.length).toBeGreaterThan(0);
         expect(mine.every((r) => r.grade === 6 && r.subject === subject && r.unit_no === u.chapter && r.unit_title === u.title)).toBe(true);
@@ -102,8 +102,15 @@ describe('CBSE Class 6 books', () => {
     expect(bookPathFor('feky105.pdf')).toBe('grade6/physical_education/feky105.pdf');
   });
 
+  test('Computer Science has the 14 chapters of the CBSE handbook after its 5 units', () => {
+    const book = chaptersFor(6, 'Computer Science').slice(5);
+    expect(book.map((c) => c.chapter)).toEqual(Array.from({ length: 14 }, (_, i) => i + 6));
+    expect(book.every((c) => c.book === 'Computational Thinking and Artificial Intelligence')).toBe(true);
+    expect(bookPathFor('f6ct111.pdf')).toBe('grade6/computer_science/f6ct111.pdf');
+  });
+
   test('Computer Science has 5 units with no book, and study notes for 4 topics in each', () => {
-    const units = chaptersFor(6, 'Computer Science');
+    const units = chaptersFor(6, 'Computer Science').slice(0, 5);
     expect(units.map((c) => c.title)).toEqual(['Computer Systems and Devices', 'Working with Files', 'Digital Documents', 'Computational Thinking', 'Online Safety']);
     const chunks = require('../../data/cbse-class6-computer-chunks.json');
     for (const u of units) {

@@ -1,0 +1,5072 @@
+{
+ "f6ct101.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 6,
+  "chapterTitle": "Patterns in Mathematics",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "In the list 2, 3, 3, 4, 4, 4, 5, 5, 5, 5, 6, … each number comes one more time than the number before it. How many times will 9 come in the NEXT 20 terms?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "7"
+       },
+       {
+        "label": "(d)",
+        "text": "8"
+       }
+      ],
+      "page": 1,
+      "answer": "(a) 3. The number n comes n − 1 times. After the first 6 there are four more 6s, then six 7s and seven 8s. That makes 17 terms, so the last 3 of the 20 terms are 9s."
+     },
+     {
+      "number": "2",
+      "text": "One term breaks the pattern 2, 3, 6, 11, 18, 25, 38, 51, 66, 83. Which one?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "11"
+       },
+       {
+        "label": "(b)",
+        "text": "25"
+       },
+       {
+        "label": "(c)",
+        "text": "51"
+       },
+       {
+        "label": "(d)",
+        "text": "66"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 25. The differences should be 1, 3, 5, 7, 9, 11 and so on. After 18 we add 9, so the term should be 27."
+     },
+     {
+      "number": "3",
+      "text": "Find the missing term: 1@3, #5#, 7@9, #11#, 13@15, ?, 19@21",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "@17@"
+       },
+       {
+        "label": "(b)",
+        "text": "#15#"
+       },
+       {
+        "label": "(c)",
+        "text": "16#18"
+       },
+       {
+        "label": "(d)",
+        "text": "#17#"
+       }
+      ],
+      "page": 1,
+      "answer": "(d) #17#. The odd numbers go in order, and every second term is one number between two # signs."
+     },
+     {
+      "number": "4",
+      "text": "Look at the block pattern in the book. Which term will be the first with more than 20 blocks?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "5th term"
+       },
+       {
+        "label": "(b)",
+        "text": "6th term"
+       },
+       {
+        "label": "(c)",
+        "text": "7th term"
+       },
+       {
+        "label": "(d)",
+        "text": "8th term"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(b) 6th term. The terms have 1, 3, 6 and 10 blocks, so the next ones have 15 and 21."
+     },
+     {
+      "number": "5",
+      "text": "Which grid of four numbers comes next in the book's series?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(d) Picture d, with 5 and 6 above 6 and 7. Every number goes up by 1 each time and the grey squares stay in place."
+     },
+     {
+      "number": "6",
+      "text": "Look at the chains of three numbers. Which chain comes next?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) Picture c. The top goes up by 3 and becomes 18. The bottom goes up by 1, 2, 3, 4 and then 5, and becomes 19. The middle is the top plus the bottom, 37."
+     },
+     {
+      "number": "7",
+      "text": "Grey hexagons make white diamonds in the gaps. How many diamonds are in the term with 144 hexagons?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "100"
+       },
+       {
+        "label": "(b)",
+        "text": "135"
+       },
+       {
+        "label": "(c)",
+        "text": "121"
+       },
+       {
+        "label": "(d)",
+        "text": "169"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 121. The hexagons are 1, 4, 9, 16 … and 144 is 12 × 12. The diamonds are one less each way, so 11 × 11 = 121."
+     },
+     {
+      "number": "8",
+      "text": "Set P is 18, 22, 24, 27, 30 and Set Q is 21, 24, 27, 31, 36. Which number of Set P should change places with a number of Set Q so that both sets follow a pattern?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "18"
+       },
+       {
+        "label": "(b)",
+        "text": "27"
+       },
+       {
+        "label": "(c)",
+        "text": "22"
+       },
+       {
+        "label": "(d)",
+        "text": "30"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 22. Swap it with 21. Then P is 18, 21, 24, 27, 30 (add 3) and Q is 22, 24, 27, 31, 36 (add 2, 3, 4, 5)."
+     },
+     {
+      "number": "9",
+      "text": "Look at the first three terms made of circles. How many circles will term 91 have?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "184"
+       },
+       {
+        "label": "(b)",
+        "text": "180"
+       },
+       {
+        "label": "(c)",
+        "text": "194"
+       },
+       {
+        "label": "(d)",
+        "text": "204"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(a) 184. Terms 1, 2 and 3 have 4, 6 and 8 circles. A term has 2 × (term number + 1) circles, and 2 × 92 = 184."
+     },
+     {
+      "number": "10",
+      "text": "In a pyramid of cubes, each level has two cubes fewer than the level below. With at most 30 cubes, how many levels can it have at the most?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 3,
+      "answer": "(c) 5. From the top, 2 + 4 + 6 + 8 + 10 = 30 (or 1 + 3 + 5 + 7 + 9 = 25). Six levels need at least 36 cubes."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Shoot one item in each box. The same item in the box next to it also goes away. What is the MOST that three shots can remove?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "4"
+       },
+       {
+        "label": "(b)",
+        "text": "5"
+       },
+       {
+        "label": "(c)",
+        "text": "6"
+       },
+       {
+        "label": "(d)",
+        "text": "7"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) 7. Shoot the diamond in Box A (2 items go), the triangle in Box B (3 items go, as A and C both have one) and the arrow in Box C (2 items go)."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do I find the rule of a pattern?",
+    "answer": "Write the difference between each pair of neighbours. Say the rule in words and test it on every term."
+   },
+   {
+    "question": "What if the pattern is made of pictures?",
+    "answer": "Count the parts in each picture and write the numbers. Then solve it like a number pattern."
+   },
+   {
+    "question": "Why do we learn patterns in computational thinking?",
+    "answer": "Computers solve many problems by finding and using patterns. You do the same when you use a rule to jump to a far term."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Patterns in Mathematics”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct102.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 7,
+  "chapterTitle": "Lines and Angles",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Eight friends A to H sit around a round table at equal gaps, all facing the centre. A faces North-East. B sits just to the left of A. B and D face directions at right angles. B and F face opposite ways. C is exactly between E and F, and G is exactly between B and D. What is the angle between the directions A and C face?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "45 degrees"
+       },
+       {
+        "label": "(b)",
+        "text": "90 degrees"
+       },
+       {
+        "label": "(c)",
+        "text": "135 degrees"
+       },
+       {
+        "label": "(d)",
+        "text": "180 degrees"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(b) 90 degrees. B faces East, F faces West, and D sits at the top. C is then at the lower right and faces North-West. North-East and North-West are 90 degrees apart."
+     },
+     {
+      "number": "2",
+      "text": "Avi's dance class starts in the afternoon when the clock hands make 60 degrees. Sam's class starts at 1:55 PM. What is the smallest possible gap between the two starting times?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2 minutes"
+       },
+       {
+        "label": "(b)",
+        "text": "5 minutes"
+       },
+       {
+        "label": "(c)",
+        "text": "10 minutes"
+       },
+       {
+        "label": "(d)",
+        "text": "15 minutes"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 5 minutes. The hands make 60 degrees at exactly 2:00 PM, which is 5 minutes after 1:55 PM."
+     },
+     {
+      "number": "3",
+      "text": "What is the smallest anticlockwise turn after which an equilateral triangle looks the same as before?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "30 degrees"
+       },
+       {
+        "label": "(b)",
+        "text": "60 degrees"
+       },
+       {
+        "label": "(c)",
+        "text": "120 degrees"
+       },
+       {
+        "label": "(d)",
+        "text": "90 degrees"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) 120 degrees. It fits on itself 3 times in a full turn, and 360 ÷ 3 = 120."
+     },
+     {
+      "number": "4",
+      "text": "In the picture each number goes with a circle cut into equal parts. Which circle goes with 60?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) Picture c, the circle with 6 equal parts. The number is the angle of each part, and 360 ÷ 60 = 6."
+     },
+     {
+      "number": "5",
+      "text": "Two people visit a park in the evening. When A came, the minute hand was at 12 and the hour hand was 150° clockwise from it. When B came, the hour hand was at 5 and the minute hand was 210° clockwise from it. Which is true?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A came before B"
+       },
+       {
+        "label": "(b)",
+        "text": "B came before A"
+       },
+       {
+        "label": "(c)",
+        "text": "Both came at the same time"
+       },
+       {
+        "label": "(d)",
+        "text": "None of these"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) Both came at the same time. 150° from 12 is 5, so A came at 5 o'clock. 210° on from 5 is 12, so B also came at 5 o'clock."
+     },
+     {
+      "number": "6",
+      "text": "Each angle in the picture comes from the shaded parts of the two clocks beside it. Which angle is missing?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "40°"
+       },
+       {
+        "label": "(b)",
+        "text": "60°"
+       },
+       {
+        "label": "(c)",
+        "text": "90°"
+       },
+       {
+        "label": "(d)",
+        "text": "30°"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(b) 60°. The angle is the part that is shaded in both clocks. In the last pair both clocks are shaded only from 2 to 4, and two hour gaps are 60°."
+     },
+     {
+      "number": "7",
+      "text": "How many times in a day do the hands of a 12-hour clock make a straight line of 180°?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "11"
+       },
+       {
+        "label": "(b)",
+        "text": "12"
+       },
+       {
+        "label": "(c)",
+        "text": "22"
+       },
+       {
+        "label": "(d)",
+        "text": "24"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 22. It happens 11 times in every 12 hours, so 22 times in a day."
+     },
+     {
+      "number": "8",
+      "text": "Two triangles meet at point P with a gap of 30° between them. Triangle 2 has its right angle at P. What is ∠APD?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "110°"
+       },
+       {
+        "label": "(b)",
+        "text": "120°"
+       },
+       {
+        "label": "(c)",
+        "text": "130°"
+       },
+       {
+        "label": "(d)",
+        "text": "150°"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(b) 120°. ∠APD is the gap of 30° and the right angle of 90° together."
+     },
+     {
+      "number": "9",
+      "text": "Line segments AB, BC and BD meet at B. ∠ABC = 108° and ∠CBD = 162°, on opposite sides of BC. Then EF and GH are drawn, parallel to each other and both perpendicular to BD. How many pairs of parallel segments are there now?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 3. 108° + 162° = 270°, so ∠ABD is 90° and AB is also perpendicular to BD. AB, EF and GH are parallel to each other, which gives 3 pairs."
+     },
+     {
+      "number": "10",
+      "text": "Points C, D, E, F and G lie between A and B with equal gaps. CB is as long as GD. E is just to the right of C. F is not next to E or D. Which segment is the longest?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "GC"
+       },
+       {
+        "label": "(b)",
+        "text": "FE"
+       },
+       {
+        "label": "(c)",
+        "text": "GE"
+       },
+       {
+        "label": "(d)",
+        "text": "FD"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) FD. The order is A, F, G, C, E, D, B. FD is 4 gaps long, FE is 3, GE is 2 and GC is 1."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Ropes A, B, C and D have different lengths and colours: blue, red, green and yellow. B is longer than only the green rope. The blue rope is longer than B but shorter than C. A is not blue. Yellow is the longest. Which rope is red?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A"
+       },
+       {
+        "label": "(b)",
+        "text": "B"
+       },
+       {
+        "label": "(c)",
+        "text": "C"
+       },
+       {
+        "label": "(d)",
+        "text": "D"
+       }
+      ],
+      "page": 3,
+      "answer": "(b) B. From short to long they are green, B, blue, C. C is the longest, so it is yellow. A is not blue, so A is green and D is blue. That leaves red for B."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do I find the angle between clock hands?",
+    "answer": "Every gap between two numbers is 30 degrees. Count the gaps between the hands. Remember that the hour hand moves a little between the hours."
+   },
+   {
+    "question": "How do I solve a puzzle with many clues?",
+    "answer": "Draw a simple picture. Start with the clue that is sure on its own, then use the others one by one."
+   },
+   {
+    "question": "When are two lines parallel?",
+    "answer": "When they never meet. Two lines that are perpendicular to the same line are always parallel."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Lines and Angles”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct103.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 8,
+  "chapterTitle": "Number Play",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Sachin rolls a die and scores the number shown. The game ends when 6 has come three times. His total is 29. What is the smallest number of rolls he could have made?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "4"
+       },
+       {
+        "label": "(b)",
+        "text": "5"
+       },
+       {
+        "label": "(c)",
+        "text": "6"
+       },
+       {
+        "label": "(d)",
+        "text": "7"
+       }
+      ],
+      "page": 1,
+      "answer": "(c) 6. Three 6s give 18, so 11 is left. Without a 6 the most in one roll is 5, so 11 needs at least 3 more rolls, such as 5, 5 and 1."
+     },
+     {
+      "number": "2",
+      "text": "Each white square of the grid hides 1, 2, 3 or 4 coins. A black square shows the largest number of coins in the white squares beside it. All rows have the same total. At the most, how many white squares can have exactly one coin?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "5"
+       },
+       {
+        "label": "(b)",
+        "text": "6"
+       },
+       {
+        "label": "(c)",
+        "text": "7"
+       },
+       {
+        "label": "(d)",
+        "text": "8"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) 7. Row A needs a 4 beside its black square, so its three squares are 1, 1 and 4 with a total of 6. When every row has a total of 6 and all the black squares are right, at most 7 squares can have one coin."
+     },
+     {
+      "number": "3",
+      "text": "The number grids in the picture follow one rule. What is P + Q + R + S?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "134"
+       },
+       {
+        "label": "(b)",
+        "text": "136"
+       },
+       {
+        "label": "(c)",
+        "text": "119"
+       },
+       {
+        "label": "(d)",
+        "text": "142"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(b) 136. The centre is 12 times the outer number, and 204 ÷ 12 = 17. So P and S are 17, and Q and R are 3 × 17 = 51. 17 + 51 + 51 + 17 = 136."
+     },
+     {
+      "number": "4",
+      "text": "Each arrow points to the larger number. A and B are different. Make the largest 5-digit number with all five squares. How much more than 10000 is it?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "44332"
+       },
+       {
+        "label": "(b)",
+        "text": "54545"
+       },
+       {
+        "label": "(c)",
+        "text": "54432"
+       },
+       {
+        "label": "(d)",
+        "text": "44432"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(d) 44432. B is between 2 and 4, so B is 3. A is between 2 and 5 and is not 3, so A is 4. The largest number is 54432, and 54432 − 10000 = 44432."
+     },
+     {
+      "number": "5",
+      "text": "How many triangles can you make by joining the dots so that the numbers at the corners add up to 12?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "7"
+       },
+       {
+        "label": "(b)",
+        "text": "6"
+       },
+       {
+        "label": "(c)",
+        "text": "8"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 8. The corners must be 3, 4 and 5. Each of these numbers is on two dots, so there are 2 × 2 × 2 = 8 triangles."
+     },
+     {
+      "number": "6",
+      "text": "Amat picks three different numbers from 1 to 6 with the highest sum. Ankit's three numbers have the second highest sum. Which two numbers did both of them pick?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3 and 4"
+       },
+       {
+        "label": "(b)",
+        "text": "4 and 5"
+       },
+       {
+        "label": "(c)",
+        "text": "5 and 6"
+       },
+       {
+        "label": "(d)",
+        "text": "2 and 5"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 5 and 6. Amat has 4, 5 and 6 (sum 15). Ankit has 3, 5 and 6 (sum 14)."
+     },
+     {
+      "number": "7",
+      "text": "Make 6-digit numbers with all six circles so that black and white take turns. What is the difference between the second largest and the second smallest number?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "683233"
+       },
+       {
+        "label": "(b)",
+        "text": "684324"
+       },
+       {
+        "label": "(c)",
+        "text": "685314"
+       },
+       {
+        "label": "(d)",
+        "text": "583297"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(b) 684324. White has 9, 9 and 6, and black has 4, 3 and 2. The second largest is 949263 and the second smallest is 264939. 949263 − 264939 = 684324."
+     },
+     {
+      "number": "8",
+      "text": "A 5-digit palindrome has both odd and even digits, and two of its digits differ by 9. What is the smallest possible sum of its digits?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "9"
+       },
+       {
+        "label": "(b)",
+        "text": "10"
+       },
+       {
+        "label": "(c)",
+        "text": "11"
+       },
+       {
+        "label": "(d)",
+        "text": "13"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 11. A difference of 9 needs both 0 and 9. Using 9 only once means that it is in the middle. The first digit cannot be 0, so the number is 10901 and the sum is 11."
+     },
+     {
+      "number": "9",
+      "text": "How many blocks are joined to at least one block with a smaller number and at least one with a larger number?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(c) 4. They are 235, 410, 453 and 284."
+     },
+     {
+      "number": "10",
+      "text": "Four friends pick four different digits of the grid. Avi's and Sam's digits add up to Maya's digit, and Riya's is the largest. Which shape of cells is possible?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) Picture d. It can cover 7, 4, 9 and 3. Then 3 + 4 = 7 for Avi, Sam and Maya, and Riya has 9."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A, B, C and D each pick one of the shapes in the row: star, diamond, triangle, circle. A's shape is not beside B's or D's. C and D did not pick the triangle. Who has the circle?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A"
+       },
+       {
+        "label": "(b)",
+        "text": "B"
+       },
+       {
+        "label": "(c)",
+        "text": "C"
+       },
+       {
+        "label": "(d)",
+        "text": "D"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) D. B must have the triangle, because A beside two shapes would touch B or D. So A has the star, C has the diamond next to it and D has the circle."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do I start a puzzle with many choices?",
+    "answer": "List the choices. Use one condition at a time and cross out what does not fit."
+   },
+   {
+    "question": "How do I make the smallest number from digits?",
+    "answer": "Write the digits from small to large, but do not start with 0. Put the smallest other digit first."
+   },
+   {
+    "question": "What is a palindrome?",
+    "answer": "A number or word that reads the same from both ends, such as 12321."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Number Play”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct104.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 9,
+  "chapterTitle": "Data Handling and Presentation",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Bars of different heights become letters inside one another. Which picture comes in place of the question mark?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(d) Picture d. The tallest bar is the letter on the outside and the shortest is the smallest letter inside. The order is U, V, S, T."
+     },
+     {
+      "number": "2",
+      "text": "One goes with 3 lines, Three with 5 lines and Four with 4 lines. How many lines go with Seven?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) Picture c, with 5 lines. The lines show how many letters the word has, and SEVEN has 5 letters."
+     },
+     {
+      "number": "3",
+      "text": "One bottle in the pictograph means x litres, and x is a whole number. Every store sold less than 100 litres. What is the MOST that all the stores could have sold together?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "255 L"
+       },
+       {
+        "label": "(b)",
+        "text": "272 L"
+       },
+       {
+        "label": "(c)",
+        "text": "306 L"
+       },
+       {
+        "label": "(d)",
+        "text": "283 L"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(b) 272 L. Store C has 6 bottles, so x is at most 16. There are 3 + 4½ + 6 + 3½ = 17 bottles, and 17 × 16 = 272."
+     },
+     {
+      "number": "4",
+      "text": "The bars show the weights of A, B, C, D and E in mixed order. E is lighter than C. B and D are lighter than E by the same amount. A is within 10 kg of everyone. How much heavier is C than B?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "10 kg"
+       },
+       {
+        "label": "(b)",
+        "text": "5 kg"
+       },
+       {
+        "label": "(c)",
+        "text": "20 kg"
+       },
+       {
+        "label": "(d)",
+        "text": "15 kg"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 20 kg. The bars are 35, 25, 20, 15 and 15. B and D are 15 each, A is 25, E is 20 and C is 35. 35 − 15 = 20."
+     },
+     {
+      "number": "5",
+      "text": "The bars show the marbles of five friends without names. Rachel has more than Joey and less than Chandler. Monica has as many as Rachel and Ross together. How many does Chandler have?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "18"
+       },
+       {
+        "label": "(b)",
+        "text": "14"
+       },
+       {
+        "label": "(c)",
+        "text": "20"
+       },
+       {
+        "label": "(d)",
+        "text": "Cannot be found"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 20. The bars are 18, 12, 30, 14 and 20. Only 18 + 12 = 30 fits Monica. Rachel must have 18, so Ross has 12, Joey has 14 and Chandler has 20."
+     },
+     {
+      "number": "6",
+      "text": "In the fruit pictograph, X is half of Strawberry and Banana together, and Y is Pear and Mango together. Which fruit has as many students as the difference between X and Y?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Strawberry"
+       },
+       {
+        "label": "(b)",
+        "text": "Banana"
+       },
+       {
+        "label": "(c)",
+        "text": "Pear"
+       },
+       {
+        "label": "(d)",
+        "text": "Mango"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(a) Strawberry. X is half of 12 + 8, which is 10. Y is 9 + 13 = 22. The difference is 12, the same as Strawberry."
+     },
+     {
+      "number": "7",
+      "text": "Add symbols to the pictograph so that the students go up by 300 in every 4 years and each year is a multiple of 100. What is the SMALLEST number of symbols to add?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "8.5"
+       },
+       {
+        "label": "(b)",
+        "text": "8"
+       },
+       {
+        "label": "(c)",
+        "text": "9"
+       },
+       {
+        "label": "(d)",
+        "text": "7.5"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(c) 9. The years should have 4, 6, 7, 9 and 10 symbols. We add 0, 0.5, 2.5, 3 and 3, which is 9."
+     },
+     {
+      "number": "8",
+      "text": "A ball knocks down pins and leaves black spaces. Which picture comes in place of the question mark?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) Picture d. The ball knocks down the pin in front of it and the pin on each side. It is at place 3, so pins 2, 3 and 4 fall and pins 1, 5 and 6 stay."
+     },
+     {
+      "number": "9",
+      "text": "Look at the quiz scores of A to F. Group 1 has composite scores. Group 2 has scores that make a perfect square when added to another student's score. Group 3 has scores above the average. How many students are in exactly two groups?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(b) 3. The scores are 9, 7, 12, 14, 10 and 16, and the average is a little over 11. A is in groups 1 and 2, and C and D are in groups 1 and 3. F is in all three, and B and E are in only one."
+     },
+     {
+      "number": "10",
+      "text": "Raj saved Rs. 30,000 in January to March and Rs. 30,000 in April to June. He saved nothing in February. The most he saved in two months in a row is Rs. 40,000. His chart shows the amounts only in rising order. How much did he save in June?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Rs. 22000"
+       },
+       {
+        "label": "(b)",
+        "text": "Rs. 9000"
+       },
+       {
+        "label": "(c)",
+        "text": "Rs. 3000"
+       },
+       {
+        "label": "(d)",
+        "text": "Cannot be found"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(d) Cannot be found. January and March have 8000 and 22000. April to June have 3000, 9000 and 18000. March is 22000 and April is 18000, as they make 40000. May and June are 3000 and 9000, but we cannot tell which is which."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Fill the circles with numbers from 1 to 6. Joined circles have numbers next to each other, and no row or column repeats a number. What is the difference between A and B?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 5,
+      "hasFigure": true,
+      "answer": "(a) 1. A is joined to 4 and is in the same row as 3, so A is 5. The left circle must be 4, the next one 5, and B is 6. 6 − 5 = 1."
+     }
+    ],
+    "page": 5
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is the key of a pictograph?",
+    "answer": "It tells you how many each picture stands for. Multiply the number of pictures by it."
+   },
+   {
+    "question": "The bars have no names. What do I do?",
+    "answer": "Write the value of every bar in a list. Then use the clues to match one name at a time."
+   },
+   {
+    "question": "Can the right answer be \"cannot be found\"?",
+    "answer": "Yes. If two answers fit all the clues, the data is not enough to choose one."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Data Handling and Presentation”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct105.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 10,
+  "chapterTitle": "Prime Time",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Activity: jumping on a circle of 12 points",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Start at 2 and keep adding 2 until you are back at the start. How many steps does it take?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Three"
+       },
+       {
+        "label": "(b)",
+        "text": "Four"
+       },
+       {
+        "label": "(c)",
+        "text": "Five"
+       },
+       {
+        "label": "(d)",
+        "text": "Six"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(d) Six. 12 ÷ 2 = 6."
+     },
+     {
+      "number": "2",
+      "text": "Now start at 3 and keep adding 3. How many steps does it take?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Two"
+       },
+       {
+        "label": "(b)",
+        "text": "Three"
+       },
+       {
+        "label": "(c)",
+        "text": "Four"
+       },
+       {
+        "label": "(d)",
+        "text": "Five"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) Four. 12 ÷ 3 = 4."
+     },
+     {
+      "number": "3",
+      "text": "Do the same with jumps of 4, 5 and 6. Give the number of steps and the shape for each.",
+      "type": "short",
+      "page": 2,
+      "hasFigure": true,
+      "answer": "Jumps of 4: 3 steps, a triangle. Jumps of 5: 12 steps, a star with 12 points. Jumps of 6: 2 steps, a straight line."
+     },
+     {
+      "number": "4",
+      "text": "Why do jumps of 2, 3 and 4 give simple shapes, but a jump of 5 gives a star?",
+      "type": "short",
+      "page": 3,
+      "answer": "2, 3 and 4 are factors of 12, so you are back after one round. 5 is not a factor of 12, so you go round many times and touch every point, and the lines cross to make a star."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "Explorations",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What shapes do you get with jumps of 7, 8, 9, 10 and 11? What do you notice?",
+      "type": "short",
+      "page": 3,
+      "hasFigure": true,
+      "answer": "7 gives a star, 8 a triangle, 9 a square, 10 a hexagon and 11 a shape with 12 sides. A jump of 7 gives the same shape as 5, 8 the same as 4, 9 the same as 3, 10 the same as 2 and 11 the same as 1, because each pair adds up to 12."
+     },
+     {
+      "number": "2",
+      "text": "One circle has 16 points and another has 20. Which of these give a square: (a) 16 points, adding 4; (b) 16 points, adding 12; (c) 20 points, adding 5; (d) 20 points, adding 15?",
+      "type": "short",
+      "page": 3,
+      "hasFigure": true,
+      "answer": "All four give a square. Each needs 4 steps to come back. Adding 12 on 16 points is like going back 4, and adding 15 on 20 points is like going back 5."
+     }
+    ],
+    "page": 3
+   },
+   {
+    "heading": "Questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which picture is the ODD one out?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(b) Picture b. In the others the black number is the product of the two white numbers. In b, 5 × 3 is 15, not 8."
+     },
+     {
+      "number": "2",
+      "text": "Add two or more DIFFERENT one-digit primes. Which total is NOT possible?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "8"
+       },
+       {
+        "label": "(b)",
+        "text": "10"
+       },
+       {
+        "label": "(c)",
+        "text": "11"
+       },
+       {
+        "label": "(d)",
+        "text": "15"
+       }
+      ],
+      "page": 4,
+      "answer": "(c) 11. The primes are 2, 3, 5 and 7. 8 = 3 + 5, 10 = 3 + 7 and 15 = 3 + 5 + 7, but nothing makes 11."
+     },
+     {
+      "number": "3",
+      "text": "Y is the sum of three natural numbers in a row. By which number can Y always be divided?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "Cannot be found"
+       }
+      ],
+      "page": 4,
+      "answer": "(a) 3. The sum is 3 times the middle number."
+     },
+     {
+      "number": "4",
+      "text": "How many two-digit numbers are 1 more than a multiple of 3?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "29"
+       },
+       {
+        "label": "(b)",
+        "text": "30"
+       },
+       {
+        "label": "(c)",
+        "text": "31"
+       },
+       {
+        "label": "(d)",
+        "text": "32"
+       }
+      ],
+      "page": 4,
+      "answer": "(b) 30. They are 10, 13, 16 and so on up to 97. (97 − 10) ÷ 3 + 1 = 30."
+     },
+     {
+      "number": "5",
+      "text": "PQ × 7 = RSQ, and P, Q, R and S are all different digits. Which number can RSQ NOT be?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "210"
+       },
+       {
+        "label": "(b)",
+        "text": "315"
+       },
+       {
+        "label": "(c)",
+        "text": "420"
+       },
+       {
+        "label": "(d)",
+        "text": "105"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(d) 105. 105 ÷ 7 = 15, so P and R would both be 1. The others come from 30, 45 and 60, and all their digits are different."
+     },
+     {
+      "number": "6",
+      "text": "Of five numbers in a row, 3 are prime and 3 are even. What is their sum?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "10"
+       },
+       {
+        "label": "(b)",
+        "text": "15"
+       },
+       {
+        "label": "(c)",
+        "text": "20"
+       },
+       {
+        "label": "(d)",
+        "text": "Cannot be found"
+       }
+      ],
+      "page": 4,
+      "answer": "(c) 20. The numbers are 2, 3, 4, 5 and 6. The number 2 is both prime and even."
+     },
+     {
+      "number": "7",
+      "text": "In a code 3 is \"free\", 5 is \"dive\" and 10 is \"hen\". Which word could be the code for the prime factor of 169?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "heighten"
+       },
+       {
+        "label": "(b)",
+        "text": "throwing"
+       },
+       {
+        "label": "(c)",
+        "text": "routine"
+       },
+       {
+        "label": "(d)",
+        "text": "titan"
+       }
+      ],
+      "page": 4,
+      "answer": "(c) routine. The code word rhymes with the number. 169 = 13 × 13, and routine rhymes with thirteen."
+     },
+     {
+      "number": "8",
+      "text": "X is the product of 2 one-digit primes. What is ALWAYS true?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "X cannot be even"
+       },
+       {
+        "label": "(b)",
+        "text": "X has 2 digits"
+       },
+       {
+        "label": "(c)",
+        "text": "X is a multiple of 4"
+       },
+       {
+        "label": "(d)",
+        "text": "X is less than 50"
+       }
+      ],
+      "page": 4,
+      "answer": "(d) X is less than 50. The largest product is 7 × 7 = 49. The others can fail, for example 2 × 3 = 6."
+     },
+     {
+      "number": "9",
+      "text": "In ONEFIIVESIXTWOTHREENINETENELEVNTWELVEONEFOURSIXSEVEN, which prime number is spelt correctly and followed at once by the next number?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "5"
+       },
+       {
+        "label": "(c)",
+        "text": "11"
+       },
+       {
+        "label": "(d)",
+        "text": "2"
+       }
+      ],
+      "page": 4,
+      "answer": "(d) 2. TWO is followed by THREE. FIVE and ELEVEN are not spelt correctly in the grid."
+     },
+     {
+      "number": "10",
+      "text": "Alex, Jim and Sam were born on prime dates of the same month, which began on a Sunday. Sam was born on a Friday, and Jim 10 days after Sam. Alex's and Jim's dates are 20 apart. On which day was Alex born?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Thursday"
+       },
+       {
+        "label": "(b)",
+        "text": "Wednesday"
+       },
+       {
+        "label": "(c)",
+        "text": "Tuesday"
+       },
+       {
+        "label": "(d)",
+        "text": "Saturday"
+       }
+      ],
+      "page": 5,
+      "answer": "(c) Tuesday. The Fridays are 6, 13, 20 and 27, so Sam's date is 13. Jim's is 23 and Alex's is 3. The 3rd is a Tuesday."
+     }
+    ],
+    "page": 4
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Clicking a white square changes it and the squares that touch its corners. Clicking a grey square changes it and the squares that share its sides. What is the smallest number of clicks to have as many grey squares as white?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 5,
+      "hasFigure": true,
+      "answer": "(a) 1. There are 5 grey squares and we need 8. Click the third square of the top row. It is white, and so are the two squares that touch its corners. All three turn grey, and 5 + 3 = 8."
+     }
+    ],
+    "page": 5
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is 1 a prime number?",
+    "answer": "No. A prime number has exactly two factors, and 1 has only one."
+   },
+   {
+    "question": "What do factors have to do with circles?",
+    "answer": "If the jump is a factor of the number of points, you come back after one round and get a simple shape."
+   },
+   {
+    "question": "Why is 2 special?",
+    "answer": "It is the only even prime number. All other even numbers can be divided by 2."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Prime Time”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct106.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 11,
+  "chapterTitle": "Perimeter and Area",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Two equal squares of side 4 cm are cut in different ways. Which option shows a true relation between the coloured parts?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) Picture c. Each small square in A is 4 square cm. In B the white part is 8 and the red and blue parts are 4 each. Three small squares make 12, and white with red also makes 12."
+     },
+     {
+      "number": "2",
+      "text": "A square has a perimeter of 16 cm. It is cut along its diagonal into two equal triangles. Which statement is DEFINITELY FALSE?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Two sides of each triangle meet at a right angle"
+       },
+       {
+        "label": "(b)",
+        "text": "Each triangle has at least one side of 4 cm"
+       },
+       {
+        "label": "(c)",
+        "text": "The two triangles together have an area of 16 square cm"
+       },
+       {
+        "label": "(d)",
+        "text": "The two triangles together have a perimeter of 16 cm"
+       }
+      ],
+      "page": 1,
+      "answer": "(d). The cut adds two new edges, so the perimeters together are more than 16 cm. The other three are true."
+     },
+     {
+      "number": "3",
+      "text": "A block is made of 2 white cubes on top of 2 grey cubes. How many faces of the block are half grey and half white?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "4"
+       },
+       {
+        "label": "(b)",
+        "text": "5"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "2"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(a) 4. The front, the back and the two sides are half and half. The top is all white and the bottom is all grey."
+     },
+     {
+      "number": "4",
+      "text": "A sheet is 8 cm by 4 cm. How many times must you fold it in half to get a shape with a perimeter of 16 cm?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "0"
+       },
+       {
+        "label": "(b)",
+        "text": "1"
+       },
+       {
+        "label": "(c)",
+        "text": "2"
+       },
+       {
+        "label": "(d)",
+        "text": "3"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(b) 1. One fold makes a 4 cm by 4 cm square, and 4 × 4 = 16 cm."
+     },
+     {
+      "number": "5",
+      "text": "Hexagons can be added to the outside of Grid M so that its perimeter does not change. What is the LARGEST number that can be added?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 4. A new hexagon keeps the perimeter the same only when it touches the grid on 3 sides: 3 sides are hidden and 3 new ones appear. Grid M has 4 such places."
+     },
+     {
+      "number": "6",
+      "text": "All four rectangles A, B, C and D are used in each arrangement. Which one has the HIGHEST perimeter?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(d) Picture d. Fewer sides touch, so fewer sides are hidden. In d only A and B share a side, so its perimeter is 52 cm. The others have 36, 42 and 40 cm."
+     },
+     {
+      "number": "7",
+      "text": "Rectangles A, B and C have the same size. Which coloured part has the largest area?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Red"
+       },
+       {
+        "label": "(b)",
+        "text": "Yellow"
+       },
+       {
+        "label": "(c)",
+        "text": "Green"
+       },
+       {
+        "label": "(d)",
+        "text": "All are equal"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(a) Red. Red is one third of its rectangle. Yellow and green are one fourth each."
+     },
+     {
+      "number": "8",
+      "text": "Four square photos of side 4 cm go in a square frame of side 16 cm. Each photo touches a corner of another photo. No two photos share a side or overlap. What is the LARGEST empty square that can be left?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "9 square cm"
+       },
+       {
+        "label": "(b)",
+        "text": "16 square cm"
+       },
+       {
+        "label": "(c)",
+        "text": "64 square cm"
+       },
+       {
+        "label": "(d)",
+        "text": "192 square cm"
+       }
+      ],
+      "page": 3,
+      "answer": "(c) 64 square cm. Put the photos along the diagonal. An empty square of 8 cm by 8 cm is left in two corners of the frame."
+     },
+     {
+      "number": "9",
+      "text": "Three houses have land of different sizes on the grid. The land is shared again so that all get equal areas. Which area is NOT gained or lost by any house?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1200 sq. m."
+       },
+       {
+        "label": "(b)",
+        "text": "1500 sq. m."
+       },
+       {
+        "label": "(c)",
+        "text": "300 sq. m."
+       },
+       {
+        "label": "(d)",
+        "text": "900 sq. m."
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) 900 sq. m. Each small square is 900 sq. m. Green has 20 squares, blue 23 and pink 21. An equal share is 19200 sq. m. Green gains 1200, blue loses 1500 and pink gains 300."
+     },
+     {
+      "number": "10",
+      "text": "Which set of shapes from Figures A and B fills Figure C exactly? You may turn the shapes, but they must not overlap.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Set a"
+       },
+       {
+        "label": "(b)",
+        "text": "Set b"
+       },
+       {
+        "label": "(c)",
+        "text": "Set c"
+       },
+       {
+        "label": "(d)",
+        "text": "Set d"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) Set d. Figure C is 6 × 8 = 48 square cm. Sets a and c have 46 and 52. Set b also has 48, but its shapes do not fit together without a gap. Set d has 20 + 12 + 6 + 6 + 4 = 48 and fits."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Put 11, 3, 5 and 2 in the empty boxes so that any two neighbours add up to more than 9 but less than 17. What is A?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A = 5"
+       },
+       {
+        "label": "(b)",
+        "text": "A = 3"
+       },
+       {
+        "label": "(c)",
+        "text": "A = 2"
+       },
+       {
+        "label": "(d)",
+        "text": "A = 11"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(a) A = 5. The row is 14, 2, 11, 5, 8, 3, 12. Only 2 can go beside 14, and then only 3 can go between 8 and 12."
+     }
+    ],
+    "page": 4
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Does cutting a shape change its area?",
+    "answer": "No. The pieces together cover the same space. But the total perimeter becomes larger."
+   },
+   {
+    "question": "How can I make a perimeter smaller with the same pieces?",
+    "answer": "Join the pieces so that more sides touch. Sides that touch are hidden inside."
+   },
+   {
+    "question": "What are the units of area?",
+    "answer": "Square units, such as square cm and square m."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Perimeter and Area”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct107.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 12,
+  "chapterTitle": "Fractions",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Aashay's marks are Dance 22/25, Maths 41/50 and Science 93/100. Put the subjects in order from best to worst.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Maths, Science, Dance"
+       },
+       {
+        "label": "(b)",
+        "text": "Science, Maths, Dance"
+       },
+       {
+        "label": "(c)",
+        "text": "Science, Dance, Maths"
+       },
+       {
+        "label": "(d)",
+        "text": "Maths, Dance, Science"
+       }
+      ],
+      "page": 1,
+      "answer": "(c) Science, Dance, Maths. Out of 100 the marks are 93, 88 and 82."
+     },
+     {
+      "number": "2",
+      "text": "Look at the shaded grids and the fractions below them. What comes in place of the question mark?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "8"
+       },
+       {
+        "label": "(c)",
+        "text": "9"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(a) 1. The grids take turns: the first and third show the shaded squares (4 and 2), and the second and fourth show the white squares (3 and 1)."
+     },
+     {
+      "number": "3",
+      "text": "Put 10/15, 8/9, 17/18 and 5/6 in rising order. Which fraction can go exactly in the middle?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "68/90"
+       },
+       {
+        "label": "(b)",
+        "text": "71/90"
+       },
+       {
+        "label": "(c)",
+        "text": "77/90"
+       },
+       {
+        "label": "(d)",
+        "text": "84/90"
+       }
+      ],
+      "page": 1,
+      "answer": "(c) 77/90. Out of 90 the fractions are 60, 75, 80 and 85. The middle place is between 75 and 80."
+     },
+     {
+      "number": "4",
+      "text": "Which operation on 23/18 and 7/54 gives 31/27?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Addition"
+       },
+       {
+        "label": "(b)",
+        "text": "Subtraction"
+       },
+       {
+        "label": "(c)",
+        "text": "Multiplication"
+       },
+       {
+        "label": "(d)",
+        "text": "None of these"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) Subtraction. 23/18 = 69/54, and 69/54 − 7/54 = 62/54 = 31/27."
+     },
+     {
+      "number": "5",
+      "text": "A class of 50 has 20 boys. One third of the girls like singing and two thirds like dancing. 5 girls like neither. What fraction of the girls like both?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1/3"
+       },
+       {
+        "label": "(b)",
+        "text": "1/4"
+       },
+       {
+        "label": "(c)",
+        "text": "1/5"
+       },
+       {
+        "label": "(d)",
+        "text": "1/6"
+       }
+      ],
+      "page": 1,
+      "answer": "(d) 1/6. There are 30 girls: 10 like singing and 20 like dancing. 25 girls like at least one, so 10 + 20 − 25 = 5 like both. 5/30 = 1/6."
+     },
+     {
+      "number": "6",
+      "text": "Tim has 27 grandchildren. 2/3 of his children are sons. Each son has 2 sons and 1 daughter, and each daughter has 2 daughters and 1 son. How many daughters does Tim have?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "6"
+       },
+       {
+        "label": "(d)",
+        "text": "9"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 3. Every child of Tim has 3 children, so he has 27 ÷ 3 = 9 children. One third of 9 is 3."
+     },
+     {
+      "number": "7",
+      "text": "In the series 1/2, 3/4, 1, 5/4, 3/2, 7/4, … which statement is true?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "The 7th term is 5/2"
+       },
+       {
+        "label": "(b)",
+        "text": "The 6th and 8th terms differ by 3/4"
+       },
+       {
+        "label": "(c)",
+        "text": "The product of the 7th and 10th terms is 20/4"
+       },
+       {
+        "label": "(d)",
+        "text": "The sum of the 9th and 11th terms is 22/4"
+       }
+      ],
+      "page": 2,
+      "answer": "(d). Each term is 1/4 more than the last. The 9th is 10/4 and the 11th is 12/4, and together they make 22/4."
+     },
+     {
+      "number": "8",
+      "text": "Aman and Samarth answer all the questions of the same test. One third of Aman's answers are wrong. Samarth has 5 wrong answers. Together 3/4 of their answers are right. How many did Aman get right?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "20"
+       },
+       {
+        "label": "(b)",
+        "text": "30"
+       },
+       {
+        "label": "(c)",
+        "text": "10"
+       },
+       {
+        "label": "(d)",
+        "text": "15"
+       }
+      ],
+      "page": 2,
+      "answer": "(a) 20. Say that the test has N questions. The wrong answers are N/3 + 5, and this is one fourth of 2N, which is N/2. So N/6 = 5 and N = 30. Aman got 2/3 of 30 right."
+     },
+     {
+      "number": "9",
+      "text": "Raju's age is 2/3 of his brother's. One of them is 30 now. Which can NOT be the brother's age?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "45 years"
+       },
+       {
+        "label": "(b)",
+        "text": "30 years"
+       },
+       {
+        "label": "(c)",
+        "text": "27 years"
+       },
+       {
+        "label": "(d)",
+        "text": "None of these"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 27 years. If the brother is 30, his age is 30. If Raju is 30, the brother is 45."
+     },
+     {
+      "number": "10",
+      "text": "Three bricks of the same weight are cut into 8, 12 and 9 equal pieces. Which scale shows the weights correctly?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) Picture c. Three blue pieces weigh 3/12 = 1/4 and two green pieces weigh 2/8 = 1/4. With one yellow piece on each side, the scale is level."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A lies on Tuesday, Wednesday and Saturday. B lies on Tuesday, Friday and Sunday. On other days they tell the truth. Today both say, \"Yesterday I was lying.\" A's words are true and B's are a lie. What day is it?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Sunday"
+       },
+       {
+        "label": "(b)",
+        "text": "Wednesday"
+       },
+       {
+        "label": "(c)",
+        "text": "Thursday"
+       },
+       {
+        "label": "(d)",
+        "text": "Saturday"
+       }
+      ],
+      "page": 2,
+      "answer": "(a) Sunday. A tells the truth on Sunday and did lie on Saturday. B lies on Sunday and told the truth on Saturday, so B's words are a lie."
+     }
+    ],
+    "page": 2
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do I compare fractions quickly?",
+    "answer": "Change them to the same denominator and compare the numerators. Changing all of them to hundredths often helps."
+   },
+   {
+    "question": "How do I find a fraction of a number?",
+    "answer": "Divide the number by the denominator and multiply by the numerator. 2/3 of 30 is 30 ÷ 3 × 2 = 20."
+   },
+   {
+    "question": "Which is bigger, 1/8 or 1/9?",
+    "answer": "1/8. When a thing is cut into fewer equal parts, each part is bigger."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Fractions”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct108.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 13,
+  "chapterTitle": "Playing with Constructions",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A picture made of squares is cut along its diagonal. Which half completes it so that it has exactly 4 squares? You cannot turn the pictures.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) Picture c. The given half has 3 lines inside that go across. We need 3 upright lines that meet them on the diagonal. They make 3 squares inside the big one, which is 4 in all."
+     },
+     {
+      "number": "2",
+      "text": "A square is divided into 4 small squares. What is the smallest number of straight lines to add so that there are more than 5 squares?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(a) 2. There are 5 squares now. One upright line and one line across the middle of a small square cut it into 4 smaller squares."
+     },
+     {
+      "number": "3",
+      "text": "A small matchstick square is inside a big one. How many more matchsticks divide the space between them into 3 parts, each as large as the small square?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "4"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "2"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(b) 3. The big square is 4 sticks long and the small one is 2. The space between is 16 − 4 = 12, so each part must be 4. Three single sticks between the squares do this."
+     },
+     {
+      "number": "4",
+      "text": "Three of the four shapes make a 3 × 3 square. Which shape is NOT used? Do not turn the shapes.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) Picture c. The shapes in a, b and d have 2, 4 and 3 squares, which makes 9, and they fit without a gap."
+     },
+     {
+      "number": "5",
+      "text": "Use all six pieces to make two 3 × 3 grids, each with letters and shapes. Which shape is next to a letter in both grids? Do not turn the pieces.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Red Triangle"
+       },
+       {
+        "label": "(b)",
+        "text": "Green Circle"
+       },
+       {
+        "label": "(c)",
+        "text": "Blue Pentagon"
+       },
+       {
+        "label": "(d)",
+        "text": "Both b and c"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) Blue Pentagon. It is next to a letter in both grids, however the pieces are placed. The green circle is next to a letter in both grids in only one of the ways to place them."
+     },
+     {
+      "number": "6",
+      "text": "Which piece joins the given piece to make a rectangle or a square?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(a) Picture a. The given piece has two sharp points. Picture a has two notches of the same shape in the same places, and its own points fill the gaps."
+     },
+     {
+      "number": "7",
+      "text": "Figure A is laid over Figure B to make a square grid. Which digit lies exactly on the same digit?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 3. The lower row of A lies on the upper row of B. The 3 at the right end of both rows comes together."
+     },
+     {
+      "number": "8",
+      "text": "Three of the four pieces of a square are shown. Which is the fourth? Do not turn the pieces.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(b) Picture b, the 2 × 2 square. The three pieces have 12 small squares, so 4 are missing from a 4 × 4 square. Only the 2 × 2 piece fits the space that is left."
+     },
+     {
+      "number": "9",
+      "text": "Two identical sheets are joined along one side and make a square. Which shape can each sheet DEFINITELY NOT be?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Triangle"
+       },
+       {
+        "label": "(b)",
+        "text": "Square"
+       },
+       {
+        "label": "(c)",
+        "text": "Rectangle"
+       },
+       {
+        "label": "(d)",
+        "text": "None of these"
+       }
+      ],
+      "page": 3,
+      "answer": "(b) Square. Two equal squares side by side make a rectangle that is twice as long as it is wide. Two triangles or two rectangles can make a square."
+     },
+     {
+      "number": "10",
+      "text": "Complete the 5 × 5 grid so that no two blocks side by side have the same pattern. Which pattern is there the MOST?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Pattern 3"
+       },
+       {
+        "label": "(b)",
+        "text": "Pattern 2"
+       },
+       {
+        "label": "(c)",
+        "text": "Pattern 1"
+       },
+       {
+        "label": "(d)",
+        "text": "Both b and c"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(c) Pattern 1. There is only one way to fill the grid. Pattern 1 comes 9 times, and patterns 2 and 3 come 8 times each."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Each cell tells how many different numbers its arrow points to. What are A and B?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A = 1, B = 2"
+       },
+       {
+        "label": "(b)",
+        "text": "A = 2, B = 1"
+       },
+       {
+        "label": "(c)",
+        "text": "A = 2, B = 2"
+       },
+       {
+        "label": "(d)",
+        "text": "A = 3, B = 2"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(c) A = 2, B = 2. C points to 2 and 1, so C is 2. B points to 2, 2 and 1, which are two different numbers. A points down to 2, 1 and 2, also two different numbers."
+     }
+    ],
+    "page": 4
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is the first step in a fitting puzzle?",
+    "answer": "Count the small squares. The pieces together must have as many as the big shape."
+   },
+   {
+    "question": "What if a piece does not fit?",
+    "answer": "Take back one step and try another place. This is called trial and correction."
+   },
+   {
+    "question": "What does \"adjacent\" mean here?",
+    "answer": "Two cells that share a full side. Touching at a corner is not enough."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Playing with Constructions”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct109.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 14,
+  "chapterTitle": "Symmetry",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Image A is laid on Image B. How many shapes with an upright line of symmetry lie on letters that also have one?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) 3. They are the triangle on M, the up arrow on V and the trapezium on W."
+     },
+     {
+      "number": "2",
+      "text": "A square paper is folded in half and a triangle is cut from its open edge. What does it look like when it is opened?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) Picture c. The cut appears on both the left and the right side, and straight parts are left above and below it."
+     },
+     {
+      "number": "3",
+      "text": "The dots show in which quarters the shape's mirror pictures go. Which picture comes in place of the question mark?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Picture a"
+       },
+       {
+        "label": "(b)",
+        "text": "Picture b"
+       },
+       {
+        "label": "(c)",
+        "text": "Picture c"
+       },
+       {
+        "label": "(d)",
+        "text": "Picture d"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) Picture c. The shape is reflected upwards, so its legs are on top and its side hooks point up. Then it is reflected to the other side."
+     },
+     {
+      "number": "4",
+      "text": "A clear sheet is folded along AB. How many triangles can you see when it is opened? AB is not part of the shape.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 5. There is the big triangle, the small one at its top, one in each lower corner, and the separate triangle below."
+     },
+     {
+      "number": "5",
+      "text": "A shape is folded two times and cut along the dotted line. The opened shape has equal sides. How many lines of symmetry does it have?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "10"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "6"
+       },
+       {
+        "label": "(d)",
+        "text": "8"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(d) 8. The cut removes the two arms and leaves a shape with 8 equal sides, a regular octagon."
+     },
+     {
+      "number": "6",
+      "text": "Look at the 6 squares with black shapes. How many squares are next to exactly two squares whose shapes look the same after a 90° turn?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "More than 3"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(b) 2. The diamond, the plus-like shape with curved corners and the cross look the same after 90°. The first square of the top row and the middle square of the bottom row are each next to exactly two of them."
+     },
+     {
+      "number": "7",
+      "text": "Along which line should the hexagon be cut to get two identical pentagons?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "AB"
+       },
+       {
+        "label": "(b)",
+        "text": "CD"
+       },
+       {
+        "label": "(c)",
+        "text": "DE"
+       },
+       {
+        "label": "(d)",
+        "text": "None of these"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(b) CD. It joins the middles of two opposite sides, so each half has 5 sides. A cut along AB joins two corners and gives shapes with 4 sides."
+     },
+     {
+      "number": "8",
+      "text": "In how many of the 8 shapes is the dotted line a line of symmetry?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(b) 4. They are the diamond, the shape with two round notches, the shape with four curved corners and the rounded square. In the others the two halves do not match."
+     },
+     {
+      "number": "9",
+      "text": "How many of the letters R, I, S, T, L, H, P, A, C and E have at least one line of symmetry?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "5 letters"
+       },
+       {
+        "label": "(b)",
+        "text": "6 letters"
+       },
+       {
+        "label": "(c)",
+        "text": "8 letters"
+       },
+       {
+        "label": "(d)",
+        "text": "10 letters"
+       }
+      ],
+      "page": 3,
+      "answer": "(b) 6 letters. They are I, T, H, A, C and E."
+     },
+     {
+      "number": "10",
+      "text": "One of the squares P, Q, R and S must be shaded to make the grid symmetric. Which one?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Q"
+       },
+       {
+        "label": "(b)",
+        "text": "R"
+       },
+       {
+        "label": "(c)",
+        "text": "S"
+       },
+       {
+        "label": "(d)",
+        "text": "P"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(d) P. The line of symmetry goes from the top left corner to the bottom right corner. The shaded square in row 3, column 4 needs a partner in row 4, column 3, which is P."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "One of three jars has candies. Jars 1 and 2 both say \"The candies are not in this jar.\" Jar 3 says \"The candies are in jar 2.\" Only one message is true. Which jar has the candies?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1st"
+       },
+       {
+        "label": "(b)",
+        "text": "2nd"
+       },
+       {
+        "label": "(c)",
+        "text": "3rd"
+       },
+       {
+        "label": "(d)",
+        "text": "Cannot be found"
+       }
+      ],
+      "page": 4,
+      "answer": "(a) 1st. Then only the message of jar 2 is true. If they were in jar 2 or jar 3, two messages would be true."
+     }
+    ],
+    "page": 4
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do I check a line of symmetry?",
+    "answer": "Trace the shape, fold along the line and see if both halves match exactly."
+   },
+   {
+    "question": "Which letters have no line of symmetry?",
+    "answer": "Letters such as F, G, J, L, N, P, Q, R, S and Z."
+   },
+   {
+    "question": "How are line symmetry and turning symmetry different?",
+    "answer": "Line symmetry is about folding. Turning symmetry is about looking the same after part of a full turn."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Symmetry”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct110.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 15,
+  "chapterTitle": "The Other Side of Zero",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "In A165, B153, C141, D129, … which letter is the first to come with a negative number?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "M"
+       },
+       {
+        "label": "(b)",
+        "text": "N"
+       },
+       {
+        "label": "(c)",
+        "text": "O"
+       },
+       {
+        "label": "(d)",
+        "text": "P"
+       }
+      ],
+      "page": 1,
+      "answer": "(c) O. The numbers go down by 12. N comes with 165 − 13 × 12 = 9, so O comes with −3."
+     },
+     {
+      "number": "2",
+      "text": "Each stack of signs is put in the middle column of the grid. Which two stacks give the same number of correct statements?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Stacks A and B"
+       },
+       {
+        "label": "(b)",
+        "text": "Stacks B and C"
+       },
+       {
+        "label": "(c)",
+        "text": "Stacks A and C"
+       },
+       {
+        "label": "(d)",
+        "text": "All three stacks"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(a) Stacks A and B. The right signs are >, <, > and <. Stack A has 1 right, stack B has 1 right and stack C has 3 right."
+     },
+     {
+      "number": "3",
+      "text": "What comes next: −12, 2, −10, 4, −8, 6, −6, ?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "7"
+       },
+       {
+        "label": "(b)",
+        "text": "8"
+       },
+       {
+        "label": "(c)",
+        "text": "−4"
+       },
+       {
+        "label": "(d)",
+        "text": "9"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 8. Two patterns take turns: −12, −10, −8, −6 and 2, 4, 6, 8."
+     },
+     {
+      "number": "4",
+      "text": "C is a positive integer. If \"+\" means \"−\" and \"−\" means \"+\", which has the LARGEST value?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "C + 151 − 41"
+       },
+       {
+        "label": "(b)",
+        "text": "C − 80 + 357"
+       },
+       {
+        "label": "(c)",
+        "text": "C + 50 + 93"
+       },
+       {
+        "label": "(d)",
+        "text": "C + 200 − 68"
+       }
+      ],
+      "page": 1,
+      "answer": "(a). After changing the signs, the values are C − 110, C − 277, C − 143 and C − 132. C − 110 is the largest."
+     },
+     {
+      "number": "5",
+      "text": "The number below each box comes from its red and green dots. What comes in place of the question mark?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "+3 on green"
+       },
+       {
+        "label": "(b)",
+        "text": "−2 on red"
+       },
+       {
+        "label": "(c)",
+        "text": "−3 on green"
+       },
+       {
+        "label": "(d)",
+        "text": "−3 on red"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(d) −3 on red. The number is green dots minus red dots: 4 − 7 = −3. The label has the colour that has more dots."
+     },
+     {
+      "number": "6",
+      "text": "A shop card starts at 0. An item above ₹500 adds the extra amount as points, and an item below ₹500 takes away the shortfall. Use the table to find A + B + C + D + E.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1695"
+       },
+       {
+        "label": "(b)",
+        "text": "1395"
+       },
+       {
+        "label": "(c)",
+        "text": "1495"
+       },
+       {
+        "label": "(d)",
+        "text": "1480"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(b) 1395. ₹600 adds 100 and gives 40, so C = −60. ₹200 took away 300, so A = 240 and B = 740. ₹420 takes away 80, so D = −40. From −40 to −25 is +15, so E = 515. 240 + 740 − 60 − 40 + 515 = 1395."
+     },
+     {
+      "number": "7",
+      "text": "A magic box takes 100 from a number above 400, adds 100 to a number below 201, and changes a number between 201 and 401 to 0. Then it reverses the sign. Which number gives −345?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "445"
+       },
+       {
+        "label": "(b)",
+        "text": "245"
+       },
+       {
+        "label": "(c)",
+        "text": "−445"
+       },
+       {
+        "label": "(d)",
+        "text": "545"
+       }
+      ],
+      "page": 2,
+      "answer": "(a) 445. 445 − 100 = 345, and with the sign reversed it is −345."
+     },
+     {
+      "number": "8",
+      "text": "A rabbit is at −8 on the number line in the book. It jumps to the 9th point on the right, and from there to the 7th point on the left. What is the sum of all the points it stood on, with the start?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "0"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "−2"
+       },
+       {
+        "label": "(d)",
+        "text": "−4"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) −2. The points go up by 2. Nine points right of −8 is 10, and seven points left of 10 is −4. −8 + 10 − 4 = −2."
+     },
+     {
+      "number": "9",
+      "text": "Each square is +10 and each triangle is −15. What should be added so that the total of the box is 50?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3 triangles"
+       },
+       {
+        "label": "(b)",
+        "text": "1 triangle"
+       },
+       {
+        "label": "(c)",
+        "text": "8 squares"
+       },
+       {
+        "label": "(d)",
+        "text": "5 squares"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 8 squares. The 12 squares give 120 and the 10 triangles give −150, so the total is −30. We need 80 more, which is 8 squares."
+     },
+     {
+      "number": "10",
+      "text": "The machine always passes on the smaller of two numbers. What can X be in Image B?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "24"
+       },
+       {
+        "label": "(b)",
+        "text": "20"
+       },
+       {
+        "label": "(c)",
+        "text": "14"
+       },
+       {
+        "label": "(d)",
+        "text": "11"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(c) 14. The box after 19 and X shows X, so X is smaller than 19. The last result is 12, so X cannot be smaller than 12."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The letters A to Z are in a circle. Six groups have 4 letters in a row each. The table shows the group of some letters. Which letters could be one group?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A-B-C-D"
+       },
+       {
+        "label": "(b)",
+        "text": "G-H-I-J"
+       },
+       {
+        "label": "(c)",
+        "text": "L-M-N-O"
+       },
+       {
+        "label": "(d)",
+        "text": "I-J-K-L"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(b) G-H-I-J. G and J are both in group 3. A and D are in different groups, J and K are in different groups, and group 4 has K and N, so it is K-L-M-N."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Which is greater, −5 or −20?",
+    "answer": "−5. It is nearer to zero and farther to the right on the number line."
+   },
+   {
+    "question": "How do I find what went into a machine?",
+    "answer": "Start with what came out and undo the rules from last to first. Then test your answer."
+   },
+   {
+    "question": "Where do we use negative numbers?",
+    "answer": "For cold temperatures, floors below the ground, points lost in a game and places below sea level."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “The Other Side of Zero”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct111.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 16,
+  "chapterTitle": "Introduction to AI and Everyday Examples",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "A. Multiple choice questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is labelled data?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Data without tags"
+       },
+       {
+        "label": "(b)",
+        "text": "Data that already has labels or tags"
+       },
+       {
+        "label": "(c)",
+        "text": "Random data"
+       },
+       {
+        "label": "(d)",
+        "text": "Wrong data"
+       }
+      ],
+      "page": 11,
+      "answer": "(b) Data that already has labels or tags."
+     },
+     {
+      "number": "2",
+      "text": "Who gave us the Turing Test?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "John McCarthy"
+       },
+       {
+        "label": "(b)",
+        "text": "Alan Turing"
+       },
+       {
+        "label": "(c)",
+        "text": "Charles Babbage"
+       },
+       {
+        "label": "(d)",
+        "text": "Isaac Newton"
+       }
+      ],
+      "page": 11,
+      "answer": "(b) Alan Turing."
+     },
+     {
+      "number": "3",
+      "text": "What kind of data does supervised learning use?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Unlabelled"
+       },
+       {
+        "label": "(b)",
+        "text": "Random"
+       },
+       {
+        "label": "(c)",
+        "text": "Labelled"
+       },
+       {
+        "label": "(d)",
+        "text": "Deleted"
+       }
+      ],
+      "page": 11,
+      "answer": "(c) Labelled. The data already has the right answers."
+     },
+     {
+      "number": "4",
+      "text": "A model learns from old marks and then predicts exam marks. Which type of learning is this?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Supervised Learning"
+       },
+       {
+        "label": "(b)",
+        "text": "Unsupervised Learning"
+       },
+       {
+        "label": "(c)",
+        "text": "Reinforcement Learning"
+       },
+       {
+        "label": "(d)",
+        "text": "All of these"
+       }
+      ],
+      "page": 11,
+      "answer": "(a) Supervised Learning. The old marks are the right answers it learns from."
+     },
+     {
+      "number": "5",
+      "text": "Which one is not AI?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Voice assistant"
+       },
+       {
+        "label": "(b)",
+        "text": "Face recognition"
+       },
+       {
+        "label": "(c)",
+        "text": "Ordinary traffic signal"
+       },
+       {
+        "label": "(d)",
+        "text": "Smart chatbot"
+       }
+      ],
+      "page": 11,
+      "answer": "(c) Ordinary traffic signal. It follows fixed times and does not learn."
+     }
+    ],
+    "page": 11
+   },
+   {
+    "heading": "B. Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Intelligence is the ability to learn and to ______ problems.",
+      "type": "fill_blank",
+      "page": 11,
+      "answer": "solve"
+     },
+     {
+      "number": "2",
+      "text": "With AI we can make ______ that act in an intelligent way.",
+      "type": "fill_blank",
+      "page": 11,
+      "answer": "machines"
+     },
+     {
+      "number": "3",
+      "text": "Automation follows fixed ______ and instructions that were set before.",
+      "type": "fill_blank",
+      "page": 11,
+      "answer": "rules"
+     },
+     {
+      "number": "4",
+      "text": "The main use of unsupervised learning is ______, which means putting similar things together.",
+      "type": "fill_blank",
+      "page": 11,
+      "answer": "clustering (grouping)"
+     },
+     {
+      "number": "5",
+      "text": "In Machine Learning, machines learn from ______.",
+      "type": "fill_blank",
+      "page": 11,
+      "answer": "data"
+     }
+    ],
+    "page": 11
+   },
+   {
+    "heading": "C. Short answer questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is intelligence? Write it in your own words.",
+      "type": "short",
+      "page": 11,
+      "answer": "Intelligence is the ability to learn, understand, solve problems and use what we know in new situations."
+     },
+     {
+      "number": "2",
+      "text": "Write two differences between automation and AI.",
+      "type": "short",
+      "page": 11,
+      "answer": "Automation follows fixed rules, while AI learns from data. Automation gives the same result every time, while AI can improve and handle new situations."
+     },
+     {
+      "number": "3",
+      "text": "What is reinforcement learning?",
+      "type": "short",
+      "page": 11,
+      "answer": "It is learning by trial and error. The machine gets a reward for a good action and a penalty for a wrong one, and slowly does better."
+     },
+     {
+      "number": "4",
+      "text": "What are the three types of Machine Learning?",
+      "type": "short",
+      "page": 11,
+      "answer": "Supervised learning, unsupervised learning and reinforcement learning."
+     },
+     {
+      "number": "5",
+      "text": "Give two examples of AI in daily life.",
+      "type": "short",
+      "page": 11,
+      "answer": "Any two, such as a voice assistant, face unlock on a phone, product suggestions in a shopping app, or a search engine."
+     }
+    ],
+    "page": 11
+   },
+   {
+    "heading": "D. Think and apply: which type of Machine Learning is it?",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Putting customers into groups by their shopping habits, without labels",
+      "type": "short",
+      "page": 11,
+      "answer": "Unsupervised learning."
+     },
+     {
+      "number": "2",
+      "text": "Predicting house prices from old data that has labels",
+      "type": "short",
+      "page": 11,
+      "answer": "Supervised learning."
+     },
+     {
+      "number": "3",
+      "text": "A game program that gets better after each win or loss",
+      "type": "short",
+      "page": 11,
+      "answer": "Reinforcement learning."
+     },
+     {
+      "number": "4",
+      "text": "Separating spam emails from good emails",
+      "type": "short",
+      "page": 11,
+      "answer": "Supervised learning."
+     }
+    ],
+    "page": 11
+   },
+   {
+    "heading": "E. AI or automation?",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A traffic light that changes at fixed times",
+      "type": "short",
+      "page": 12,
+      "answer": "Automation."
+     },
+     {
+      "number": "2",
+      "text": "A system that recognises faces",
+      "type": "short",
+      "page": 12,
+      "answer": "AI."
+     },
+     {
+      "number": "3",
+      "text": "A washing machine with a timer that is already set",
+      "type": "short",
+      "page": 12,
+      "answer": "Automation."
+     },
+     {
+      "number": "4",
+      "text": "A voice assistant that answers questions",
+      "type": "short",
+      "page": 12,
+      "answer": "AI."
+     }
+    ],
+    "page": 12
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is every smart machine an AI machine?",
+    "answer": "No. Many machines only follow fixed instructions. That is automation. AI learns from data."
+   },
+   {
+    "question": "Who is called the Father of Artificial Intelligence?",
+    "answer": "John McCarthy. He gave the subject its name in 1956."
+   },
+   {
+    "question": "Does AI have feelings?",
+    "answer": "No. It can copy an emotional reply, but it does not feel anything."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Introduction to AI and Everyday Examples”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct112.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 17,
+  "chapterTitle": "Basic Data Concepts",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "A. Multiple choice questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A teacher studies last year's results to teach better. What is this an example of?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Guessing"
+       },
+       {
+        "label": "(b)",
+        "text": "Using data to make a decision"
+       },
+       {
+        "label": "(c)",
+        "text": "Choosing at random"
+       },
+       {
+        "label": "(d)",
+        "text": "Entertainment"
+       }
+      ],
+      "page": 9,
+      "answer": "(b) Using data to make a decision."
+     },
+     {
+      "number": "2",
+      "text": "A fitness app counts your steps each day. Which type of data is it mostly?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Image Data"
+       },
+       {
+        "label": "(b)",
+        "text": "Text Data"
+       },
+       {
+        "label": "(c)",
+        "text": "Numerical Data"
+       },
+       {
+        "label": "(d)",
+        "text": "Sound Data"
+       }
+      ],
+      "page": 9,
+      "answer": "(c) Numerical Data. Steps are counted in numbers."
+     },
+     {
+      "number": "3",
+      "text": "A weather app uses satellites to say that it will rain. What does the data help with?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Playing games"
+       },
+       {
+        "label": "(b)",
+        "text": "Predicting the future"
+       },
+       {
+        "label": "(c)",
+        "text": "Writing stories"
+       },
+       {
+        "label": "(d)",
+        "text": "Sending messages"
+       }
+      ],
+      "page": 9,
+      "answer": "(b) Predicting the future."
+     },
+     {
+      "number": "4",
+      "text": "A security camera records the school gate. Which type of data is it mostly?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Text Data"
+       },
+       {
+        "label": "(b)",
+        "text": "Video Data"
+       },
+       {
+        "label": "(c)",
+        "text": "Image Data"
+       },
+       {
+        "label": "(d)",
+        "text": "Numerical Data"
+       }
+      ],
+      "page": 9,
+      "answer": "(b) Video Data. The camera records moving pictures."
+     },
+     {
+      "number": "5",
+      "text": "Which one is image data?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Your name"
+       },
+       {
+        "label": "(b)",
+        "text": "Your address"
+       },
+       {
+        "label": "(c)",
+        "text": "Your age"
+       },
+       {
+        "label": "(d)",
+        "text": "Your photograph"
+       }
+      ],
+      "page": 9,
+      "answer": "(d) Your photograph."
+     }
+    ],
+    "page": 9
+   },
+   {
+    "heading": "B. Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Data means raw ______ and figures.",
+      "type": "fill_blank",
+      "page": 10,
+      "answer": "facts"
+     },
+     {
+      "number": "2",
+      "text": "A table has rows and ______.",
+      "type": "fill_blank",
+      "page": 10,
+      "answer": "columns"
+     },
+     {
+      "number": "3",
+      "text": "Letters, words and ______ make up text data.",
+      "type": "fill_blank",
+      "page": 10,
+      "answer": "sentences"
+     },
+     {
+      "number": "4",
+      "text": "Putting similar data in one group is called ______.",
+      "type": "fill_blank",
+      "page": 10,
+      "answer": "classification"
+     },
+     {
+      "number": "5",
+      "text": "Keeping data in a safe system is called ______.",
+      "type": "fill_blank",
+      "page": 10,
+      "answer": "storage"
+     }
+    ],
+    "page": 10
+   },
+   {
+    "heading": "C. Short answer questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What do we mean by data?",
+      "type": "short",
+      "page": 10,
+      "answer": "Data is raw facts, such as numbers, words, pictures and sounds, that we can study to get useful information."
+     },
+     {
+      "number": "2",
+      "text": "Write two ways in which data is important in daily life.",
+      "type": "short",
+      "page": 10,
+      "answer": "Any two, such as helping us make decisions, helping a business grow, helping scientists, keeping computers safe, or giving us suggestions we like."
+     },
+     {
+      "number": "3",
+      "text": "What are the main types of data?",
+      "type": "short",
+      "page": 10,
+      "answer": "Numerical, text, image and sound data. The chapter also describes video data."
+     },
+     {
+      "number": "4",
+      "text": "How is a table different from a chart?",
+      "type": "short",
+      "page": 10,
+      "answer": "A table gives exact numbers in rows and columns. A chart shows the numbers as a picture, so that we can compare them quickly."
+     },
+     {
+      "number": "5",
+      "text": "What do classification and labelling mean when we organise data?",
+      "type": "short",
+      "page": 10,
+      "answer": "Classification is putting similar data into groups. Labelling is giving the data clear and correct names."
+     }
+    ],
+    "page": 10
+   },
+   {
+    "heading": "D. Think and apply",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A student measures a plant every week. What type of data is this?",
+      "type": "short",
+      "page": 10,
+      "answer": "Numerical data, because height is a measurement in numbers."
+     },
+     {
+      "number": "2",
+      "text": "A teacher wants to compare marks clearly. Is a table or a bar chart better? Give one reason.",
+      "type": "short",
+      "page": 10,
+      "answer": "A bar chart, because the heights of the bars can be compared at one look. (A table is right if the reason is that exact marks are needed.)"
+     },
+     {
+      "number": "3",
+      "text": "A shopping app suggests things from your earlier searches. How is it using data?",
+      "type": "short",
+      "page": 10,
+      "answer": "It studies your searches, finds what you like and shows similar products. This is a personalised experience."
+     },
+     {
+      "number": "4",
+      "text": "Many different files with odd names are on your desktop. What will you do?",
+      "type": "short",
+      "page": 10,
+      "answer": "Group similar files, make a folder for each group, give clear names and save them in a safe place."
+     }
+    ],
+    "page": 10
+   },
+   {
+    "heading": "E. Which type of data is it?",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Exam marks",
+      "type": "short",
+      "page": 10,
+      "answer": "Numerical data."
+     },
+     {
+      "number": "2",
+      "text": "A voice message",
+      "type": "short",
+      "page": 10,
+      "answer": "Sound data."
+     },
+     {
+      "number": "3",
+      "text": "The photo on a school ID card",
+      "type": "short",
+      "page": 10,
+      "answer": "Image data."
+     },
+     {
+      "number": "4",
+      "text": "Your home address",
+      "type": "short",
+      "page": 10,
+      "answer": "Text data."
+     },
+     {
+      "number": "5",
+      "text": "The number of students in a class",
+      "type": "short",
+      "page": 10,
+      "answer": "Numerical data."
+     }
+    ],
+    "page": 10
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is data the same as information?",
+    "answer": "Not exactly. Data is raw facts. When we arrange and study it, it becomes information."
+   },
+   {
+    "question": "When should I use a pictogram?",
+    "answer": "When the data is small and simple. Always give a key that says what one picture stands for."
+   },
+   {
+    "question": "Can one thing have more than one type of data?",
+    "answer": "Yes. A video has moving pictures and often sound too."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Basic Data Concepts”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct113.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 18,
+  "chapterTitle": "Simple Pattern Recognition and Decision Making",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "A. Multiple choice questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Every morning a student wakes up, brushes and eats breakfast in the same order. What is this?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A random action"
+       },
+       {
+        "label": "(b)",
+        "text": "A pattern"
+       },
+       {
+        "label": "(c)",
+        "text": "A single event"
+       },
+       {
+        "label": "(d)",
+        "text": "A mistake"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) A pattern. The same steps repeat every day."
+     },
+     {
+      "number": "2",
+      "text": "What does making observations from data mean?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Changing the data"
+       },
+       {
+        "label": "(b)",
+        "text": "Looking for patterns and important findings"
+       },
+       {
+        "label": "(c)",
+        "text": "Guessing"
+       },
+       {
+        "label": "(d)",
+        "text": "Hiding the results"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) Looking for patterns and important findings."
+     },
+     {
+      "number": "3",
+      "text": "What do we call putting data in order to find similar groups?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Machine learning"
+       },
+       {
+        "label": "(b)",
+        "text": "Sorting and Filtering"
+       },
+       {
+        "label": "(c)",
+        "text": "Entertainment"
+       },
+       {
+        "label": "(d)",
+        "text": "Prediction"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) Sorting and Filtering."
+     },
+     {
+      "number": "4",
+      "text": "What does drawing a conclusion mean?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Copying the data"
+       },
+       {
+        "label": "(b)",
+        "text": "Understanding the observations and using them"
+       },
+       {
+        "label": "(c)",
+        "text": "Making things confusing"
+       },
+       {
+        "label": "(d)",
+        "text": "Repeating the data"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) Understanding the observations and using them."
+     },
+     {
+      "number": "5",
+      "text": "What is decision-making?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Acting without thinking"
+       },
+       {
+        "label": "(b)",
+        "text": "Choosing what to do after thinking"
+       },
+       {
+        "label": "(c)",
+        "text": "Ignoring the facts"
+       },
+       {
+        "label": "(d)",
+        "text": "Guessing"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) Choosing what to do after thinking."
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "B. Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A pattern is a ______ of things that repeats and can be predicted.",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "sequence"
+     },
+     {
+      "number": "2",
+      "text": "To identify a pattern, look for ______ that repeat or for similarities in the data.",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "sequences (behaviours)"
+     },
+     {
+      "number": "3",
+      "text": "When we observe data we look for patterns, trends and ______ findings.",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "key"
+     },
+     {
+      "number": "4",
+      "text": "We draw a conclusion to answer a ______.",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "question"
+     },
+     {
+      "number": "5",
+      "text": "We make a decision after thinking about the ______ we have.",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "information"
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "C. Short answer questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is a pattern? Give an example from daily life.",
+      "type": "short",
+      "page": 5,
+      "answer": "A pattern is something that repeats or follows a rule. For example, day and night, or getting ready for school in the same order every morning."
+     },
+     {
+      "number": "2",
+      "text": "Name two ways to notice events that repeat, and explain one.",
+      "type": "short",
+      "page": 5,
+      "answer": "Any two of observation, time series analysis and data visualisation. For example, in observation we simply watch something for some days and note what happens again."
+     },
+     {
+      "number": "3",
+      "text": "Why does it matter that a pattern can be predicted?",
+      "type": "short",
+      "page": 6,
+      "answer": "If we know the pattern, we can tell what is likely to happen next. This helps us plan and decide."
+     },
+     {
+      "number": "4",
+      "text": "What does statistical analysis do for large sets of data?",
+      "type": "short",
+      "page": 6,
+      "answer": "It helps us understand large data, group similar data, find connections and see how a change in one thing affects another."
+     },
+     {
+      "number": "5",
+      "text": "How is an observation different from a conclusion? Give an example.",
+      "type": "short",
+      "page": 6,
+      "answer": "An observation is what we see, such as \"More students chose cricket than football.\" A conclusion is what it means, such as \"Cricket is the most popular sport in the class.\""
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "D. Think and apply",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A student writes down the height of a plant every week. What type of data is this?",
+      "type": "short",
+      "page": 6,
+      "answer": "Numerical data."
+     },
+     {
+      "number": "2",
+      "text": "For several days a student sees that afternoons are warmer than mornings. What is the student doing?",
+      "type": "short",
+      "page": 6,
+      "answer": "Making an observation, that is, noticing a pattern in the data."
+     },
+     {
+      "number": "3",
+      "text": "A student plays basketball better after practising every day. What can the student decide?",
+      "type": "short",
+      "page": 6,
+      "answer": "To practise a little every day, because the pattern shows that practice improves the game."
+     },
+     {
+      "number": "4",
+      "text": "In a class survey more students like cricket than football. What can the teacher conclude?",
+      "type": "short",
+      "page": 6,
+      "answer": "Cricket is more popular than football in this class."
+     }
+    ],
+    "page": 6
+   },
+   {
+    "heading": "E. Which method is used?",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Watching the rain every day for a month",
+      "type": "short",
+      "page": 6,
+      "answer": "Observation."
+     },
+     {
+      "number": "2",
+      "text": "Putting students in order of height",
+      "type": "short",
+      "page": 6,
+      "answer": "Sorting and filtering."
+     },
+     {
+      "number": "3",
+      "text": "Comparing sales with graphs",
+      "type": "short",
+      "page": 6,
+      "answer": "Data visualisation."
+     },
+     {
+      "number": "4",
+      "text": "Studying how something changed over five years",
+      "type": "short",
+      "page": 6,
+      "answer": "Time series analysis."
+     },
+     {
+      "number": "5",
+      "text": "A program that recognises faces",
+      "type": "short",
+      "page": 6,
+      "answer": "Machine learning."
+     }
+    ],
+    "page": 6
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How many times must something repeat to be a pattern?",
+    "answer": "There is no fixed number, but two times is often chance. Watch for longer to be sure."
+   },
+   {
+    "question": "Can a conclusion be wrong?",
+    "answer": "Yes. If the data is small or not complete, the conclusion may not be true for everyone."
+   },
+   {
+    "question": "What makes a good decision?",
+    "answer": "It uses facts and observations, and you think about the choices before you act."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Simple Pattern Recognition and Decision Making”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6ct114.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 19,
+  "chapterTitle": "Ethics and Digital Responsibility",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "A. Multiple choice questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is it called when you copy text from a website and give no credit?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Hacking"
+       },
+       {
+        "label": "(b)",
+        "text": "Plagiarism"
+       },
+       {
+        "label": "(c)",
+        "text": "Spamming"
+       },
+       {
+        "label": "(d)",
+        "text": "Phishing"
+       }
+      ],
+      "page": 6,
+      "answer": "(b) Plagiarism."
+     },
+     {
+      "number": "2",
+      "text": "A message says you can win a phone if you send your password. What should you do?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Send it"
+       },
+       {
+        "label": "(b)",
+        "text": "Tell your parents"
+       },
+       {
+        "label": "(c)",
+        "text": "Post it online"
+       },
+       {
+        "label": "(d)",
+        "text": "Send false details"
+       }
+      ],
+      "page": 6,
+      "answer": "(b) Tell your parents. It is a phishing message."
+     },
+     {
+      "number": "3",
+      "text": "A pop-up offers money for scanning your computer for viruses. What is the safest thing to do?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Click it"
+       },
+       {
+        "label": "(b)",
+        "text": "Ignore it"
+       },
+       {
+        "label": "(c)",
+        "text": "Ask someone else to click"
+       },
+       {
+        "label": "(d)",
+        "text": "Download the scanner"
+       }
+      ],
+      "page": 6,
+      "answer": "(b) Ignore it. Such pop-ups can bring harmful programs."
+     },
+     {
+      "number": "4",
+      "text": "You are on public Wi-Fi and want to check a bank account. What is best?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Check it now"
+       },
+       {
+        "label": "(b)",
+        "text": "Use a secure network"
+       },
+       {
+        "label": "(c)",
+        "text": "Ask someone else"
+       },
+       {
+        "label": "(d)",
+        "text": "Install any app"
+       }
+      ],
+      "page": 6,
+      "answer": "(b) Use a secure network. Public Wi-Fi may not be safe."
+     },
+     {
+      "number": "5",
+      "text": "You post useful tips online and think about who will see them. What are you leaving?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "An active footprint"
+       },
+       {
+        "label": "(b)",
+        "text": "A passive footprint"
+       },
+       {
+        "label": "(c)",
+        "text": "A hacker footprint"
+       },
+       {
+        "label": "(d)",
+        "text": "A phishing footprint"
+       }
+      ],
+      "page": 6,
+      "answer": "(a) An active footprint. You post on purpose."
+     }
+    ],
+    "page": 6
+   },
+   {
+    "heading": "B. Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A responsible person thinks before they ______ online.",
+      "type": "fill_blank",
+      "page": 6,
+      "answer": "click"
+     },
+     {
+      "number": "2",
+      "text": "Do not give your ______ information to strangers online.",
+      "type": "fill_blank",
+      "page": 6,
+      "answer": "personal"
+     },
+     {
+      "number": "3",
+      "text": "Good ethics help to stop ______, plagiarism and hacking.",
+      "type": "fill_blank",
+      "page": 6,
+      "answer": "cybercrime (also: password theft, phishing, piracy)"
+     },
+     {
+      "number": "4",
+      "text": "A phishing message tries to get ______ information against the law.",
+      "type": "fill_blank",
+      "page": 7,
+      "answer": "confidential"
+     },
+     {
+      "number": "5",
+      "text": "You leave an active digital footprint when you ______ something online on purpose.",
+      "type": "fill_blank",
+      "page": 7,
+      "answer": "post (share)"
+     }
+    ],
+    "page": 6
+   },
+   {
+    "heading": "C. Short answer questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is responsible digital citizenship? Give one example.",
+      "type": "short",
+      "page": 7,
+      "answer": "It means using technology in a careful, honest and polite way. For example, thinking before clicking a link or giving credit for a picture."
+     },
+     {
+      "number": "2",
+      "text": "Name two ways to protect your privacy online and explain one.",
+      "type": "short",
+      "page": 7,
+      "answer": "Any two, such as keeping passwords secret, sharing fewer photos, using privacy settings, or reading the privacy policy. For example, privacy settings let you decide who can see your posts."
+     },
+     {
+      "number": "3",
+      "text": "How is an active footprint different from a passive one?",
+      "type": "short",
+      "page": 7,
+      "answer": "An active footprint is left on purpose, such as a post or a form. A passive footprint is left without our knowing, such as cookies or our location."
+     },
+     {
+      "number": "4",
+      "text": "Why should passwords be strong and be changed from time to time?",
+      "type": "short",
+      "page": 7,
+      "answer": "A strong password is hard to guess, and changing it helps if someone has found the old one. This keeps hackers away from our accounts."
+     },
+     {
+      "number": "5",
+      "text": "What is software piracy? Give one step to stop it.",
+      "type": "short",
+      "page": 7,
+      "answer": "It is copying, sharing or using software without permission. One step is to buy a licensed copy or download only from the real company."
+     }
+    ],
+    "page": 7
+   },
+   {
+    "heading": "D. Think and apply",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A student posts a photo of a school project. What kind of digital footprint is it?",
+      "type": "short",
+      "page": 7,
+      "answer": "An active digital footprint, because the student posted it on purpose."
+     },
+     {
+      "number": "2",
+      "text": "An email asks your friend for bank details. What should your friend do?",
+      "type": "short",
+      "page": 7,
+      "answer": "Not reply, not click any link, and tell their parents. It is a phishing email."
+     },
+     {
+      "number": "3",
+      "text": "An app shows you posts because of your likes. How is your data used?",
+      "type": "short",
+      "page": 7,
+      "answer": "The app records your likes, finds out what interests you and shows similar posts and ads. This is part of your passive footprint."
+     },
+     {
+      "number": "4",
+      "text": "How will you download a new game safely, without harmful software?",
+      "type": "short",
+      "page": 7,
+      "answer": "Ask your parents, use the official store or the company's own website, check the name and reviews, keep antivirus on, and do not click pop-up ads."
+     },
+     {
+      "number": "5",
+      "text": "Someone copies your school work without asking. Which rule of ethics is broken?",
+      "type": "short",
+      "page": 7,
+      "answer": "They are guilty of plagiarism. They did not respect your work, which is your intellectual property."
+     }
+    ],
+    "page": 7
+   },
+   {
+    "heading": "E. Name it",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Fake emails or messages that are sent to steal personal information",
+      "type": "short",
+      "page": 7,
+      "answer": "Phishing."
+     },
+     {
+      "number": "2",
+      "text": "Copying the work of another person without giving credit",
+      "type": "short",
+      "page": 7,
+      "answer": "Plagiarism."
+     },
+     {
+      "number": "3",
+      "text": "The record of all that you do online, such as posts, likes and visits",
+      "type": "short",
+      "page": 7,
+      "answer": "Digital footprint."
+     },
+     {
+      "number": "4",
+      "text": "Rules and values to follow so that computers and the internet do not harm anyone",
+      "type": "short",
+      "page": 7,
+      "answer": "Computer ethics."
+     },
+     {
+      "number": "5",
+      "text": "A page that tells how a website or app collects, uses and protects your data",
+      "type": "short",
+      "page": 7,
+      "answer": "Privacy policy."
+     }
+    ],
+    "page": 7
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can I share my password with my best friend?",
+    "answer": "No. Share it only with your parents."
+   },
+   {
+    "question": "Is changing a few words enough to avoid plagiarism?",
+    "answer": "No. Write in your own words and name the source."
+   },
+   {
+    "question": "What should I do if something online makes me feel bad?",
+    "answer": "Do not reply. Tell your parents or a teacher at once."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Ethics and Digital Responsibility”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ }
+}

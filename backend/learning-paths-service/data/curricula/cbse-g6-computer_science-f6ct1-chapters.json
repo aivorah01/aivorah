@@ -1,0 +1,152 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 6",
+ "subject": "Computer Science",
+ "code": "f6ct1",
+ "book": "Computational Thinking and Artificial Intelligence",
+ "imageSubject": "Computer_Science",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri6SH_2026-27.pdf",
+ "note": "CBSE student handbook for Class 6 (first edition, March 2026): Part 1 is chapters 1-10, Part 2 is chapters 11-14. CBSE publishes it as one PDF; scripts/split-ctai-handbook.py splits it into chapters.",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "f6ct101.pdf",
+   "title": "Patterns in Mathematics",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct101.pdf",
+   "pdfFiles": [
+    "f6ct101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "f6ct102.pdf",
+   "title": "Lines and Angles",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct102.pdf",
+   "pdfFiles": [
+    "f6ct102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "f6ct103.pdf",
+   "title": "Number Play",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct103.pdf",
+   "pdfFiles": [
+    "f6ct103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "f6ct104.pdf",
+   "title": "Data Handling and Presentation",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct104.pdf",
+   "pdfFiles": [
+    "f6ct104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "f6ct105.pdf",
+   "title": "Prime Time",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct105.pdf",
+   "pdfFiles": [
+    "f6ct105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "f6ct106.pdf",
+   "title": "Perimeter and Area",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct106.pdf",
+   "pdfFiles": [
+    "f6ct106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "f6ct107.pdf",
+   "title": "Fractions",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct107.pdf",
+   "pdfFiles": [
+    "f6ct107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "f6ct108.pdf",
+   "title": "Playing with Constructions",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct108.pdf",
+   "pdfFiles": [
+    "f6ct108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "f6ct109.pdf",
+   "title": "Symmetry",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct109.pdf",
+   "pdfFiles": [
+    "f6ct109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "f6ct110.pdf",
+   "title": "The Other Side of Zero",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct110.pdf",
+   "pdfFiles": [
+    "f6ct110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "f6ct111.pdf",
+   "title": "Introduction to AI and Everyday Examples",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct111.pdf",
+   "pdfFiles": [
+    "f6ct111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "f6ct112.pdf",
+   "title": "Basic Data Concepts",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct112.pdf",
+   "pdfFiles": [
+    "f6ct112.pdf"
+   ]
+  },
+  {
+   "chapter": 13,
+   "pdfFile": "f6ct113.pdf",
+   "title": "Simple Pattern Recognition and Decision Making",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct113.pdf",
+   "pdfFiles": [
+    "f6ct113.pdf"
+   ]
+  },
+  {
+   "chapter": 14,
+   "pdfFile": "f6ct114.pdf",
+   "title": "Ethics and Digital Responsibility",
+   "kind": "Non-fiction",
+   "bookPath": "grade6/computer_science/f6ct114.pdf",
+   "pdfFiles": [
+    "f6ct114.pdf"
+   ]
+  }
+ ]
+}

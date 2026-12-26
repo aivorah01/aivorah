@@ -62,8 +62,9 @@ export function bookTitleFor(grade: string, subject: string): string {
     arts: 'Kriti-I',
     'physical education and well being': 'Khel Yatra',
     'vocational education': 'Kaushal Bodh',
+    'computer science': 'Computational Thinking and Artificial Intelligence',
   };
-  // Computer Science has no NCERT book in Grade 6; without this it would be labelled with the Science book's name.
+  // Checked before 'science', or Computer Science would be labelled with the Science book's name.
   const key = s.includes('computer') ? 'computer science'
     : s.includes('social') ? 'social science'
     : s.includes('science') ? 'science'

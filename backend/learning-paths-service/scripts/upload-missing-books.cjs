@@ -1,6 +1,8 @@
 // Uploads NCERT chapter PDFs that are missing on Cloudinary (ncert_books/<bookPath>) so the app's "View in Book" pane opens.
 // Dry run by default. Additive only: never overwrites an existing file.
-// Usage: node scripts/upload-missing-books.cjs --grades 8 [--write] [--shrink] [--out <report.json>]
+// Usage: node scripts/upload-missing-books.cjs --grades 8 [--write] [--shrink] [--out <report.json>] [--from <folder>]
+// --from: take a chapter PDF from this folder when it is there, instead of ncert.nic.in. Needed for books that are not
+// NCERT's, such as the CBSE handbook of Class 6 Computer Science (split it with scripts/split-ctai-handbook.py first).
 require('dotenv').config();
 const fs = require('fs');
 const os = require('os');
@@ -14,6 +16,7 @@ const GRADES = (arg('--grades') || '1,2,3,4,5,6,7,8,9,10,11,12').split(',').map(
 const WRITE = process.argv.includes('--write');
 const SHRINK = process.argv.includes('--shrink');
 const OUT = arg('--out');
+const FROM = arg('--from');
 const MAX_BYTES = 10 * 1024 * 1024; // Cloudinary free plan raw-file limit
 const CLOUD = process.env.CLOUDINARY_CLOUD_NAME;
 const TMP = path.join(os.tmpdir(), 'ncert-book-upload');
@@ -26,6 +29,8 @@ const exists = async (bookPath) => {
 };
 
 async function download(pdfFile) {
+  const local = FROM && path.join(FROM, pdfFile);
+  if (local && fs.existsSync(local)) return fs.readFileSync(local);
   for (let a = 0; a < 4; a += 1) {
     try {
       const r = await fetch(`https://ncert.nic.in/textbook/pdf/${pdfFile}`, { signal: AbortSignal.timeout(120000) });

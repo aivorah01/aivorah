@@ -26616,5 +26616,5238 @@
    }
   ],
   "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct101.pdf",
+  "unit_no": 6,
+  "unit_title": "Patterns in Mathematics",
+  "section_no": 1,
+  "section_title": "Finding the Rule in a Pattern",
+  "page_from": 1,
+  "page_to": 3,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Find the rule behind a number or picture pattern",
+    "Use the rule to find a later term",
+    "Spot the term that breaks the rule"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "2, 3, 3, 4, 4, 4. Can you say what comes next without being told the rule?"
+    },
+    {
+     "type": "explanation",
+     "text": "A pattern is a list that follows a rule. To find the rule, compare each term with the one before it. Look at what changes and what stays the same."
+    },
+    {
+     "type": "explanation",
+     "text": "Looking for a rule is called pattern recognition. It is one of the main skills of computational thinking. Once you know the rule, you do not have to draw every term."
+    },
+    {
+     "type": "process",
+     "title": "How to solve a pattern puzzle",
+     "steps": [
+      "Write the terms in a row",
+      "Write the difference between neighbours",
+      "Say the rule in words",
+      "Test the rule on every term",
+      "Use it to find the answer"
+     ]
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "pattern",
+       "meaning": "things that follow a rule"
+      },
+      {
+       "term": "term",
+       "meaning": "one item in a pattern"
+      },
+      {
+       "term": "rule",
+       "meaning": "what you do to get the next term"
+      },
+      {
+       "term": "square number",
+       "meaning": "a number times itself, such as 9 or 16"
+      }
+     ]
+    },
+    {
+     "type": "example",
+     "text": "Look at 2, 3, 6, 11, 18. The differences are 1, 3, 5, 7. These are odd numbers, so the next difference is 9 and the next term is 27."
+    },
+    {
+     "type": "table",
+     "caption": "Rules you will often meet",
+     "headers": [
+      "Pattern",
+      "Rule"
+     ],
+     "rows": [
+      [
+       "1, 3, 6, 10, 15",
+       "Add 2, then 3, then 4"
+      ],
+      [
+       "1, 4, 9, 16",
+       "Multiply the term number by itself"
+      ],
+      [
+       "4, 6, 8, 10",
+       "Add 2 each time"
+      ]
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "Do not trust a rule that you tested on only two terms. Check it on all of them."
+    },
+    {
+     "type": "activity",
+     "text": "Make your own pattern with six terms. Hide one term and ask a friend to find it."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Compare neighbours first",
+      "Say the rule in words",
+      "Test it on every term",
+      "Use the rule to jump to a far term"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Compare the neighbours",
+    "text": "Let us find the rule of a pattern together. Start by comparing each term with the one before it. Write down how much it goes up or down.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Let us find the rule of a pattern together.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Start by comparing each term with the one before it.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Write down how much it goes up or down.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Find the rule",
+     "steps": [
+      "Compare neighbours",
+      "Say the rule",
+      "Test it",
+      "Use it"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Picture patterns are number patterns",
+    "text": "Count the blocks in each picture. One, three, six, ten. We add two, then three, then four. So the picture has become a number pattern.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Count the blocks in each picture.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "One, three, six, ten. We add two, then three, then four.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "So the picture has become a number pattern.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Jump to a far term",
+    "text": "Suppose term one has four circles, and each new term has two more. Then a term has two times one more than its number. Now you can find term ninety one without drawing it.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Suppose term one has four circles, and each new term has two more.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Then a term has two times one more than its number.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Now you can find term ninety one without drawing it.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "What comes next: 1, 3, 6, 10?",
+    "options": [
+     "12",
+     "13",
+     "20",
+     "15"
+    ],
+    "correctIndex": 3,
+    "explanation": "We add 2, 3, 4 and then 5, so the next term is 15."
+   },
+   {
+    "page": 1,
+    "question": "What should you do first in a pattern puzzle?",
+    "options": [
+     "Compare each term with the one before it",
+     "Guess the answer",
+     "Draw one hundred terms",
+     "Skip the first term"
+    ],
+    "correctIndex": 0,
+    "explanation": "Comparing neighbours shows how the pattern changes."
+   },
+   {
+    "page": 1,
+    "question": "Which list has the rule add 4?",
+    "options": [
+     "2, 4, 8, 16",
+     "3, 7, 11, 15",
+     "1, 4, 9, 16",
+     "5, 10, 15, 20"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each term is 4 more than the one before."
+   },
+   {
+    "page": 2,
+    "question": "A pattern of hexagons has 1, 4, 9 and 16 hexagons. How many are in the 6th term?",
+    "options": [
+     "25",
+     "30",
+     "36",
+     "49"
+    ],
+    "correctIndex": 2,
+    "explanation": "The term number is multiplied by itself, and 6 times 6 is 36."
+   },
+   {
+    "page": 1,
+    "question": "Which term breaks the pattern 5, 10, 15, 21, 25?",
+    "options": [
+     "10",
+     "15",
+     "25",
+     "21"
+    ],
+    "correctIndex": 3,
+    "explanation": "The rule is add 5, so the term should be 20."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct102.pdf",
+  "unit_no": 7,
+  "unit_title": "Lines and Angles",
+  "section_no": 1,
+  "section_title": "Reasoning with Angles, Clocks and Lines",
+  "page_from": 1,
+  "page_to": 3,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Use clock hands to think about angles",
+    "Use clues one by one to place things",
+    "Decide when lines are parallel"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "At 3 o'clock the hands of a clock make a square corner. What angle do they make at 2 o'clock?"
+    },
+    {
+     "type": "explanation",
+     "text": "A full turn is 360 degrees. A clock face has 12 hours, so the gap between two neighbouring numbers is 360 divided by 12, which is 30 degrees."
+    },
+    {
+     "type": "explanation",
+     "text": "A puzzle with many clues becomes easy when you break it into small steps. Use the surest clue first, draw what you know, and then use the next clue. This is called decomposition."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "right angle",
+       "meaning": "an angle of 90 degrees"
+      },
+      {
+       "term": "straight angle",
+       "meaning": "an angle of 180 degrees"
+      },
+      {
+       "term": "perpendicular",
+       "meaning": "meeting at a right angle"
+      },
+      {
+       "term": "parallel",
+       "meaning": "lines that never meet"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Angles on a clock",
+     "headers": [
+      "Time",
+      "Smaller angle between the hands"
+     ],
+     "rows": [
+      [
+       "1 o'clock",
+       "30 degrees"
+      ],
+      [
+       "2 o'clock",
+       "60 degrees"
+      ],
+      [
+       "3 o'clock",
+       "90 degrees"
+      ],
+      [
+       "6 o'clock",
+       "180 degrees"
+      ]
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Solving a clue puzzle",
+     "steps": [
+      "Draw a simple picture",
+      "Use the surest clue first",
+      "Fill in what you now know",
+      "Use the next clue",
+      "Check every clue again"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "Two lines are both perpendicular to the same line. Then they are parallel to each other, like two rungs of a ladder."
+    },
+    {
+     "type": "common_mistake",
+     "text": "The hour hand also moves between hours. At half past one it is halfway between 1 and 2, not on 1."
+    },
+    {
+     "type": "activity",
+     "text": "Use two pencils as clock hands. Show 90, 120 and 180 degrees, and name a time for each."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "One hour gap on a clock is 30 degrees",
+      "A straight line is 180 degrees",
+      "Use clues one at a time",
+      "Lines perpendicular to the same line are parallel"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "The clock as an angle tool",
+    "text": "Look at a clock face. It has twelve equal gaps. Each gap is thirty degrees. So at two o'clock the hands are sixty degrees apart.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Look at a clock face. It has twelve equal gaps.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Each gap is thirty degrees.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "So at two o'clock the hands are sixty degrees apart.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "table",
+     "title": "Clock angles",
+     "headers": [
+      "Time",
+      "Angle"
+     ],
+     "rows": [
+      [
+       "1 o'clock",
+       "30 degrees"
+      ],
+      [
+       "3 o'clock",
+       "90 degrees"
+      ],
+      [
+       "6 o'clock",
+       "180 degrees"
+      ]
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "One clue at a time",
+    "text": "Some puzzles give many clues about who sits where. Draw the table and place the person you are sure about. Then use the next clue, and the next.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Some puzzles give many clues about who sits where.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Draw the table and place the person you are sure about.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Then use the next clue, and the next.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Parallel lines",
+    "text": "Draw a line. Now draw two more lines that meet it at a square corner. Those two lines never meet each other. They are parallel.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Draw a line. Now draw two more lines that meet it at a square corner.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Those two lines never meet each other.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "They are parallel.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "How big is the angle between two neighbouring numbers on a clock?",
+    "options": [
+     "12 degrees",
+     "15 degrees",
+     "30 degrees",
+     "60 degrees"
+    ],
+    "correctIndex": 2,
+    "explanation": "360 divided by 12 is 30."
+   },
+   {
+    "page": 2,
+    "question": "What angle do the hands make at 6 o'clock?",
+    "options": [
+     "90 degrees",
+     "180 degrees",
+     "120 degrees",
+     "150 degrees"
+    ],
+    "correctIndex": 1,
+    "explanation": "The hands point in opposite directions and make a straight line."
+   },
+   {
+    "page": 1,
+    "question": "By how much must an equilateral triangle turn to look the same again?",
+    "options": [
+     "120 degrees",
+     "60 degrees",
+     "90 degrees",
+     "180 degrees"
+    ],
+    "correctIndex": 0,
+    "explanation": "It fits on itself 3 times in a full turn, and 360 divided by 3 is 120."
+   },
+   {
+    "page": 2,
+    "question": "Two lines are perpendicular to the same line. What are they to each other?",
+    "options": [
+     "Perpendicular",
+     "Crossing",
+     "Equal in length",
+     "Parallel"
+    ],
+    "correctIndex": 3,
+    "explanation": "They run in the same direction and never meet."
+   },
+   {
+    "page": 1,
+    "question": "Which clue is best to use first?",
+    "options": [
+     "The longest one",
+     "The last one",
+     "The one that is sure on its own",
+     "Any one, without drawing"
+    ],
+    "correctIndex": 2,
+    "explanation": "A sure clue gives a fixed place to start from."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct103.pdf",
+  "unit_no": 8,
+  "unit_title": "Number Play",
+  "section_no": 1,
+  "section_title": "Number Puzzles and Smart Checking",
+  "page_from": 1,
+  "page_to": 3,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Use conditions to cut down the choices",
+    "Make the largest and smallest number from digits",
+    "Check an answer against every condition"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "I read the same backwards and forwards. Can you think of a five-digit number like me?"
+    },
+    {
+     "type": "explanation",
+     "text": "A number puzzle gives conditions. Each condition throws out some choices. When all the conditions are used, only the right answer is left. This is called logical reasoning."
+    },
+    {
+     "type": "explanation",
+     "text": "To make the largest number, put the biggest digit in the place with the highest value. To make the smallest number, put the smallest digit there, but never start with 0."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "digit",
+       "meaning": "any of the symbols 0 to 9"
+      },
+      {
+       "term": "palindrome",
+       "meaning": "a number that reads the same both ways"
+      },
+      {
+       "term": "place value",
+       "meaning": "the value a digit has because of its place"
+      },
+      {
+       "term": "condition",
+       "meaning": "something that must be true"
+      }
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Working with conditions",
+     "steps": [
+      "List the possible choices",
+      "Take one condition",
+      "Cross out what does not fit",
+      "Take the next condition",
+      "Check what is left"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "With the digits 5, 4, 4, 3 and 2, the largest number is 54432 and the smallest is 23445."
+    },
+    {
+     "type": "comparison",
+     "title": "Largest and smallest",
+     "items": [
+      {
+       "name": "Largest",
+       "description": "biggest digit first; then in falling order"
+      },
+      {
+       "name": "Smallest",
+       "description": "smallest digit first, but not 0; then in rising order"
+      }
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "Many wrong answers fit all the conditions except one. Always check the last condition too."
+    },
+    {
+     "type": "activity",
+     "text": "Write three conditions for a secret two-digit number. Let a friend find it."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Conditions cut down choices",
+      "Place value decides which number is larger",
+      "Try cases in order so that none is missed",
+      "Check all the conditions at the end"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Conditions are filters",
+    "text": "Think of a condition as a filter. Numbers that do not fit fall away. After every filter, fewer numbers are left.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Think of a condition as a filter.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Numbers that do not fit fall away.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "After every filter, fewer numbers are left.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Solve a number puzzle",
+     "steps": [
+      "List choices",
+      "Use a condition",
+      "Cross out",
+      "Check what is left"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Largest and smallest",
+    "text": "Put the biggest digit in the first place to get the largest number. For the smallest number, start with the smallest digit that is not zero.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Put the biggest digit in the first place to get the largest number.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "For the smallest number, start with the smallest digit that is not zero.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Numbers that read both ways",
+    "text": "A palindrome reads the same from both ends. So the first and last digits must be equal. This one fact leaves far fewer numbers to try.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "A palindrome reads the same from both ends.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "So the first and last digits must be equal.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "This one fact leaves far fewer numbers to try.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 2,
+    "question": "Which number is a palindrome?",
+    "options": [
+     "12312",
+     "12321",
+     "12345",
+     "11223"
+    ],
+    "correctIndex": 1,
+    "explanation": "It reads the same from both ends."
+   },
+   {
+    "page": 2,
+    "question": "What is the largest number made with 2, 7, 0 and 5?",
+    "options": [
+     "7205",
+     "7052",
+     "7520",
+     "5720"
+    ],
+    "correctIndex": 2,
+    "explanation": "The digits are in falling order."
+   },
+   {
+    "page": 2,
+    "question": "What is the smallest four-digit number made with 0, 3, 1 and 8?",
+    "options": [
+     "0138",
+     "1083",
+     "1308",
+     "1038"
+    ],
+    "correctIndex": 3,
+    "explanation": "It cannot start with 0, so 1 comes first and 0 next."
+   },
+   {
+    "page": 2,
+    "question": "Three different numbers are picked from 1 to 6. What is the highest sum?",
+    "options": [
+     "15",
+     "12",
+     "14",
+     "18"
+    ],
+    "correctIndex": 0,
+    "explanation": "4 plus 5 plus 6 is 15."
+   },
+   {
+    "page": 1,
+    "question": "What does a condition do in a puzzle?",
+    "options": [
+     "Adds more choices",
+     "Removes choices that do not fit",
+     "Gives the answer at once",
+     "Changes the digits"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each condition leaves fewer choices."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct104.pdf",
+  "unit_no": 9,
+  "unit_title": "Data Handling and Presentation",
+  "section_no": 1,
+  "section_title": "Reading Graphs like a Detective",
+  "page_from": 1,
+  "page_to": 5,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Read bar graphs and pictographs",
+    "Use the key of a pictograph",
+    "Join clues with a graph to find an answer"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "A bar graph lost its names! Can clues help you find which bar belongs to whom?"
+    },
+    {
+     "type": "explanation",
+     "text": "A bar graph shows numbers by the height of its bars. Read the scale first. If each small line is 1 and each dark line is 5, count carefully from the nearest dark line."
+    },
+    {
+     "type": "explanation",
+     "text": "A pictograph uses small pictures. The key tells you how many each picture stands for. Half a picture stands for half that number."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "scale",
+       "meaning": "the numbers along the side of a graph"
+      },
+      {
+       "term": "key",
+       "meaning": "the note that says what one picture stands for"
+      },
+      {
+       "term": "data",
+       "meaning": "facts and numbers that we collect"
+      },
+      {
+       "term": "average",
+       "meaning": "the total divided by how many there are"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Reading a pictograph when one picture means 2 students",
+     "headers": [
+      "Pictures",
+      "Students"
+     ],
+     "rows": [
+      [
+       "4 pictures",
+       "8"
+      ],
+      [
+       "4 and a half pictures",
+       "9"
+      ],
+      [
+       "6 pictures",
+       "12"
+      ]
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Matching bars and clues",
+     "steps": [
+      "Read every bar",
+      "Write the values in a list",
+      "Use the surest clue",
+      "Match one name at a time",
+      "Check all the clues"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "Bars show 35, 25, 20, 15 and 15. If two friends have the same weight, both of them must be 15."
+    },
+    {
+     "type": "common_mistake",
+     "text": "Do not count pictures and stop there. Multiply by the number in the key."
+    },
+    {
+     "type": "activity",
+     "text": "Ask ten classmates for their favourite fruit. Draw a pictograph with a key of 1 picture for 2 students."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Read the scale or key first",
+      "Half a picture is half the value",
+      "Write the values before using clues",
+      "Check each clue at the end"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Read the scale",
+    "text": "Before you read a bar, read the numbers at the side. Find out how much one small line is worth. Then read the top of the bar.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Before you read a bar, read the numbers at the side.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Find out how much one small line is worth.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Then read the top of the bar.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Use the key",
+    "text": "One picture may stand for two, ten or a hundred. The key tells you which. Half a picture is worth half as much.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "One picture may stand for two, ten or a hundred.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "The key tells you which.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Half a picture is worth half as much.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "table",
+     "title": "One picture means 100 students",
+     "headers": [
+      "Pictures",
+      "Students"
+     ],
+     "rows": [
+      [
+       "4",
+       "400"
+      ],
+      [
+       "5 and a half",
+       "550"
+      ],
+      [
+       "7",
+       "700"
+      ]
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Graph and clues together",
+    "text": "Sometimes the names are missing. List the values, then use the clues to match each name. This is how a detective works.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Sometimes the names are missing.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "List the values, then use the clues to match each name.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "This is how a detective works.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 3,
+    "question": "One picture means 2 students. What do 6 pictures show?",
+    "options": [
+     "12 students",
+     "6 students",
+     "8 students",
+     "3 students"
+    ],
+    "correctIndex": 0,
+    "explanation": "6 times 2 is 12."
+   },
+   {
+    "page": 3,
+    "question": "What does half a picture mean if one picture is 100 students?",
+    "options": [
+     "10 students",
+     "25 students",
+     "200 students",
+     "50 students"
+    ],
+    "correctIndex": 3,
+    "explanation": "Half of 100 is 50."
+   },
+   {
+    "page": 2,
+    "question": "What should you read first in a bar graph?",
+    "options": [
+     "The colour",
+     "The last bar",
+     "The scale",
+     "The page number"
+    ],
+    "correctIndex": 2,
+    "explanation": "The scale tells you what the heights mean."
+   },
+   {
+    "page": 4,
+    "question": "Five scores are 4, 6, 8, 10 and 12. What is the average?",
+    "options": [
+     "6",
+     "8",
+     "10",
+     "40"
+    ],
+    "correctIndex": 1,
+    "explanation": "The total is 40, and 40 divided by 5 is 8."
+   },
+   {
+    "page": 1,
+    "question": "One picture is x litres and a shop has 6 pictures. It sold less than 100 litres. What is the largest whole number x?",
+    "options": [
+     "16",
+     "14",
+     "15",
+     "17"
+    ],
+    "correctIndex": 0,
+    "explanation": "6 times 16 is 96, but 6 times 17 is 102."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct105.pdf",
+  "unit_no": 10,
+  "unit_title": "Prime Time",
+  "section_no": 1,
+  "section_title": "Factors, Multiples and Primes on a Circle",
+  "page_from": 1,
+  "page_to": 5,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "See factors as equal jumps around a circle",
+    "Tell prime and composite numbers apart",
+    "Use primes to solve puzzles"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Put 12 dots on a circle and jump 5 dots each time. You get a star! Why?"
+    },
+    {
+     "type": "explanation",
+     "text": "Put 12 equally spaced points on a circle. Jump the same number of points each time and join them. If the jump is a factor of 12, you come back after one round and get a regular shape."
+    },
+    {
+     "type": "explanation",
+     "text": "A jump of 5 does not divide 12. You must go round many times and touch all 12 points before you return. The lines cross each other and make a star."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "factor",
+       "meaning": "a number that divides another number exactly"
+      },
+      {
+       "term": "multiple",
+       "meaning": "what you get when you multiply a number"
+      },
+      {
+       "term": "prime number",
+       "meaning": "a number with exactly two factors, 1 and itself"
+      },
+      {
+       "term": "composite number",
+       "meaning": "a number with more than two factors"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Jumps on a circle of 12 points",
+     "headers": [
+      "Jump",
+      "Steps to return",
+      "Shape"
+     ],
+     "rows": [
+      [
+       "2",
+       "6",
+       "Hexagon"
+      ],
+      [
+       "3",
+       "4",
+       "Square"
+      ],
+      [
+       "4",
+       "3",
+       "Triangle"
+      ],
+      [
+       "5",
+       "12",
+       "Star"
+      ],
+      [
+       "6",
+       "2",
+       "Straight line"
+      ]
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Draw your own string pattern",
+     "steps": [
+      "Draw a circle with 12 points",
+      "Choose a jump",
+      "Join the points as you jump",
+      "Stop when you are back",
+      "Count the steps"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "Jumping 8 points on this circle is the same as jumping 4 points the other way, so 8 also makes a triangle."
+    },
+    {
+     "type": "common_mistake",
+     "text": "1 is not a prime number. It has only one factor. And 2 is a prime number, the only even one."
+    },
+    {
+     "type": "activity",
+     "text": "Try the jumps 7, 8, 9, 10 and 11 on a circle of 12 points. Which jumps give the same shape?"
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "A factor jump closes in one round",
+      "5, 7 and 11 share no factor with 12, so they touch every point",
+      "A prime has exactly two factors",
+      "2 is the only even prime"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Jumping around a circle",
+    "text": "Imagine twelve points on a circle, like a clock. Jump two points each time. After six jumps you are back. You have drawn a hexagon.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Imagine twelve points on a circle, like a clock.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Jump two points each time. After six jumps you are back.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "You have drawn a hexagon.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Jump of 3",
+     "steps": [
+      "Point 3",
+      "Point 6",
+      "Point 9",
+      "Point 12",
+      "Back at 3"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Why a star appears",
+    "text": "Now jump five points each time. Five does not divide twelve, so you do not come back after one round. You touch all twelve points, and the crossing lines make a star.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "Now jump five points each time.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Five does not divide twelve, so you do not come back after one round.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "You touch all twelve points, and the crossing lines make a star.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Prime numbers",
+    "text": "A prime number has exactly two factors. Two, three, five and seven are the primes with one digit. Two is the only prime that is even.",
+    "lines": [
+     {
+      "page": 4,
+      "text": "A prime number has exactly two factors.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "Two, three, five and seven are the primes with one digit.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "Two is the only prime that is even.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 2,
+    "question": "How many jumps of 3 bring you back on a circle of 12 points?",
+    "options": [
+     "3",
+     "6",
+     "12",
+     "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "12 divided by 3 is 4."
+   },
+   {
+    "page": 2,
+    "question": "Which jump makes a star on a circle of 12 points?",
+    "options": [
+     "5",
+     "2",
+     "3",
+     "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "5 shares no factor with 12, so the path touches all points and crosses itself."
+   },
+   {
+    "page": 4,
+    "question": "Which of these is a prime number?",
+    "options": [
+     "9",
+     "13",
+     "15",
+     "21"
+    ],
+    "correctIndex": 1,
+    "explanation": "13 has only two factors, 1 and 13."
+   },
+   {
+    "page": 4,
+    "question": "What is the only even prime number?",
+    "options": [
+     "4",
+     "6",
+     "2",
+     "8"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every other even number can also be divided by 2."
+   },
+   {
+    "page": 4,
+    "question": "The sum of three numbers in a row, such as 4, 5 and 6, can always be divided by which number?",
+    "options": [
+     "2",
+     "4",
+     "5",
+     "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "The sum is three times the middle number."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct106.pdf",
+  "unit_no": 11,
+  "unit_title": "Perimeter and Area",
+  "section_no": 1,
+  "section_title": "Thinking about Perimeter and Area",
+  "page_from": 1,
+  "page_to": 4,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Tell perimeter and area apart",
+    "See how cutting and joining changes perimeter",
+    "Compare areas by equal parts"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Cut a square into two triangles. Does its area change? Does its perimeter change?"
+    },
+    {
+     "type": "explanation",
+     "text": "Perimeter is the length all the way around a shape. Area is the space inside it. When you cut a shape, the pieces together have the same area, but their total perimeter grows because every cut makes two new edges."
+    },
+    {
+     "type": "explanation",
+     "text": "When you join shapes along a side, that side is hidden inside. So the more sides that touch, the smaller the perimeter of the whole shape."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "perimeter",
+       "meaning": "the distance around a shape"
+      },
+      {
+       "term": "area",
+       "meaning": "the space a shape covers"
+      },
+      {
+       "term": "diagonal",
+       "meaning": "a line joining opposite corners"
+      },
+      {
+       "term": "dimensions",
+       "meaning": "the length and the breadth"
+      }
+     ]
+    },
+    {
+     "type": "comparison",
+     "title": "Perimeter and area",
+     "items": [
+      {
+       "name": "Perimeter",
+       "description": "length around; measured in cm or m"
+      },
+      {
+       "name": "Area",
+       "description": "space inside; measured in square cm or square m"
+      }
+     ]
+    },
+    {
+     "type": "example",
+     "text": "A sheet is 8 cm by 4 cm. Its perimeter is 24 cm. Fold it in half to get a 4 cm square. Now the perimeter is 16 cm."
+    },
+    {
+     "type": "process",
+     "title": "Compare parts of equal shapes",
+     "steps": [
+      "Check that the wholes are equal",
+      "Count the equal parts in each",
+      "Write each part as a fraction",
+      "Fewer equal parts means a bigger part"
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "Two shapes with the same area can have different perimeters. Do not mix up the two."
+    },
+    {
+     "type": "activity",
+     "text": "Cut 12 equal paper squares. Make three different rectangles with all 12 and write the perimeter of each."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Cutting keeps the total area the same",
+      "Cutting adds to the total perimeter",
+      "Joining sides hides them",
+      "Shapes that touch more have a smaller perimeter"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Around and inside",
+    "text": "Walk around the edge of a field. That distance is the perimeter. Now cover the field with grass. That space is the area.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Walk around the edge of a field. That distance is the perimeter.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Now cover the field with grass. That space is the area.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "compare",
+     "title": "Two measures",
+     "columns": [
+      {
+       "label": "Perimeter",
+       "points": [
+        "around the edge",
+        "in cm"
+       ]
+      },
+      {
+       "label": "Area",
+       "points": [
+        "space inside",
+        "in square cm"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "What a cut does",
+    "text": "Cut a square along its diagonal. The two triangles together still cover the same area. But the cut has made new edges, so the total perimeter is more.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Cut a square along its diagonal.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "The two triangles together still cover the same area.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "But the cut has made new edges, so the total perimeter is more.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Joining shapes",
+    "text": "Put two squares side by side. The sides that touch are hidden inside. So the new perimeter is less than the two perimeters added together.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Put two squares side by side.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "The sides that touch are hidden inside.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "So the new perimeter is less than the two perimeters added together.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "A square has a perimeter of 16 cm. How long is one side?",
+    "options": [
+     "2 cm",
+     "8 cm",
+     "4 cm",
+     "16 cm"
+    ],
+    "correctIndex": 2,
+    "explanation": "16 divided by 4 is 4."
+   },
+   {
+    "page": 1,
+    "question": "What happens to the total area when you cut a shape in two?",
+    "options": [
+     "It grows",
+     "It stays the same",
+     "It shrinks",
+     "It becomes zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "No paper is lost, so the space covered is the same."
+   },
+   {
+    "page": 2,
+    "question": "Two squares of side 4 cm are joined along one side. What is the perimeter?",
+    "options": [
+     "24 cm",
+     "16 cm",
+     "28 cm",
+     "32 cm"
+    ],
+    "correctIndex": 0,
+    "explanation": "The new shape is 8 cm by 4 cm, so the perimeter is 24 cm."
+   },
+   {
+    "page": 2,
+    "question": "Three equal strips are cut in 4, 4 and 3 equal parts. Which part is the largest?",
+    "options": [
+     "One of 4 parts",
+     "All are equal",
+     "It cannot be known",
+     "One of 3 parts"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fewer equal parts means that each part is bigger."
+   },
+   {
+    "page": 3,
+    "question": "What is the area of a square of side 30 m?",
+    "options": [
+     "120 square m",
+     "60 square m",
+     "900 square m",
+     "300 square m"
+    ],
+    "correctIndex": 2,
+    "explanation": "30 times 30 is 900."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct107.pdf",
+  "unit_no": 12,
+  "unit_title": "Fractions",
+  "section_no": 1,
+  "section_title": "Fractions in Puzzles",
+  "page_from": 1,
+  "page_to": 2,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Compare fractions by making the bottoms equal",
+    "Find a fraction of a group",
+    "Turn a story into small steps"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "22 out of 25, 41 out of 50 or 93 out of 100. Which is the best score?"
+    },
+    {
+     "type": "explanation",
+     "text": "To compare fractions, give them the same denominator. 22 out of 25 is the same as 88 out of 100. 41 out of 50 is 82 out of 100. Now it is easy to compare."
+    },
+    {
+     "type": "explanation",
+     "text": "A story sum with fractions is easier in small steps. Find the size of the whole group first, then find each part of it."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "numerator",
+       "meaning": "the top number of a fraction"
+      },
+      {
+       "term": "denominator",
+       "meaning": "the bottom number of a fraction"
+      },
+      {
+       "term": "equivalent fractions",
+       "meaning": "fractions with the same value"
+      },
+      {
+       "term": "ascending",
+       "meaning": "from smallest to largest"
+      }
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Compare fractions",
+     "steps": [
+      "Find a common denominator",
+      "Change every fraction to it",
+      "Compare the numerators",
+      "Write them in order"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "Out of 30 girls, one third like singing. 30 divided by 3 is 10, so 10 girls like singing."
+    },
+    {
+     "type": "table",
+     "caption": "The same fraction in many forms",
+     "headers": [
+      "Fraction",
+      "Out of 90"
+     ],
+     "rows": [
+      [
+       "10/15",
+       "60/90"
+      ],
+      [
+       "5/6",
+       "75/90"
+      ],
+      [
+       "8/9",
+       "80/90"
+      ],
+      [
+       "17/18",
+       "85/90"
+      ]
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "A bigger denominator does not mean a bigger fraction. 1/9 is smaller than 1/8."
+    },
+    {
+     "type": "activity",
+     "text": "Fold a strip of paper into 2, 4 and 8 parts. Shade 1/2, 2/4 and 4/8. What do you see?"
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Same denominator first",
+      "Then compare the numerators",
+      "Find the whole before the part",
+      "Work in small steps"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Make the bottoms equal",
+    "text": "Which is more, five sixths or eight ninths? Change both to ninetieths. Seventy five is less than eighty, so eight ninths is more.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Which is more, five sixths or eight ninths?",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Change both to ninetieths.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Seventy five is less than eighty, so eight ninths is more.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Compare fractions",
+     "steps": [
+      "Common denominator",
+      "Change each one",
+      "Compare tops"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "A part of a group",
+    "text": "There are thirty girls and one third like singing. Divide thirty by three. So ten girls like singing.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "There are thirty girls and one third like singing.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Divide thirty by three.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "So ten girls like singing.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Small steps",
+    "text": "Long story sums can look hard. Find the whole group first. Then find one part at a time.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Long story sums can look hard.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Find the whole group first.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Then find one part at a time.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "Which fraction is the largest?",
+    "options": [
+     "22/25",
+     "93/100",
+     "41/50",
+     "80/100"
+    ],
+    "correctIndex": 1,
+    "explanation": "Out of 100 they are 88, 82, 93 and 80."
+   },
+   {
+    "page": 1,
+    "question": "What is one third of 27?",
+    "options": [
+     "3",
+     "13",
+     "9",
+     "24"
+    ],
+    "correctIndex": 2,
+    "explanation": "27 divided by 3 is 9."
+   },
+   {
+    "page": 1,
+    "question": "Which fraction is equal to 5/6?",
+    "options": [
+     "50/90",
+     "65/90",
+     "80/90",
+     "75/90"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiply the top and the bottom by 15."
+   },
+   {
+    "page": 2,
+    "question": "Which is the smallest?",
+    "options": [
+     "1/12",
+     "1/8",
+     "1/9",
+     "1/4"
+    ],
+    "correctIndex": 0,
+    "explanation": "More equal parts means smaller parts."
+   },
+   {
+    "page": 2,
+    "question": "Raju's age is 2/3 of his brother's age. His brother is 30. How old is Raju?",
+    "options": [
+     "15",
+     "20",
+     "25",
+     "45"
+    ],
+    "correctIndex": 1,
+    "explanation": "One third of 30 is 10, and two thirds is 20."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct108.pdf",
+  "unit_no": 13,
+  "unit_title": "Playing with Constructions",
+  "section_no": 1,
+  "section_title": "Fitting Shapes Together",
+  "page_from": 1,
+  "page_to": 4,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Join pieces to make a square or rectangle",
+    "Count squares before you try to fit pieces",
+    "Use trial and correction"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Four pieces make a square, but one is lost. Can you find its shape?"
+    },
+    {
+     "type": "explanation",
+     "text": "In a fitting puzzle, count the small squares first. A 4 by 4 square needs 16 small squares. If three pieces have 4 each, the missing piece must have 4 as well."
+    },
+    {
+     "type": "explanation",
+     "text": "Look for the piece that can go in only one place, such as a long bar. Put it down first. Then the space for the other pieces becomes clear."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "grid",
+       "meaning": "rows and columns of equal squares"
+      },
+      {
+       "term": "rotate",
+       "meaning": "turn a shape"
+      },
+      {
+       "term": "overlap",
+       "meaning": "cover part of another shape"
+      },
+      {
+       "term": "adjacent",
+       "meaning": "side by side, sharing a full side"
+      }
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Solve a fitting puzzle",
+     "steps": [
+      "Count the small squares",
+      "Place the piece with the fewest places",
+      "Try the next piece",
+      "If stuck, take back one step",
+      "Check for gaps and overlaps"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "A 3 by 3 square has 9 small squares. Pieces of 2, 3 and 4 squares fit the count, because 2 plus 3 plus 4 is 9."
+    },
+    {
+     "type": "table",
+     "caption": "Squares inside a grid",
+     "headers": [
+      "Grid",
+      "How many squares"
+     ],
+     "rows": [
+      [
+       "1 by 1",
+       "1"
+      ],
+      [
+       "2 by 2",
+       "5"
+      ],
+      [
+       "3 by 3",
+       "14"
+      ]
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "Read the note in the puzzle. If turning is not allowed, a turned piece is a wrong answer."
+    },
+    {
+     "type": "tip",
+     "text": "Draw the pieces on squared paper and cut them out. It is easier to see with your hands."
+    },
+    {
+     "type": "activity",
+     "text": "Cut a 4 by 4 square into four pieces of 4 squares each. Mix them and ask a friend to join them again."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Count before you fit",
+      "Place the hardest piece first",
+      "Go back a step when stuck",
+      "Check the note about turning"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Count first",
+    "text": "A four by four square has sixteen small squares. Three pieces with four squares each cover twelve. So the lost piece must cover four.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "A four by four square has sixteen small squares.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Three pieces with four squares each cover twelve.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "So the lost piece must cover four.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Fitting puzzle",
+     "steps": [
+      "Count squares",
+      "Place the hardest piece",
+      "Try the rest",
+      "Check for gaps"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Try, check, go back",
+    "text": "Put one piece down. Does the next one fit? If it does not, take back one step and try another place. Computers solve puzzles this way too.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Put one piece down. Does the next one fit?",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "If it does not, take back one step and try another place.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Computers solve puzzles this way too.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Squares inside squares",
+    "text": "A two by two grid has four small squares. It also has one big square around them. So there are five squares in all.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "A two by two grid has four small squares.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "It also has one big square around them.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "So there are five squares in all.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "How many squares can you see in a 2 by 2 grid?",
+    "options": [
+     "5",
+     "4",
+     "6",
+     "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "Four small squares and one big square."
+   },
+   {
+    "page": 3,
+    "question": "How many small squares does a 4 by 4 square need?",
+    "options": [
+     "8",
+     "12",
+     "20",
+     "16"
+    ],
+    "correctIndex": 3,
+    "explanation": "4 times 4 is 16."
+   },
+   {
+    "page": 2,
+    "question": "Which piece is best to place first?",
+    "options": [
+     "The smallest one",
+     "The prettiest one",
+     "The one with the fewest possible places",
+     "Any piece"
+    ],
+    "correctIndex": 2,
+    "explanation": "It leaves less guessing for the other pieces."
+   },
+   {
+    "page": 2,
+    "question": "Two cells touch only at a corner. Are they adjacent?",
+    "options": [
+     "Yes, always",
+     "No, they must share a side",
+     "Only in a big grid",
+     "Only if they are the same colour"
+    ],
+    "correctIndex": 1,
+    "explanation": "In these puzzles adjacent means sharing a common side."
+   },
+   {
+    "page": 2,
+    "question": "What should you do when a piece does not fit?",
+    "options": [
+     "Take back a step and try another way",
+     "Give up",
+     "Overlap the pieces",
+     "Leave a gap"
+    ],
+    "correctIndex": 0,
+    "explanation": "Going back and trying again is part of solving."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct109.pdf",
+  "unit_no": 14,
+  "unit_title": "Symmetry",
+  "section_no": 1,
+  "section_title": "Symmetry and Folding",
+  "page_from": 1,
+  "page_to": 4,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Find lines of symmetry",
+    "Say what an unfolded paper looks like",
+    "Find turning symmetry"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Fold a paper, cut one small piece and open it. How many holes will you see?"
+    },
+    {
+     "type": "explanation",
+     "text": "A shape has line symmetry when you can fold it so that both halves match exactly. The fold is the line of symmetry. A square has four such lines."
+    },
+    {
+     "type": "explanation",
+     "text": "When you cut a folded paper, the cut appears on both sides of the fold, like a picture in a mirror. If you fold twice, it appears four times."
+    },
+    {
+     "type": "explanation",
+     "text": "A shape has rotational symmetry when it looks the same after a turn that is less than a full turn. A square looks the same after every 90 degrees."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "line of symmetry",
+       "meaning": "a fold line that gives two matching halves"
+      },
+      {
+       "term": "reflection",
+       "meaning": "the mirror picture of a shape"
+      },
+      {
+       "term": "rotational symmetry",
+       "meaning": "looking the same after a turn"
+      },
+      {
+       "term": "centre of rotation",
+       "meaning": "the point a shape turns around"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Lines of symmetry",
+     "headers": [
+      "Shape",
+      "Lines"
+     ],
+     "rows": [
+      [
+       "Equilateral triangle",
+       "3"
+      ],
+      [
+       "Square",
+       "4"
+      ],
+      [
+       "Regular hexagon",
+       "6"
+      ],
+      [
+       "Regular octagon",
+       "8"
+      ]
+     ]
+    },
+    {
+     "type": "example",
+     "text": "The letter A has a line down the middle. The letter E has a line across the middle. The letter S has no line of symmetry."
+    },
+    {
+     "type": "process",
+     "title": "Test a line of symmetry",
+     "steps": [
+      "Trace the shape",
+      "Fold along the line",
+      "Hold it to the light",
+      "See if both halves match"
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "A dotted line through the middle is not always a line of symmetry. Both halves must match exactly."
+    },
+    {
+     "type": "activity",
+     "text": "Write your name in capital letters. Draw all the lines of symmetry you can find."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Both halves must match",
+      "A cut on a fold shows on both sides",
+      "A regular shape has as many lines as sides",
+      "Turning symmetry is different from line symmetry"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Fold and match",
+    "text": "Fold a paper heart down the middle. Both halves match exactly. The fold is a line of symmetry.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Fold a paper heart down the middle.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Both halves match exactly.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "The fold is a line of symmetry.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "table",
+     "title": "Regular shapes",
+     "headers": [
+      "Shape",
+      "Lines of symmetry"
+     ],
+     "rows": [
+      [
+       "Triangle",
+       "3"
+      ],
+      [
+       "Square",
+       "4"
+      ],
+      [
+       "Hexagon",
+       "6"
+      ],
+      [
+       "Octagon",
+       "8"
+      ]
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Open the paper",
+    "text": "Fold a square in half and cut a small triangle from the open edge. Open it. The cut shows on both sides. The fold works like a mirror.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Fold a square in half and cut a small triangle from the open edge.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Open it. The cut shows on both sides.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "The fold works like a mirror.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Turning symmetry",
+    "text": "Turn a square by ninety degrees. It looks the same as before. That is rotational symmetry.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "Turn a square by ninety degrees.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "It looks the same as before.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "That is rotational symmetry.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 2,
+    "question": "How many lines of symmetry does a square have?",
+    "options": [
+     "1",
+     "2",
+     "8",
+     "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "Two through the sides and two through the corners."
+   },
+   {
+    "page": 3,
+    "question": "Which letter has no line of symmetry?",
+    "options": [
+     "S",
+     "A",
+     "T",
+     "H"
+    ],
+    "correctIndex": 0,
+    "explanation": "S cannot be folded into matching halves."
+   },
+   {
+    "page": 1,
+    "question": "You fold a paper once and cut a hole away from the fold. How many holes appear?",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "The cut goes through both layers."
+   },
+   {
+    "page": 3,
+    "question": "After what turn does a square look the same?",
+    "options": [
+     "30 degrees",
+     "45 degrees",
+     "90 degrees",
+     "100 degrees"
+    ],
+    "correctIndex": 2,
+    "explanation": "A square has 4 equal sides, and 360 divided by 4 is 90."
+   },
+   {
+    "page": 2,
+    "question": "How many lines of symmetry does a regular octagon have?",
+    "options": [
+     "4",
+     "6",
+     "16",
+     "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "A regular shape has as many lines as sides."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct110.pdf",
+  "unit_no": 15,
+  "unit_title": "The Other Side of Zero",
+  "section_no": 1,
+  "section_title": "Numbers Below Zero",
+  "page_from": 1,
+  "page_to": 3,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Compare numbers above and below zero",
+    "Move left and right on a number line",
+    "Follow rules step by step"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "A game takes away more points than you have. What is your score now?"
+    },
+    {
+     "type": "explanation",
+     "text": "Numbers less than zero are called negative numbers. We write a minus sign before them. On a number line they are to the left of zero."
+    },
+    {
+     "type": "explanation",
+     "text": "A number on the right is always greater. So minus 41 is greater than minus 56, although 56 looks bigger."
+    },
+    {
+     "type": "explanation",
+     "text": "Some puzzles give a machine with rules. Follow the rules in order, one step at a time. To find what went in, work backwards from what came out."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "integer",
+       "meaning": "a whole number that is positive, negative or zero"
+      },
+      {
+       "term": "negative number",
+       "meaning": "a number less than zero"
+      },
+      {
+       "term": "number line",
+       "meaning": "a line with numbers at equal spaces"
+      },
+      {
+       "term": "input",
+       "meaning": "what goes into a machine"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Which is greater?",
+     "headers": [
+      "Pair",
+      "Greater"
+     ],
+     "rows": [
+      [
+       "-41 and -56",
+       "-41"
+      ],
+      [
+       "-80 and 78",
+       "78"
+      ],
+      [
+       "39 and -214",
+       "39"
+      ],
+      [
+       "-31 and -19",
+       "-19"
+      ]
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Work backwards through a machine",
+     "steps": [
+      "Write the output",
+      "Undo the last rule",
+      "Undo the rule before it",
+      "Put your answer in and test it"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "Start at minus 8 on a line that goes up in twos. Nine jumps to the right add 18, so you land on 10."
+    },
+    {
+     "type": "common_mistake",
+     "text": "Do not think that minus 20 is more than minus 5. The one nearer to zero is greater."
+    },
+    {
+     "type": "activity",
+     "text": "Draw a number line from minus 10 to 10. Roll a die. Go right for an even number and left for an odd number."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Negative numbers are left of zero",
+      "Right is always greater",
+      "Follow rules in order",
+      "Work backwards to find the input"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Left of zero",
+    "text": "On a number line, zero is in the middle. Positive numbers go to the right. Negative numbers go to the left. The number on the right is always greater.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "On a number line, zero is in the middle.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Positive numbers go to the right. Negative numbers go to the left.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "The number on the right is always greater.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "A shop score",
+    "text": "You gain points for a costly item and lose points for a cheap one. If you lose more than you have, your score goes below zero. That score is a negative number.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "You gain points for a costly item and lose points for a cheap one.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "If you lose more than you have, your score goes below zero.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "That score is a negative number.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Work backwards",
+     "steps": [
+      "Output",
+      "Undo the last rule",
+      "Undo the first rule",
+      "Input"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "A machine with rules",
+    "text": "A machine changes a number by its rules. To find what went in, start from what came out. Undo each rule, one at a time.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "A machine changes a number by its rules.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "To find what went in, start from what came out.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Undo each rule, one at a time.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "Which number is greater?",
+    "options": [
+     "-80",
+     "-56",
+     "-41",
+     "-60"
+    ],
+    "correctIndex": 2,
+    "explanation": "-41 is nearest to zero, so it is farthest to the right."
+   },
+   {
+    "page": 1,
+    "question": "What comes next: 9, 6, 3, 0?",
+    "options": [
+     "3",
+     "-3",
+     "-1",
+     "-6"
+    ],
+    "correctIndex": 1,
+    "explanation": "The rule is take away 3."
+   },
+   {
+    "page": 2,
+    "question": "You are at -8 and move 10 to the right. Where are you?",
+    "options": [
+     "2",
+     "-18",
+     "-2",
+     "18"
+    ],
+    "correctIndex": 0,
+    "explanation": "From -8, 8 steps reach 0 and 2 more reach 2."
+   },
+   {
+    "page": 2,
+    "question": "Your score is 40 and you lose 80 points. What is it now?",
+    "options": [
+     "120",
+     "40",
+     "0",
+     "-40"
+    ],
+    "correctIndex": 3,
+    "explanation": "40 minus 80 is 40 below zero."
+   },
+   {
+    "page": 1,
+    "question": "Each green dot is +1 and each red dot is -1. There are 4 green and 7 red dots. What is the total?",
+    "options": [
+     "3",
+     "11",
+     "-3",
+     "-11"
+    ],
+    "correctIndex": 2,
+    "explanation": "Four pairs cancel and 3 red dots are left."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct111.pdf",
+  "unit_no": 16,
+  "unit_title": "Introduction to AI and Everyday Examples",
+  "section_no": 1,
+  "section_title": "What is Artificial Intelligence?",
+  "page_from": 1,
+  "page_to": 4,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Say what intelligence means",
+    "Explain Artificial Intelligence in simple words",
+    "Tell the short story of how AI began"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "A machine beats a chess champion. Is the machine intelligent?"
+    },
+    {
+     "type": "explanation",
+     "text": "Intelligence is the ability to learn, understand, solve problems and use what we know. People show it in different ways. One child leads a team well, another notices plants and birds, and another understands their own feelings."
+    },
+    {
+     "type": "explanation",
+     "text": "Artificial Intelligence, or AI, is the part of computer science that makes machines do tasks that normally need human intelligence. Such machines study data, find patterns and help to make decisions."
+    },
+    {
+     "type": "explanation",
+     "text": "Computing means calculating with a computer. When we join computing with learning and decision-making, we get AI."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "intelligence",
+       "meaning": "the ability to learn, think and solve problems"
+      },
+      {
+       "term": "artificial",
+       "meaning": "made by people"
+      },
+      {
+       "term": "automaton",
+       "meaning": "an old machine that repeats fixed movements"
+      },
+      {
+       "term": "Turing Test",
+       "meaning": "a test to see if a machine can talk like a person"
+      }
+     ]
+    },
+    {
+     "type": "timeline",
+     "title": "How AI began",
+     "events": [
+      {
+       "date": "Long ago",
+       "description": "people built automatons that moved with water, gears and levers"
+      },
+      {
+       "date": "1940s",
+       "description": "Alan Turing asked if machines can think"
+      },
+      {
+       "date": "1956",
+       "description": "the Dartmouth meeting, where AI got its name"
+      },
+      {
+       "date": "1980s and 1990s",
+       "description": "the AI Winter, when progress slowed down"
+      },
+      {
+       "date": "2000s",
+       "description": "faster computers and more data brought AI back"
+      }
+     ]
+    },
+    {
+     "type": "example",
+     "text": "In the Turing Test, a person chats without seeing who replies. If the person cannot tell the machine from a human, the machine passes."
+    },
+    {
+     "type": "common_mistake",
+     "text": "AI did not start with mobile phones. The idea is much older, and the name comes from 1956."
+    },
+    {
+     "type": "activity",
+     "text": "Think of three classmates. Write one kind of intelligence that each of them shows."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Intelligence is learning, thinking and solving problems",
+      "AI makes machines do such tasks",
+      "John McCarthy is called the Father of AI",
+      "Data and faster computers made modern AI possible"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "What is intelligence?",
+    "text": "Intelligence is more than good marks. It means learning, understanding and solving problems. Different people are clever in different ways.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "Intelligence is more than good marks.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "It means learning, understanding and solving problems.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Different people are clever in different ways.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "web",
+     "title": "Kinds of intelligence",
+     "center": "Intelligence",
+     "nodes": [
+      {
+       "label": "Class leader",
+       "note": "works well with people"
+      },
+      {
+       "label": "Nature lover",
+       "note": "notices plants and animals"
+      },
+      {
+       "label": "Self-aware thinker",
+       "note": "knows their own feelings"
+      }
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Machines that think?",
+    "text": "In the nineteen forties Alan Turing asked a famous question. Can machines think? He also gave a test to find out.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "In the nineteen forties Alan Turing asked a famous question.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "Can machines think?",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "He also gave a test to find out.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "The birth of AI",
+    "text": "In nineteen fifty six, scientists met at Dartmouth. John McCarthy gave the new subject its name, Artificial Intelligence. Later, progress became slow for some years. That time is called the AI Winter.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "In nineteen fifty six, scientists met at Dartmouth.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "John McCarthy gave the new subject its name, Artificial Intelligence.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Later, progress became slow for some years. That time is called the AI Winter.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "What is AI?",
+    "options": [
+     "A kind of keyboard",
+     "A fast bicycle",
+     "A computer game only",
+     "The science of making machines do tasks that need intelligence"
+    ],
+    "correctIndex": 3,
+    "explanation": "AI helps machines learn, find patterns and decide."
+   },
+   {
+    "page": 2,
+    "question": "Who asked the question \"Can machines think?\"",
+    "options": [
+     "Alan Turing",
+     "John McCarthy",
+     "Isaac Newton",
+     "Marvin Minsky"
+    ],
+    "correctIndex": 0,
+    "explanation": "He also introduced the Turing Test."
+   },
+   {
+    "page": 3,
+    "question": "Who is called the Father of Artificial Intelligence?",
+    "options": [
+     "Alan Turing",
+     "John McCarthy",
+     "Charles Babbage",
+     "Claude Shannon"
+    ],
+    "correctIndex": 1,
+    "explanation": "He gave the subject its name in 1956."
+   },
+   {
+    "page": 3,
+    "question": "What was the AI Winter?",
+    "options": [
+     "A cold place for computers",
+     "A robot",
+     "A time when AI progress slowed down",
+     "A winter sport"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slow processors, little memory and high cost held AI back."
+   },
+   {
+    "page": 2,
+    "question": "What could the old automatons not do?",
+    "options": [
+     "Move",
+     "Use water or gears",
+     "Repeat a task",
+     "Learn from experience"
+    ],
+    "correctIndex": 3,
+    "explanation": "They only repeated fixed movements."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct111.pdf",
+  "unit_no": 16,
+  "unit_title": "Introduction to AI and Everyday Examples",
+  "section_no": 2,
+  "section_title": "AI Around Us, and What is Not AI",
+  "page_from": 4,
+  "page_to": 6,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Name uses of AI in daily life",
+    "Tell automation and AI apart",
+    "Compare human and machine intelligence"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "A traffic light changes by itself. Is it using AI? Think before you answer!"
+    },
+    {
+     "type": "explanation",
+     "text": "AI is at work in many places. Phones understand your voice, maps and search engines find what you need, shopping apps suggest things, banks notice strange payments, and doctors get help in finding illnesses."
+    },
+    {
+     "type": "explanation",
+     "text": "But not every machine that works by itself uses AI. A microwave oven or a simple traffic light follows fixed instructions. This is automation. It gives the same result every time and does not learn."
+    },
+    {
+     "type": "explanation",
+     "text": "Machines are fast and make few mistakes in many tasks. People have feelings, imagination and common sense, and can handle a situation they have never seen before."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "automation",
+       "meaning": "work done by a machine with fixed rules"
+      },
+      {
+       "term": "voice assistant",
+       "meaning": "a program that answers when you speak"
+      },
+      {
+       "term": "chatbot",
+       "meaning": "a program that chats with you"
+      },
+      {
+       "term": "OCR",
+       "meaning": "reading text from a picture"
+      }
+     ]
+    },
+    {
+     "type": "comparison",
+     "title": "Automation and AI",
+     "items": [
+      {
+       "name": "Automation",
+       "description": "follows fixed rules; does not learn; same result every time"
+      },
+      {
+       "name": "AI",
+       "description": "learns from data; can improve; can handle new situations"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Human and machine intelligence",
+     "headers": [
+      "Human",
+      "Machine"
+     ],
+     "rows": [
+      [
+       "Learns from experience and senses",
+       "Learns from data"
+      ],
+      [
+       "Has real feelings",
+       "Has no real feelings"
+      ],
+      [
+       "Slower, can make mistakes",
+       "Very fast, accurate in many tasks"
+      ],
+      [
+       "Creates new ideas",
+       "Mostly follows patterns"
+      ]
+     ]
+    },
+    {
+     "type": "example",
+     "text": "A washing machine with a preset timer is automation. A phone that knows your face is AI."
+    },
+    {
+     "type": "common_mistake",
+     "text": "\"It works by itself\" does not mean \"it is AI\". Ask if it learns from data."
+    },
+    {
+     "type": "activity",
+     "text": "Walk around your home and list six machines. Write automation or AI beside each and give a reason."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "AI is used in phones, banks, hospitals, shops and games",
+      "Automation follows fixed rules",
+      "AI learns from data",
+      "People still understand feelings better"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "AI in a normal day",
+    "text": "You ask your phone a question and it answers. A shopping app shows things you may like. Both of them use AI.",
+    "lines": [
+     {
+      "page": 4,
+      "text": "You ask your phone a question and it answers.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "A shopping app shows things you may like.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "Both of them use AI.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Working without thinking",
+    "text": "A simple traffic light changes at fixed times. It does not learn from the traffic. So it is automation, not AI.",
+    "lines": [
+     {
+      "page": 6,
+      "text": "A simple traffic light changes at fixed times.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 6,
+      "text": "It does not learn from the traffic.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 6,
+      "text": "So it is automation, not AI.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "compare",
+     "title": "Automation or AI",
+     "columns": [
+      {
+       "label": "Automation",
+       "points": [
+        "fixed rules",
+        "same result",
+        "no learning"
+       ]
+      },
+      {
+       "label": "AI",
+       "points": [
+        "learns from data",
+        "can improve",
+        "handles new situations"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "People and machines",
+    "text": "A machine can calculate very fast. But it does not feel happy or sad. People can imagine, care and understand new situations.",
+    "lines": [
+     {
+      "page": 6,
+      "text": "A machine can calculate very fast.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 6,
+      "text": "But it does not feel happy or sad.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 6,
+      "text": "People can imagine, care and understand new situations.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 6,
+    "question": "Which of these is automation and not AI?",
+    "options": [
+     "Face recognition",
+     "Voice assistant",
+     "Oven that heats for a set time",
+     "Smart chatbot"
+    ],
+    "correctIndex": 2,
+    "explanation": "It follows a fixed instruction and does not learn."
+   },
+   {
+    "page": 5,
+    "question": "How does AI help a bank?",
+    "options": [
+     "It prints money",
+     "It notices unusual payments",
+     "It opens the door",
+     "It cleans the office"
+    ],
+    "correctIndex": 1,
+    "explanation": "AI can warn about possible fraud."
+   },
+   {
+    "page": 6,
+    "question": "What can AI do that automation cannot?",
+    "options": [
+     "Learn from data",
+     "Use electricity",
+     "Work at night",
+     "Follow a rule"
+    ],
+    "correctIndex": 0,
+    "explanation": "Learning from data is the main difference."
+   },
+   {
+    "page": 6,
+    "question": "What do people have that machines do not?",
+    "options": [
+     "Speed",
+     "Memory",
+     "Numbers",
+     "Real feelings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Machines can only copy an emotional reply."
+   },
+   {
+    "page": 5,
+    "question": "What does OCR do?",
+    "options": [
+     "Plays music",
+     "Sends money",
+     "Reads text from a picture",
+     "Cools the phone"
+    ],
+    "correctIndex": 2,
+    "explanation": "Scanning apps use it to get text from a photo."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct111.pdf",
+  "unit_no": 16,
+  "unit_title": "Introduction to AI and Everyday Examples",
+  "section_no": 3,
+  "section_title": "How AI Learns",
+  "page_from": 7,
+  "page_to": 12,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Explain labelled and unlabelled data",
+    "Name the three types of machine learning",
+    "Match a task with its type of learning"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "How does a computer learn to tell a cat from a dog?"
+    },
+    {
+     "type": "explanation",
+     "text": "AI learns from data such as pictures, words, numbers and sounds. Data with a name or tag is labelled data. Data without one is unlabelled data. A notebook with a name on it is labelled. A notebook without a name is not."
+    },
+    {
+     "type": "explanation",
+     "text": "Machine Learning, or ML, is the part of AI that lets machines learn from data without being told every step. The machine is trained with data and builds a model. The model then makes predictions."
+    },
+    {
+     "type": "explanation",
+     "text": "There are three main types. In supervised learning the data has the right answers. In unsupervised learning the machine finds groups by itself. In reinforcement learning it tries, and gets a reward or a penalty."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "labelled data",
+       "meaning": "data that has a tag or an answer"
+      },
+      {
+       "term": "model",
+       "meaning": "what a machine has learnt from data"
+      },
+      {
+       "term": "training",
+       "meaning": "letting a machine learn from data"
+      },
+      {
+       "term": "cluster",
+       "meaning": "a group of similar things"
+      },
+      {
+       "term": "reward",
+       "meaning": "a good point for a right action"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Three types of machine learning",
+     "headers": [
+      "Type",
+      "How it learns",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Supervised",
+       "From data with answers",
+       "Finding spam emails"
+      ],
+      [
+       "Unsupervised",
+       "Finds groups by itself",
+       "Grouping customers"
+      ],
+      [
+       "Reinforcement",
+       "Rewards and penalties",
+       "Learning to play chess"
+      ]
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Supervised learning",
+     "steps": [
+      "Collect labelled pictures",
+      "Train the model",
+      "Show a new picture",
+      "The model names it"
+     ]
+    },
+    {
+     "type": "example",
+     "text": "A chess program tries many moves. A win gives a reward and a loss gives a penalty. Slowly it plays better."
+    },
+    {
+     "type": "common_mistake",
+     "text": "Unsupervised does not mean careless. It means that the data comes without answers."
+    },
+    {
+     "type": "activity",
+     "text": "Mix buttons or leaves. First sort them by names that your friend gives. Then sort them without any names. Which way is supervised?"
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "AI learns from data",
+      "Labelled data has tags",
+      "Supervised learning uses answers",
+      "Unsupervised learning finds groups",
+      "Reinforcement learning uses rewards"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Data with a name",
+    "text": "A teacher collects notebooks. If names are written on them, it is easy to know the owner. That is like labelled data.",
+    "lines": [
+     {
+      "page": 7,
+      "text": "A teacher collects notebooks.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 7,
+      "text": "If names are written on them, it is easy to know the owner.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 7,
+      "text": "That is like labelled data.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Learning with answers and without",
+    "text": "In supervised learning, the machine sees pictures with their names. In unsupervised learning there are no names. The machine puts similar things together by itself.",
+    "lines": [
+     {
+      "page": 8,
+      "text": "In supervised learning, the machine sees pictures with their names.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 8,
+      "text": "In unsupervised learning there are no names.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 8,
+      "text": "The machine puts similar things together by itself.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "web",
+     "title": "Machine learning",
+     "center": "Types of learning",
+     "nodes": [
+      {
+       "label": "Supervised",
+       "note": "learns from answers"
+      },
+      {
+       "label": "Unsupervised",
+       "note": "finds groups"
+      },
+      {
+       "label": "Reinforcement",
+       "note": "learns from rewards"
+      }
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Learning by trying",
+    "text": "A game program tries a move. If the move is good, it gets a reward. After many tries, it plays much better.",
+    "lines": [
+     {
+      "page": 9,
+      "text": "A game program tries a move.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 9,
+      "text": "If the move is good, it gets a reward.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 9,
+      "text": "After many tries, it plays much better.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 7,
+    "question": "What is labelled data?",
+    "options": [
+     "Data that is wrong",
+     "Data with tags or answers",
+     "Data that is deleted",
+     "Data without names"
+    ],
+    "correctIndex": 1,
+    "explanation": "The label tells the machine the right answer."
+   },
+   {
+    "page": 9,
+    "question": "Which type of learning uses rewards and penalties?",
+    "options": [
+     "Supervised",
+     "Unsupervised",
+     "Reinforcement",
+     "Automation"
+    ],
+    "correctIndex": 2,
+    "explanation": "The machine learns by trial and error."
+   },
+   {
+    "page": 8,
+    "question": "Grouping customers without any labels is which type?",
+    "options": [
+     "Supervised",
+     "Reinforcement",
+     "None of these",
+     "Unsupervised"
+    ],
+    "correctIndex": 3,
+    "explanation": "The machine finds the groups by itself."
+   },
+   {
+    "page": 7,
+    "question": "What is training?",
+    "options": [
+     "Letting a model learn patterns from data",
+     "Repairing a computer",
+     "Charging a battery",
+     "Deleting data"
+    ],
+    "correctIndex": 0,
+    "explanation": "A model is trained with data before it makes predictions."
+   },
+   {
+    "page": 8,
+    "question": "Sorting emails into spam and not spam is an example of what?",
+    "options": [
+     "Unsupervised learning",
+     "Supervised learning",
+     "Reinforcement learning",
+     "Automation without data"
+    ],
+    "correctIndex": 1,
+    "explanation": "The model learns from emails that are already marked."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct112.pdf",
+  "unit_no": 17,
+  "unit_title": "Basic Data Concepts",
+  "section_no": 1,
+  "section_title": "What is Data?",
+  "page_from": 1,
+  "page_to": 4,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Say what data is and why it matters",
+    "Name five kinds of data",
+    "Tell data and information apart"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "How many steps did you walk today? Your answer is data!"
+    },
+    {
+     "type": "explanation",
+     "text": "Data means raw facts, such as numbers, words, pictures, videos and sounds. When we arrange and study data, it becomes information that helps us decide."
+    },
+    {
+     "type": "explanation",
+     "text": "Data helps in many ways. A teacher sees which topic is hard for the class. A shop sees what sells well. Scientists test their ideas. Security systems notice strange logins. Apps suggest songs you may like."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "data",
+       "meaning": "raw facts that can be studied"
+      },
+      {
+       "term": "information",
+       "meaning": "data that has been arranged and has meaning"
+      },
+      {
+       "term": "numerical data",
+       "meaning": "data made of numbers"
+      },
+      {
+       "term": "survey",
+       "meaning": "asking many people the same questions"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Kinds of data",
+     "headers": [
+      "Kind",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Numerical",
+       "Marks in a test"
+      ],
+      [
+       "Text",
+       "A home address"
+      ],
+      [
+       "Image",
+       "A photo of your pet"
+      ],
+      [
+       "Video",
+       "School gate camera"
+      ],
+      [
+       "Sound",
+       "A voice message"
+      ]
+     ]
+    },
+    {
+     "type": "example",
+     "text": "The marks 45, 80 and 62 are data. \"Most of the class needs help with fractions\" is information."
+    },
+    {
+     "type": "cause_and_effect",
+     "title": "Data leads to better decisions",
+     "items": [
+      {
+       "cause": "Low marks in one chapter",
+       "effect": "the teacher explains it again"
+      },
+      {
+       "cause": "Clouds and falling pressure",
+       "effect": "the weather app warns of rain"
+      },
+      {
+       "cause": "A login from a strange place",
+       "effect": "the app asks for a check"
+      }
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "Data is not only numbers. Your photo and your voice are data too."
+    },
+    {
+     "type": "activity",
+     "text": "Look at your school bag. Write one example each of numerical, text and image data."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Data is raw facts",
+      "Arranged data becomes information",
+      "Data can be numbers, text, images, videos or sounds",
+      "Data helps us decide"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Facts all around us",
+    "text": "The temperature today is data. Your marks are data. Even a list of books is data.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "The temperature today is data.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Your marks are data.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Even a list of books is data.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "From data to decision",
+     "steps": [
+      "Collect facts",
+      "Arrange them",
+      "Find the meaning",
+      "Decide"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Why data matters",
+    "text": "A teacher looks at the marks of the class. She sees that one chapter was hard. So she teaches it again. Data helped her decide.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "A teacher looks at the marks of the class.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "She sees that one chapter was hard.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "So she teaches it again. Data helped her decide.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Five kinds of data",
+    "text": "Numbers, words, pictures, videos and sounds are all data. A birthday song is sound data. A photo of the cake is image data.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "Numbers, words, pictures, videos and sounds are all data.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "A birthday song is sound data.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "A photo of the cake is image data.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "What is data?",
+    "options": [
+     "Raw facts such as numbers, words and pictures",
+     "Only numbers",
+     "A kind of computer",
+     "A computer virus"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data can have many forms."
+   },
+   {
+    "page": 4,
+    "question": "Which is an example of sound data?",
+    "options": [
+     "A photo",
+     "An address",
+     "Your age",
+     "A voice message"
+    ],
+    "correctIndex": 3,
+    "explanation": "A voice message is a recording."
+   },
+   {
+    "page": 1,
+    "question": "What does data become after it is arranged and studied?",
+    "options": [
+     "A picture",
+     "A game",
+     "Information",
+     "A password"
+    ],
+    "correctIndex": 2,
+    "explanation": "Information has meaning and helps us decide."
+   },
+   {
+    "page": 2,
+    "question": "A fitness app counts your steps. What kind of data is this?",
+    "options": [
+     "Image",
+     "Numerical",
+     "Text",
+     "Sound"
+    ],
+    "correctIndex": 1,
+    "explanation": "A count is a number."
+   },
+   {
+    "page": 1,
+    "question": "How does data help a shop owner?",
+    "options": [
+     "It shows which items sell well",
+     "It cleans the shop",
+     "It paints the walls",
+     "It makes customers taller"
+    ],
+    "correctIndex": 0,
+    "explanation": "Then the owner can keep more of those items."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct112.pdf",
+  "unit_no": 17,
+  "unit_title": "Basic Data Concepts",
+  "section_no": 2,
+  "section_title": "Collecting, Arranging and Showing Data",
+  "page_from": 4,
+  "page_to": 10,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Collect data in four ways",
+    "Arrange data so that it is easy to find",
+    "Choose a table, a bar chart or a pictogram"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Fifty photos on one desktop, all with odd names. How will you find the right one?"
+    },
+    {
+     "type": "explanation",
+     "text": "We collect data from people by asking, from books by reading, from the internet by searching, and from instruments by measuring."
+    },
+    {
+     "type": "explanation",
+     "text": "To arrange data, group similar things, put them in folders or tables, give clear names, and save them in a safe place. These steps are called classification, structuring, labelling and storage."
+    },
+    {
+     "type": "explanation",
+     "text": "Then we show the data. A table has rows and columns and gives exact numbers. A bar chart lets you compare at one look. A pictogram uses small pictures with a key."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "classification",
+       "meaning": "putting similar things in one group"
+      },
+      {
+       "term": "labelling",
+       "meaning": "giving a clear name"
+      },
+      {
+       "term": "row",
+       "meaning": "a line of cells from left to right"
+      },
+      {
+       "term": "column",
+       "meaning": "a line of cells from top to bottom"
+      },
+      {
+       "term": "pictogram",
+       "meaning": "a chart made of small pictures"
+      }
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Arrange your files",
+     "steps": [
+      "Group similar files",
+      "Make a folder for each group",
+      "Give clear names",
+      "Save them safely"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Which one should I use?",
+     "headers": [
+      "You want",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Exact numbers",
+       "Table"
+      ],
+      [
+       "To compare groups quickly",
+       "Bar chart"
+      ],
+      [
+       "A simple and lively chart",
+       "Pictogram"
+      ]
+     ]
+    },
+    {
+     "type": "example",
+     "text": "One tree picture stands for 5 trees. A class that planted 25 trees gets 5 pictures."
+    },
+    {
+     "type": "common_mistake",
+     "text": "A pictogram without a key has no meaning. Nobody will know what one picture stands for."
+    },
+    {
+     "type": "activity",
+     "text": "Ask five friends their favourite sport. Put the answers in a table and then draw a bar chart."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Collect by asking, reading, searching or measuring",
+      "Group, name and store data well",
+      "Tables give exact numbers",
+      "Charts make comparing easy"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Collecting data",
+    "text": "Ask your friends about their hobbies. Read a book, search the internet, or use a thermometer. All of these are ways to collect data.",
+    "lines": [
+     {
+      "page": 4,
+      "text": "Ask your friends about their hobbies.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "Read a book, search the internet, or use a thermometer.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "All of these are ways to collect data.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "A tidy desktop",
+    "text": "Fifty pictures are all over the desktop. Put similar pictures in one folder and give clear names. Now you can find any picture in a moment.",
+    "lines": [
+     {
+      "page": 5,
+      "text": "Fifty pictures are all over the desktop.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 5,
+      "text": "Put similar pictures in one folder and give clear names.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 5,
+      "text": "Now you can find any picture in a moment.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Organise data",
+     "steps": [
+      "Classify",
+      "Structure",
+      "Label",
+      "Store"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Table or chart?",
+    "text": "A table gives exact numbers in rows and columns. A bar chart shows quickly which group has more. Choose the one that answers your question.",
+    "lines": [
+     {
+      "page": 7,
+      "text": "A table gives exact numbers in rows and columns.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 7,
+      "text": "A bar chart shows quickly which group has more.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 7,
+      "text": "Choose the one that answers your question.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 4,
+    "question": "Which instrument collects temperature data?",
+    "options": [
+     "Ruler",
+     "Clock",
+     "Weighing scale",
+     "Thermometer"
+    ],
+    "correctIndex": 3,
+    "explanation": "A thermometer measures temperature."
+   },
+   {
+    "page": 5,
+    "question": "What is classification?",
+    "options": [
+     "Grouping similar data",
+     "Deleting files",
+     "Drawing a chart",
+     "Asking questions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Similar things are kept together."
+   },
+   {
+    "page": 8,
+    "question": "One picture means 5 trees. How many pictures show 20 trees?",
+    "options": [
+     "2",
+     "4",
+     "3",
+     "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "20 divided by 5 is 4."
+   },
+   {
+    "page": 7,
+    "question": "What is best for comparing groups at one look?",
+    "options": [
+     "A long paragraph",
+     "A password",
+     "A bar chart",
+     "A folder"
+    ],
+    "correctIndex": 2,
+    "explanation": "The heights of the bars are easy to compare."
+   },
+   {
+    "page": 6,
+    "question": "What do tables use to arrange data?",
+    "options": [
+     "Circles",
+     "Sounds",
+     "Colours only",
+     "Rows and columns"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each cell is in one row and one column."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct113.pdf",
+  "unit_no": 18,
+  "unit_title": "Simple Pattern Recognition and Decision Making",
+  "section_no": 1,
+  "section_title": "Patterns in Daily Life and in Data",
+  "page_from": 1,
+  "page_to": 3,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Say what a pattern is",
+    "Find patterns in daily life",
+    "Name ways to find patterns in data"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Day, night, day, night. What comes next, and how do you know?"
+    },
+    {
+     "type": "explanation",
+     "text": "A pattern is something that repeats or follows a rule. Patterns are in numbers, shapes, colours, songs, seasons and habits. When you know the pattern, you can say what is likely to come next."
+    },
+    {
+     "type": "explanation",
+     "text": "Finding patterns helps us solve problems. If you play better in every week that you practise, the pattern tells you that practice works."
+    },
+    {
+     "type": "explanation",
+     "text": "To find a pattern in data, you can watch carefully over time, sort and filter the data, or draw a chart. For very large data, people use statistics and machine learning."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "pattern",
+       "meaning": "something that repeats or follows a rule"
+      },
+      {
+       "term": "predict",
+       "meaning": "say what is likely to happen"
+      },
+      {
+       "term": "routine",
+       "meaning": "things done in the same order every day"
+      },
+      {
+       "term": "trend",
+       "meaning": "the direction in which data is moving"
+      },
+      {
+       "term": "filter",
+       "meaning": "show only what you need"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Patterns around us",
+     "headers": [
+      "Where",
+      "Pattern"
+     ],
+     "rows": [
+      [
+       "Morning",
+       "Wake up, brush, eat breakfast"
+      ],
+      [
+       "Nature",
+       "Leaves around a stem, birds that migrate"
+      ],
+      [
+       "Songs",
+       "Words that rhyme"
+      ],
+      [
+       "Year",
+       "Seasons that return"
+      ]
+     ]
+    },
+    {
+     "type": "comparison",
+     "title": "Ways to find a pattern",
+     "items": [
+      {
+       "name": "Observation",
+       "description": "watch over many days"
+      },
+      {
+       "name": "Sorting and filtering",
+       "description": "put similar data together"
+      },
+      {
+       "name": "Charts",
+       "description": "see the shape of the data"
+      },
+      {
+       "name": "Machine learning",
+       "description": "let a trained model find it"
+      }
+     ]
+    },
+    {
+     "type": "example",
+     "text": "Rain is written down every day for a month. A chart shows more rain in the last week. That is a trend."
+    },
+    {
+     "type": "common_mistake",
+     "text": "Two times is not always a pattern. Watch for longer before you decide."
+    },
+    {
+     "type": "activity",
+     "text": "Write down the time you go to bed for seven days. Do you see a pattern?"
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "A pattern repeats or follows a rule",
+      "Patterns help us predict",
+      "Watch, sort and draw charts to find them",
+      "Big data needs computers"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Patterns are everywhere",
+    "text": "The sun rises every morning. Songs have words that rhyme. These are patterns.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "The sun rises every morning.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Songs have words that rhyme.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "These are patterns.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "web",
+     "title": "Patterns",
+     "center": "Where do we see patterns?",
+     "nodes": [
+      {
+       "label": "Nature",
+       "note": "seasons and leaves"
+      },
+      {
+       "label": "Home",
+       "note": "daily routine"
+      },
+      {
+       "label": "Songs",
+       "note": "rhyming words"
+      },
+      {
+       "label": "Maths",
+       "note": "2, 4, 6, 8"
+      }
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "What patterns tell us",
+    "text": "You practise every day and you score more. You stop, and you score less. The pattern says that practice helps.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "You practise every day and you score more.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "You stop, and you score less.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "The pattern says that practice helps.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Finding patterns in data",
+    "text": "Sort the data and put similar things together. Draw a chart to see its shape. For huge data, a computer can help.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "Sort the data and put similar things together.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Draw a chart to see its shape.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "For huge data, a computer can help.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "What is a pattern?",
+    "options": [
+     "A single event",
+     "A mistake",
+     "Something that repeats or follows a rule",
+     "A random thing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Patterns are regular and can be predicted."
+   },
+   {
+    "page": 1,
+    "question": "Why are patterns useful?",
+    "options": [
+     "They hide data",
+     "They help us predict what comes next",
+     "They make data larger",
+     "They stop the seasons"
+    ],
+    "correctIndex": 1,
+    "explanation": "Knowing the rule tells us what is likely to happen."
+   },
+   {
+    "page": 2,
+    "question": "Studying sales over five years shows what?",
+    "options": [
+     "A trend over time",
+     "A password",
+     "A single number",
+     "A photo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data collected over time shows changes and trends."
+   },
+   {
+    "page": 3,
+    "question": "Arranging students by height is an example of what?",
+    "options": [
+     "Guessing",
+     "Drawing",
+     "Deleting",
+     "Sorting"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sorting puts data in order."
+   },
+   {
+    "page": 3,
+    "question": "What can find patterns in very large data?",
+    "options": [
+     "A pencil",
+     "A ruler",
+     "A machine learning model",
+     "A calendar"
+    ],
+    "correctIndex": 2,
+    "explanation": "A trained model can study much more data than a person."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct113.pdf",
+  "unit_no": 18,
+  "unit_title": "Simple Pattern Recognition and Decision Making",
+  "section_no": 2,
+  "section_title": "From Observation to Decision",
+  "page_from": 3,
+  "page_to": 6,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Tell an observation and a conclusion apart",
+    "Draw a simple conclusion from data",
+    "Use observations to make a good decision"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Dark clouds in the sky. What do you see, what do you think, and what will you do?"
+    },
+    {
+     "type": "explanation",
+     "text": "An observation is what you see in the data. \"More students like cricket than football\" is an observation. A conclusion is what it means. \"Cricket is the most popular sport in our class\" is a conclusion."
+    },
+    {
+     "type": "explanation",
+     "text": "A conclusion should answer your question and fit the data. If the data is small, say so. Ten students cannot speak for the whole country."
+    },
+    {
+     "type": "explanation",
+     "text": "Decision-making means choosing what to do after thinking about the facts. Good decisions come from observing, not from guessing."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "observation",
+       "meaning": "what you see or measure"
+      },
+      {
+       "term": "conclusion",
+       "meaning": "what the observation means"
+      },
+      {
+       "term": "decision",
+       "meaning": "a choice about what to do"
+      },
+      {
+       "term": "evidence",
+       "meaning": "facts that support an idea"
+      }
+     ]
+    },
+    {
+     "type": "process",
+     "title": "From seeing to doing",
+     "steps": [
+      "Observe",
+      "Find the pattern",
+      "Draw a conclusion",
+      "Think about the choices",
+      "Decide"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "See, think, do",
+     "headers": [
+      "Observation",
+      "Conclusion",
+      "Decision"
+     ],
+     "rows": [
+      [
+       "Dark clouds",
+       "It may rain",
+       "Take an umbrella"
+      ],
+      [
+       "Low marks in one topic",
+       "I need more practice",
+       "Revise it again"
+      ],
+      [
+       "Heavy traffic on one road",
+       "It will take longer",
+       "Choose another road"
+      ]
+     ]
+    },
+    {
+     "type": "example",
+     "text": "All the plants that got water grew well. The others dried. Conclusion: plants need water to grow."
+    },
+    {
+     "type": "common_mistake",
+     "text": "Do not mix up seeing and guessing. \"He is late\" is an observation. \"He is lazy\" is a guess."
+    },
+    {
+     "type": "activity",
+     "text": "Note the temperature in the morning and in the afternoon for five days. Write one observation and one conclusion."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Observation is what you see",
+      "Conclusion is what it means",
+      "Small data has limits",
+      "Decide after thinking about the facts"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "What did you see?",
+    "text": "Look at the data first. The afternoon is warmer than the morning, day after day. That is an observation.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "Look at the data first.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "The afternoon is warmer than the morning, day after day.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "That is an observation.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "What does it mean?",
+    "text": "Now ask what the observation means. Afternoons are usually warmer than mornings. That is a conclusion.",
+    "lines": [
+     {
+      "page": 4,
+      "text": "Now ask what the observation means.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "Afternoons are usually warmer than mornings.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "That is a conclusion.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Think like a scientist",
+     "steps": [
+      "Observe",
+      "Find a pattern",
+      "Conclude",
+      "Decide"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "What will you do?",
+    "text": "You see dark clouds. You think that it may rain. So you take an umbrella. That is a good decision.",
+    "lines": [
+     {
+      "page": 4,
+      "text": "You see dark clouds.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "You think that it may rain.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "So you take an umbrella. That is a good decision.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 3,
+    "question": "Which one is an observation?",
+    "options": [
+     "Cricket is the best game",
+     "15 students chose cricket and 8 chose football",
+     "We should build a stadium",
+     "Football is boring"
+    ],
+    "correctIndex": 1,
+    "explanation": "It says only what the data shows."
+   },
+   {
+    "page": 4,
+    "question": "What does it mean to draw a conclusion?",
+    "options": [
+     "To copy data",
+     "To hide the results",
+     "To say what the observations mean",
+     "To repeat the survey"
+    ],
+    "correctIndex": 2,
+    "explanation": "A conclusion answers the question."
+   },
+   {
+    "page": 4,
+    "question": "You see heavy traffic on one road. What is a good decision?",
+    "options": [
+     "Stop observing",
+     "Wait without a reason",
+     "Close your eyes",
+     "Take a quieter road"
+    ],
+    "correctIndex": 3,
+    "explanation": "The decision uses what you observed."
+   },
+   {
+    "page": 4,
+    "question": "Why should we be careful with small data?",
+    "options": [
+     "It may not be true for everyone",
+     "It is always wrong",
+     "It is too heavy",
+     "It cannot be written"
+    ],
+    "correctIndex": 0,
+    "explanation": "A few answers may not show the whole picture."
+   },
+   {
+    "page": 5,
+    "question": "What is decision-making?",
+    "options": [
+     "Acting without thinking",
+     "Choosing an action after thinking",
+     "Random guessing",
+     "Ignoring facts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Good decisions use the information we have."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct114.pdf",
+  "unit_no": 19,
+  "unit_title": "Ethics and Digital Responsibility",
+  "section_no": 1,
+  "section_title": "Being a Good Digital Citizen",
+  "page_from": 1,
+  "page_to": 3,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Say what ethics means",
+    "Use technology in a responsible way",
+    "Learn from a story about unsafe clicks"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "You look both ways before you cross a road. What should you do before you click?"
+    },
+    {
+     "type": "explanation",
+     "text": "Ethics means knowing what is right and choosing to do it. Giving a lost pencil box back to its owner is ethical. So is being honest and kind on the internet."
+    },
+    {
+     "type": "explanation",
+     "text": "Technology helps us learn, talk to family and get help in an emergency. But we must use it with care. A person who is careful, honest and polite online is a responsible digital citizen."
+    },
+    {
+     "type": "case_study",
+     "title": "Arjun and the free game",
+     "text": "Arjun copied an essay from the internet for his project. Then an email said that he had won a game, and he clicked the link. A pop-up said that his computer had a virus, and he clicked again. A week later his files were gone and strange messages were posted from his account."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "ethics",
+       "meaning": "knowing right from wrong and doing right"
+      },
+      {
+       "term": "digital citizen",
+       "meaning": "a person who uses the internet"
+      },
+      {
+       "term": "pop-up",
+       "meaning": "a small window that opens by itself"
+      },
+      {
+       "term": "virus",
+       "meaning": "a harmful program"
+      }
+     ]
+    },
+    {
+     "type": "cause_and_effect",
+     "title": "What went wrong for Arjun",
+     "items": [
+      {
+       "cause": "He copied an essay",
+       "effect": "his work was not honest"
+      },
+      {
+       "cause": "He clicked an unknown link",
+       "effect": "a harmful program could get in"
+      },
+      {
+       "cause": "He trusted a pop-up",
+       "effect": "he lost his files and his account was misused"
+      }
+     ]
+    },
+    {
+     "type": "process",
+     "title": "Before you click",
+     "steps": [
+      "Stop",
+      "Think who sent it",
+      "Ask an adult if you are not sure",
+      "Click only if it is safe"
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "\"Free\" and \"You have won\" are not good reasons to click. Tricks often use these words."
+    },
+    {
+     "type": "activity",
+     "text": "Make a poster with three rules for safe clicking and put it near a computer."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Ethics is choosing to do right",
+      "Think before you click",
+      "Be honest, polite and careful online",
+      "Ask an adult when you are not sure"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Rules on the road and online",
+    "text": "On the road we look both ways. On the internet we think before we click. Both rules keep us safe.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "On the road we look both ways.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "On the internet we think before we click.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Both rules keep us safe.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "The story of Arjun",
+    "text": "Arjun got an email about a free game. He clicked without thinking. Then he clicked a pop-up too. A week later his files were gone.",
+    "lines": [
+     {
+      "page": 2,
+      "text": "Arjun got an email about a free game.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "He clicked without thinking. Then he clicked a pop-up too.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 2,
+      "text": "A week later his files were gone.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "flow",
+     "title": "Before you click",
+     "steps": [
+      "Stop",
+      "Think",
+      "Ask",
+      "Click only if safe"
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Good choices",
+    "text": "If you find a lost pencil box, you return it. Online it is the same. Be honest, be kind and take care of other people.",
+    "lines": [
+     {
+      "page": 1,
+      "text": "If you find a lost pencil box, you return it.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Online it is the same.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 1,
+      "text": "Be honest, be kind and take care of other people.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 1,
+    "question": "What does ethics mean?",
+    "options": [
+     "Knowing right from wrong and doing right",
+     "Typing very fast",
+     "Buying a new phone",
+     "Winning games"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ethics guides our choices."
+   },
+   {
+    "page": 2,
+    "question": "What was the first mistake Arjun made?",
+    "options": [
+     "He slept early",
+     "He bought a computer",
+     "He asked his teacher",
+     "He copied an essay and gave it as his own"
+    ],
+    "correctIndex": 3,
+    "explanation": "Copying without credit is not honest."
+   },
+   {
+    "page": 2,
+    "question": "What should you do with an email about a prize you never tried to win?",
+    "options": [
+     "Click at once",
+     "Send your password",
+     "Do not click, and tell an adult",
+     "Send it to friends"
+    ],
+    "correctIndex": 2,
+    "explanation": "It may be a trick."
+   },
+   {
+    "page": 1,
+    "question": "Who is a responsible digital citizen?",
+    "options": [
+     "One who shares everything",
+     "One who is careful and polite online",
+     "One who never uses a computer",
+     "One who has many games"
+    ],
+    "correctIndex": 1,
+    "explanation": "Care, respect and honesty matter online too."
+   },
+   {
+    "page": 1,
+    "question": "Which is a good use of technology?",
+    "options": [
+     "Watching a lesson to learn a hard topic",
+     "Copying homework",
+     "Teasing a classmate",
+     "Opening unknown links"
+    ],
+    "correctIndex": 0,
+    "explanation": "Technology can help us learn."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct114.pdf",
+  "unit_no": 19,
+  "unit_title": "Ethics and Digital Responsibility",
+  "section_no": 2,
+  "section_title": "Dangers Online and How to Stop Them",
+  "page_from": 3,
+  "page_to": 4,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Name common wrong acts on the internet",
+    "Know how to protect yourself",
+    "Respect the work of others"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "A message says it is from your bank and needs your password now. Is it true?"
+    },
+    {
+     "type": "explanation",
+     "text": "Plagiarism is using someone's words or work without giving credit. Hacking is getting into a computer without permission. Phishing is a fake message that tries to get your password or bank details. Spamming is sending unwanted messages to many people."
+    },
+    {
+     "type": "explanation",
+     "text": "Software piracy is copying or sharing software without permission. It is against the law. Books, songs, inventions and pictures belong to the people who made them. This is called intellectual property."
+    },
+    {
+     "type": "explanation",
+     "text": "You also have a right to privacy. That means you can decide who gets your personal information."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "plagiarism",
+       "meaning": "using someone's work without credit"
+      },
+      {
+       "term": "hacking",
+       "meaning": "entering a computer without permission"
+      },
+      {
+       "term": "phishing",
+       "meaning": "tricking people with fake messages"
+      },
+      {
+       "term": "spam",
+       "meaning": "unwanted messages"
+      },
+      {
+       "term": "piracy",
+       "meaning": "copying software against the law"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Danger and protection",
+     "headers": [
+      "Danger",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "Plagiarism",
+       "Use your own words and give credit"
+      ],
+      [
+       "Hacking",
+       "Strong password and antivirus"
+      ],
+      [
+       "Phishing",
+       "Do not click, check the sender"
+      ],
+      [
+       "Spam",
+       "Use a filter and do not reply"
+      ],
+      [
+       "Piracy",
+       "Use software from the real company"
+      ]
+     ]
+    },
+    {
+     "type": "example",
+     "text": "A strong password mixes capital letters, small letters, numbers and signs. A pet's name alone is weak."
+    },
+    {
+     "type": "common_mistake",
+     "text": "Changing a few words of an essay is still plagiarism. Write your own ideas and name your source."
+    },
+    {
+     "type": "tip",
+     "text": "Never tell your password to a friend. Only your parents may know it."
+    },
+    {
+     "type": "activity",
+     "text": "With an adult, look at one message in the spam folder. Do not open any link. List three signs that it is a trick."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Give credit for the work of others",
+      "Use strong passwords",
+      "Do not answer messages that ask for secrets",
+      "Use only licensed software",
+      "You have a right to privacy"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "A fake message",
+    "text": "A message says that your account will close today. It asks for your password. Stop. This is phishing. Tell an adult.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "A message says that your account will close today.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "It asks for your password.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Stop. This is phishing. Tell an adult.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "table",
+     "title": "Know the danger",
+     "headers": [
+      "Word",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Plagiarism",
+       "copying without credit"
+      ],
+      [
+       "Hacking",
+       "entering without permission"
+      ],
+      [
+       "Phishing",
+       "fake messages for secrets"
+      ],
+      [
+       "Spam",
+       "unwanted messages"
+      ]
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Strong passwords",
+    "text": "Use capital letters, small letters, numbers and signs. Change the password from time to time. Share it only with your parents.",
+    "lines": [
+     {
+      "page": 3,
+      "text": "Use capital letters, small letters, numbers and signs.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Change the password from time to time.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 3,
+      "text": "Share it only with your parents.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "Respect the work of others",
+    "text": "A song, a game and a story belong to the people who made them. Do not copy them without permission. Give credit when you use a picture or a line.",
+    "lines": [
+     {
+      "page": 4,
+      "text": "A song, a game and a story belong to the people who made them.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "Do not copy them without permission.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "Give credit when you use a picture or a line.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 3,
+    "question": "What is phishing?",
+    "options": [
+     "Catching fish online",
+     "Making a chart",
+     "Cleaning a computer",
+     "Tricking people with fake messages to get secrets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fake emails may look real, so check the sender."
+   },
+   {
+    "page": 3,
+    "question": "Which password is the strongest?",
+    "options": [
+     "Mango#27Tree!",
+     "12345",
+     "rahul",
+     "password"
+    ],
+    "correctIndex": 0,
+    "explanation": "It mixes capital and small letters, numbers and a sign."
+   },
+   {
+    "page": 3,
+    "question": "How can you avoid plagiarism?",
+    "options": [
+     "Change two words",
+     "Write in your own words and name the source",
+     "Copy at night",
+     "Hide the website"
+    ],
+    "correctIndex": 1,
+    "explanation": "Credit belongs to the person who wrote it first."
+   },
+   {
+    "page": 4,
+    "question": "What is software piracy?",
+    "options": [
+     "Buying a game",
+     "Writing a program",
+     "Copying software without permission",
+     "Updating an app"
+    ],
+    "correctIndex": 2,
+    "explanation": "It is against the law."
+   },
+   {
+    "page": 4,
+    "question": "What should you do with unwanted messages from strangers?",
+    "options": [
+     "Reply to all",
+     "Open the links",
+     "Send your address",
+     "Leave them and use a spam filter"
+    ],
+    "correctIndex": 3,
+    "explanation": "Replying tells the sender that your address is real."
+   }
+  ],
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "book_code": "f6ct1",
+  "pdf_file": "f6ct114.pdf",
+  "unit_no": 19,
+  "unit_title": "Ethics and Digital Responsibility",
+  "section_no": 3,
+  "section_title": "Your Digital Footprint",
+  "page_from": 4,
+  "page_to": 7,
+  "lang": "en",
+  "learn": {
+   "whatYoullLearn": [
+    "Say what a digital footprint is",
+    "Tell active and passive footprints apart",
+    "Follow rules for good digital behaviour"
+   ],
+   "blocks": [
+    {
+     "type": "overview",
+     "text": "Footprints on a beach wash away. Do your footprints on the internet wash away too?"
+    },
+    {
+     "type": "explanation",
+     "text": "Everything you do online leaves a record. Posts, likes, searches and forms are all part of your digital footprint. It can stay for a very long time."
+    },
+    {
+     "type": "explanation",
+     "text": "An active footprint is what you leave on purpose, such as a post or a form. A passive footprint is left without your knowing, such as a website noting your location or saving cookies."
+    },
+    {
+     "type": "explanation",
+     "text": "You can make your footprint a good one. Share helpful and kind things, and ask permission before you post a photo of someone else."
+    },
+    {
+     "type": "vocabulary",
+     "items": [
+      {
+       "term": "digital footprint",
+       "meaning": "the record of what you do online"
+      },
+      {
+       "term": "active",
+       "meaning": "done on purpose"
+      },
+      {
+       "term": "passive",
+       "meaning": "happens without your knowing"
+      },
+      {
+       "term": "cookies",
+       "meaning": "small files that a website saves on your device"
+      },
+      {
+       "term": "privacy settings",
+       "meaning": "choices about who can see your posts"
+      }
+     ]
+    },
+    {
+     "type": "comparison",
+     "title": "Two kinds of footprints",
+     "items": [
+      {
+       "name": "Active",
+       "description": "you post, comment or fill in a form"
+      },
+      {
+       "name": "Passive",
+       "description": "apps note your location, cookies or likes"
+      }
+     ]
+    },
+    {
+     "type": "example",
+     "text": "You post a photo of your science model. That is an active footprint. The app also saves the place where you took it. That is a passive one."
+    },
+    {
+     "type": "process",
+     "title": "Before you post",
+     "steps": [
+      "Ask if everyone may see it",
+      "Remove your address, phone and school",
+      "Ask people in the photo",
+      "Ask your parents",
+      "Then post"
+     ]
+    },
+    {
+     "type": "common_mistake",
+     "text": "Deleting a post may not remove it. Someone may have saved it already."
+    },
+    {
+     "type": "activity",
+     "text": "Write down everything you did online yesterday. Mark each item active or passive."
+    },
+    {
+     "type": "key_points",
+     "items": [
+      "Online actions leave a record",
+      "Active is on purpose, passive is not",
+      "Keep personal details private",
+      "Use safe networks for private things",
+      "Tell your parents if something feels wrong"
+     ]
+    }
+   ]
+  },
+  "listen": [
+   {
+    "card": null,
+    "heading": "Footprints online",
+    "text": "When you walk on sand, you leave footprints. When you use the internet, you leave a record too. It is called a digital footprint.",
+    "lines": [
+     {
+      "page": 4,
+      "text": "When you walk on sand, you leave footprints.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "When you use the internet, you leave a record too.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 4,
+      "text": "It is called a digital footprint.",
+      "speaker": "Narrator"
+     }
+    ],
+    "visual": {
+     "kind": "compare",
+     "title": "Kinds of footprints",
+     "columns": [
+      {
+       "label": "Active",
+       "points": [
+        "posts",
+        "comments",
+        "forms"
+       ]
+      },
+      {
+       "label": "Passive",
+       "points": [
+        "cookies",
+        "location",
+        "ads based on likes"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "card": null,
+    "heading": "Think before you post",
+    "text": "Ask yourself if everyone may see it. Keep your address, phone number and school private. Ask before you share a photo of a friend.",
+    "lines": [
+     {
+      "page": 5,
+      "text": "Ask yourself if everyone may see it.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 5,
+      "text": "Keep your address, phone number and school private.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 5,
+      "text": "Ask before you share a photo of a friend.",
+      "speaker": "Narrator"
+     }
+    ]
+   },
+   {
+    "card": null,
+    "heading": "If something feels wrong",
+    "text": "A stranger asks to meet you or offers a gift. Do not answer. Tell your parents at once.",
+    "lines": [
+     {
+      "page": 6,
+      "text": "A stranger asks to meet you or offers a gift.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 6,
+      "text": "Do not answer.",
+      "speaker": "Narrator"
+     },
+     {
+      "page": 6,
+      "text": "Tell your parents at once.",
+      "speaker": "Narrator"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "page": 4,
+    "question": "What is a digital footprint?",
+    "options": [
+     "A photo of a shoe",
+     "A computer game",
+     "The record of what you do online",
+     "A kind of virus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Posts, searches and likes are all part of it."
+   },
+   {
+    "page": 5,
+    "question": "Which one is an active footprint?",
+    "options": [
+     "Cookies saved in secret",
+     "A comment that you write",
+     "Location noted by an app",
+     "Ads based on your likes"
+    ],
+    "correctIndex": 1,
+    "explanation": "You wrote the comment on purpose."
+   },
+   {
+    "page": 5,
+    "question": "Which one is a passive footprint?",
+    "options": [
+     "A website noting your location",
+     "Posting a photo",
+     "Filling in a form",
+     "Writing an email"
+    ],
+    "correctIndex": 0,
+    "explanation": "You did not do it on purpose."
+   },
+   {
+    "page": 6,
+    "question": "What should you not do on public Wi-Fi?",
+    "options": [
+     "Read a story",
+     "Look at the weather",
+     "Watch a lesson",
+     "Check a bank account"
+    ],
+    "correctIndex": 3,
+    "explanation": "Public networks may not be safe for private things."
+   },
+   {
+    "page": 6,
+    "question": "A stranger online wants to meet you. What should you do?",
+    "options": [
+     "Go alone",
+     "Send your address",
+     "Tell your parents at once",
+     "Keep it secret"
+    ],
+    "correctIndex": 2,
+    "explanation": "Your parents can keep you safe and call the police if needed."
+   }
+  ],
+  "model": "claude-opus-5-6"
  }
 ]

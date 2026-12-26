@@ -1271,7 +1271,17 @@
   "grade": 6,
   "subject": "Computer Science",
   "chapters": 5,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 1
+ },
+ "f6ct1": {
+  "title": "Computational Thinking and Artificial Intelligence",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapters": 14,
+  "withLessons": 14,
+  "hidden": false,
+  "rank": 2
  }
 }

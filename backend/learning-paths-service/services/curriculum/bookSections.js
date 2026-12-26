@@ -55,8 +55,14 @@ async function sectionByTitle(grade, subject, title, pdfFile) {
     return { pdfFile: r.pdf_file, pdfPage: r.page_from, section: r.section_title, lang: 'en',
       learn: { whatYoullLearn: r.tutor.keyIdea ? [r.tutor.keyIdea] : [], blocks: mathsLearnBlocks(r.tutor) }, listen: [], quiz: [], mathTutor: r.tutor };
   }
-  const { data } = await supabase.from('unit_content_sections').select('pdf_file, section_title, page_from, lang, learn, listen, quiz')
-    .eq('grade', g).eq('subject', subject).eq('section_title', title).limit(50);
+  const sections = () => supabase.from('unit_content_sections').select('pdf_file, section_title, page_from, lang, learn, listen, quiz');
+  let { data } = await sections().eq('grade', g).eq('subject', subject).eq('section_title', title).limit(50);
+  if (!data?.length) {
+    // The section may be stored under the subject its book was filed under before (Class 6 Kriti was Physical
+    // Education and is now Arts), so look among this subject's own books.
+    const files = require('../syllabus-map').chaptersFor(g, subject).map((c) => c.pdfFile).filter(Boolean);
+    if (files.length) ({ data } = await sections().in('pdf_file', files).eq('section_title', title).limit(50));
+  }
   const wanted = String(pdfFile || '').toLowerCase();
   const r = (wanted && (data || []).find((x) => x.pdf_file === wanted)) || data?.[0];
   if (!r) return null;
