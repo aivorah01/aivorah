@@ -1,7 +1,9 @@
 // Chapter practice read from the RAG (Qdrant aivorah_chapter_practice_v1): question bank,
 // illustrations, FAQs and assessment rubric, one point per item (see shape.js).
+// Chapters kept with the code (see builtIn.js) are served from there and never asked of Qdrant.
 const { client } = require('../qdrant');
 const { COLLECTION, fromPoints } = require('./shape');
+const { getBuiltIn, hasBuiltIn } = require('./builtIn');
 
 const keyOf = (k) => String(k || '').toLowerCase();
 
@@ -18,6 +20,8 @@ async function scroll(filter, withPayload) {
 
 /** One chapter's practice, or null when the RAG has none for it. */
 async function getPractice(chapterKey) {
+  const builtIn = getBuiltIn(chapterKey);
+  if (builtIn) return builtIn;
   const points = await scroll({ must: [{ key: 'chapter_key', match: { value: keyOf(chapterKey) } }] }, true);
   if (!points.length) return null;
   const meta = points[0].payload;
@@ -30,10 +34,11 @@ async function getPractice(chapterKey) {
   };
 }
 
-/** Which of these chapter keys have practice in the RAG (each built chapter has one rubric point). */
+/** Which of these chapter keys have practice, kept with the code or in the RAG (each built chapter has one rubric point). */
 async function practiceAmong(chapterKeys) {
-  const keys = [...new Set((chapterKeys || []).map(keyOf).filter(Boolean))];
-  const found = new Set();
+  const all = [...new Set((chapterKeys || []).map(keyOf).filter(Boolean))];
+  const found = new Set(all.filter(hasBuiltIn));
+  const keys = all.filter((k) => !found.has(k));
   for (let i = 0; i < keys.length; i += 200) {
     const points = await scroll({ must: [
       { key: 'kind', match: { value: 'rubric' } },

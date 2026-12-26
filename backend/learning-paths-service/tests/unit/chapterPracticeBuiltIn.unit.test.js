@@ -1,0 +1,66 @@
+// Class 6 practice kept with the code: data/chapter-practice/cbse-class6.json through services/chapterPractice/store.js.
+jest.mock('../../services/qdrant', () => ({ client: { scroll: jest.fn() } }));
+const { client } = require('../../services/qdrant');
+const store = require('../../services/chapterPractice/store');
+const { findQuestion, normalizeExercises, numberingGaps, questionKey } = require('../../services/chapterExercises/shape');
+const data = require('../../data/chapter-practice/cbse-class6.json');
+
+const chapterList = (file) => require(`../../data/curricula/${file}`).chapters.map((c) => c.pdfFile);
+const PDFS = [
+  ...chapterList('cbse-g6-sanskrit-fsde1-chapters.json'),
+  ...chapterList('cbse-g6-physical_education-feky1-chapters.json'),
+  ...chapterList('cbse-g6-vocational_education-fekb1-chapters.json'),
+];
+
+beforeEach(() => client.scroll.mockReset().mockResolvedValue({ points: [] }));
+
+test('every chapter of Class 6 Sanskrit, Physical Education and Vocational Education has practice, and nothing else is in the file', () => {
+  expect(Object.keys(data).sort()).toEqual([...PDFS].sort());
+  expect(PDFS).toHaveLength(27);
+});
+
+test.each(Object.entries(data))('%s is in the stored shape and every question can be answered', (pdf, c) => {
+  const norm = normalizeExercises({ sections: c.sections });
+  const plain = c.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, ...q }) => q) }));
+  expect(norm.sections).toEqual(plain); // nothing cut, dropped or merged, so answers stay with their questions
+  expect(numberingGaps(c.sections)).toEqual([]);
+  const keys = [];
+  c.sections.forEach((s, si) => s.questions.forEach((q) => {
+    expect(q.page).toBeGreaterThan(0);
+    if (q.type === 'activity') expect(q.answer).toBeUndefined();
+    else expect(q.answer).toBeTruthy();
+    for (const label of q.parts?.length ? q.parts.map((p) => p.label) : [undefined]) {
+      const key = questionKey(si, q.number, label);
+      keys.push(key);
+      expect(key.length).toBeLessThanOrEqual(40);
+      expect(findQuestion(c.sections, key)?.question).toBe(q);
+    }
+  }));
+  expect(new Set(keys).size).toBe(keys.length);
+  expect(c.faqs.length).toBeGreaterThanOrEqual(4);
+  expect(c.rubric.criteria).toHaveLength(4);
+});
+
+test('a chapter kept with the code opens without asking Qdrant', async () => {
+  const p = await store.getPractice('FSDE103.pdf');
+  expect(p.chapter).toMatchObject({ pdf_file: 'fsde103.pdf', curriculum: 'CBSE', grade: 6, subject: 'Sanskrit', chapter_no: 3 });
+  expect(p.chapter.page_from).toBeLessThanOrEqual(p.chapter.page_to);
+  expect(p.sections[0].questions).toHaveLength(9);
+  expect(client.scroll).not.toHaveBeenCalled();
+});
+
+test('practiceAmong adds the chapters kept with the code to those in the RAG', async () => {
+  client.scroll.mockResolvedValue({ points: [{ payload: { chapter_key: 'fecu101.pdf' } }] });
+  expect([...await store.practiceAmong(['fekb101.pdf', 'fecu101.pdf', 'none.pdf'])].sort()).toEqual(['fecu101.pdf', 'fekb101.pdf']);
+  expect(client.scroll.mock.calls[0][1].filter.must[1].match.any).toEqual(['fecu101.pdf', 'none.pdf']);
+});
+
+test('the three subjects still show practice when Qdrant is down', async () => {
+  client.scroll.mockRejectedValue(new Error('down'));
+  expect([...await store.practiceAmong(PDFS)].sort()).toEqual([...PDFS].sort());
+});
+
+test('other chapters still come from the RAG', async () => {
+  expect(await store.getPractice('eehn101.pdf')).toBeNull();
+  expect(client.scroll).toHaveBeenCalledTimes(1);
+});
