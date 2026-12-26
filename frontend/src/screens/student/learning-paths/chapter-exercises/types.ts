@@ -33,6 +33,8 @@ export type ChapterExercises = {
   chapterTitle: string | null;
   pageFrom: number | null;
   pageTo: number | null;
+  // true when the unit has no textbook, so the questions are Aivorah's own.
+  noBook?: boolean;
   sections: ExerciseSection[];
   // From the RAG (aivorah_chapter_practice_v1); empty / null until built for the chapter.
   illustrations?: Illustration[];

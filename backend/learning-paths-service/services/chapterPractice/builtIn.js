@@ -1,6 +1,6 @@
 // Chapter practice kept with the code (data/chapter-practice/*.json) for textbooks whose practice is not in the RAG.
 // Each file maps a chapter PDF to { curriculum, grade, subject, chapterNo, chapterTitle, sections, illustrations, faqs, rubric },
-// with the sections already in the stored shape (see ../chapterExercises/shape.js). Read once, on first use.
+// (noBook: true when the questions are Aivorah's own because the unit has no textbook), with the sections already in the stored shape (see ../chapterExercises/shape.js). Read once, on first use.
 const fs = require('fs');
 const path = require('path');
 
@@ -30,6 +30,7 @@ function getBuiltIn(pdf) {
       pdf_file: key, curriculum: c.curriculum, grade: c.grade, subject: c.subject,
       chapter_no: c.chapterNo, chapter_title: c.chapterTitle,
       page_from: pages.length ? Math.min(...pages) : null, page_to: pages.length ? Math.max(...pages) : null,
+      ...(c.noBook ? { no_book: true } : {}),
     },
     sections: c.sections, illustrations: c.illustrations, faqs: c.faqs, rubric: c.rubric,
   };

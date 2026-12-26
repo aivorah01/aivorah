@@ -242,7 +242,7 @@ export default function SubjectSyllabusScreen({ navigation, route }: any) {
                   onToggle={() => toggleChapter(ci)}
                   onOpenTopic={(ti) => openLesson(chapter, ci, ti)}
                   onOpenExercises={() => navigation.navigate('ChapterExercises', {
-                    pdfFile: (chapter as any).pdfFile, subject, grade, curriculum,
+                    pdfFile: (chapter as any).pdfFile || (chapter as any).practiceFile, subject, grade, curriculum,
                     chapterNo: (chapter as any).unitNo ?? ci + 1, chapterTitle: chapter.title,
                   })}
                 />

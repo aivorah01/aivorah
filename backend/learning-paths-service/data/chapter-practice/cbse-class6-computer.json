@@ -1,0 +1,1237 @@
+{
+ "f6cs101.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 1,
+  "chapterTitle": "Computer Systems and Devices",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which of these is an input device?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Printer"
+       },
+       {
+        "label": "(b)",
+        "text": "Keyboard"
+       },
+       {
+        "label": "(c)",
+        "text": "Speaker"
+       },
+       {
+        "label": "(d)",
+        "text": "Projector"
+       }
+      ],
+      "answer": "(b) Keyboard. It sends data into the computer."
+     },
+     {
+      "number": "2",
+      "text": "Which part carries out the instructions of the computer?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Monitor"
+       },
+       {
+        "label": "(b)",
+        "text": "Pen drive"
+       },
+       {
+        "label": "(c)",
+        "text": "CPU"
+       },
+       {
+        "label": "(d)",
+        "text": "Mouse"
+       }
+      ],
+      "answer": "(c) CPU"
+     },
+     {
+      "number": "3",
+      "text": "Which memory is cleared when the power goes off?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "RAM"
+       },
+       {
+        "label": "(b)",
+        "text": "ROM"
+       },
+       {
+        "label": "(c)",
+        "text": "Hard disk"
+       },
+       {
+        "label": "(d)",
+        "text": "Memory card"
+       }
+      ],
+      "answer": "(a) RAM"
+     },
+     {
+      "number": "4",
+      "text": "Which of these is system software?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A paint program"
+       },
+       {
+        "label": "(b)",
+        "text": "A game"
+       },
+       {
+        "label": "(c)",
+        "text": "A word processor"
+       },
+       {
+        "label": "(d)",
+        "text": "An operating system"
+       }
+      ],
+      "answer": "(d) An operating system, such as Windows, Linux or Android."
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Input, ………, output and storage are the four things a computer does with data.",
+      "type": "fill_blank",
+      "answer": "processing"
+     },
+     {
+      "number": "2",
+      "text": "The paper copy from a printer is called a ……… copy.",
+      "type": "fill_blank",
+      "answer": "hard"
+     },
+     {
+      "number": "3",
+      "text": "8 bits make 1 ……… .",
+      "type": "fill_blank",
+      "answer": "byte"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the difference between data and information? Give an example.",
+      "type": "short",
+      "answer": "Data means raw facts. Information is data that has been worked on so that it has meaning. For example, the marks of 30 students are data and the class average is information."
+     },
+     {
+      "number": "2",
+      "text": "Why is a touch screen both an input and an output device?",
+      "type": "short",
+      "answer": "You touch it to give instructions (input), and it also shows the result (output)."
+     },
+     {
+      "number": "3",
+      "text": "You typed a long story and the power went off before you saved it. What happens to the story? Why?",
+      "type": "short",
+      "answer": "The unsaved story is lost, because it was only in RAM, and RAM is cleared when the power goes off."
+     },
+     {
+      "number": "4",
+      "text": "Sort these into input and output devices: scanner, monitor, microphone, printer, webcam, headphones.",
+      "type": "short",
+      "answer": "Input: scanner, microphone, webcam. Output: monitor, printer, headphones."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Explain the difference between hardware and software. Give two examples of each and say why both are needed.",
+      "type": "long",
+      "answer": "Hardware is the parts you can touch, such as the keyboard and monitor. Software is the programs, such as Windows and a web browser, and you cannot touch it. Software tells the hardware what to do, so neither works without the other."
+     },
+     {
+      "number": "2",
+      "text": "Write four rules for taking care of the computer and yourself in the computer lab.",
+      "type": "long",
+      "answer": "Any four, for example: keep food and water away, use Shut down, do not pull cables, sit straight, keep the screen an arm's length away, follow the 20-20-20 rule, and tell a grown-up if a wire is damaged."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Look around your home and school. List five machines that have a computer inside. For each one, write its input and its output.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can a computer think?",
+    "answer": "No. It only follows instructions. If the instruction or the data is wrong, the result will be wrong too."
+   },
+   {
+    "question": "What is the difference between RAM and storage?",
+    "answer": "RAM holds the work that is open now and is cleared when the power goes off. Storage, such as a hard disk, keeps files for a long time."
+   },
+   {
+    "question": "What is the 20-20-20 rule?",
+    "answer": "Every 20 minutes, look at something about 20 feet away for 20 seconds. It rests your eyes."
+   },
+   {
+    "question": "Which is bigger, a megabyte or a gigabyte?",
+    "answer": "A gigabyte. 1 GB is about a thousand MB."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Computer Systems and Devices”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6cs102.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 2,
+  "chapterTitle": "Working with Files",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which extension is used for a picture?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": ".mp3"
+       },
+       {
+        "label": "(b)",
+        "text": ".txt"
+       },
+       {
+        "label": "(c)",
+        "text": ".jpg"
+       },
+       {
+        "label": "(d)",
+        "text": ".xlsx"
+       }
+      ],
+      "answer": "(c) .jpg"
+     },
+     {
+      "number": "2",
+      "text": "You want a second copy of a file and want the first one to stay where it is. What do you do?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Cut and Paste"
+       },
+       {
+        "label": "(b)",
+        "text": "Copy and Paste"
+       },
+       {
+        "label": "(c)",
+        "text": "Delete"
+       },
+       {
+        "label": "(d)",
+        "text": "Rename"
+       }
+      ],
+      "answer": "(b) Copy and Paste"
+     },
+     {
+      "number": "3",
+      "text": "Which is the best name for a file about a science project on plants?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "new1"
+       },
+       {
+        "label": "(b)",
+        "text": "abc"
+       },
+       {
+        "label": "(c)",
+        "text": "my file?"
+       },
+       {
+        "label": "(d)",
+        "text": "science-project-plants"
+       }
+      ],
+      "answer": "(d) science-project-plants"
+     },
+     {
+      "number": "4",
+      "text": "Where does a file go when you delete it in Windows?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Recycle Bin"
+       },
+       {
+        "label": "(b)",
+        "text": "Pen drive"
+       },
+       {
+        "label": "(c)",
+        "text": "RAM"
+       },
+       {
+        "label": "(d)",
+        "text": "Printer"
+       }
+      ],
+      "answer": "(a) Recycle Bin"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A folder inside another folder is called a ……… .",
+      "type": "fill_blank",
+      "answer": "subfolder"
+     },
+     {
+      "number": "2",
+      "text": "In Windows, the shortcut to save is Ctrl + ……… .",
+      "type": "fill_blank",
+      "answer": "S"
+     },
+     {
+      "number": "3",
+      "text": "In the file name my-village.jpg, the extension is ……… .",
+      "type": "fill_blank",
+      "answer": "jpg (.jpg)"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the difference between a file and a folder?",
+      "type": "short",
+      "answer": "A file is a piece of saved work, such as a letter or a picture. A folder is a container that keeps files together."
+     },
+     {
+      "number": "2",
+      "text": "What does this path tell you? Documents > School > Science > plant-parts",
+      "type": "short",
+      "answer": "The file plant-parts is in the Science folder, which is inside School, which is inside Documents."
+     },
+     {
+      "number": "3",
+      "text": "You know that you saved a picture yesterday, but you have forgotten its name. How can you find it?",
+      "type": "short",
+      "answer": "Sort the files by date and look at yesterday's files. You can also look at only picture files."
+     },
+     {
+      "number": "4",
+      "text": "Why should a backup not be kept on the same computer?",
+      "type": "short",
+      "answer": "If that computer breaks, is lost or gets a virus, the backup is lost too."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make a plan of folders and subfolders for your school work. Write what you will keep in each one and why it helps.",
+      "type": "long",
+      "answer": "A clear plan, for example a folder School with subfolders Science, Maths and English, with the right files in each. It helps to find work quickly and stops files from getting mixed up."
+     },
+     {
+      "number": "2",
+      "text": "Explain the difference between copying, moving, renaming and deleting a file.",
+      "type": "long",
+      "answer": "Copying makes a second file. Moving takes the file to a new place, so it is no longer in the old place. Renaming changes only its name. Deleting sends it to the Recycle Bin, from where it can be restored."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "With a grown-up, make a folder with your name on a computer. Make two subfolders, save one file in each, and back them up on a pen drive or cloud storage.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is the difference between Save and Save As?",
+    "answer": "Save keeps your work under the same name. Save As keeps it with a new name or in a new place."
+   },
+   {
+    "question": "Can two files have the same name?",
+    "answer": "Not in the same folder. They can have the same name if they are in different folders."
+   },
+   {
+    "question": "Can I get back a deleted file?",
+    "answer": "Yes, you can restore it from the Recycle Bin, as long as the bin has not been emptied."
+   },
+   {
+    "question": "Why should I not change the extension of a file?",
+    "answer": "The computer may then not know how to open the file."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Working with Files”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6cs103.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 3,
+  "chapterTitle": "Digital Documents",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which of these is a word processor?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "LibreOffice Writer"
+       },
+       {
+        "label": "(b)",
+        "text": "Google Chrome"
+       },
+       {
+        "label": "(c)",
+        "text": "Android"
+       },
+       {
+        "label": "(d)",
+        "text": "Paint"
+       }
+      ],
+      "answer": "(a) LibreOffice Writer"
+     },
+     {
+      "number": "2",
+      "text": "Which shortcut makes the selected text bold?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Ctrl + I"
+       },
+       {
+        "label": "(b)",
+        "text": "Ctrl + F"
+       },
+       {
+        "label": "(c)",
+        "text": "Ctrl + U"
+       },
+       {
+        "label": "(d)",
+        "text": "Ctrl + B"
+       }
+      ],
+      "answer": "(d) Ctrl + B"
+     },
+     {
+      "number": "3",
+      "text": "What is the box where a row and a column meet called?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A slide"
+       },
+       {
+        "label": "(b)",
+        "text": "A cell"
+       },
+       {
+        "label": "(c)",
+        "text": "A cursor"
+       },
+       {
+        "label": "(d)",
+        "text": "A caption"
+       }
+      ],
+      "answer": "(b) A cell"
+     },
+     {
+      "number": "4",
+      "text": "What should you use to see how the pages will look before printing?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Find and Replace"
+       },
+       {
+        "label": "(b)",
+        "text": "Word wrap"
+       },
+       {
+        "label": "(c)",
+        "text": "Print Preview"
+       },
+       {
+        "label": "(d)",
+        "text": "Caps Lock"
+       }
+      ],
+      "answer": "(c) Print Preview"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The blinking line that shows where the next letter will appear is called the ……… .",
+      "type": "fill_blank",
+      "answer": "cursor"
+     },
+     {
+      "number": "2",
+      "text": "One page of a presentation is called a ……… .",
+      "type": "fill_blank",
+      "answer": "slide"
+     },
+     {
+      "number": "3",
+      "text": "The ……… key removes the letter before the cursor.",
+      "type": "fill_blank",
+      "answer": "Backspace"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the difference between editing and formatting?",
+      "type": "short",
+      "answer": "Editing means changing the words. Formatting means changing how the text looks."
+     },
+     {
+      "number": "2",
+      "text": "The spelling check does not mark 'I went to there house'. What is wrong in this sentence, and why was it not marked?",
+      "type": "short",
+      "answer": "'there' should be 'their'. It was not marked because 'there' is a real word that is spelt correctly."
+     },
+     {
+      "number": "3",
+      "text": "Why should you drag a corner handle to change the size of a picture?",
+      "type": "short",
+      "answer": "So that the picture keeps its shape and does not look stretched."
+     },
+     {
+      "number": "4",
+      "text": "When is a table better than a paragraph?",
+      "type": "short",
+      "answer": "When you want to compare facts, for example in a class timetable."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Your friend is making slides for the first time. Give your friend four tips for good slides and for speaking well.",
+      "type": "long",
+      "answer": "Any four, for example: a title on each slide, a few short points, large letters, a clear picture, do not write everything, look at the listeners, explain in your own words, and practise."
+     },
+     {
+      "number": "2",
+      "text": "Write the steps to make a poster about saving water in a word processor, from opening the program to saving it.",
+      "type": "long",
+      "answer": "Steps in order, for example: open the program, choose a blank document, type the heading and text, make the heading bigger and bold, insert a picture, add a caption, check the spelling, and save it with a clear name."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make a one-page document about your village or city. Use a heading, a list, one picture with a caption, and a table with at least three rows.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is word wrap?",
+    "answer": "The text goes to the next line by itself when a line is full. Press Enter only to begin a new paragraph."
+   },
+   {
+    "question": "Why save a document as PDF?",
+    "answer": "A PDF looks the same on every device."
+   },
+   {
+    "question": "How many fonts should I use?",
+    "answer": "One or two. Too many styles make a page hard to read."
+   },
+   {
+    "question": "Can many people work on one document?",
+    "answer": "Yes, in an online document. You can let a person view, comment or edit."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Digital Documents”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6cs104.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 4,
+  "chapterTitle": "Computational Thinking",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is breaking a big problem into smaller parts called?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Abstraction"
+       },
+       {
+        "label": "(b)",
+        "text": "Debugging"
+       },
+       {
+        "label": "(c)",
+        "text": "Decomposition"
+       },
+       {
+        "label": "(d)",
+        "text": "Looping"
+       }
+      ],
+      "answer": "(c) Decomposition"
+     },
+     {
+      "number": "2",
+      "text": "Which shape shows a decision in a flowchart?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Oval"
+       },
+       {
+        "label": "(b)",
+        "text": "Diamond"
+       },
+       {
+        "label": "(c)",
+        "text": "Rectangle"
+       },
+       {
+        "label": "(d)",
+        "text": "Parallelogram"
+       }
+      ],
+      "answer": "(b) Diamond"
+     },
+     {
+      "number": "3",
+      "text": "What is the next number: 3, 6, 9, 12, … ?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "15"
+       },
+       {
+        "label": "(b)",
+        "text": "14"
+       },
+       {
+        "label": "(c)",
+        "text": "13"
+       },
+       {
+        "label": "(d)",
+        "text": "18"
+       }
+      ],
+      "answer": "(a) 15, because the rule is add 3."
+     },
+     {
+      "number": "4",
+      "text": "'If it is raining, take an umbrella, else wear a cap.' What is this an example of?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Loop"
+       },
+       {
+        "label": "(b)",
+        "text": "Bug"
+       },
+       {
+        "label": "(c)",
+        "text": "Storage"
+       },
+       {
+        "label": "(d)",
+        "text": "Choice (selection)"
+       }
+      ],
+      "answer": "(d) Choice (selection)"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A set of clear steps, in the right order, to finish a task is called an ……… .",
+      "type": "fill_blank",
+      "answer": "algorithm"
+     },
+     {
+      "number": "2",
+      "text": "A mistake in a program is called a ……… .",
+      "type": "fill_blank",
+      "answer": "bug"
+     },
+     {
+      "number": "3",
+      "text": "Steps that are repeated make a ……… .",
+      "type": "fill_blank",
+      "answer": "loop"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is abstraction? Explain it with the example of a metro map.",
+      "type": "short",
+      "answer": "Abstraction means keeping the important details and leaving out the others. A metro map shows stations and lines but not every tree and house, because a traveller does not need them."
+     },
+     {
+      "number": "2",
+      "text": "Put these steps for making lemonade in the right order: stir well; squeeze a lemon into a glass of water; drink it; add sugar and salt.",
+      "type": "short",
+      "answer": "Squeeze a lemon into a glass of water, add sugar and salt, stir well, drink it."
+     },
+     {
+      "number": "3",
+      "text": "Why is it shorter to use a loop when you draw a square?",
+      "type": "short",
+      "answer": "The same steps (move forward, turn 90 degrees) are written once and repeated 4 times, instead of being written four times."
+     },
+     {
+      "number": "4",
+      "text": "How do you debug a program?",
+      "type": "short",
+      "answer": "Read the steps one by one, test with an example, find the step that gives the wrong result, correct it and test again."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Your class is planning a sports day. Break this big problem into smaller parts and say who can do each part.",
+      "type": "long",
+      "answer": "Four or more sensible parts with people, for example choosing the games, getting the equipment, marking the ground, making teams, water and first aid, and prizes."
+     },
+     {
+      "number": "2",
+      "text": "Write an algorithm to find out whether a number is even or odd.",
+      "type": "long",
+      "answer": "Start. Input the number. Divide it by 2. If the remainder is 0, output 'Even'; if not, output 'Odd'. Stop."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Draw a flowchart for getting ready for school. Use an oval, a rectangle, a diamond and arrows.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Do I need a computer for computational thinking?",
+    "answer": "No. It is a way of solving problems step by step, with or without a computer."
+   },
+   {
+    "question": "What are the four ideas of computational thinking?",
+    "answer": "Decomposition, pattern recognition, abstraction and algorithms."
+   },
+   {
+    "question": "What is the difference between an algorithm and a program?",
+    "answer": "An algorithm is the steps. A program is the algorithm written in a language that a computer can follow."
+   },
+   {
+    "question": "What does each flowchart shape mean?",
+    "answer": "An oval is start or stop, a parallelogram is input or output, a rectangle is a process and a diamond is a decision."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Computational Thinking”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "f6cs105.pdf": {
+  "curriculum": "CBSE",
+  "grade": 6,
+  "subject": "Computer Science",
+  "chapterNo": 5,
+  "chapterTitle": "Online Safety",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which of these is the strongest password?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "123456"
+       },
+       {
+        "label": "(b)",
+        "text": "your name"
+       },
+       {
+        "label": "(c)",
+        "text": "River7-Lamp-Tiger29"
+       },
+       {
+        "label": "(d)",
+        "text": "your birthday"
+       }
+      ],
+      "answer": "(c) It is long, joins words with no link, and has numbers and symbols."
+     },
+     {
+      "number": "2",
+      "text": "A message says 'You won a prize! Send your OTP now.' What is this trick called?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Phishing"
+       },
+       {
+        "label": "(b)",
+        "text": "Netiquette"
+       },
+       {
+        "label": "(c)",
+        "text": "Backup"
+       },
+       {
+        "label": "(d)",
+        "text": "Copyright"
+       }
+      ],
+      "answer": "(a) Phishing"
+     },
+     {
+      "number": "3",
+      "text": "Which program is used to open web pages?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Word processor"
+       },
+       {
+        "label": "(b)",
+        "text": "Web browser"
+       },
+       {
+        "label": "(c)",
+        "text": "Antivirus"
+       },
+       {
+        "label": "(d)",
+        "text": "Calculator"
+       }
+      ],
+      "answer": "(b) Web browser"
+     },
+     {
+      "number": "4",
+      "text": "What is copying another person's work and showing it as your own called?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Searching"
+       },
+       {
+        "label": "(b)",
+        "text": "Sharing"
+       },
+       {
+        "label": "(c)",
+        "text": "Debugging"
+       },
+       {
+        "label": "(d)",
+        "text": "Plagiarism"
+       }
+      ],
+      "answer": "(d) Plagiarism"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The address of a web page is called its ……… .",
+      "type": "fill_blank",
+      "answer": "URL"
+     },
+     {
+      "number": "2",
+      "text": "Good manners online are called ……… .",
+      "type": "fill_blank",
+      "answer": "netiquette"
+     },
+     {
+      "number": "3",
+      "text": "The record of what you do online is your digital ……… .",
+      "type": "fill_blank",
+      "answer": "footprint"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name four things that are personal information and should not be shared online.",
+      "type": "short",
+      "answer": "Any four: full name, home address, phone number, school name, date of birth, photographs, passwords, OTPs."
+     },
+     {
+      "number": "2",
+      "text": "Does a lock sign in the address bar prove that a website is honest? Explain.",
+      "type": "short",
+      "answer": "No. It shows only that the information travels in a protected way. A dishonest website can have it too."
+     },
+     {
+      "number": "3",
+      "text": "How can you check whether something you read online is true?",
+      "type": "short",
+      "answer": "Check who wrote it, when it was written, and whether another trusted source says the same."
+     },
+     {
+      "number": "4",
+      "text": "What does two-step verification do?",
+      "type": "short",
+      "answer": "It asks for a second proof, such as a code, after the password, so the account is safer even if someone finds out the password."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A classmate gets unkind messages again and again in a group chat. What is this called, and what should your classmate do? What can you do to help?",
+      "type": "long",
+      "answer": "It is cyberbullying. The classmate should not reply, should keep a screenshot, block the person and tell a parent or teacher. It is not their fault. You can support them, not forward the messages, and go with them to a grown-up. Childline is 1098."
+     },
+     {
+      "number": "2",
+      "text": "Someone you met in an online game asks for your photograph and wants to meet you. They ask you to keep it a secret. What will you do and why?",
+      "type": "long",
+      "answer": "Do not send the photograph, do not agree to meet, stop talking to them, and tell a trusted grown-up at once. A person online may not be who they say they are, and asking for a secret is a warning sign."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make a poster with five rules for staying safe online. Show it to your family and put it near the computer.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can I tell my best friend my password?",
+    "answer": "No. Share a password only with your parents."
+   },
+   {
+    "question": "What is a virus?",
+    "answer": "It is one type of harmful software (malware). It can spread from file to file and damage data."
+   },
+   {
+    "question": "What should I do if I clicked a bad link?",
+    "answer": "Stop, do not type anything, and tell a parent or teacher at once."
+   },
+   {
+    "question": "Does deleting a post remove it for ever?",
+    "answer": "Not always. Someone may have copied it, so think before you post."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Online Safety”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ }
+}

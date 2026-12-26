@@ -59,7 +59,9 @@ export default function ChapterCard({
   // The questions printed at the end of the chapter in the textbook: the last item after the topics of every book
   // chapter, shown even while the chapter is collapsed. Opens as soon as the server has them (hasExercises), whether or
   // not the topics are done; "being prepared" until then.
-  const showPractice = !!(chapter as any).pdfFile && !(chapter as any).teacherUnit && !!onOpenExercises;
+  // A unit with no textbook (practiceFile instead of pdfFile) has it only when its practice is ready.
+  const fromTextbook = !!(chapter as any).pdfFile;
+  const showPractice = (fromTextbook || !!(chapter as any).practiceFile) && !(chapter as any).teacherUnit && !!onOpenExercises;
   const exercisesReady = !!(chapter as any).hasExercises;
 
   // The chapter's practice (question bank, illustrations, FAQs, rubric): the last item of the chapter.
@@ -78,7 +80,7 @@ export default function ChapterCard({
               <Feather name={exercisesReady ? 'edit-3' : 'lock'} size={14} color={exercisesReady ? colors.primary : colors.textMuted} />
               <View style={{ flex: 1 }}>
                 <Text style={[styles.topicLabel, { color: colors.textMain }]} numberOfLines={1}>
-                  Practice questions from the textbook
+                  {fromTextbook ? 'Practice questions from the textbook' : 'Practice questions'}
                 </Text>
                 <Text testID={`chapter-exercises-note-${ci}`} style={[styles.topicKind, { color: colors.textMuted }]}>
                   {exercisesReady ? 'Question bank · Illustrations · FAQs · Rubric' : 'Being prepared'}

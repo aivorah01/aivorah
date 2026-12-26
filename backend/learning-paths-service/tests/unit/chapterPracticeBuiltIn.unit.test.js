@@ -4,6 +4,7 @@ const { client } = require('../../services/qdrant');
 const store = require('../../services/chapterPractice/store');
 const { findQuestion, normalizeExercises, numberingGaps, questionKey } = require('../../services/chapterExercises/shape');
 const data = require('../../data/chapter-practice/cbse-class6.json');
+const computer = require('../../data/chapter-practice/cbse-class6-computer.json');
 
 const chapterList = (file) => require(`../../data/curricula/${file}`).chapters.map((c) => c.pdfFile);
 const PDFS = [
@@ -19,14 +20,21 @@ test('every chapter of Class 6 Sanskrit, Physical Education and Vocational Educa
   expect(PDFS).toHaveLength(27);
 });
 
-test.each(Object.entries(data))('%s is in the stored shape and every question can be answered', (pdf, c) => {
+test('Computer Science has no textbook, so its five units carry their own questions', async () => {
+  expect(Object.keys(computer)).toEqual(chapterList('cbse-g6-computer_science-f6cs1-chapters.json'));
+  const p = await store.getPractice('f6cs101.pdf');
+  expect(p.chapter).toMatchObject({ subject: 'Computer Science', no_book: true, page_from: null });
+});
+
+test.each(Object.entries({ ...data, ...computer }))('%s is in the stored shape and every question can be answered', (pdf, c) => {
   const norm = normalizeExercises({ sections: c.sections });
   const plain = c.sections.map((s) => ({ ...s, questions: s.questions.map(({ answer, ...q }) => q) }));
   expect(norm.sections).toEqual(plain); // nothing cut, dropped or merged, so answers stay with their questions
   expect(numberingGaps(c.sections)).toEqual([]);
   const keys = [];
   c.sections.forEach((s, si) => s.questions.forEach((q) => {
-    expect(q.page).toBeGreaterThan(0);
+    if (!c.noBook) expect(q.page).toBeGreaterThan(0);
+    if (q.type === 'mcq' && q.options[0].label) expect(q.options.some((o) => q.answer.startsWith(o.label))).toBe(true);
     if (q.type === 'activity') expect(q.answer).toBeUndefined();
     else expect(q.answer).toBeTruthy();
     for (const label of q.parts?.length ? q.parts.map((p) => p.label) : [undefined]) {

@@ -51,6 +51,7 @@ router.get('/:pdfFile', requireStudentAuth, async (req, res) => {
       chapterTitle: row.chapter_title,
       pageFrom: row.page_from,
       pageTo: row.page_to,
+      ...(row.no_book ? { noBook: true } : {}),
       sections: row.sections || [],
       illustrations: rag?.illustrations || [],
       faqs: rag?.faqs || [],

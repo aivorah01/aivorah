@@ -107,6 +107,8 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
           title: useLive ? liveTitle : ch.title,
           bookPath: ch.bookPath || null,
           pdfFile: ch.noBook ? null : (ch.pdfFile || null),
+          // A learning unit with no textbook PDF can still have practice, kept under its unit key (dropped below if it has none).
+          ...(ch.noBook && ch.pdfFile ? { practiceFile: ch.pdfFile } : {}),
           subtopics: (ch.subtopics || []).map(s => s.title),
           // Real DB-linked topics (teacher-uploaded) take priority when they
           // exist; otherwise show the real Qdrant topics for this chapter —
@@ -166,7 +168,8 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
   // Chapters whose end-of-chapter textbook exercises are built and published (chapter_exercises, aivorah-db 0035).
   // The flag is only added when true, so the screen shows the exercises button only where there is something to open.
   // Practice built into the RAG (aivorah_chapter_practice_v1) counts as well.
-  const pdfs = units.map((u) => u.pdfFile).filter(Boolean);
+  const practiceKey = (u) => u.pdfFile || u.practiceFile;
+  const pdfs = units.map(practiceKey).filter(Boolean);
   const ready = new Set();
   try {
     const { publishedAmong } = require('./chapterExercises/store');
@@ -180,7 +183,11 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
   } catch (e) {
     console.error('[syllabus/current] chapter practice (RAG) unavailable:', e.message);
   }
-  if (ready.size) units = units.map((u) => (u.pdfFile && ready.has(String(u.pdfFile).toLowerCase()) ? { ...u, hasExercises: true } : u));
+  units = units.map((u) => {
+    if (practiceKey(u) && ready.has(String(practiceKey(u)).toLowerCase())) return { ...u, hasExercises: true };
+    const { practiceFile, ...rest } = u;
+    return rest;
+  });
 
   // Append a "Previous Year Papers" unit when a teacher has published one for this grade/subject.
   // The papers live in teacher_learning_paths.published_content (added via the add_papers scripts);

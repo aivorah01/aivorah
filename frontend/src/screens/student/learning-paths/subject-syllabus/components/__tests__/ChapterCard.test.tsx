@@ -100,6 +100,15 @@ describe('ChapterCard — practice questions from the textbook (after the topics
     expect(open).toHaveBeenCalledTimes(1);
   });
 
+  test('a unit with no textbook shows its own practice questions, without naming a textbook', async () => {
+    const open = jest.fn();
+    await renderWith({ ...chapter, title: 'Online Safety', pdfFile: null, practiceFile: 'f6cs105.pdf' }, [], open);
+    expect(screen.getByText('Practice questions')).toBeTruthy();
+    expect(screen.queryByText('Practice questions from the textbook')).toBeNull();
+    fireEvent.press(screen.getByTestId('chapter-exercises-0'));
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
   test('a one-topic chapter (opens its lesson from the heading) shows the practice row under the heading', async () => {
     const open = jest.fn();
     const one = { ...chapter, title: 'Living Things', pdfFile: 'icse-3-science-01.pdf', topics: [{ name: 'Living Things' }] };
