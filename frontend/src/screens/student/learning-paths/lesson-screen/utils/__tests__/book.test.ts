@@ -66,8 +66,14 @@ describe('bookTitleFor', () => {
     expect(bookTitleFor('Grade 7', 'Computer Science')).toBe('Computational Thinking and Artificial Intelligence');
   });
 
+  test('returns the real Grade 8 book titles', () => {
+    expect(bookTitleFor('Grade 8', 'Science')).toBe('Curiosity');
+    expect(bookTitleFor('Grade 8', 'Hindi')).toBe('मल्हार (Malhar)');
+    expect(bookTitleFor('Grade 8', 'Computer Science')).toBe('Computational Thinking and Artificial Intelligence');
+  });
+
   test('falls back to a real neutral non-misleading label for a grade without a mapped title', () => {
-    expect(bookTitleFor('Grade 8', 'Science')).toBe('Grade 8 Science Textbook');
+    expect(bookTitleFor('Grade 9', 'Science')).toBe('Grade 9 Science Textbook');
   });
 
   test('falls back to a real neutral label for a Grade 6 subject with no mapped title', () => {

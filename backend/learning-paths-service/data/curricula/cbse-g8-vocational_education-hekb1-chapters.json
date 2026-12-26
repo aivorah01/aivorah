@@ -1,14 +1,14 @@
 {
  "curriculum": "CBSE",
  "grade": "Grade 8",
- "subject": "Physical Education and Well Being",
+ "subject": "Vocational Education",
  "code": "hekb1",
- "imageSubject": "Physical_Education",
+ "imageSubject": "Vocational_Education",
  "chapters": [
   {
    "chapter": 1,
    "pdfFile": "hekb101.pdf",
-   "title": "Work with Life Forms Part 1",
+   "title": "Hydroponics: Growing Plants without Soil",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/hekb101.pdf",
    "pdfFiles": [
@@ -18,7 +18,7 @@
   {
    "chapter": 2,
    "pdfFile": "hekb102.pdf",
-   "title": "Project 2 Feeding and Caring for Farm Animals",
+   "title": "Feeding and Caring for Farm Animals",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/hekb102.pdf",
    "pdfFiles": [
@@ -28,7 +28,7 @@
   {
    "chapter": 3,
    "pdfFile": "hekb103.pdf",
-   "title": "Part 2 Work with Machines and",
+   "title": "Working with Wood and Bamboo",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/hekb103.pdf",
    "pdfFiles": [
@@ -38,7 +38,7 @@
   {
    "chapter": 4,
    "pdfFile": "hekb104.pdf",
-   "title": "Chapter 4",
+   "title": "Home Automation",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/hekb104.pdf",
    "pdfFiles": [
@@ -48,7 +48,7 @@
   {
    "chapter": 5,
    "pdfFile": "hekb105.pdf",
-   "title": "Work in Human Services Part 3",
+   "title": "Water Audit for Water Management",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/hekb105.pdf",
    "pdfFiles": [
@@ -58,7 +58,7 @@
   {
    "chapter": 6,
    "pdfFile": "hekb106.pdf",
-   "title": "Chapter 6",
+   "title": "Creating Advertisements",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/hekb106.pdf",
    "pdfFiles": [
@@ -68,7 +68,7 @@
   {
    "chapter": 7,
    "pdfFile": "hekb107.pdf",
-   "title": "Kaushal Bodh — Grade 8",
+   "title": "Planning for Kaushal Mela",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/hekb107.pdf",
    "pdfFiles": [

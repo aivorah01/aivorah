@@ -1,0 +1,170 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 8",
+ "subject": "Sanskrit",
+ "code": "hsde1",
+ "book": "दीपकम् (Deepakam)",
+ "imageSubject": "Sanskrit",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "hsde101.pdf",
+   "title": "संगच्छध्वं संवदध्वम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde101.pdf",
+   "pdfFiles": [
+    "hsde101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "hsde102.pdf",
+   "title": "अल्पानामपि वस्तूनां संहतिः कार्यसाधिका",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde102.pdf",
+   "pdfFiles": [
+    "hsde102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "hsde103.pdf",
+   "title": "सुभाषितरसं पीत्वा जीवनं सफलं कुरु",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde103.pdf",
+   "pdfFiles": [
+    "hsde103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "hsde104.pdf",
+   "title": "प्रणम्यो देशभक्तोऽयं गोपबन्धुर्महामनाः",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde104.pdf",
+   "pdfFiles": [
+    "hsde104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "hsde105.pdf",
+   "title": "गीता सुगीता कर्तव्या",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde105.pdf",
+   "pdfFiles": [
+    "hsde105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "hsde106.pdf",
+   "title": "डिजिभारतम् – युगपरिवर्तनम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde106.pdf",
+   "pdfFiles": [
+    "hsde106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "hsde107.pdf",
+   "title": "मञ्जुलमञ्जूषा सुन्दरसुरभाषा",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde107.pdf",
+   "pdfFiles": [
+    "hsde107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "hsde108.pdf",
+   "title": "पश्यत कोणमैशान्यं भारतस्य मनोहरम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde108.pdf",
+   "pdfFiles": [
+    "hsde108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "hsde109.pdf",
+   "title": "कोऽरुक् ? कोऽरुक् ? कोऽरुक् ?",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde109.pdf",
+   "pdfFiles": [
+    "hsde109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "hsde110.pdf",
+   "title": "सन्निमित्ते वरं त्यागः (क-भागः)",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde110.pdf",
+   "pdfFiles": [
+    "hsde110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "hsde111.pdf",
+   "title": "सन्निमित्ते वरं त्यागः (ख-भागः)",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde111.pdf",
+   "pdfFiles": [
+    "hsde111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "hsde112.pdf",
+   "title": "सम्यग्वर्णप्रयोगेण ब्रह्मलोके महीयते",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde112.pdf",
+   "pdfFiles": [
+    "hsde112.pdf"
+   ]
+  },
+  {
+   "chapter": 13,
+   "pdfFile": "hsde113.pdf",
+   "title": "वर्णोच्चारण-शिक्षा १",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde113.pdf",
+   "pdfFiles": [
+    "hsde113.pdf"
+   ]
+  },
+  {
+   "chapter": 14,
+   "pdfFile": "hsde114.pdf",
+   "title": "परिशिष्टम् १ व्याकरणम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde114.pdf",
+   "pdfFiles": [
+    "hsde114.pdf"
+   ]
+  },
+  {
+   "chapter": 15,
+   "pdfFile": "hsde115.pdf",
+   "title": "परिशिष्टम् २ शब्दरूपाणि",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde115.pdf",
+   "pdfFiles": [
+    "hsde115.pdf"
+   ]
+  },
+  {
+   "chapter": 16,
+   "pdfFile": "hsde116.pdf",
+   "title": "परिशिष्टम् ३ धातुरूपाणि",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/sanskrit/hsde116.pdf",
+   "pdfFiles": [
+    "hsde116.pdf"
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@
   {
    "chapter": 2,
    "pdfFile": "heky102.pdf",
-   "title": "Chapter 2",
+   "title": "Physical and Motor Fitness",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/heky102.pdf",
    "pdfFiles": [
@@ -38,9 +38,8 @@
   {
    "chapter": 4,
    "pdfFile": "heky104.pdf",
-   "title": "Chapter 4",
+   "title": "Fundamental Skills of Sports – Table Tennis",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade8/physical_education/heky104.pdf",
    "pdfFiles": [
     "heky104.pdf"
@@ -59,13 +58,12 @@
   {
    "chapter": 6,
    "pdfFile": "heky106.pdf",
-   "title": "Chapter 6",
+   "title": "Yoga",
    "kind": "Non-fiction",
    "bookPath": "grade8/physical_education/heky106.pdf",
    "pdfFiles": [
     "heky106.pdf"
-   ],
-   "needsTitleReview": true
+   ]
   }
  ]
 }

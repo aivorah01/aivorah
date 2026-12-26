@@ -1,0 +1,51 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 8",
+ "subject": "Computer Science",
+ "code": "g8cs1",
+ "source": "edurev-platform curriculum-audit/additional-subjects-2026.json",
+ "note": "CBSE does not prescribe one common Computer textbook for Classes 6-8, so these are learning units with no book. The CBSE handbook on computational thinking and AI follows them (cbse-g8-computer_science-g8ct1-chapters.json).",
+ "imageSubject": "Computer_Science",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "g8cs101.pdf",
+   "title": "Programming and Problem Solving",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "g8cs102.pdf",
+   "title": "Data and Visualisation",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "g8cs103.pdf",
+   "title": "Web Page Creation",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "g8cs104.pdf",
+   "title": "Artificial Intelligence Awareness",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "g8cs105.pdf",
+   "title": "Cybersecurity and Digital Ethics",
+   "kind": "Learning unit",
+   "noBook": true,
+   "subtopics": []
+  }
+ ]
+}

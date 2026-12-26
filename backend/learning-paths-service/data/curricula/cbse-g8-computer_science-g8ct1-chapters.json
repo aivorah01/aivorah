@@ -1,0 +1,122 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 8",
+ "subject": "Computer Science",
+ "code": "g8ct1",
+ "book": "Computational Thinking and Artificial Intelligence",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri8SH_2026-27.pdf",
+ "note": "CBSE student handbook for Class 8 (2026-27): Part 1 is chapters 1-7, Part 2 is chapters 8-11. CBSE publishes it as one PDF; scripts/split-ctai-handbook.py splits it into chapters.",
+ "imageSubject": "Computer_Science",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "g8ct101.pdf",
+   "title": "A Square and a Cube",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct101.pdf",
+   "pdfFiles": [
+    "g8ct101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "g8ct102.pdf",
+   "title": "Power Play",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct102.pdf",
+   "pdfFiles": [
+    "g8ct102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "g8ct103.pdf",
+   "title": "A Story of Numbers",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct103.pdf",
+   "pdfFiles": [
+    "g8ct103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "g8ct104.pdf",
+   "title": "Quadrilaterals",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct104.pdf",
+   "pdfFiles": [
+    "g8ct104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "g8ct105.pdf",
+   "title": "Number Play",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct105.pdf",
+   "pdfFiles": [
+    "g8ct105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "g8ct106.pdf",
+   "title": "We Distribute Yet Things Multiply",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct106.pdf",
+   "pdfFiles": [
+    "g8ct106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "g8ct107.pdf",
+   "title": "Proportional Reasoning",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct107.pdf",
+   "pdfFiles": [
+    "g8ct107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "g8ct108.pdf",
+   "title": "AI Project Lifecycle",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct108.pdf",
+   "pdfFiles": [
+    "g8ct108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "g8ct109.pdf",
+   "title": "Artificial Intelligence and Its Applications",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct109.pdf",
+   "pdfFiles": [
+    "g8ct109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "g8ct110.pdf",
+   "title": "Data and Fairness in AI",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct110.pdf",
+   "pdfFiles": [
+    "g8ct110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "g8ct111.pdf",
+   "title": "Ethics and Responsible AI",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/computer_science/g8ct111.pdf",
+   "pdfFiles": [
+    "g8ct111.pdf"
+   ]
+  }
+ ]
+}

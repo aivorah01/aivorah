@@ -1,0 +1,110 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 8",
+ "subject": "Hindi",
+ "code": "hhml1",
+ "book": "मल्हार (Malhar)",
+ "imageSubject": "Hindi",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "hhml101.pdf",
+   "title": "स्वदेश",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml101.pdf",
+   "pdfFiles": [
+    "hhml101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "hhml102.pdf",
+   "title": "दो गौरैया",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml102.pdf",
+   "pdfFiles": [
+    "hhml102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "hhml103.pdf",
+   "title": "एक आशीर्वाद",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml103.pdf",
+   "pdfFiles": [
+    "hhml103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "hhml104.pdf",
+   "title": "हरिद्वार",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml104.pdf",
+   "pdfFiles": [
+    "hhml104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "hhml105.pdf",
+   "title": "कबीर के दोहे",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml105.pdf",
+   "pdfFiles": [
+    "hhml105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "hhml106.pdf",
+   "title": "एक टोकरी भर मिट्टी",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml106.pdf",
+   "pdfFiles": [
+    "hhml106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "hhml107.pdf",
+   "title": "मत बाँधो",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml107.pdf",
+   "pdfFiles": [
+    "hhml107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "hhml108.pdf",
+   "title": "नए मेहमान",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml108.pdf",
+   "pdfFiles": [
+    "hhml108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "hhml109.pdf",
+   "title": "आदमी का अनुपात",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml109.pdf",
+   "pdfFiles": [
+    "hhml109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "hhml110.pdf",
+   "title": "तरुण के स्वप्न",
+   "kind": "Non-fiction",
+   "bookPath": "grade8/hindi/hhml110.pdf",
+   "pdfFiles": [
+    "hhml110.pdf"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1207 @@
+{
+ "g8cs101.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 1,
+  "chapterTitle": "Programming and Problem Solving",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which shape in a flowchart shows a question with Yes and No?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Oval"
+       },
+       {
+        "label": "(b)",
+        "text": "Rectangle"
+       },
+       {
+        "label": "(c)",
+        "text": "Diamond"
+       },
+       {
+        "label": "(d)",
+        "text": "Slanting box"
+       }
+      ],
+      "answer": "(c) Diamond"
+     },
+     {
+      "number": "2",
+      "text": "What does 23 % 4 give in Python?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "5"
+       },
+       {
+        "label": "(c)",
+        "text": "6"
+       },
+       {
+        "label": "(d)",
+        "text": "92"
+       }
+      ],
+      "answer": "(a) 3. 23 divided by 4 is 5 and 3 is left."
+     },
+     {
+      "number": "3",
+      "text": "How many times does for i in range(1, 11) repeat its steps?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "9"
+       },
+       {
+        "label": "(b)",
+        "text": "11"
+       },
+       {
+        "label": "(c)",
+        "text": "12"
+       },
+       {
+        "label": "(d)",
+        "text": "10"
+       }
+      ],
+      "answer": "(d) 10. It takes the numbers 1 to 10."
+     },
+     {
+      "number": "4",
+      "text": "Which line stores the number 12 in the name age?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "age == 12"
+       },
+       {
+        "label": "(b)",
+        "text": "age = 12"
+       },
+       {
+        "label": "(c)",
+        "text": "12 = age"
+       },
+       {
+        "label": "(d)",
+        "text": "print(age, 12)"
+       }
+      ],
+      "answer": "(b) age = 12. One equals sign stores a value."
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Finding and correcting mistakes in a program is called ……… .",
+      "type": "fill_blank",
+      "answer": "debugging"
+     },
+     {
+      "number": "2",
+      "text": "The ……… shape marks the start and the stop of a flowchart.",
+      "type": "fill_blank",
+      "answer": "oval"
+     },
+     {
+      "number": "3",
+      "text": "input() always gives ……… , so we use int() to get a whole number.",
+      "type": "fill_blank",
+      "answer": "text (a string)"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write an algorithm to find the average of three numbers.",
+      "type": "short",
+      "answer": "Start. Read A, B and C. Add them and store the total. Divide the total by 3. Show the result. Stop."
+     },
+     {
+      "number": "2",
+      "text": "What does this program show if the user types 8? n = int(input()), then if n % 2 == 0: print(\"Even\"), else: print(\"Odd\")",
+      "type": "short",
+      "answer": "It shows Even, because 8 divided by 2 leaves 0."
+     },
+     {
+      "number": "3",
+      "text": "What is the difference between = and == in Python?",
+      "type": "short",
+      "answer": "= stores a value in a name. == checks if two values are equal and gives True or False."
+     },
+     {
+      "number": "4",
+      "text": "Why does Python need indentation?",
+      "type": "short",
+      "answer": "The space at the start of a line shows which lines belong to an if or a for. Without it Python gives an error or does the wrong steps."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a program that reads the marks of a student and shows Pass for 33 or more and Try again for less. Explain each line.",
+      "type": "long",
+      "answer": "marks = int(input(\"Marks: \")) asks for the marks and turns the text into a number. if marks >= 33: checks the condition. print(\"Pass\") is indented and runs if it is true. else: is for all other marks. print(\"Try again\") is indented and runs then."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Draw a flowchart for crossing a road safely. Ask a friend to follow it and to find a missing step.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What happens if I make a mistake in a program?",
+    "answer": "The computer shows an error or a wrong answer. Read the message, look at that line and try again. Mistakes are normal."
+   },
+   {
+    "question": "Do I need a computer to learn algorithms?",
+    "answer": "No. You can write the steps on paper and test them with small examples."
+   },
+   {
+    "question": "Why is Python used in schools?",
+    "answer": "Its words are close to English and short programs already do something useful."
+   },
+   {
+    "question": "What is debugging?",
+    "answer": "It is finding and mending the mistakes in a program. Test with an easy example first, then with an unusual one."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Programming and Problem Solving”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8cs102.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 2,
+  "chapterTitle": "Data and Visualisation",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which chart is best for the temperature of each day in a week?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Pie chart"
+       },
+       {
+        "label": "(b)",
+        "text": "Line graph"
+       },
+       {
+        "label": "(c)",
+        "text": "No chart"
+       },
+       {
+        "label": "(d)",
+        "text": "A photo"
+       }
+      ],
+      "answer": "(b) Line graph. It shows change over time."
+     },
+     {
+      "number": "2",
+      "text": "Which value is most likely a mistake in a list of ages of Class 8 students?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "13"
+       },
+       {
+        "label": "(b)",
+        "text": "14"
+       },
+       {
+        "label": "(c)",
+        "text": "12"
+       },
+       {
+        "label": "(d)",
+        "text": "130"
+       }
+      ],
+      "answer": "(d) 130"
+     },
+     {
+      "number": "3",
+      "text": "Which question is fair in a survey?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Which sport do you like most?"
+       },
+       {
+        "label": "(b)",
+        "text": "Cricket is the best, right?"
+       },
+       {
+        "label": "(c)",
+        "text": "Why do you hate football?"
+       },
+       {
+        "label": "(d)",
+        "text": "You do not like chess, do you?"
+       }
+      ],
+      "answer": "(a) Which sport do you like most? It does not push for one answer."
+     },
+     {
+      "number": "4",
+      "text": "What does a legend in a chart explain?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "The title"
+       },
+       {
+        "label": "(b)",
+        "text": "Who drew it"
+       },
+       {
+        "label": "(c)",
+        "text": "The colours or signs"
+       },
+       {
+        "label": "(d)",
+        "text": "The date"
+       }
+      ],
+      "answer": "(c) The colours or signs"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Facts and figures are called ……… . When we find their meaning, they become information.",
+      "type": "fill_blank",
+      "answer": "data"
+     },
+     {
+      "number": "2",
+      "text": "A value that lies far away from all the others is called an ……… .",
+      "type": "fill_blank",
+      "answer": "outlier"
+     },
+     {
+      "number": "3",
+      "text": "A ……… chart shows the parts of a whole.",
+      "type": "fill_blank",
+      "answer": "pie"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "20 students come to school: 8 walk, 7 by bus, 3 by cycle and 2 by car. What percent come by bus?",
+      "type": "short",
+      "answer": "35%. 7 out of 20 is 35 out of 100."
+     },
+     {
+      "number": "2",
+      "text": "A chart of marks starts its scale at 78. Two bars show 80 and 84. Why can it mislead?",
+      "type": "short",
+      "answer": "Only the part above 78 is drawn. The second bar looks three times as tall, but the marks differ by only 4."
+     },
+     {
+      "number": "3",
+      "text": "Name three mistakes to look for when you clean data.",
+      "type": "short",
+      "answer": "Missing values, repeated rows and values that cannot be true. Different units in one column is also right."
+     },
+     {
+      "number": "4",
+      "text": "More ice cream is sold in the weeks when more people get sunburn. Does ice cream cause sunburn?",
+      "type": "short",
+      "answer": "No. Hot sunny weather causes both. Two things that rise together need not cause each other."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "You want to know how much time your class spends on screens. Explain how you would collect, clean and show the data.",
+      "type": "long",
+      "answer": "Ask every student the same clear question, such as how many hours a day. Do not collect names if they are not needed. Write the answers in a table and check empty places and values above 24. Group the hours, draw a bar chart with a title and labels, and write one sentence about what it shows."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Ask ten people for their favourite fruit. Make a table and a bar chart. Write two sentences about the result.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is the difference between data and information?",
+    "answer": "Data are only facts, such as 8, 7, 3 and 2. Information tells what they mean, such as \"most students walk\"."
+   },
+   {
+    "question": "How many people should I ask in a survey?",
+    "answer": "The more, the better, and all kinds of people. Ten friends alone may not speak for the whole school."
+   },
+   {
+    "question": "Is it always wrong to start a scale above zero?",
+    "answer": "No, but the reader must be able to see it. For bars it is best to start at zero."
+   },
+   {
+    "question": "Which chart should I choose?",
+    "answer": "Use bars to compare groups, a line to show change with time, and a circle chart to show the parts of a whole."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Data and Visualisation”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8cs103.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 3,
+  "chapterTitle": "Web Page Creation",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which tag makes a paragraph?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "<h1>"
+       },
+       {
+        "label": "(b)",
+        "text": "<p>"
+       },
+       {
+        "label": "(c)",
+        "text": "<img>"
+       },
+       {
+        "label": "(d)",
+        "text": "<a>"
+       }
+      ],
+      "answer": "(b) <p>"
+     },
+     {
+      "number": "2",
+      "text": "What is CSS used for?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "The look of the page"
+       },
+       {
+        "label": "(b)",
+        "text": "Sending email"
+       },
+       {
+        "label": "(c)",
+        "text": "Storing passwords"
+       },
+       {
+        "label": "(d)",
+        "text": "Making the internet faster"
+       }
+      ],
+      "answer": "(a) The look of the page"
+     },
+     {
+      "number": "3",
+      "text": "Which one makes a link?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "<link>Go</link>"
+       },
+       {
+        "label": "(b)",
+        "text": "<p>Go</p>"
+       },
+       {
+        "label": "(c)",
+        "text": "<img src=\"go\">"
+       },
+       {
+        "label": "(d)",
+        "text": "<a href=\"page.html\">Go</a>"
+       }
+      ],
+      "answer": "(d) <a href=\"page.html\">Go</a>"
+     },
+     {
+      "number": "4",
+      "text": "In p { color: navy; } what is navy?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "The selector"
+       },
+       {
+        "label": "(b)",
+        "text": "The property"
+       },
+       {
+        "label": "(c)",
+        "text": "The value"
+       },
+       {
+        "label": "(d)",
+        "text": "The tag"
+       }
+      ],
+      "answer": "(c) The value"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "HTML means HyperText ……… Language.",
+      "type": "fill_blank",
+      "answer": "Markup"
+     },
+     {
+      "number": "2",
+      "text": "Everything that the visitor sees is written in the ……… part of the page.",
+      "type": "fill_blank",
+      "answer": "body"
+     },
+     {
+      "number": "3",
+      "text": "The ……… attribute describes a picture for people who cannot see it.",
+      "type": "fill_blank",
+      "answer": "alt"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the difference between HTML and CSS?",
+      "type": "short",
+      "answer": "HTML says what each part of a page is. CSS says how it looks, such as its colour and size."
+     },
+     {
+      "number": "2",
+      "text": "Find the mistake: <b>Welcome<b> to our page",
+      "type": "short",
+      "answer": "The closing tag has no slash. It should be <b>Welcome</b>."
+     },
+     {
+      "number": "3",
+      "text": "Write the HTML for a list with the items Rose and Lotus.",
+      "type": "short",
+      "answer": "<ul> <li>Rose</li> <li>Lotus</li> </ul>"
+     },
+     {
+      "number": "4",
+      "text": "Why should you give credit for a picture from the web?",
+      "type": "short",
+      "answer": "Someone made it and has rights over it. You must be allowed to use it, and naming the maker is honest."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Plan a website with three pages about your school. Say what is on each page and how you will make it easy for everyone to use.",
+      "type": "long",
+      "answer": "Home: name, picture and welcome text. Activities: a list of clubs with pictures. Contact: the office address. Each page has the same menu of links. Use large dark text on a light background, alt text for pictures and short sentences, and test every link."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a page about your favourite animal with a heading, a paragraph, a list and one picture that you drew yourself. Then add two CSS rules.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is HTML a programming language?",
+    "answer": "No. It is a markup language. It describes the parts of a page and does not make decisions like a program."
+   },
+   {
+    "question": "Do I need the internet to make a web page?",
+    "answer": "No. You can write it in a text editor, save it with the ending .html and open it in a browser."
+   },
+   {
+    "question": "Why does my picture not show?",
+    "answer": "Check the file name in src, including small and capital letters, and see that the picture is in the right folder."
+   },
+   {
+    "question": "What is the difference between HTML and CSS?",
+    "answer": "HTML says what is on the page. CSS says how it looks, for example its colours and sizes."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Web Page Creation”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8cs104.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 4,
+  "chapterTitle": "Artificial Intelligence Awareness",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which one uses AI?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A door bell"
+       },
+       {
+        "label": "(b)",
+        "text": "A fan with a timer"
+       },
+       {
+        "label": "(c)",
+        "text": "A phone that knows your face"
+       },
+       {
+        "label": "(d)",
+        "text": "A pocket calculator"
+       }
+      ],
+      "answer": "(c) A phone that knows your face"
+     },
+     {
+      "number": "2",
+      "text": "Which area of AI is used to translate a text?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Language"
+       },
+       {
+        "label": "(b)",
+        "text": "Computer vision"
+       },
+       {
+        "label": "(c)",
+        "text": "Robotics only"
+       },
+       {
+        "label": "(d)",
+        "text": "Weather"
+       }
+      ],
+      "answer": "(a) Language"
+     },
+     {
+      "number": "3",
+      "text": "A fruit sorter names 17 out of 20 fruits correctly. What is its accuracy?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "17%"
+       },
+       {
+        "label": "(b)",
+        "text": "20%"
+       },
+       {
+        "label": "(c)",
+        "text": "80%"
+       },
+       {
+        "label": "(d)",
+        "text": "85%"
+       }
+      ],
+      "answer": "(d) 85%. 17 ÷ 20 × 100 = 85."
+     },
+     {
+      "number": "4",
+      "text": "A voice tool knows only city voices. What is the best way to make it fairer?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Make it louder"
+       },
+       {
+        "label": "(b)",
+        "text": "Add voices from many places"
+       },
+       {
+        "label": "(c)",
+        "text": "Use one voice"
+       },
+       {
+        "label": "(d)",
+        "text": "Stop testing"
+       }
+      ],
+      "answer": "(b) Add voices from many places"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The examples from which a machine learns are called ……… data.",
+      "type": "fill_blank",
+      "answer": "training"
+     },
+     {
+      "number": "2",
+      "text": "A fake picture, sound or video made with AI is called a ……… .",
+      "type": "fill_blank",
+      "answer": "deepfake"
+     },
+     {
+      "number": "3",
+      "text": "Unfair results because of poor data or design are called ……… .",
+      "type": "fill_blank",
+      "answer": "bias"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the difference between automation and AI?",
+      "type": "short",
+      "answer": "Automation follows fixed rules, like a timer. AI learns patterns from data and can deal with new cases."
+     },
+     {
+      "number": "2",
+      "text": "Why do we test a model with new pictures?",
+      "type": "short",
+      "answer": "To see if it has really learned. It may only remember the pictures from training."
+     },
+     {
+      "number": "3",
+      "text": "Name two things that you should not type into a chatbot.",
+      "type": "short",
+      "answer": "Your address and your password. Phone number, OTP and photos of other people are also right."
+     },
+     {
+      "number": "4",
+      "text": "Why can a chatbot give a wrong answer that sounds right?",
+      "type": "short",
+      "answer": "It puts words together from patterns and does not really know if they are true. So we must check."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "May a student use AI for homework? Give good and poor uses, and your own rule.",
+      "type": "long",
+      "answer": "Good: ask it to explain a step, give practice questions or check spelling. Poor: hand in its answer as your own work, or believe it without checking. A good rule is to try first, ask for help next, write in your own words and say that AI helped."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Look at ten machines at home and at school. Make two lists: fixed rules, and may use AI. Give a reason for each.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can AI think like a person?",
+    "answer": "No. It works with patterns in data. It has no feelings and does not understand as we do."
+   },
+   {
+    "question": "Is every smart device AI?",
+    "answer": "No. Many devices only follow fixed rules or a timer, even if the box says \"smart\"."
+   },
+   {
+    "question": "Will AI take all jobs?",
+    "answer": "It changes many jobs. People are still needed to decide, care, create and check."
+   },
+   {
+    "question": "Can I use an AI chatbot for my homework?",
+    "answer": "Ask your teacher first. Use it to explain an idea, check what it says in your book, and write the answer yourself."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Artificial Intelligence Awareness”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8cs105.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 5,
+  "chapterTitle": "Cybersecurity and Digital Ethics",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A message says, \"You won a phone! Send your OTP now.\" What is it?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A gift"
+       },
+       {
+        "label": "(b)",
+        "text": "Phishing"
+       },
+       {
+        "label": "(c)",
+        "text": "An update"
+       },
+       {
+        "label": "(d)",
+        "text": "A backup"
+       }
+      ],
+      "answer": "(b) Phishing"
+     },
+     {
+      "number": "2",
+      "text": "Which password is the strongest?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A long phrase of odd words that you made up"
+       },
+       {
+        "label": "(b)",
+        "text": "password123"
+       },
+       {
+        "label": "(c)",
+        "text": "Your phone number"
+       },
+       {
+        "label": "(d)",
+        "text": "Your pet's name"
+       }
+      ],
+      "answer": "(a) A long phrase of odd words that you made up"
+     },
+     {
+      "number": "3",
+      "text": "What helps most if ransomware locks your files?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Paying at once"
+       },
+       {
+        "label": "(b)",
+        "text": "A bigger screen"
+       },
+       {
+        "label": "(c)",
+        "text": "A new mouse"
+       },
+       {
+        "label": "(d)",
+        "text": "A backup that is kept apart from the computer"
+       }
+      ],
+      "answer": "(d) A backup that is kept apart from the computer"
+     },
+     {
+      "number": "4",
+      "text": "You use a paragraph from a website in your project. What must you do?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Say that you wrote it"
+       },
+       {
+        "label": "(b)",
+        "text": "Change the colour"
+       },
+       {
+        "label": "(c)",
+        "text": "Name the source and mark the words as a quotation"
+       },
+       {
+        "label": "(d)",
+        "text": "Nothing"
+       }
+      ],
+      "answer": "(c) Name the source and mark the words as a quotation"
+     }
+    ]
+   },
+   {
+    "heading": "Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The things you leave behind online are your digital ……… .",
+      "type": "fill_blank",
+      "answer": "footprint"
+     },
+     {
+      "number": "2",
+      "text": "Hurting someone again and again online is called ……… .",
+      "type": "fill_blank",
+      "answer": "cyberbullying"
+     },
+     {
+      "number": "3",
+      "text": "In India you can report online money fraud by calling ……… .",
+      "type": "fill_blank",
+      "answer": "1930"
+     }
+    ]
+   },
+   {
+    "heading": "Answer in one or two sentences",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Give three signs of a phishing message.",
+      "type": "short",
+      "answer": "It makes you hurry, it asks for secrets such as an OTP, and it has a strange sender, link or spelling."
+     },
+     {
+      "number": "2",
+      "text": "What is two-step sign in?",
+      "type": "short",
+      "answer": "You give your password and one more proof, such as a code on your phone. A thief who knows only the password cannot get in."
+     },
+     {
+      "number": "3",
+      "text": "A web page has a padlock sign. Is it surely honest?",
+      "type": "short",
+      "answer": "No. The padlock only means that the connection is private. A cheat can have a padlock too."
+     },
+     {
+      "number": "4",
+      "text": "A classmate gets hurtful messages. What can you do?",
+      "type": "short",
+      "answer": "Do not join in or share them. Be kind to the classmate, help to save the proof, and tell a parent or teacher. A child can also call 1098."
+     }
+    ]
+   },
+   {
+    "heading": "Answer in detail",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write five rules for a safe and kind digital life and give a reason for each.",
+      "type": "long",
+      "answer": "Use a different long password for each account, so that one theft does not open all. Never share an OTP, because it opens your account. Install updates, because they close gaps. Think before you post, because it can stay for years. Be kind and honest, because real people read it."
+     }
+    ]
+   },
+   {
+    "heading": "Activity",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make a poster with the title \"Stop, think, ask\" about strange messages. Put it up at home or in class.",
+      "type": "activity"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What should I do if I have already clicked a bad link?",
+    "answer": "Tell an adult at once. Change the password from another device and, if money is involved, call 1930 and the bank quickly."
+   },
+   {
+    "question": "Is it safe to use the same password twice?",
+    "answer": "No. If one site loses it, thieves try it on others too."
+   },
+   {
+    "question": "Can I delete everything that I posted?",
+    "answer": "You can delete your own copy, but others may have saved it. So think before you post."
+   },
+   {
+    "question": "How can I make a strong password that I can remember?",
+    "answer": "Join several words that do not belong together, and add numbers and signs. Do not use your name or birthday."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Cybersecurity and Digital Ethics”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ }
+}

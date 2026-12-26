@@ -902,8 +902,8 @@
   "title": "Kriti",
   "grade": 8,
   "subject": "Arts",
-  "chapters": 16,
-  "withLessons": 0,
+  "chapters": 19,
+  "withLessons": 19,
   "hidden": false
  },
  "hhbk1": {
@@ -913,7 +913,7 @@
   "subject": "Hindi",
   "chapters": 9,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "hhdv1": {
   "title": "दूर्वा",
@@ -922,7 +922,7 @@
   "subject": "Hindi",
   "chapters": 19,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "hhvs1": {
   "title": "वसंत",
@@ -931,7 +931,7 @@
   "subject": "Hindi",
   "chapters": 13,
   "withLessons": 0,
-  "hidden": false
+  "hidden": true
  },
  "hegp1": {
   "title": "Ganita Prakash, Part 1",
@@ -958,17 +958,19 @@
   "hidden": true
  },
  "hekb1": {
+  "title": "Kaushal Bodh",
   "grade": 8,
-  "subject": "Physical Education and Well Being",
+  "subject": "Vocational Education",
   "chapters": 7,
-  "withLessons": 0,
+  "withLessons": 7,
   "hidden": false
  },
  "heky1": {
+  "title": "Khel Yatra",
   "grade": 8,
   "subject": "Physical Education and Well Being",
   "chapters": 6,
-  "withLessons": 0,
+  "withLessons": 6,
   "hidden": false
  },
  "hecu1": {
@@ -1000,7 +1002,7 @@
   "grade": 8,
   "subject": "Social Science",
   "chapters": 8,
-  "withLessons": 0,
+  "withLessons": 8,
   "hidden": false
  },
  "hess2": {
@@ -1325,6 +1327,41 @@
   "subject": "Computer Science",
   "chapters": 12,
   "withLessons": 12,
+  "hidden": false,
+  "rank": 2
+ },
+ "hhml1": {
+  "title": "मल्हार (Malhar)",
+  "grade": 8,
+  "subject": "Hindi",
+  "chapters": 10,
+  "withLessons": 10,
+  "hidden": false,
+  "rank": 1
+ },
+ "hsde1": {
+  "title": "दीपकम् (Deepakam)",
+  "grade": 8,
+  "subject": "Sanskrit",
+  "chapters": 16,
+  "withLessons": 16,
+  "hidden": false
+ },
+ "g8cs1": {
+  "title": "Computer Science learning units (Class 8)",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapters": 5,
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 1
+ },
+ "g8ct1": {
+  "title": "Computational Thinking and Artificial Intelligence",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapters": 11,
+  "withLessons": 11,
   "hidden": false,
   "rank": 2
  }

@@ -1,0 +1,3861 @@
+{
+ "g8ct101.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 6,
+  "chapterTitle": "A Square and a Cube",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Every circle in the grid of the book follows one rule: it holds the sum of the squares of the two shaded cells it touches. For example, 4 and 3 give 25. Find A and B from the grid. What is A + B?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "12"
+       },
+       {
+        "label": "(b)",
+        "text": "14"
+       },
+       {
+        "label": "(c)",
+        "text": "13"
+       },
+       {
+        "label": "(d)",
+        "text": "15"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) 13. 9² + B² = 117, so B = 6. 6² + A² = 85, so A = 7. The sum is 13."
+     },
+     {
+      "number": "2",
+      "text": "A list has three perfect cubes and three perfect squares. No number has more than two digits. What is the smallest number of different numbers in the list?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 4. 1 and 64 are both squares and cubes. Add one more cube, such as 8, and one more square, such as 4."
+     },
+     {
+      "number": "3",
+      "text": "The cube of a two-digit number AB has four digits and ends in C, with A < C < B. How many different values can C have?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "More than 4"
+       }
+      ],
+      "page": 1,
+      "answer": "(a) 2. Only numbers from 10 to 21 have four-digit cubes. 17³ = 4913 gives C = 3 and 18³ = 5832 gives C = 2. No other number fits."
+     },
+     {
+      "number": "4",
+      "text": "56 × k is a perfect cube and k is a natural number. What is the smallest k?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "36"
+       },
+       {
+        "label": "(b)",
+        "text": "49"
+       },
+       {
+        "label": "(c)",
+        "text": "56"
+       },
+       {
+        "label": "(d)",
+        "text": "72"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 49. 56 = 2³ × 7, so two more 7s are needed. 56 × 49 = 2744 = 14³."
+     },
+     {
+      "number": "5",
+      "text": "In the book a square shape means \"square the number\" and a cube shape means \"cube the number\". What do 14 in the square shape and 12 in the cube shape give together?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2888"
+       },
+       {
+        "label": "(b)",
+        "text": "1914"
+       },
+       {
+        "label": "(c)",
+        "text": "1924"
+       },
+       {
+        "label": "(d)",
+        "text": "340"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) 1924. 14² = 196 and 12³ = 1728. Their sum is 1924."
+     },
+     {
+      "number": "6",
+      "text": "A three-digit number is the square of a multiple of 5. What is the greatest remainder when it is divided by 100?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "10"
+       },
+       {
+        "label": "(b)",
+        "text": "15"
+       },
+       {
+        "label": "(c)",
+        "text": "20"
+       },
+       {
+        "label": "(d)",
+        "text": "25"
+       }
+      ],
+      "page": 1,
+      "answer": "(d) 25. The numbers are 100, 225, 400, 625 and 900. The remainder is 0 or 25."
+     },
+     {
+      "number": "7",
+      "text": "2³ − 1³ = 1 + 2 × 1 × 3, 3³ − 2³ = 1 + 3 × 2 × 3 and 4³ − 3³ = 1 + 4 × 3 × 3. Write 13³ − 12³ in the same way. Which digit comes most often on the right side?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(a) 1. The expression is 1 + 13 × 12 × 3. The digit 1 comes three times."
+     },
+     {
+      "number": "8",
+      "text": "Fill the 4 × 4 grid of the book with the squares and cubes of 2 to 5. Each number is used twice. The square and the cube of the same number, or the same number again, may not be in one row or column, and equal numbers may not touch at a corner. What is the largest sum that Shape A can cover without turning it?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "197"
+       },
+       {
+        "label": "(b)",
+        "text": "161"
+       },
+       {
+        "label": "(c)",
+        "text": "193"
+       },
+       {
+        "label": "(d)",
+        "text": "216"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(a) 197. The rows are 64, 9, 25, 4; then 27, 125, 8, 16; then 8, 64, 9, 25; then 125, 4, 16, 27. Shape A on 125, 8 and 64 gives 197."
+     },
+     {
+      "number": "9",
+      "text": "In the logic machine 4 becomes 15, then 6, then 216. 11 becomes 120, then 3, then 27. Follow the same steps with 7 to get A, B and C. What is A + B + C?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2259"
+       },
+       {
+        "label": "(b)",
+        "text": "1795"
+       },
+       {
+        "label": "(c)",
+        "text": "180"
+       },
+       {
+        "label": "(d)",
+        "text": "1788"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(d) 1788. Square and subtract 1: 48. Add the digits: 12. Cube it: 1728. The sum is 48 + 12 + 1728 = 1788."
+     },
+     {
+      "number": "10",
+      "text": "Each column has a rule: 16 and 9 give 12, 28 and 7 give 14, 25 and 16 give 20. What do 12 and 27 give?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "17"
+       },
+       {
+        "label": "(b)",
+        "text": "18"
+       },
+       {
+        "label": "(c)",
+        "text": "19"
+       },
+       {
+        "label": "(d)",
+        "text": "21"
+       }
+      ],
+      "page": 2,
+      "answer": "(b) 18. Multiply the two numbers and take the square root. 12 × 27 = 324 = 18 × 18."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Boxes with 1, 2 or 3 stand in four columns, as in the book. Boxes that touch in a column have different numbers. The top boxes of columns that stand side by side are different. In each column the top and bottom numbers have the same sum. Which number comes most often in the shaded boxes?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "All equally often"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(b) 2. This is the answer that the book gives, with the filled columns shown on the same page."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do I find out quickly if a number is a perfect cube?",
+    "answer": "Write it as a product of primes. If every prime comes in groups of three, it is a perfect cube."
+   },
+   {
+    "question": "Can a number be both a square and a cube?",
+    "answer": "Yes. 1, 64 and 729 are examples. They are sixth powers."
+   },
+   {
+    "question": "What if I cannot see the rule in a machine puzzle?",
+    "answer": "Try simple steps first: add, multiply, square or add the digits. Test each idea on two rows."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “A Square and a Cube”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct102.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 7,
+  "chapterTitle": "Power Play",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Put 4³, 2⁴, 3³, 2⁸, 5², 3⁶ in ascending order. How many of them stay in the same place?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "0"
+       },
+       {
+        "label": "(b)",
+        "text": "1"
+       },
+       {
+        "label": "(c)",
+        "text": "2"
+       },
+       {
+        "label": "(d)",
+        "text": "3"
+       }
+      ],
+      "page": 1,
+      "answer": "(c) 2. The values are 64, 16, 27, 256, 25, 729. In order: 16, 25, 27, 64, 256, 729. Only 3³ (third) and 3⁶ (sixth) keep their places."
+     },
+     {
+      "number": "2",
+      "text": "What comes next: 6, 26, 126, 626, … ?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3125"
+       },
+       {
+        "label": "(b)",
+        "text": "3126"
+       },
+       {
+        "label": "(c)",
+        "text": "926"
+       },
+       {
+        "label": "(d)",
+        "text": "916"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 3126. Each number is a power of 5 plus 1. 5⁵ + 1 = 3126."
+     },
+     {
+      "number": "3",
+      "text": "A team of 4 is chosen from A, B, C, D, E, F and G. Exactly one of A and B is in it. C and D are both in or both out. E and F are both in or both out. How many teams are possible?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 4. One of A or B leaves three places. They are C, D and G, or E, F and G. So there are 2 × 2 = 4 teams."
+     },
+     {
+      "number": "4",
+      "text": "XY is a two-digit number and Z is a one-digit number. If 4000 < (XY)ᶻ < 5000, what is the smallest XY?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "10"
+       },
+       {
+        "label": "(b)",
+        "text": "16"
+       },
+       {
+        "label": "(c)",
+        "text": "17"
+       },
+       {
+        "label": "(d)",
+        "text": "15"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 16. 16³ = 4096. For 10 to 15 the cube is below 4000 and the fourth power is above 5000."
+     },
+     {
+      "number": "5",
+      "text": "Take one number from each row of the book's grid, each from a different kind of shape. The number from row R1 must be a power of 3. No digit may repeat among the bases and exponents. What is the sum of the three numbers?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1881"
+       },
+       {
+        "label": "(b)",
+        "text": "7968"
+       },
+       {
+        "label": "(c)",
+        "text": "1482"
+       },
+       {
+        "label": "(d)",
+        "text": "1100"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) 1482. Take 3⁶ (square), 5⁴ (circle) and 2⁷ (pentagon). 729 + 625 + 128 = 1482."
+     },
+     {
+      "number": "6",
+      "text": "A bag holds 16 units. Loads and points: Management 4 and 32, Mathematics 2 and 16, Physics 1 and 8, Fiction 1 and 4. Each Management book needs 2 Fiction books and each Mathematics book needs 2 Physics books. There must be at least one of each. What is the highest number of points?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "116"
+       },
+       {
+        "label": "(b)",
+        "text": "120"
+       },
+       {
+        "label": "(c)",
+        "text": "112"
+       },
+       {
+        "label": "(d)",
+        "text": "104"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(b) 120. One Management book with 2 Fiction books has load 6 and 40 points. The other 10 units can give 8 points each with Mathematics and Physics books. 40 + 80 = 120."
+     },
+     {
+      "number": "7",
+      "text": "How many pairs of one owl and one tree can be made from 3 owls and 5 trees?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "9"
+       },
+       {
+        "label": "(b)",
+        "text": "10"
+       },
+       {
+        "label": "(c)",
+        "text": "15"
+       },
+       {
+        "label": "(d)",
+        "text": "16"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 15. 3 × 5 = 15."
+     },
+     {
+      "number": "8",
+      "text": "Sam has ₹4000. The number of ₹1 coins is a power of 10, of ₹2 coins a power of 5 and of ₹5 coins a power of 2. Each of these three kinds is worth ₹1000 or more. The rest are ₹10 coins. What is the greatest number of ₹10 coins?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "53"
+       },
+       {
+        "label": "(b)",
+        "text": "47"
+       },
+       {
+        "label": "(c)",
+        "text": "38"
+       },
+       {
+        "label": "(d)",
+        "text": "45"
+       }
+      ],
+      "page": 2,
+      "answer": "(b) 47. The least amounts are 1000 × ₹1 = 1000, 625 × ₹2 = 1250 and 256 × ₹5 = 1280. They make ₹3530. The other ₹470 is 47 coins."
+     },
+     {
+      "number": "9",
+      "text": "A square with a red 4 gives 256 and a hexagon with a red 2 gives 64. A triangle with a black 5 gives 243 and a pentagon with a black 3 gives 125. What does a heptagon with a black 3 give?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "243"
+       },
+       {
+        "label": "(b)",
+        "text": "125"
+       },
+       {
+        "label": "(c)",
+        "text": "343"
+       },
+       {
+        "label": "(d)",
+        "text": "2187"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 343. For a black number, the number of sides is the base. 3⁵ = 243 and 5³ = 125, so 7³ = 343. For a red number, the number is the base and the sides are the exponent."
+     },
+     {
+      "number": "10",
+      "text": "Sam has 4ᴬ and Tim has B². A and B are one-digit natural numbers that they choose. Each uses one rule once: if the base is smaller than the exponent, base n becomes 1/n. If the base is greater, exponent n becomes 1/n. Both want the largest number. What is the difference between the two results?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "1"
+       },
+       {
+        "label": "(d)",
+        "text": "0"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 1. Sam takes A = 1 and keeps 4. Tim takes B = 9 and gets the square root of 9, which is 3. 4 − 3 = 1."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Put A, E, Y, 2, 4 and 6 into the empty squares of the book's grid. Each vowel (A, E) needs an even number beside it. H may not be beside A or 6. Numbers that follow each other, such as 3 and 4, may not be side by side. What goes in the place of the question mark?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "6"
+       },
+       {
+        "label": "(b)",
+        "text": "Y"
+       },
+       {
+        "label": "(c)",
+        "text": "E"
+       },
+       {
+        "label": "(d)",
+        "text": "A"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(c) E. The centre touches 5, 3 and H, so it cannot be 2, 4, 6 or A. The top left corner touches only 5 and 3, so no vowel can go there and it must be Y. This leaves E for the centre."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is the difference between 3⁴ and 4³?",
+    "answer": "3⁴ is 3 × 3 × 3 × 3 = 81. 4³ is 4 × 4 × 4 = 64."
+   },
+   {
+    "question": "What does an exponent like ½ mean?",
+    "answer": "It means the square root. So 9 with the exponent ½ is 3."
+   },
+   {
+    "question": "How do I start a puzzle with many rules?",
+    "answer": "Look for the place where only one choice is left. Fill it and use it for the next step."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Power Play”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct103.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 8,
+  "chapterTitle": "A Story of Numbers",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Measuring height with pipes",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Pipes are 1 inch and 10 inches long. How many do you need for a person who is 66 inches tall, if you use as many long ones as you can?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "21 pipes"
+       },
+       {
+        "label": "(b)",
+        "text": "7 pipes"
+       },
+       {
+        "label": "(c)",
+        "text": "9 pipes"
+       },
+       {
+        "label": "(d)",
+        "text": "12 pipes"
+       }
+      ],
+      "page": 1,
+      "answer": "(d) 12 pipes. 6 pipes of 10 inches and 6 pipes of 1 inch."
+     },
+     {
+      "number": "2",
+      "text": "You have one pipe of each length 1, 2, 4, 8, 16, 32 and 64 inches. Which ones measure 66 inches?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "63 and 3"
+       },
+       {
+        "label": "(b)",
+        "text": "32, 16, 8, 4, 2, 1, 2 and 1"
+       },
+       {
+        "label": "(c)",
+        "text": "64 and 2"
+       },
+       {
+        "label": "(d)",
+        "text": "32, 32 and 2"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 64 and 2. Each pipe is a power of 2 and may be used only once."
+     },
+     {
+      "number": "3",
+      "text": "How is 10 written in binary?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1010"
+       },
+       {
+        "label": "(b)",
+        "text": "1111"
+       },
+       {
+        "label": "(c)",
+        "text": "1000"
+       },
+       {
+        "label": "(d)",
+        "text": "1100"
+       }
+      ],
+      "page": 2,
+      "answer": "(a) 1010, because 10 = 8 + 2."
+     },
+     {
+      "number": "4",
+      "text": "Why is the digit 2 not used in binary?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "The rules only name 0 and 1"
+       },
+       {
+        "label": "(b)",
+        "text": "0 and 1 are enough to write every number"
+       },
+       {
+        "label": "(c)",
+        "text": "Computers dislike it"
+       },
+       {
+        "label": "(d)",
+        "text": "It is too big"
+       }
+      ],
+      "page": 2,
+      "answer": "(b) 0 and 1 are enough. Two of one place make one of the next place, so 2 is never needed."
+     },
+     {
+      "number": "5",
+      "text": "How is 66 written in base 3?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2011"
+       },
+       {
+        "label": "(b)",
+        "text": "2101"
+       },
+       {
+        "label": "(c)",
+        "text": "2110"
+       },
+       {
+        "label": "(d)",
+        "text": "2210"
+       }
+      ],
+      "page": 3,
+      "answer": "(c) 2110. 2 × 27 + 1 × 9 + 1 × 3 + 0 × 1 = 66."
+     },
+     {
+      "number": "6",
+      "text": "Which is the largest digit in base 3?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "1"
+       },
+       {
+        "label": "(d)",
+        "text": "9"
+       }
+      ],
+      "page": 3,
+      "answer": "(b) 2. The digits are 0, 1 and 2."
+     },
+     {
+      "number": "7",
+      "text": "How is 100 written in base 3?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3201"
+       },
+       {
+        "label": "(b)",
+        "text": "2333"
+       },
+       {
+        "label": "(c)",
+        "text": "11000"
+       },
+       {
+        "label": "(d)",
+        "text": "10201"
+       }
+      ],
+      "page": 3,
+      "answer": "(d) 10201. 81 + 0 + 2 × 9 + 0 + 1 = 100."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Find the two missing terms: VII, VI, VI, VII, V, VIII, …, …, III, X",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "VI, IX"
+       },
+       {
+        "label": "(b)",
+        "text": "V, VIII"
+       },
+       {
+        "label": "(c)",
+        "text": "IV, IX"
+       },
+       {
+        "label": "(d)",
+        "text": "IV, V"
+       }
+      ],
+      "page": 4,
+      "answer": "(c) IV, IX. Two lists are mixed. One goes down: 7, 6, 5, 4, 3. The other goes up: 6, 7, 8, 9, 10."
+     },
+     {
+      "number": "2",
+      "text": "Each shape in the book has a Roman numeral. Which one is the odd one out?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "triangle with I"
+       },
+       {
+        "label": "(b)",
+        "text": "square with II"
+       },
+       {
+        "label": "(c)",
+        "text": "hexagon with III"
+       },
+       {
+        "label": "(d)",
+        "text": "pentagon with III"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(c) hexagon with III. The numeral is the number of sides minus 2. A hexagon should have IV."
+     },
+     {
+      "number": "3",
+      "text": "A balance goes down on the side of the bigger weight. In which picture of the book is the tilt right?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "picture a: 763 g and DCCLIX g, right side down"
+       },
+       {
+        "label": "(b)",
+        "text": "picture b: 763 g and DCCLIX g, left side down"
+       },
+       {
+        "label": "(c)",
+        "text": "picture c: 631 g and DCXXXVII g, level"
+       },
+       {
+        "label": "(d)",
+        "text": "picture d: 631 g and DCXXXVII g, left side down"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(b) DCCLIX is 759, so the bag of 763 g is heavier and goes down. DCXXXVII is 637, which is more than 631."
+     },
+     {
+      "number": "4",
+      "text": "An abacus shows 3,72,045. Choose a pole A and move one bead from it to a pole with fewer beads. If several poles have fewer beads, use the one that has the most among them. What is the largest number you can make?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3,62,046"
+       },
+       {
+        "label": "(b)",
+        "text": "4,72,035"
+       },
+       {
+        "label": "(c)",
+        "text": "4,72,046"
+       },
+       {
+        "label": "(d)",
+        "text": "4,62,045"
+       }
+      ],
+      "page": 4,
+      "hasFigure": true,
+      "answer": "(b) 4,72,035. Take a bead from the tens pole with 4 beads. The next lower pole is the lakhs pole with 3 beads, so it gets the bead."
+     },
+     {
+      "number": "5",
+      "text": "A machine works with Egyptian numerals. 6 and 10 give 60, 10 and 20 give 200, 3 and 100 give 300. What do six strokes and three arches give?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "18"
+       },
+       {
+        "label": "(b)",
+        "text": "90"
+       },
+       {
+        "label": "(c)",
+        "text": "36"
+       },
+       {
+        "label": "(d)",
+        "text": "180"
+       }
+      ],
+      "page": 5,
+      "hasFigure": true,
+      "answer": "(d) 180. The machine multiplies: 6 × 30 = 180."
+     },
+     {
+      "number": "6",
+      "text": "Use the five clues in the book to find the three-digit code. Some digits are Roman numerals and some are Chinese rod numerals.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "V, rod 4, rod 6"
+       },
+       {
+        "label": "(b)",
+        "text": "rod 5, rod 4, VI"
+       },
+       {
+        "label": "(c)",
+        "text": "rod 4, rod 7, VI"
+       },
+       {
+        "label": "(d)",
+        "text": "rod 4, rod 5, rod 6"
+       }
+      ],
+      "page": 5,
+      "hasFigure": true,
+      "answer": "(b) rod 5, rod 4, VI. From the second clue the last digit is 6, but not as a rod numeral. From the fourth clue VI is right and one more sign is right but in the wrong place. The first clue rules out rod 7, so it is rod 5. The last clue gives 4 as a rod numeral in the middle."
+     },
+     {
+      "number": "7",
+      "text": "In a code I is 1, a circle is 3, an upward triangle is 9, a square is 27 and a downward triangle is 81. How is 208 written?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "two downward triangles, a square, two upward triangles, I"
+       },
+       {
+        "label": "(b)",
+        "text": "two downward triangles, a square, two upward triangles, a circle"
+       },
+       {
+        "label": "(c)",
+        "text": "two downward triangles, a square, an upward triangle, a circle, I"
+       },
+       {
+        "label": "(d)",
+        "text": "two downward triangles, two upward triangles, a circle, I"
+       }
+      ],
+      "page": 5,
+      "hasFigure": true,
+      "answer": "(a) 81 + 81 + 27 + 9 + 9 + 1 = 208."
+     },
+     {
+      "number": "8",
+      "text": "Balls on poles show 56 and 43. Move exactly one ball to any other pole. What is the smallest possible difference between the two numbers?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "11"
+       },
+       {
+        "label": "(d)",
+        "text": "13"
+       }
+      ],
+      "page": 6,
+      "hasFigure": true,
+      "answer": "(b) 2. Move a ball from the ones of 56 to the tens of 43. The numbers become 55 and 53. (Moving one from the tens of 56 to the ones of 43 gives 46 and 44, also 2.)"
+     },
+     {
+      "number": "9",
+      "text": "Sam makes a four-digit password with the rod numerals on two screens. Each digit is greater than the one before. Digits that stand next to each other must come from different screens and from different colours. How many passwords are possible?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "2"
+       },
+       {
+        "label": "(c)",
+        "text": "3"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 6,
+      "hasFigure": true,
+      "answer": "(c) 3. The passwords are 1346, 1467 and 3467."
+     },
+     {
+      "number": "10",
+      "text": "The blocks of Set A show 6, 4, 2 in the first row and 5, 1, 3 in the second row. Set B needs 1, 2, 3 in the first row and 6, 5, 4 in the second row. Only blocks with a common side may be swapped. What is the least number of swaps?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 6,
+      "hasFigure": true,
+      "answer": "(b) 4. We checked all orders of swaps. No way with 3 swaps works, and 4 swaps are enough."
+     }
+    ],
+    "page": 4
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A, B and C stand on a round track as in the book. B runs at half the speed of A and C at twice the speed of A, all in the same direction. Which picture can show A and B when C has finished one full round?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A and B have only changed places"
+       },
+       {
+        "label": "(b)",
+        "text": "A is where B was and B is at the bottom"
+       },
+       {
+        "label": "(c)",
+        "text": "B has not moved and A is at the bottom"
+       },
+       {
+        "label": "(d)",
+        "text": "A and B are together"
+       }
+      ],
+      "page": 7,
+      "hasFigure": true,
+      "answer": "(b) In the time of one round of C, A runs half a round and B runs a quarter of a round."
+     }
+    ],
+    "page": 7
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Why do computers use binary?",
+    "answer": "A tiny switch has two states, on and off. These are easy to store as 1 and 0."
+   },
+   {
+    "question": "How can I check a number in another base?",
+    "answer": "Multiply each digit by the value of its place and add. You must get the number you started with."
+   },
+   {
+    "question": "Did all old number systems have a zero?",
+    "answer": "No. Roman and Egyptian numerals had no zero. The zero with place value came from India."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “A Story of Numbers”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct104.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 9,
+  "chapterTitle": "Quadrilaterals",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Raj coloured a trapezium, a parallelogram, a square and a kite in red, yellow, green and blue. The red shape has no parallel sides. The shape with all angles 90° is not yellow. A shape with two pairs of parallel sides is not green. Which shape is yellow?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Trapezium"
+       },
+       {
+        "label": "(b)",
+        "text": "Parallelogram"
+       },
+       {
+        "label": "(c)",
+        "text": "Square"
+       },
+       {
+        "label": "(d)",
+        "text": "Kite"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) Parallelogram. The kite is red. The square and the parallelogram are not green, so the trapezium is green. The square is not yellow, so it is blue."
+     },
+     {
+      "number": "2",
+      "text": "How many quadrilaterals are in the star-like figure of the book?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "8"
+       },
+       {
+        "label": "(b)",
+        "text": "9"
+       },
+       {
+        "label": "(c)",
+        "text": "10"
+       },
+       {
+        "label": "(d)",
+        "text": "11"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(d) 11. Count the square and its two parts, then the shapes made by the big triangle, and then those made by the small triangle below. There are 3 + 6 + 2 = 11."
+     },
+     {
+      "number": "3",
+      "text": "How many rectangles are in the figure of the book? Count squares too.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "8"
+       },
+       {
+        "label": "(b)",
+        "text": "9"
+       },
+       {
+        "label": "(c)",
+        "text": "10"
+       },
+       {
+        "label": "(d)",
+        "text": "11"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) 10. The outer square is 1. The slanting band gives 3. The two boxes at the bottom right give 3. The top right part, the full strip on the right and the full part to the left of it give 3 more."
+     },
+     {
+      "number": "4",
+      "text": "In the tangram of the book, how many quadrilaterals are made of exactly 3 coloured tiles?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "4"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "2"
+       },
+       {
+        "label": "(d)",
+        "text": "1"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(b) 3. They are the three triangles at the top left, the three triangles at the top right, and the light green and white triangles together with the grey tile."
+     },
+     {
+      "number": "5",
+      "text": "Give each property card of the book to every family it fits: square, rectangle and parallelogram. Which family gets the most cards?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Square family"
+       },
+       {
+        "label": "(b)",
+        "text": "Rectangle family"
+       },
+       {
+        "label": "(c)",
+        "text": "Parallelogram family"
+       },
+       {
+        "label": "(d)",
+        "text": "Both a and c"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(a) Square family. All five properties are true for squares. Rectangles get four and parallelograms get two."
+     },
+     {
+      "number": "6",
+      "text": "R K S P T R P S T P R S K: each letter is a shape (Rhombus, Kite, Square, Parallelogram, Trapezium). How many pairs of letters that stand side by side have shapes whose diagonals bisect each other?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 5. Only S, P and R fit. The pairs are SP, RP, PS, PR and RS."
+     },
+     {
+      "number": "7",
+      "text": "One angle does not belong with these: the angle between the diagonals of a rhombus, an angle of a rectangle, an angle of a square. Which one?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "An angle in a semicircle"
+       },
+       {
+        "label": "(b)",
+        "text": "Half the sum of opposite angles of a cyclic quadrilateral"
+       },
+       {
+        "label": "(c)",
+        "text": "Each angle of an equilateral triangle"
+       },
+       {
+        "label": "(d)",
+        "text": "The angle opposite the hypotenuse in a right triangle"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) It is 60°. All the others are 90°."
+     },
+     {
+      "number": "8",
+      "text": "Two identical shapes are joined along a side. With which shape can you never get a quadrilateral?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Triangle"
+       },
+       {
+        "label": "(b)",
+        "text": "Rhombus"
+       },
+       {
+        "label": "(c)",
+        "text": "Trapezium"
+       },
+       {
+        "label": "(d)",
+        "text": "Pentagon"
+       }
+      ],
+      "page": 2,
+      "answer": "(d) Pentagon. Two triangles, two rhombuses or two trapeziums can give a parallelogram."
+     },
+     {
+      "number": "9",
+      "text": "Lay the triangle sheet on the rectangle sheet of the book so that the red points meet. How many quadrilaterals can you see?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 5. The rectangle and its two parts are 3. The slanting side cuts a trapezium from the right part. The left part with the whole triangle makes one more trapezium."
+     },
+     {
+      "number": "10",
+      "text": "Paul and Sam start from different places and walk the same distance in opposite directions on parallel paths. Then each walks straight to the starting point of the other. What is certain about the shape of both paths together?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "It is a rectangle"
+       },
+       {
+        "label": "(b)",
+        "text": "It has no lines of symmetry"
+       },
+       {
+        "label": "(c)",
+        "text": "Opposite sides have the same length"
+       },
+       {
+        "label": "(d)",
+        "text": "Both a and c"
+       }
+      ],
+      "page": 3,
+      "answer": "(c) The shape has one pair of sides that are parallel and equal, so it is a parallelogram. It need not be a rectangle."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Clicking a circle on Board Y changes its colour. What is the least number of clicks that makes Board Y the mirror image of Board X?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "4"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(d) 4. In the mirror image left and right change. Two circles in the first row and two in the last row are different."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is every square a rhombus?",
+    "answer": "Yes. A rhombus has four equal sides, and a square has them too, with right angles as well."
+   },
+   {
+    "question": "Is a trapezium a parallelogram?",
+    "answer": "Not in general. It needs only one pair of parallel sides. A parallelogram needs two."
+   },
+   {
+    "question": "How do I count shapes without mistakes?",
+    "answer": "Give the small parts numbers. List shapes of one part, two parts and so on."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Quadrilaterals”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct105.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 10,
+  "chapterTitle": "Number Play",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A, B, C, D and E are five whole numbers. In order they go up by 8 and the smallest is 16. A is the least and D the greatest. B is greater than E and less than C. Which one is divisible by 32?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A"
+       },
+       {
+        "label": "(b)",
+        "text": "B"
+       },
+       {
+        "label": "(c)",
+        "text": "C"
+       },
+       {
+        "label": "(d)",
+        "text": "E"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) B. The order is A = 16, E = 24, B = 32, C = 40, D = 48."
+     },
+     {
+      "number": "2",
+      "text": "Three bulbs glow when the number is divisible by their own divisor. From the table of the book the divisors are 6 for A, 4 for B and 7 for C. Which bulbs glow for 56?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "A and C"
+       },
+       {
+        "label": "(b)",
+        "text": "Only B"
+       },
+       {
+        "label": "(c)",
+        "text": "B and C"
+       },
+       {
+        "label": "(d)",
+        "text": "A and B"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) B and C. 4 and 7 divide 56, but 6 does not."
+     },
+     {
+      "number": "3",
+      "text": "Use the digits 1, 2, 3, 5, 7, 8 and 9 to write the largest six-digit number divisible by 9, without repeating a digit. In the book's box each digit has an arrow. In which places are the digits whose arrow points to a greater digit?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Hundreds and ones"
+       },
+       {
+        "label": "(b)",
+        "text": "Ones and tens"
+       },
+       {
+        "label": "(c)",
+        "text": "Thousands and tens"
+       },
+       {
+        "label": "(d)",
+        "text": "Ones and thousands"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(d) Ones and thousands. The digits add up to 35, so leave out 8. The number is 975321. 5 points to 7 and 1 points to 7."
+     },
+     {
+      "number": "4",
+      "text": "Two different two-digit numbers are divisible by 9, but neither is a multiple of 18. What is the least possible sum?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "45"
+       },
+       {
+        "label": "(b)",
+        "text": "72"
+       },
+       {
+        "label": "(c)",
+        "text": "63"
+       },
+       {
+        "label": "(d)",
+        "text": "54"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 72. The smallest odd multiples of 9 with two digits are 27 and 45."
+     },
+     {
+      "number": "5",
+      "text": "Multiples of 4 go in Box 1 and multiples of 6 in Box 2. A multiple of both goes in both boxes. Find the ratio of black circles in Box 1 to white circles in Box 2.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2 : 1"
+       },
+       {
+        "label": "(b)",
+        "text": "3 : 2"
+       },
+       {
+        "label": "(c)",
+        "text": "5 : 2"
+       },
+       {
+        "label": "(d)",
+        "text": "5 : 3"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 5 : 2. The black multiples of 4 are 16, 36, 32, 28 and 96. The white multiples of 6 are 12 and 24."
+     },
+     {
+      "number": "6",
+      "text": "Two different numbers from 2 to 24 are multiplied and the product is divided by 25. Ashish wins if the remainder is more than 14. What is the least sum of the two numbers for which he wins?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "7"
+       },
+       {
+        "label": "(b)",
+        "text": "8"
+       },
+       {
+        "label": "(c)",
+        "text": "9"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 2,
+      "answer": "(b) 8. 3 × 5 = 15 has the remainder 15. With a sum of 7 or less the product is at most 12."
+     },
+     {
+      "number": "7",
+      "text": "The even numbers 2 to 12 are on the faces of a die. No two multiples of 4 are opposite each other. Opposite faces always add up to more than 10. Which pair is on opposite faces?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "8 and 10"
+       },
+       {
+        "label": "(b)",
+        "text": "12 and 6"
+       },
+       {
+        "label": "(c)",
+        "text": "2 and 12"
+       },
+       {
+        "label": "(d)",
+        "text": "It cannot be known"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 2 and 12. Opposite 4, 8 and 12 are 2, 6 and 10. Only 12 makes more than 10 with 2."
+     },
+     {
+      "number": "8",
+      "text": "In 2020 Simran's age was a multiple of 6. In 2024 it was a multiple of 11. Which could be the age in 2024?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "11 years"
+       },
+       {
+        "label": "(b)",
+        "text": "22 years"
+       },
+       {
+        "label": "(c)",
+        "text": "33 years"
+       },
+       {
+        "label": "(d)",
+        "text": "44 years"
+       }
+      ],
+      "page": 2,
+      "answer": "(b) 22 years. Four years earlier the age was 18."
+     },
+     {
+      "number": "9",
+      "text": "The middle one of five even numbers in a row is 5p. Exactly two of them are divisible by 4 and only one by 5. Which value can p have?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 2,
+      "answer": "(a) 2. The numbers are 6, 8, 10, 12 and 14. With p = 4 the middle is 20, and 16, 20 and 24 are all divisible by 4. With 3 or 5 the middle is odd."
+     },
+     {
+      "number": "10",
+      "text": "MN × 6 = PQN. M, N, P and Q are different digits and none is 0. What is the smallest value of P + M?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "1"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 3,
+      "answer": "(a) 3. 26 × 6 = 156 gives P = 1 and M = 2. Two different digits cannot add up to less than 3."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "There are 9 switches in a row: 3 for lights and 6 for fans. Between two lights that follow each other there are exactly two fan switches. The last one on the right is not a light and the first one on the left is not a fan. Which is certainly a light switch?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2nd from the left"
+       },
+       {
+        "label": "(b)",
+        "text": "3rd from the left"
+       },
+       {
+        "label": "(c)",
+        "text": "6th from the right"
+       },
+       {
+        "label": "(d)",
+        "text": "5th from the left"
+       }
+      ],
+      "page": 3,
+      "answer": "(c) 6th from the right. The lights are the 1st, 4th and 7th from the left. The 4th from the left is the 6th from the right."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do I test a number for divisibility by 6?",
+    "answer": "It must be even, and the sum of its digits must be divisible by 3."
+   },
+   {
+    "question": "Is 0 a multiple of 4?",
+    "answer": "Yes, because 4 × 0 = 0. Puzzles often say \"natural numbers\" to leave it out."
+   },
+   {
+    "question": "What helps in letter puzzles like MN × 6?",
+    "answer": "Look at the last digit first. N × 6 must end in N, so N is 2, 4, 6 or 8."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Number Play”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct106.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 11,
+  "chapterTitle": "We Distribute Yet Things Multiply",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A chain grows like this: 1; then 1, 2; then 1, 2, 6; then 1, 2, 6, 24. Which number is added next?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "120"
+       },
+       {
+        "label": "(b)",
+        "text": "100"
+       },
+       {
+        "label": "(c)",
+        "text": "110"
+       },
+       {
+        "label": "(d)",
+        "text": "130"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(a) 120. Multiply by 2, 3, 4 and then 5. 24 × 5 = 120."
+     },
+     {
+      "number": "2",
+      "text": "a² + b² is on one side of a scale and (a + b)² on the other. a and b are whole numbers. What is right?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "It balances only when one of them is 0"
+       },
+       {
+        "label": "(b)",
+        "text": "It always balances"
+       },
+       {
+        "label": "(c)",
+        "text": "It balances only when a = b = 1"
+       },
+       {
+        "label": "(d)",
+        "text": "It balances only for one-digit natural numbers"
+       }
+      ],
+      "page": 1,
+      "answer": "(a) The right side has 2ab more. That part is 0 only if a or b is 0."
+     },
+     {
+      "number": "3",
+      "text": "Set k has k marbles, for k from 1 to 49. A marble in set 49 costs ₹1, in set 48 ₹2, in set 47 ₹3 and so on. What is the difference between the highest and the lowest price of a set?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "49² − 25²"
+       },
+       {
+        "label": "(b)",
+        "text": "25² − 7²"
+       },
+       {
+        "label": "(c)",
+        "text": "49² − 7²"
+       },
+       {
+        "label": "(d)",
+        "text": "50² − 25²"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 25² − 7². Set k costs k × (50 − k). The highest is 25 × 25 and the lowest is 1 × 49 = 7²."
+     },
+     {
+      "number": "4",
+      "text": "A merchant has 19² − 1 coins. The number of children is the number of different prime factors of 30. Each child gets 4 packs of 6 coins. If more than half of the coins are left, each child gets 3 more packs of 6. Which expression shows the coins left at the end?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "(19² − 1) − 3(6 × 4)"
+       },
+       {
+        "label": "(b)",
+        "text": "(19² − 1) − 3(6 × 4 + 3 × 6)"
+       },
+       {
+        "label": "(c)",
+        "text": "(19² − 1) − 3(6 × 4 − 3(3 × 6))"
+       },
+       {
+        "label": "(d)",
+        "text": "(19² − 1) − 5(6 × 4 + 3 × 6)"
+       }
+      ],
+      "page": 1,
+      "answer": "(b) 30 has 3 prime factors: 2, 3 and 5. After the first round 360 − 72 = 288 coins are left, which is more than 180. So the second round also takes place. 234 coins remain."
+     },
+     {
+      "number": "5",
+      "text": "XY is a two-digit number with different digits. The sum of its digits is added to it and the result is divisible by 3. What is certainly true?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "X is a multiple of 3"
+       },
+       {
+        "label": "(b)",
+        "text": "Y is a multiple of 3"
+       },
+       {
+        "label": "(c)",
+        "text": "X + Y is a multiple of 3"
+       },
+       {
+        "label": "(d)",
+        "text": "None of these"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) The result is 10X + Y + X + Y = 11X + 2Y = 9X + 2(X + Y). So 2(X + Y), and then X + Y, must be a multiple of 3."
+     },
+     {
+      "number": "6",
+      "text": "A, B and C are different digits from 1 to 9 and A + B × C = 25. How many digits can A not be?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3"
+       },
+       {
+        "label": "(b)",
+        "text": "4"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "6"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) 5. A can be 1 (3 × 8), 4 (3 × 7), 7 (2 × 9) or 9 (2 × 8). It cannot be 2, 3, 5, 6 or 8."
+     },
+     {
+      "number": "7",
+      "text": "A grid is cut by a red line. A grid with 5 rows cut after 2 of its 6 columns is written (5 × 2) + (5 × 4). A grid has 6 rows and 5 columns and is cut after 2 columns. How is it written?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "(2 × 4) + (2 × 6)"
+       },
+       {
+        "label": "(b)",
+        "text": "(6 × 3) + (6 × 4)"
+       },
+       {
+        "label": "(c)",
+        "text": "(1 × 6) + (1 × 4)"
+       },
+       {
+        "label": "(d)",
+        "text": "(6 × 2) + (6 × 3)"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(d) (6 × 2) + (6 × 3). Together this is 6 × 5 = 30."
+     },
+     {
+      "number": "8",
+      "text": "Three painters paint 3 rooms on each working day. The job starts on a Monday and lasts 50 days. A rests on Saturdays and Sundays, B rests on every 5th day and C works every day. Which expression gives the total number of rooms?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "3 × 50"
+       },
+       {
+        "label": "(b)",
+        "text": "3 × (3 × 50)"
+       },
+       {
+        "label": "(c)",
+        "text": "3 × (36 + 40 + 50)"
+       },
+       {
+        "label": "(d)",
+        "text": "3 × 3 × (36 + 40 + 50)"
+       }
+      ],
+      "page": 2,
+      "answer": "(c) A works 36 days, B works 40 days and C works 50 days."
+     },
+     {
+      "number": "9",
+      "text": "150 people get on a train at A. At B 60 get on and 80 get off. At C 70 get on and 50 get off. All get off at D. A ticket costs ₹1 from A to B, ₹2 from B to C and ₹1 from C to D. Which expression gives the total?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "(150 × 1) + (70 × 3) + (60 × 2) + (80 × 1)"
+       },
+       {
+        "label": "(b)",
+        "text": "(150 × 1) + (70 × 2) + (60 × 1) + (80 × 1)"
+       },
+       {
+        "label": "(c)",
+        "text": "(150 × 1) + (70 × 1) + (60 × 2) + (80 × 1)"
+       },
+       {
+        "label": "(d)",
+        "text": "(150 × 1) + (70 × 3) + (60 × 1) + (80 × 1)"
+       }
+      ],
+      "page": 2,
+      "answer": "(a) It gives ₹560. Check it another way: 150 people travel from A to B, 130 from B to C and 150 from C to D. 150 + 260 + 150 = 560."
+     },
+     {
+      "number": "10",
+      "text": "2(pq + rs) is coded as PQ_2_RS and 3(kl + mn) as KL_3_MN. Simplify (a + b)(c + d) − (a − b)(c − d). What is its code?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "AC_2_BD"
+       },
+       {
+        "label": "(b)",
+        "text": "AD_3_BC"
+       },
+       {
+        "label": "(c)",
+        "text": "AB_2_CD"
+       },
+       {
+        "label": "(d)",
+        "text": "AD_2_BC"
+       }
+      ],
+      "page": 3,
+      "answer": "(d) AD_2_BC. ac and bd cancel. ad + ad + bc + bc = 2(ad + bc)."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Two coins lie in different rows and columns of a 4 × 4 grid. A is in row 1, column 1. C is in row 2, column 3. B is in row 4, column 2. No coin is in A's column, but one is in A's row. No coin is in B's row, but one is in B's column. No coin is in C's row, but one is in C's column. Where can there be no coin?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "row 1, column 2"
+       },
+       {
+        "label": "(b)",
+        "text": "row 1, column 3"
+       },
+       {
+        "label": "(c)",
+        "text": "row 1, column 4"
+       },
+       {
+        "label": "(d)",
+        "text": "row 3, column 2"
+       }
+      ],
+      "page": 3,
+      "hasFigure": true,
+      "answer": "(c) row 1, column 4. One coin is in column 2 and the other in column 3, so column 4 has none. The rows are 1 and 3."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is (a + b)² the same as a² + b²?",
+    "answer": "No. (a + b)² = a² + 2ab + b². Try a = 1 and b = 2: 9 is not 5."
+   },
+   {
+    "question": "Why is it called distributive?",
+    "answer": "The number outside is given, or distributed, to every term inside the bracket."
+   },
+   {
+    "question": "How can I check my expansion?",
+    "answer": "Put small numbers in place of the letters and work out both sides."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “We Distribute Yet Things Multiply”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct107.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 12,
+  "chapterTitle": "Proportional Reasoning",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Chapter questions",
+    "questions": [
+     {
+      "number": "1",
+      "text": "The number of bananas is one third of the cherries and twice the apples. There are 4 more strawberries than apples. All the numbers are even and less than 15. For every 3 strawberries there are 6 of which fruit?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Bananas"
+       },
+       {
+        "label": "(b)",
+        "text": "Apples"
+       },
+       {
+        "label": "(c)",
+        "text": "Cherries"
+       },
+       {
+        "label": "(d)",
+        "text": "All of these"
+       }
+      ],
+      "page": 1,
+      "answer": "(c) Cherries. There are 2 apples, 4 bananas, 12 cherries and 6 strawberries. 6 : 12 = 3 : 6."
+     },
+     {
+      "number": "2",
+      "text": "A : B and C : D are equal ratios of four different one-digit numbers. A is 2 less than C, and D is 3 times B. What is the greatest difference between any two of them?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "2"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "4"
+       },
+       {
+        "label": "(d)",
+        "text": "5"
+       }
+      ],
+      "page": 1,
+      "answer": "(d) 5. C must be 3 times A, so A = 1 and C = 3. Then B = 2 and D = 6. 6 − 1 = 5."
+     },
+     {
+      "number": "3",
+      "text": "15 litres of water are added to a mixture of milk and water. Now there are 120 litres, and milk and water differ by as little as possible. Then 35 litres of the first mixture are added. What is the ratio of milk to water now?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1 : 1"
+       },
+       {
+        "label": "(b)",
+        "text": "5 : 6"
+       },
+       {
+        "label": "(c)",
+        "text": "15 : 16"
+       },
+       {
+        "label": "(d)",
+        "text": "16 : 15"
+       }
+      ],
+      "page": 1,
+      "answer": "(d) 16 : 15. After the water there are 60 litres of each. So the first mixture had 60 and 45 litres, which is 4 : 3. 35 litres of it have 20 of milk and 15 of water. 80 : 75 = 16 : 15."
+     },
+     {
+      "number": "4",
+      "text": "A, B, C, D, E and F stand at positions 1 to 6. The positions of A and C are in the ratio 1 : 2. E is at an end. F has an odd position. B is next to D. The ratio of the positions D : E equals C : B. Where is F?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1"
+       },
+       {
+        "label": "(b)",
+        "text": "3"
+       },
+       {
+        "label": "(c)",
+        "text": "5"
+       },
+       {
+        "label": "(d)",
+        "text": "It cannot be known"
+       }
+      ],
+      "page": 1,
+      "answer": "(c) 5. A is at 1, C at 2 and E at 6. D × B = 6 × 2 = 12, so D and B are at 3 and 4. Position 5 is left."
+     },
+     {
+      "number": "5",
+      "text": "Count the shapes in the picture of the book. The ratio of red squares to blue triangles is equal to which ratio?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "green triangles : blue pentagons"
+       },
+       {
+        "label": "(b)",
+        "text": "red stars : green circles"
+       },
+       {
+        "label": "(c)",
+        "text": "green triangles : red rings"
+       },
+       {
+        "label": "(d)",
+        "text": "red stars : blue rings"
+       }
+      ],
+      "page": 1,
+      "hasFigure": true,
+      "answer": "(c) There are 3 red squares and 6 blue triangles, which is 1 : 2. There are 5 green triangles and 10 red rings, also 1 : 2."
+     },
+     {
+      "number": "6",
+      "text": "In the figure of the book, find the ratio of white rectangles to rectangles that are only partly shaded. Count squares too.",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1 : 2"
+       },
+       {
+        "label": "(b)",
+        "text": "5 : 6"
+       },
+       {
+        "label": "(c)",
+        "text": "5 : 7"
+       },
+       {
+        "label": "(d)",
+        "text": "4 : 7"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(c) 5 : 7. There are 5 rectangles with only white parts and 7 with both grey and white parts."
+     },
+     {
+      "number": "7",
+      "text": "Three children have ages in the ratio 2 : 3 : 4. Each gets ₹5 less than their age, ₹30 in all. What is the least whole amount to add so that their money is in the ratio of their ages?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "₹4"
+       },
+       {
+        "label": "(b)",
+        "text": "₹6"
+       },
+       {
+        "label": "(c)",
+        "text": "₹8"
+       },
+       {
+        "label": "(d)",
+        "text": "₹12"
+       }
+      ],
+      "page": 2,
+      "answer": "(b) ₹6. The ages are 10, 15 and 20, so they have ₹5, ₹10 and ₹15. The next amounts in the ratio 2 : 3 : 4 are ₹8, ₹12 and ₹16. That is ₹36, which is ₹6 more."
+     },
+     {
+      "number": "8",
+      "text": "A clock shows HH : MM, with hours up to 12 and minutes up to 59. How often is HH : MM equal to 1 : y, where y is a one-digit number from 1 to 9?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "49"
+       },
+       {
+        "label": "(b)",
+        "text": "89"
+       },
+       {
+        "label": "(c)",
+        "text": "81"
+       },
+       {
+        "label": "(d)",
+        "text": "101"
+       }
+      ],
+      "page": 2,
+      "answer": "(b) 89. Hours 1 to 6 have 9 times each, which is 54. Hours 7 to 12 have 8, 7, 6, 5, 5 and 4, which is 35. 54 + 35 = 89."
+     },
+     {
+      "number": "9",
+      "text": "The prices of an apple and a mango are in the ratio 3 : 5, and each is a whole number of rupees greater than 10. A pack has apples and mangoes in the ratio 1 : 3, both multiples of 4. Ten customers pay ₹8064 in all. What is the greatest number of packs that one customer can have?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "24"
+       },
+       {
+        "label": "(b)",
+        "text": "18"
+       },
+       {
+        "label": "(c)",
+        "text": "21"
+       },
+       {
+        "label": "(d)",
+        "text": "19"
+       }
+      ],
+      "page": 2,
+      "answer": "(d) 19. The lowest prices are ₹12 and ₹20. The smallest pack has 4 apples and 12 mangoes and costs ₹288. 8064 ÷ 288 = 28 packs. If nine customers buy one pack each, the tenth buys 19."
+     },
+     {
+      "number": "10",
+      "text": "Two numbers are marked on a number line. 4 and 6 are shown as 2 grey and 3 white parts, 6 and 18 as 1 grey and 3 white parts. How are 4 and 16 shown?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "1 grey and 3 white parts"
+       },
+       {
+        "label": "(b)",
+        "text": "1 grey and 2 white parts"
+       },
+       {
+        "label": "(c)",
+        "text": "2 grey and 4 white parts"
+       },
+       {
+        "label": "(d)",
+        "text": "1 grey and 4 white parts"
+       }
+      ],
+      "page": 2,
+      "hasFigure": true,
+      "answer": "(d) 4 : 16 = 1 : 4."
+     }
+    ],
+    "page": 1
+   },
+   {
+    "heading": "The Thinking Spot",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Four blocks with a triangle, a rectangle, a star and a circle are stacked. At least 2 blocks are below the circle. At least 1 block is above the triangle. The rectangle is just above the star. How many arrangements are possible?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "0"
+       },
+       {
+        "label": "(b)",
+        "text": "1"
+       },
+       {
+        "label": "(c)",
+        "text": "2"
+       },
+       {
+        "label": "(d)",
+        "text": "3"
+       }
+      ],
+      "page": 3,
+      "answer": "(c) 2. From top to bottom: circle, rectangle, star, triangle, or circle, triangle, rectangle, star."
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Does a ratio tell the real numbers?",
+    "answer": "No. 1 : 2 can be 5 and 10 or 50 and 100. You need one more fact."
+   },
+   {
+    "question": "How do I check if two ratios are equal?",
+    "answer": "Write both in the simplest form, or compare the cross products."
+   },
+   {
+    "question": "Can I add the same number to both parts of a ratio?",
+    "answer": "That usually changes the ratio. Multiply or divide both parts by the same number instead."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Proportional Reasoning”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct108.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 13,
+  "chapterTitle": "AI Project Lifecycle",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "A. Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What does AI learn from?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Magic"
+       },
+       {
+        "label": "(b)",
+        "text": "Luck"
+       },
+       {
+        "label": "(c)",
+        "text": "Data"
+       },
+       {
+        "label": "(d)",
+        "text": "Guessing"
+       }
+      ],
+      "page": 8,
+      "answer": "(c) Data"
+     },
+     {
+      "number": "2",
+      "text": "What is the problem that a spam detector has to solve?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Sending emails"
+       },
+       {
+        "label": "(b)",
+        "text": "Writing emails"
+       },
+       {
+        "label": "(c)",
+        "text": "Deleting all emails"
+       },
+       {
+        "label": "(d)",
+        "text": "Finding out which emails are spam"
+       }
+      ],
+      "page": 8,
+      "answer": "(d) Finding out which emails are spam"
+     },
+     {
+      "number": "3",
+      "text": "Which stage of the project cycle comes first?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Defining the problem"
+       },
+       {
+        "label": "(b)",
+        "text": "Data collection"
+       },
+       {
+        "label": "(c)",
+        "text": "Model development"
+       },
+       {
+        "label": "(d)",
+        "text": "Model deployment"
+       }
+      ],
+      "page": 8,
+      "answer": "(a) Defining the problem"
+     },
+     {
+      "number": "4",
+      "text": "A model is right for 8 out of 10 spam emails. What is its accuracy?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "50%"
+       },
+       {
+        "label": "(b)",
+        "text": "20%"
+       },
+       {
+        "label": "(c)",
+        "text": "80%"
+       },
+       {
+        "label": "(d)",
+        "text": "100%"
+       }
+      ],
+      "page": 8,
+      "answer": "(c) 80%. 8 ÷ 10 × 100 = 80."
+     },
+     {
+      "number": "5",
+      "text": "Why does an AI model get better?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "It thinks like a human"
+       },
+       {
+        "label": "(b)",
+        "text": "It has feelings"
+       },
+       {
+        "label": "(c)",
+        "text": "New data is added"
+       },
+       {
+        "label": "(d)",
+        "text": "It gets angry"
+       }
+      ],
+      "page": 8,
+      "answer": "(c) New data is added and it is trained again."
+     }
+    ],
+    "page": 8
+   },
+   {
+    "heading": "B. Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "AI learns by finding ……… in data.",
+      "type": "fill_blank",
+      "page": 8,
+      "answer": "patterns"
+     },
+     {
+      "number": "2",
+      "text": "An AI project follows a ……… cycle.",
+      "type": "fill_blank",
+      "page": 8,
+      "answer": "life (the project lifecycle)"
+     },
+     {
+      "number": "3",
+      "text": "Spam emails often contain suspicious ……… .",
+      "type": "fill_blank",
+      "page": 8,
+      "answer": "links (or words)"
+     },
+     {
+      "number": "4",
+      "text": "After testing, we ……… the system.",
+      "type": "fill_blank",
+      "page": 8,
+      "answer": "deploy (after improving it, if that is needed)"
+     },
+     {
+      "number": "5",
+      "text": "AI cannot work without ……… .",
+      "type": "fill_blank",
+      "page": 8,
+      "answer": "data"
+     }
+    ],
+    "page": 8
+   },
+   {
+    "heading": "C. Short answers",
+    "questions": [
+     {
+      "number": "1",
+      "text": "How does AI learn?",
+      "type": "short",
+      "page": 8,
+      "answer": "It studies many examples, finds patterns in them and uses these patterns to predict or decide. With more good examples it gets better."
+     },
+     {
+      "number": "2",
+      "text": "Why is it important to define the problem first?",
+      "type": "short",
+      "page": 8,
+      "answer": "It tells us the goal, the data we need and whether AI is needed at all. A simple rule may be enough."
+     },
+     {
+      "number": "3",
+      "text": "What happens in the testing stage?",
+      "type": "short",
+      "page": 8,
+      "answer": "The model gets new examples that it has not seen. We count the right answers and find the accuracy. If it is low, we improve the model."
+     },
+     {
+      "number": "4",
+      "text": "What is accuracy in AI?",
+      "type": "short",
+      "page": 8,
+      "answer": "It is the share of right predictions out of all predictions, often in percent. 7 right out of 10 is 70%."
+     },
+     {
+      "number": "5",
+      "text": "Give one real example of an AI project.",
+      "type": "short",
+      "page": 9,
+      "answer": "A spam filter in an email app. A voice assistant, face unlock or a system that suggests songs is also right."
+     }
+    ],
+    "page": 8
+   },
+   {
+    "heading": "D. Think and apply",
+    "questions": [
+     {
+      "number": "1",
+      "text": "You want to build an AI system that finds fake news. What will you do in each stage: define the problem, collect data, test the tool, reflect and improve?",
+      "type": "long",
+      "page": 9,
+      "answer": "Define: decide if a news item is likely to be true or false. Collect: gather many true and false news items from checked sources and label them. Test: give it new items and find the accuracy. Improve: look at the mistakes, add more kinds of news, train again, and let people check doubtful items."
+     },
+     {
+      "number": "2",
+      "text": "A delivery is on time if the distance is less than 10 km, the weather is clear, traffic is low and the partner is experienced. Order 05: 8 km, clear, low, experienced. Order 06: 18 km, rainy, high, new. Fill in the final status of both.",
+      "type": "short",
+      "page": 9,
+      "answer": "Order 05: on time, because all four conditions are met. Order 06: late."
+     }
+    ],
+    "page": 9
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Does every project need AI?",
+    "answer": "No. If a fixed rule does the job, a timer or a simple program is cheaper and easier."
+   },
+   {
+    "question": "Why must test data be new?",
+    "answer": "If the model has seen the examples before, it may only remember them. New data shows if it has learned."
+   },
+   {
+    "question": "Is a model finished once it is in use?",
+    "answer": "No. People must watch it, because the world changes and accuracy can fall."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “AI Project Lifecycle”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct109.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 14,
+  "chapterTitle": "Artificial Intelligence and Its Applications",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "A. Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "How does AI help to protect the environment?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "By counting wild animals"
+       },
+       {
+        "label": "(b)",
+        "text": "By predicting pollution"
+       },
+       {
+        "label": "(c)",
+        "text": "By finding plastic waste"
+       },
+       {
+        "label": "(d)",
+        "text": "In all these ways"
+       }
+      ],
+      "page": 13,
+      "answer": "(d) In all these ways"
+     },
+     {
+      "number": "2",
+      "text": "What do no-code AI tools let you do?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Program AI models in code"
+       },
+       {
+        "label": "(b)",
+        "text": "Train AI models without coding"
+       },
+       {
+        "label": "(c)",
+        "text": "Study only text"
+       },
+       {
+        "label": "(d)",
+        "text": "Replace teachers completely"
+       }
+      ],
+      "page": 13,
+      "answer": "(b) Train AI models without coding"
+     },
+     {
+      "number": "3",
+      "text": "What does AI study to predict future health risks?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Favourite films"
+       },
+       {
+        "label": "(b)",
+        "text": "Medical history and habits of life"
+       },
+       {
+        "label": "(c)",
+        "text": "Posts on social media"
+       },
+       {
+        "label": "(d)",
+        "text": "Holiday places"
+       }
+      ],
+      "page": 13,
+      "answer": "(b) Medical history and habits of life"
+     },
+     {
+      "number": "4",
+      "text": "Which problem can AI help to solve with satellite pictures of rivers and oceans?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Soil damage"
+       },
+       {
+        "label": "(b)",
+        "text": "Plastic pollution"
+       },
+       {
+        "label": "(c)",
+        "text": "Air pollution"
+       },
+       {
+        "label": "(d)",
+        "text": "Water shortage"
+       }
+      ],
+      "page": 13,
+      "answer": "(b) Plastic pollution"
+     },
+     {
+      "number": "5",
+      "text": "Which is an example of AI in a smart home?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Self-driving cars"
+       },
+       {
+        "label": "(b)",
+        "text": "Appliances that follow your voice"
+       },
+       {
+        "label": "(c)",
+        "text": "Counting wild animals"
+       },
+       {
+        "label": "(d)",
+        "text": "Predicting illness"
+       }
+      ],
+      "page": 13,
+      "answer": "(b) Appliances that follow your voice"
+     }
+    ],
+    "page": 13
+   },
+   {
+    "heading": "B. Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "AI-powered ……… can answer health questions and remind patients about medicine.",
+      "type": "fill_blank",
+      "page": 13,
+      "answer": "chatbots (virtual health assistants)"
+     },
+     {
+      "number": "2",
+      "text": "Satellites and sensors help AI to find ……… pollution in oceans and rivers.",
+      "type": "fill_blank",
+      "page": 13,
+      "answer": "plastic"
+     },
+     {
+      "number": "3",
+      "text": "AI in education can give ……… learning that fits each student.",
+      "type": "fill_blank",
+      "page": 13,
+      "answer": "personalised"
+     },
+     {
+      "number": "4",
+      "text": "Wearable devices let AI do ……… patient monitoring.",
+      "type": "fill_blank",
+      "page": 13,
+      "answer": "remote"
+     },
+     {
+      "number": "5",
+      "text": "Platforms such as ……… let students train AI models without coding.",
+      "type": "fill_blank",
+      "page": 13,
+      "answer": "Teachable Machine (Machine Learning for Kids is also right)"
+     }
+    ],
+    "page": 13
+   },
+   {
+    "heading": "C. Short answers",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two ways in which AI helps the environment.",
+      "type": "short",
+      "page": 13,
+      "answer": "It finds plastic dumps in satellite pictures, and it predicts bad air so that people can act early. Sorting waste, watching wildlife and checking soil are also right."
+     },
+     {
+      "number": "2",
+      "text": "How does AI help doctors to find an illness?",
+      "type": "short",
+      "page": 14,
+      "answer": "It studies X-rays and scans, marks places that look unusual and finds patients at risk. The doctor checks this and decides."
+     },
+     {
+      "number": "3",
+      "text": "Give one example of AI in a smart home.",
+      "type": "short",
+      "page": 14,
+      "answer": "Lights and fans that switch on by voice. A camera that sends an alert when something unusual happens is also right."
+     },
+     {
+      "number": "4",
+      "text": "What is good about personalised learning?",
+      "type": "short",
+      "page": 14,
+      "answer": "Each student gets lessons and practice at the right level and speed, with quick feedback."
+     },
+     {
+      "number": "5",
+      "text": "What does AI do in farming?",
+      "type": "short",
+      "page": 14,
+      "answer": "It helps with weather advice, watering, fertiliser and finding pests from photos. Farmers save water and money and can act early."
+     }
+    ],
+    "page": 13
+   },
+   {
+    "heading": "D. Think and apply",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Plan a simple AI project with a no-code tool to sort waste in your school. What steps would you follow?",
+      "type": "long",
+      "page": 14,
+      "answer": "Decide the classes: plastic, paper and organic. Take 20 to 30 varied photos of each. Upload and label them and train the model. Test it with new waste. Look at the mistakes, add photos and train again. Then place it near the bins with a helper to check it."
+     },
+     {
+      "number": "2",
+      "text": "How can AI predict and help to prevent a water shortage in your area?",
+      "type": "short",
+      "page": 14,
+      "answer": "It can study rainfall, water levels and how much water people use, and warn early. People can then store rainwater, repair leaks and share water fairly."
+     },
+     {
+      "number": "3",
+      "text": "How could AI help students who find mathematics hard?",
+      "type": "short",
+      "page": 14,
+      "answer": "It can find the step where a student goes wrong, give easier questions first, explain in another way and tell the teacher who needs help."
+     },
+     {
+      "number": "4",
+      "text": "If you were a farmer, how would you use AI for a better crop and healthy soil?",
+      "type": "short",
+      "page": 14,
+      "answer": "I would use soil tests and weather advice to give only the water and fertiliser that are needed, send photos of sick leaves to find pests early, and change crops as advised."
+     }
+    ],
+    "page": 14
+   },
+   {
+    "heading": "Hands-on activities",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Use a no-code tool to train a model for plastic, paper and organic waste. Test it with new items. Which kind does it know best and which kinds does it mix up?",
+      "type": "activity",
+      "page": 11
+     },
+     {
+      "number": "2",
+      "text": "Train a sound model for the words start, stop and help, with a class for background noise. Test it with the voices of your family.",
+      "type": "activity",
+      "page": 11
+     }
+    ],
+    "page": 11
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Does AI replace doctors?",
+    "answer": "No. It gives information quickly. The doctor looks at the whole person and decides."
+   },
+   {
+    "question": "Do I need to know programming for the activities?",
+    "answer": "No. In a no-code tool you give examples and click a button. You need a grown-up's permission to use the site."
+   },
+   {
+    "question": "How many photos do I need for each class?",
+    "answer": "The book suggests 20 to 30. Take them from different sides and in different light."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Artificial Intelligence and Its Applications”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct110.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 15,
+  "chapterTitle": "Data and Fairness in AI",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "Think about it",
+    "questions": [
+     {
+      "number": "1",
+      "text": "A model is trained with many photos of cricket bats and few of badminton rackets. For which will it work better?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Cricket bats"
+       },
+       {
+        "label": "(b)",
+        "text": "The same for both"
+       },
+       {
+        "label": "(c)",
+        "text": "Badminton rackets"
+       }
+      ],
+      "page": 2,
+      "answer": "(a) Cricket bats. It has seen many more examples of them."
+     },
+     {
+      "number": "2",
+      "text": "In a school 55 boys and 15 girls enjoyed cricket, and 10 boys and 20 girls enjoyed badminton. What may the AI suggest to a new girl? Is this about her ability?",
+      "type": "short",
+      "page": 4,
+      "answer": "It will probably suggest badminton, because most girls in the data played it. This is only a pattern in the data and says nothing about her ability."
+     },
+     {
+      "number": "3",
+      "text": "Is that suggestion fair to every student? How can the data be improved?",
+      "type": "short",
+      "page": 4,
+      "answer": "No. A girl who loves cricket may not hear about it. Use equal numbers of boys and girls, and ask about interest, fitness and past practice in place of boy or girl."
+     },
+     {
+      "number": "4",
+      "text": "A video app suggests mostly English and Hindi videos because they have the most views. How does this affect makers in smaller languages? What can the platform do?",
+      "type": "short",
+      "page": 4,
+      "answer": "Fewer people see their work, so they get even fewer views. The platform can ask users for their languages, show some videos of smaller languages to more people and check the results for each language."
+     }
+    ],
+    "page": 2
+   },
+   {
+    "heading": "Activity: train a cat and dog model",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Look at your training photos of dogs. How many are there? How are they alike? How do they differ? Write it down.",
+      "type": "activity",
+      "page": 5
+     },
+     {
+      "number": "2",
+      "text": "Do the same for the training photos of cats.",
+      "type": "activity",
+      "page": 5
+     },
+     {
+      "number": "3",
+      "text": "Test your model with new pictures. For each one note the class, the confidence score and whether it was right.",
+      "type": "activity",
+      "page": 5
+     },
+     {
+      "number": "4",
+      "text": "Your model works better on one class. What can be the reason?",
+      "type": "short",
+      "page": 6,
+      "answer": "That class had more photos, clearer photos or more kinds of animals. The other class had too few or too similar ones."
+     },
+     {
+      "number": "5",
+      "text": "With your group choose the photos again so that both classes are balanced and varied. Train the model again and test it with the same new pictures.",
+      "type": "activity",
+      "page": 6
+     },
+     {
+      "number": "6",
+      "text": "What result do you want from the new training set?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Better for dogs"
+       },
+       {
+        "label": "(b)",
+        "text": "About the same for cats and dogs"
+       },
+       {
+        "label": "(c)",
+        "text": "Better for cats"
+       }
+      ],
+      "page": 7,
+      "answer": "(b) About the same for both. Then the model treats both classes fairly."
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "Check yourself",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is bias in a dataset?",
+      "type": "short",
+      "page": 3,
+      "answer": "Some groups are not represented fairly. The data is unbalanced, and the AI can give unfair results."
+     },
+     {
+      "number": "2",
+      "text": "Why did an AI translate a Hindi sentence about a doctor as \"He is a doctor\"?",
+      "type": "short",
+      "page": 3,
+      "answer": "The training texts had more male doctors. The AI copied this pattern, though the Hindi sentence does not tell the gender."
+     },
+     {
+      "number": "3",
+      "text": "Match each way to fairness with its meaning.",
+      "type": "match",
+      "table": {
+       "headers": [
+        "A",
+        "B"
+       ],
+       "rows": [
+        [
+         "(1) Bias check",
+         "(a) Showing how the system decides"
+        ],
+        [
+         "(2) Human supervision",
+         "(b) Testing if groups are treated differently"
+        ],
+        [
+         "(3) Transparency",
+         "(c) People review the decisions"
+        ]
+       ]
+      },
+      "page": 4,
+      "answer": "1-b, 2-c, 3-a"
+     }
+    ],
+    "page": 3
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can equal numbers still be unfair?",
+    "answer": "Yes. If all dog photos show one kind of dog, the model does not learn about the others. We need variety too."
+   },
+   {
+    "question": "What is a confidence score?",
+    "answer": "It shows how sure the model is. A high score can still be wrong."
+   },
+   {
+    "question": "Who should check for bias?",
+    "answer": "The makers must, and users should report unfair results as well."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Data and Fairness in AI”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ },
+ "g8ct111.pdf": {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "subject": "Computer Science",
+  "chapterNo": 16,
+  "chapterTitle": "Ethics and Responsible AI",
+  "reworded": true,
+  "sections": [
+   {
+    "heading": "A. Choose the correct answer",
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is AI ethics about?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Making machines faster"
+       },
+       {
+        "label": "(b)",
+        "text": "Making machines cheaper"
+       },
+       {
+        "label": "(c)",
+        "text": "Responsible use"
+       },
+       {
+        "label": "(d)",
+        "text": "Deleting apps"
+       }
+      ],
+      "page": 5,
+      "answer": "(c) Responsible use"
+     },
+     {
+      "number": "2",
+      "text": "What does privacy mean?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Sharing everything online"
+       },
+       {
+        "label": "(b)",
+        "text": "Protecting personal information"
+       },
+       {
+        "label": "(c)",
+        "text": "Hiding from society"
+       },
+       {
+        "label": "(d)",
+        "text": "Deleting apps"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) Protecting personal information"
+     },
+     {
+      "number": "3",
+      "text": "When can bias enter AI?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "When systems are switched off"
+       },
+       {
+        "label": "(b)",
+        "text": "When the training data is incomplete or unfair"
+       },
+       {
+        "label": "(c)",
+        "text": "When computers are slow"
+       },
+       {
+        "label": "(d)",
+        "text": "When the internet is down"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) When the training data is incomplete or unfair"
+     },
+     {
+      "number": "4",
+      "text": "What should you do before you share personal information online?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Share it quickly"
+       },
+       {
+        "label": "(b)",
+        "text": "Think about why it is needed"
+       },
+       {
+        "label": "(c)",
+        "text": "Forward it to everyone"
+       },
+       {
+        "label": "(d)",
+        "text": "Ignore the message"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) Think about why it is needed"
+     },
+     {
+      "number": "5",
+      "text": "What do AI systems learn patterns from?",
+      "type": "mcq",
+      "options": [
+       {
+        "label": "(a)",
+        "text": "Books"
+       },
+       {
+        "label": "(b)",
+        "text": "Data"
+       },
+       {
+        "label": "(c)",
+        "text": "Games"
+       },
+       {
+        "label": "(d)",
+        "text": "Images"
+       }
+      ],
+      "page": 5,
+      "answer": "(b) Data. Books and images are only some kinds of data."
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "B. Fill in the blanks",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Misinformation means ……… information.",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "wrong or misleading"
+     },
+     {
+      "number": "2",
+      "text": "Fair AI systems treat people ……… .",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "equally"
+     },
+     {
+      "number": "3",
+      "text": "Humans must remain ……… for AI decisions.",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "accountable (responsible)"
+     },
+     {
+      "number": "4",
+      "text": "AI systems learn patterns from ……… .",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "data"
+     },
+     {
+      "number": "5",
+      "text": "Wrong or misleading information shared online is called ……… .",
+      "type": "fill_blank",
+      "page": 5,
+      "answer": "misinformation"
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "C. Short answers",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why is privacy important in the digital world?",
+      "type": "short",
+      "page": 5,
+      "answer": "Personal facts can be misused for cheating, stealing an identity or hurting someone's good name. Privacy lets us decide who may know them."
+     },
+     {
+      "number": "2",
+      "text": "Give one example of misinformation.",
+      "type": "short",
+      "page": 5,
+      "answer": "A false message that an exam is cancelled. A wrong health tip is another example."
+     },
+     {
+      "number": "3",
+      "text": "What does accountability mean in AI?",
+      "type": "short",
+      "page": 5,
+      "answer": "People who make and use AI answer for what it does. They must check it and repair mistakes."
+     },
+     {
+      "number": "4",
+      "text": "What are AI ethics?",
+      "type": "short",
+      "page": 5,
+      "answer": "They are values that guide how AI is made and used, so that it is fair, respects privacy and helps society."
+     },
+     {
+      "number": "5",
+      "text": "What is misinformation?",
+      "type": "short",
+      "page": 5,
+      "answer": "It is wrong or misleading information that is passed on to others, whether on purpose or not."
+     },
+     {
+      "number": "6",
+      "text": "Why must people supervise AI?",
+      "type": "short",
+      "page": 5,
+      "answer": "AI can make mistakes and does not know the whole situation. People can notice this, correct it and take responsibility."
+     }
+    ],
+    "page": 5
+   },
+   {
+    "heading": "D. Think about these cases",
+    "questions": [
+     {
+      "number": "1",
+      "text": "An app asks for location, contacts and photos. The student stops and thinks about why. Which good habit is this?",
+      "type": "short",
+      "page": 6,
+      "answer": "Protecting privacy: thinking before giving permission."
+     },
+     {
+      "number": "2",
+      "text": "An AI says that a patient is at high risk. The doctors check it before they decide. Why is this important?",
+      "type": "short",
+      "page": 6,
+      "answer": "The AI can be wrong. Doctors know the patient and are responsible for the decision."
+     },
+     {
+      "number": "3",
+      "text": "An AI is trained with data from one city and works badly in other places. What is the problem?",
+      "type": "short",
+      "page": 6,
+      "answer": "Bias. The training data does not represent people from other places."
+     },
+     {
+      "number": "4",
+      "text": "A wrong message spreads fast on social media. What is this called and what should people do before sharing?",
+      "type": "short",
+      "page": 6,
+      "answer": "Misinformation. They should check the source and the date, compare with trusted sites and read the full text."
+     }
+    ],
+    "page": 6
+   },
+   {
+    "heading": "E. One word for each",
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write one word for each.",
+      "type": "short",
+      "parts": [
+       {
+        "label": "(1)",
+        "text": "Protection of personal information"
+       },
+       {
+        "label": "(2)",
+        "text": "Wrong or misleading information shared online"
+       },
+       {
+        "label": "(3)",
+        "text": "Unfair patterns that AI learns from data"
+       },
+       {
+        "label": "(4)",
+        "text": "Moral principles that guide the use of technology"
+       },
+       {
+        "label": "(5)",
+        "text": "Responsibility for the decisions of AI"
+       }
+      ],
+      "page": 6,
+      "answer": "(1) Privacy. (2) Misinformation. (3) Bias. (4) Ethics. (5) Accountability."
+     }
+    ],
+    "page": 6
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is it safe to give an app my location?",
+    "answer": "Only if the app needs it, such as a map. Allow it only while you use the app."
+   },
+   {
+    "question": "What if I have already shared a false message?",
+    "answer": "Tell the group that it was wrong and delete it. That is honest and helps to stop it."
+   },
+   {
+    "question": "Can an AI be punished for a mistake?",
+    "answer": "No. It is a tool. The people who made or used it must answer for it."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Ethics and Responsible AI”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Right computer words",
+     "excellent": "Uses the right computer words everywhere.",
+     "good": "Uses the right words, with one or two slips.",
+     "developing": "Uses everyday words where a computer word is needed.",
+     "beginning": "The computer words are missing or wrong."
+    },
+    {
+     "criterion": "Steps and examples",
+     "excellent": "Steps are complete and in order, with a fitting example.",
+     "good": "Steps are mostly in order, with an example.",
+     "developing": "Some steps or the example are missing.",
+     "beginning": "There are no clear steps or examples."
+    },
+    {
+     "criterion": "Safe and careful use",
+     "excellent": "Always chooses the safe and responsible way.",
+     "good": "Chooses the safe way in most answers.",
+     "developing": "Sees the danger but not what to do.",
+     "beginning": "Does not see what is unsafe."
+    }
+   ],
+   "byType": {
+    "mcq": "The one correct choice is picked.",
+    "short": "A correct answer in one or two sentences, with an example where asked.",
+    "long": "All parts are answered, with steps in order or clear reasons.",
+    "activity": "The task is done and the student can show and explain it."
+   }
+  }
+ }
+}

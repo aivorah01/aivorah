@@ -35,7 +35,7 @@ export type ChapterExercises = {
   pageTo: number | null;
   // true when the unit has no textbook, so the questions are Aivorah's own.
   noBook?: boolean;
-  // true when the book's exercises are given in simpler words (all Class 7 books, and the CBSE handbook of Class 6 Computer Science).
+  // true when the book's exercises are given in simpler words (all Class 7 and 8 books kept with the code, and the CBSE handbook of Class 6 Computer Science).
   reworded?: boolean;
   sections: ExerciseSection[];
   // From the RAG (aivorah_chapter_practice_v1); empty / null until built for the chapter.

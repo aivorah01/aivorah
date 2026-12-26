@@ -169,3 +169,64 @@ describe('CBSE Class 7 books', () => {
     expect(bookPathFor('g7ct112.pdf')).toBe('grade7/computer_science/g7ct112.pdf');
   });
 });
+
+describe('CBSE Class 8 books', () => {
+  const rows = require('../../data/unit-content/cbse-class8-sections.json');
+
+  test('lists each subject once, from its current NCERT book', () => {
+    const books = Object.fromEntries(subjectsFor(8).map((s) => [s.subject, s.books]));
+    expect(Object.keys(books).sort()).toEqual(['Arts', 'Computer Science', 'English', 'Hindi', 'Mathematics', 'Physical Education and Well Being', 'Sanskrit', 'Science', 'Social Science', 'Vocational Education']);
+    expect(books).toMatchObject({
+      Arts: ['Kriti'], English: ['Poorvi'], Mathematics: ['Ganita Prakash, Part 1', 'Ganita Prakash, Part 2'], Science: ['Curiosity'], Hindi: ['मल्हार (Malhar)'],
+      'Social Science': ['Exploring Society: India and Beyond, Part 1', 'Exploring Society: India and Beyond, Part 2'], 'Physical Education and Well Being': ['Khel Yatra'],
+      Sanskrit: ['दीपकम् (Deepakam)'], 'Vocational Education': ['Kaushal Bodh'],
+    });
+  });
+
+  test('every subject has all its chapters, in order and with a real name', () => {
+    const count = { Arts: 19, 'Computer Science': 16, English: 5, Hindi: 10, Mathematics: 14, 'Physical Education and Well Being': 6, Sanskrit: 16, Science: 13, 'Social Science': 15, 'Vocational Education': 7 };
+    for (const [subject, n] of Object.entries(count)) {
+      const chapters = chaptersFor(8, subject);
+      expect(chapters.map((c) => c.chapter)).toEqual(Array.from({ length: n }, (_, i) => i + 1));
+      expect(chapters.filter((c) => c.placeholder)).toEqual([]);
+      expect(new Set(chapters.map((c) => c.title)).size).toBe(n);
+    }
+  });
+
+  test('the Kaushal Bodh PDFs stay in the physical_education folder, where they are stored', () => {
+    expect(chaptersFor(8, 'Vocational Education')[0]).toMatchObject({ pdfFile: 'hekb101.pdf', title: 'Hydroponics: Growing Plants without Soil' });
+    expect(bookPathFor('hekb101.pdf')).toBe('grade8/physical_education/hekb101.pdf');
+    expect(chaptersFor(8, 'Physical Education and Well Being').every((c) => c.pdfFile.startsWith('heky'))).toBe(true);
+  });
+
+  test('every Hindi, Sanskrit and Computer Science unit and the three new Arts chapters have ready lessons that pass the loader checks', () => {
+    expect(require('../../scripts/load-unit-sections.cjs').problemsIn(rows)).toEqual([]);
+    const units = ['Hindi', 'Sanskrit', 'Computer Science'].flatMap((s) => chaptersFor(8, s))
+      .concat(chaptersFor(8, 'Arts').filter((c) => ['hekr111.pdf', 'hekr113.pdf', 'hekr115.pdf'].includes(c.pdfFile)));
+    expect([...new Set(rows.map((r) => r.pdf_file))].sort()).toEqual(units.map((u) => u.pdfFile).sort());
+    for (const u of units) {
+      const mine = rows.filter((r) => r.pdf_file === u.pdfFile);
+      expect(mine.every((r) => r.grade === 8 && r.subject === u.subject && r.unit_no === u.chapter && r.unit_title === u.title)).toBe(true);
+    }
+  });
+
+  test('Computer Science is 5 units with no book, then the 11 chapters of the CBSE handbook', () => {
+    const units = chaptersFor(8, 'Computer Science');
+    expect(units.slice(0, 5).every((c) => c.noBook && bookPathFor(c.pdfFile) === null)).toBe(true);
+    expect(units.slice(5).every((c) => c.book === 'Computational Thinking and Artificial Intelligence')).toBe(true);
+    expect(bookPathFor('g8ct111.pdf')).toBe('grade8/computer_science/g8ct111.pdf');
+  });
+
+  test('the two Maths chapters without a worked lesson now have one, in the Maths table', () => {
+    const maths = require('../../data/unit-content/cbse-class8-maths-sections.json');
+    const { problemsIn, write } = require('../../scripts/load-unit-sections.cjs');
+    expect(problemsIn(maths)).toEqual([]);
+    expect([...new Set(maths.map((r) => r.pdf_file))]).toEqual(['hegp204.pdf', 'hegp205.pdf']);
+    const wrong = structuredClone(maths.slice(0, 1));
+    wrong[0].tutor.examples[0].steps[0].show = '8 × 8 = 65';
+    expect(problemsIn(wrong)[0]).toMatch(/wrong sum/);
+    const used = new Set();
+    const query = { upsert: async () => ({}), delete: () => query, eq: () => query, gt: async () => ({}) };
+    return write({ from: (t) => { used.add(t); return query; } }, maths).then(() => expect([...used]).toEqual(['math_tutor_sections']));
+  });
+});

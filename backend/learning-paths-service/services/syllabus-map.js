@@ -48,7 +48,8 @@ function looksLikeRealTitle(title) {
 
   if (!/[aeiouAEIOU]/.test(t)) return false;
 
-  const words = t.split(/\s+/).filter(Boolean);
+  // A hyphen joins two real words ("Baudhāyana-Pythagoras"), so each side is checked by itself.
+  const words = t.split(/[\s–-]+/).filter(Boolean);
   for (const w of words) {
     const letters = w.replace(/[^a-zA-Z]/g, '');
     // A single "word" this long with no spaces is virtually never a real

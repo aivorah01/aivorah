@@ -1,0 +1,1034 @@
+[
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp204.pdf",
+  "unit_no": 4,
+  "unit_title": "Exploring Some Geometric Themes",
+  "section_no": 1,
+  "section_title": "4.1 Fractals: Sierpinski Carpet and Triangle",
+  "page_from": 1,
+  "page_to": 3,
+  "tutor": {
+   "intro": "We will meet fractals, which are shapes that repeat themselves at smaller and smaller sizes. Then we will count the parts of two famous ones.",
+   "keyIdea": "Use the same rule again and again, so the counts grow as powers.",
+   "examples": [
+    {
+     "title": "Squares left in the carpet",
+     "problem": "How many squares remain in the Sierpinski Carpet at Step 3?",
+     "page": 2,
+     "steps": [
+      {
+       "say": "At Step 0 we have one whole square.",
+       "show": "Step 0: 1"
+      },
+      {
+       "say": "We cut it into 9 equal squares and remove the middle one.",
+       "show": "9 − 1 = 8"
+      },
+      {
+       "say": "Each of these 8 squares again gives 8 smaller squares.",
+       "show": "8 × 8 = 64"
+      },
+      {
+       "say": "At Step 3 each of the 64 squares gives 8 more.",
+       "show": "64 × 8 = 512"
+      },
+      {
+       "say": "So the number is 8 used three times.",
+       "show": "8³ = 512"
+      }
+     ],
+     "answer": "512",
+     "why": "Each remaining square is replaced by 8 smaller ones, so we multiply by 8 at each step.",
+     "hint": "How many small squares does one square leave after the middle one is removed?",
+     "yourTurn": {
+      "question": "How many squares remain at Step 2?",
+      "answer": "64, because 8 × 8 = 64"
+     }
+    },
+    {
+     "title": "Holes in the carpet",
+     "problem": "Find the number of holes in the Sierpinski Carpet at Step 3.",
+     "page": 2,
+     "steps": [
+      {
+       "say": "At Step 1 there is one hole.",
+       "show": "Holes at Step 1: 1"
+      },
+      {
+       "say": "At Step 2 each of the 8 squares gets a new hole, and the old hole stays.",
+       "show": "1 + 8 = 9"
+      },
+      {
+       "say": "At Step 3 each of the 64 squares gets a new hole.",
+       "show": "9 + 64 = 73"
+      }
+     ],
+     "answer": "73",
+     "why": "The old holes stay, and every remaining square makes one new hole.",
+     "hint": "Add the squares of the step before to the holes that are already there.",
+     "yourTurn": {
+      "question": "The carpet has 73 holes at Step 3 and 512 squares remain. How many holes are there at Step 4?",
+      "answer": "585, because 73 + 512 = 585"
+     }
+    },
+    {
+     "title": "Area of the Sierpinski Triangle",
+     "problem": "The starting triangle has area 1 sq. unit. Find the area of the region remaining at Step 2 of the Sierpinski Triangle.",
+     "page": 3,
+     "steps": [
+      {
+       "say": "We cut the triangle into 4 equal triangles and remove the middle one.",
+       "show": "4 − 1 = 3"
+      },
+      {
+       "say": "So three fourths of the area is left after Step 1.",
+       "show": "Area at Step 1: 3/4"
+      },
+      {
+       "say": "The same happens to each part, so we take three fourths again.",
+       "show": "3/4 × 3/4 = 9/16"
+      }
+     ],
+     "answer": "9/16 sq. unit",
+     "why": "At each step the same part, 3/4, of the area is left.",
+     "hint": "What part of a triangle is left when one of 4 equal parts goes?",
+     "yourTurn": {
+      "question": "What part of the square is left at Step 1 of the Sierpinski Carpet?",
+      "answer": "8/9, because 1 of 9 equal squares is removed"
+     }
+    }
+   ],
+   "section": "4.1 Fractals: Sierpinski Carpet and Triangle",
+   "pages": [
+    1,
+    3
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp204.pdf",
+  "unit_no": 4,
+  "unit_title": "Exploring Some Geometric Themes",
+  "section_no": 2,
+  "section_title": "Koch Snowflake and Fractals in Art",
+  "page_from": 4,
+  "page_to": 6,
+  "tutor": {
+   "intro": "The Koch snowflake grows a small bump on every side, again and again. We will count its sides and find its perimeter.",
+   "keyIdea": "Each side becomes 4 sides, and each new side is one third as long.",
+   "examples": [
+    {
+     "title": "Sides of the snowflake",
+     "problem": "Find the number of sides at Step 2 of the shape sequence that leads to the Koch Snowflake.",
+     "page": 4,
+     "steps": [
+      {
+       "say": "We start with an equilateral triangle.",
+       "show": "Step 0: 3 sides"
+      },
+      {
+       "say": "Every side is replaced by a bump with 4 sides.",
+       "show": "3 × 4 = 12"
+      },
+      {
+       "say": "We do the same with each of the 12 sides.",
+       "show": "12 × 4 = 48"
+      }
+     ],
+     "answer": "48",
+     "why": "One side always turns into 4 sides, so we multiply by 4.",
+     "hint": "Draw one side and its bump, and count the pieces.",
+     "yourTurn": {
+      "question": "How many sides are there at Step 3?",
+      "answer": "192, because 48 × 4 = 192"
+     }
+    },
+    {
+     "title": "Perimeter of the snowflake",
+     "problem": "The starting equilateral triangle has a sidelength of 1 unit. Find the perimeter of the shape at Step 2.",
+     "page": 4,
+     "steps": [
+      {
+       "say": "At the start there are 3 sides of 1 unit.",
+       "show": "3 × 1 = 3"
+      },
+      {
+       "say": "At Step 1 there are 12 sides, each one third of a unit.",
+       "show": "12 × 1/3 = 4"
+      },
+      {
+       "say": "At Step 2 there are 48 sides, each one ninth of a unit.",
+       "show": "48 × 1/9 = 16/3"
+      }
+     ],
+     "answer": "16/3 units",
+     "why": "The number of sides is multiplied by 4 and their length is divided by 3, so the perimeter is multiplied by 4/3.",
+     "hint": "Find how many sides there are and how long one side is.",
+     "yourTurn": {
+      "question": "What is the perimeter at Step 1 if the starting side is 3 units?",
+      "answer": "12 units, because 12 sides × 1 unit = 12"
+     }
+    }
+   ],
+   "section": "Koch Snowflake and Fractals in Art",
+   "pages": [
+    4,
+    6
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp204.pdf",
+  "unit_no": 4,
+  "unit_title": "Exploring Some Geometric Themes",
+  "section_no": 3,
+  "section_title": "4.2 Visualising Solids: Prisms and Pyramids",
+  "page_from": 6,
+  "page_to": 10,
+  "tutor": {
+   "intro": "We will look at solids from different sides and count their faces, edges and vertices.",
+   "keyIdea": "A prism with n-sided ends has n + 2 faces, 3n edges and 2n vertices.",
+   "examples": [
+    {
+     "title": "Counting on a prism",
+     "problem": "The congruent polygons of a prism have 10 sides. How many faces, edges and vertices does the prism have?",
+     "page": 10,
+     "steps": [
+      {
+       "say": "There are 2 end faces and one side face for each of the 10 sides.",
+       "show": "2 + 10 = 12"
+      },
+      {
+       "say": "Each end has 10 edges and 10 more edges join the two ends.",
+       "show": "10 + 10 + 10 = 30"
+      },
+      {
+       "say": "Each end has 10 corners.",
+       "show": "10 + 10 = 20"
+      }
+     ],
+     "answer": "12 faces, 30 edges and 20 vertices",
+     "why": "Count the two ends first and then the parts that join them.",
+     "hint": "Think of a triangular prism first and see how each count depends on 3.",
+     "yourTurn": {
+      "question": "How many edges does a hexagonal prism have?",
+      "answer": "18, because 3 × 6 = 18"
+     }
+    },
+    {
+     "title": "Counting on a pyramid",
+     "problem": "The base of a pyramid has 10 sides. How many faces, edges and vertices does the pyramid have?",
+     "page": 10,
+     "steps": [
+      {
+       "say": "There is one base and one triangle on each of its 10 sides.",
+       "show": "1 + 10 = 11"
+      },
+      {
+       "say": "The base has 10 edges and 10 edges go up to the top point.",
+       "show": "10 + 10 = 20"
+      },
+      {
+       "say": "The base has 10 corners and there is one top point.",
+       "show": "10 + 1 = 11"
+      }
+     ],
+     "answer": "11 faces, 20 edges and 11 vertices",
+     "why": "A pyramid has only one end and all the side edges meet at one point.",
+     "hint": "How many triangles stand on a base with 10 sides?",
+     "yourTurn": {
+      "question": "How many faces does a pentagonal pyramid have?",
+      "answer": "6, because 5 + 1 = 6"
+     }
+    }
+   ],
+   "section": "4.2 Visualising Solids: Prisms and Pyramids",
+   "pages": [
+    6,
+    10
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp204.pdf",
+  "unit_no": 4,
+  "unit_title": "Exploring Some Geometric Themes",
+  "section_no": 4,
+  "section_title": "Nets of Solids",
+  "page_from": 10,
+  "page_to": 15,
+  "tutor": {
+   "intro": "A net is a flat shape that folds into a solid. We will find the nets of a cuboid and of a cylinder.",
+   "keyIdea": "A net is what we get when we unfold a solid onto a plane.",
+   "examples": [
+    {
+     "title": "Net of a cuboid",
+     "problem": "Draw a net of a cuboid having sidelengths 5 cm, 3 cm and 1 cm. What is the area of the net?",
+     "page": 12,
+     "steps": [
+      {
+       "say": "The cuboid has three pairs of equal faces.",
+       "show": "6 faces = 3 pairs"
+      },
+      {
+       "say": "The first pair is 5 cm by 3 cm.",
+       "show": "2 × 5 × 3 = 30"
+      },
+      {
+       "say": "The second pair is 5 cm by 1 cm.",
+       "show": "2 × 5 × 1 = 10"
+      },
+      {
+       "say": "The third pair is 3 cm by 1 cm.",
+       "show": "2 × 3 × 1 = 6"
+      },
+      {
+       "say": "Draw these six rectangles so that they are joined along edges, and add their areas.",
+       "show": "30 + 10 + 6 = 46"
+      }
+     ],
+     "answer": "The net has 6 joined rectangles and its area is 46 sq. cm.",
+     "why": "The net shows every face once, so its area is the whole surface of the cuboid.",
+     "hint": "Which faces are opposite each other? They are equal.",
+     "yourTurn": {
+      "question": "What is the area of the net of a cube of side 2 cm?",
+      "answer": "24 sq. cm, because 6 × 4 = 24"
+     }
+    },
+    {
+     "title": "Net of a cylinder",
+     "problem": "A cylinder has a height of 10 cm and its base has a radius of 7 cm. What are the sidelengths of the rectangle in its net? Take π as 22/7.",
+     "page": 13,
+     "steps": [
+      {
+       "say": "Cut the cylinder along its height and open it. One side of the rectangle is the height.",
+       "show": "One side: 10 cm"
+      },
+      {
+       "say": "The other side goes once around the circle, so it is the circumference.",
+       "show": "2 × 22/7 × 7 = 44"
+      }
+     ],
+     "answer": "10 cm and 44 cm",
+     "why": "The edge of the rectangle has to go exactly around the circle.",
+     "hint": "Take the paper off a round tin. Which part of the paper went around the circle?",
+     "yourTurn": {
+      "question": "The radius is 14 cm. How long is the side that goes around?",
+      "answer": "88 cm, because 2 × 22/7 × 14 = 88"
+     }
+    }
+   ],
+   "section": "Nets of Solids",
+   "pages": [
+    10,
+    15
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp204.pdf",
+  "unit_no": 4,
+  "unit_title": "Exploring Some Geometric Themes",
+  "section_no": 5,
+  "section_title": "Shortest Paths on a Cuboid",
+  "page_from": 15,
+  "page_to": 18,
+  "tutor": {
+   "intro": "An ant can walk only on the surface of a box. We will unfold the box to find its shortest way to a laddu.",
+   "keyIdea": "On a net, the shortest path is a straight line, if it stays on the net.",
+   "examples": [
+    {
+     "title": "The ant and the laddu",
+     "problem": "In one way of unfolding the cuboid the ant and the laddu are 24 cm and 32 cm apart in two directions that are at right angles. What is the distance d between them?",
+     "page": 18,
+     "steps": [
+      {
+       "say": "The two lengths and the path make a right triangle.",
+       "show": "d² = 24² + 32²"
+      },
+      {
+       "say": "Find the first square.",
+       "show": "24² = 576"
+      },
+      {
+       "say": "Find the second square.",
+       "show": "32² = 1024"
+      },
+      {
+       "say": "Add the squares.",
+       "show": "576 + 1024 = 1600"
+      },
+      {
+       "say": "Take the square root.",
+       "show": "√1600 = 40"
+      }
+     ],
+     "answer": "40 cm",
+     "why": "A straight line on the net is a path of the same length on the box.",
+     "hint": "Use the Baudhāyana theorem on the right triangle.",
+     "yourTurn": {
+      "question": "The two lengths are 6 cm and 8 cm. How long is the straight path?",
+      "answer": "10 cm, because √(36 + 64) = 10"
+     }
+    },
+    {
+     "title": "Comparing two ways of unfolding",
+     "problem": "One unfolding of a box gives a path of 42 cm and another gives 40 cm. Which one is the better path for the ant, and what must we still check?",
+     "page": 18,
+     "steps": [
+      {
+       "say": "Both lines stay on their nets, so both are real paths on the box.",
+       "show": "42 cm and 40 cm"
+      },
+      {
+       "say": "The shorter one is better.",
+       "show": "42 − 40 = 2"
+      },
+      {
+       "say": "A box can be opened in more ways, so we must compare all of them.",
+       "show": "Check every unfolding"
+      }
+     ],
+     "answer": "The path of 40 cm is shorter by 2 cm. We must still look at the other ways of unfolding.",
+     "why": "Different ways of opening the box give different straight lines.",
+     "hint": "Do you know all the nets of the box yet?",
+     "yourTurn": {
+      "question": "Three unfoldings give 13 cm, 12 cm and 15 cm. Which is the shortest path?",
+      "answer": "12 cm, the smallest of the three"
+     }
+    }
+   ],
+   "section": "Shortest Paths on a Cuboid",
+   "pages": [
+    15,
+    18
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp204.pdf",
+  "unit_no": 4,
+  "unit_title": "Exploring Some Geometric Themes",
+  "section_no": 6,
+  "section_title": "Projections and Views",
+  "page_from": 18,
+  "page_to": 28,
+  "tutor": {
+   "intro": "A projection shows a solid on a flat surface, like a shadow. We will draw views and find the length of a projection.",
+   "keyIdea": "We use the front view, the top view and the side view of a solid.",
+   "examples": [
+    {
+     "title": "Length of a projection",
+     "problem": "A line of length 10 cm leans over a plane. One end is 6 cm higher than the other. What is the length p of its projection?",
+     "page": 20,
+     "steps": [
+      {
+       "say": "The line, its projection and the height make a right triangle.",
+       "show": "10² = p² + 6²"
+      },
+      {
+       "say": "Find the squares.",
+       "show": "10² = 100"
+      },
+      {
+       "say": "Find the other square.",
+       "show": "6² = 36"
+      },
+      {
+       "say": "Subtract.",
+       "show": "100 − 36 = 64"
+      },
+      {
+       "say": "Take the square root.",
+       "show": "√64 = 8"
+      }
+     ],
+     "answer": "8 cm",
+     "why": "The projection is a side of a right triangle, so it is shorter than the leaning line.",
+     "hint": "The leaning line is the longest side of the right triangle.",
+     "yourTurn": {
+      "question": "A line of 5 cm has one end 3 cm higher. How long is its projection?",
+      "answer": "4 cm, because √(25 − 9) = 4"
+     }
+    },
+    {
+     "title": "Views of a cylinder and a cone",
+     "problem": "Find the front view, top view and side view of a cylinder that stands on its base.",
+     "page": 23,
+     "steps": [
+      {
+       "say": "From the front we see its height and its width.",
+       "show": "Front view: rectangle"
+      },
+      {
+       "say": "From the side we see the same.",
+       "show": "Side view: rectangle"
+      },
+      {
+       "say": "From above we see only its round top.",
+       "show": "Top view: circle"
+      }
+     ],
+     "answer": "Front view: rectangle. Side view: rectangle. Top view: circle.",
+     "why": "Each view is the outline that we see from that direction.",
+     "hint": "Put a tin on the table and look at it from above.",
+     "yourTurn": {
+      "question": "What is the front view of a cone that stands on its base?",
+      "answer": "A triangle"
+     }
+    },
+    {
+     "title": "Counting cubes from the top",
+     "problem": "Four identical cubes stand in a row and one more cube stands on the first of them. How many squares are there in the front view and in the top view?",
+     "page": 28,
+     "steps": [
+      {
+       "say": "From the front we see all four cubes of the row and the cube on top.",
+       "show": "4 + 1 = 5"
+      },
+      {
+       "say": "From above the top cube hides the one below it, so we see only four squares.",
+       "show": "Top view: 4 squares"
+      }
+     ],
+     "answer": "5 squares in the front view and 4 in the top view",
+     "why": "A view shows only what is not hidden from that side.",
+     "hint": "Which cube is hidden when you look from above?",
+     "yourTurn": {
+      "question": "Two cubes stand one on the other. How many squares are in the top view?",
+      "answer": "1, because the upper cube hides the lower one"
+     }
+    }
+   ],
+   "section": "Projections and Views",
+   "pages": [
+    18,
+    28
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp204.pdf",
+  "unit_no": 4,
+  "unit_title": "Exploring Some Geometric Themes",
+  "section_no": 7,
+  "section_title": "Isometric Projections",
+  "page_from": 28,
+  "page_to": 33,
+  "tutor": {
+   "intro": "On isometric paper we can show length, depth and height in one drawing. We will plan and check such drawings.",
+   "keyIdea": "In an isometric projection all edges of a cube have equal length.",
+   "examples": [
+    {
+     "title": "Counting unit cubes",
+     "problem": "You draw a 2 × 2 × 2 cube on isometric paper. How many 1 × 1 × 1 cubes is it made of, and how many can you see?",
+     "page": 30,
+     "steps": [
+      {
+       "say": "Each layer has 2 rows of 2 cubes.",
+       "show": "2 × 2 = 4"
+      },
+      {
+       "say": "There are 2 layers.",
+       "show": "4 × 2 = 8"
+      },
+      {
+       "say": "Only the one cube at the far bottom corner is hidden in the drawing.",
+       "show": "8 − 1 = 7"
+      }
+     ],
+     "answer": "It is made of 8 cubes and 7 of them can be seen.",
+     "why": "The drawing shows three faces, and only the back corner cube touches none of them.",
+     "hint": "Build it with sugar cubes and look at one corner.",
+     "yourTurn": {
+      "question": "How many unit cubes make a 3 × 3 × 3 cube?",
+      "answer": "27, because 3 × 3 × 3 = 27"
+     }
+    },
+    {
+     "title": "Edges along three directions",
+     "problem": "A row of four unit cubes is drawn along the depth axis. How long are the edges of the whole solid in the three directions?",
+     "page": 31,
+     "steps": [
+      {
+       "say": "Along the depth we count the four cubes.",
+       "show": "4 × 1 = 4"
+      },
+      {
+       "say": "Along the length there is one cube.",
+       "show": "1 unit"
+      },
+      {
+       "say": "Along the height there is one cube.",
+       "show": "1 unit"
+      }
+     ],
+     "answer": "4 units deep, 1 unit long and 1 unit high",
+     "why": "On isometric paper one step has the same length in each of the three directions, so we can count units.",
+     "hint": "Move along one grid line and count the steps.",
+     "yourTurn": {
+      "question": "Three unit cubes stand on top of each other. How many units high is the solid?",
+      "answer": "3"
+     }
+    }
+   ],
+   "section": "Isometric Projections",
+   "pages": [
+    28,
+    33
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp205.pdf",
+  "unit_no": 5,
+  "unit_title": "Tales by Dots and Lines",
+  "section_no": 1,
+  "section_title": "5.1 The Balancing Act: Mean as a Balance Point",
+  "page_from": 1,
+  "page_to": 3,
+  "tutor": {
+   "intro": "We know the mean as a fair share. Now we will see that it is also the point where the data is in balance.",
+   "keyIdea": "The distances on both sides of the mean add up to the same total.",
+   "examples": [
+    {
+     "title": "Is the mean in balance?",
+     "problem": "Find the mean of 10, 10, 11 and 17 and show that the total distances on both sides are equal.",
+     "page": 2,
+     "steps": [
+      {
+       "say": "Add the values.",
+       "show": "10 + 10 + 11 + 17 = 48"
+      },
+      {
+       "say": "Divide by the number of values.",
+       "show": "48 ÷ 4 = 12"
+      },
+      {
+       "say": "Add the distances of the smaller values from 12.",
+       "show": "2 + 2 + 1 = 5"
+      },
+      {
+       "say": "Find the distance of the larger value.",
+       "show": "17 − 12 = 5"
+      }
+     ],
+     "answer": "The mean is 12, and the distances are 5 on each side.",
+     "why": "The mean lies where the values below it and above it pull equally.",
+     "hint": "How far is each value from the mean?",
+     "yourTurn": {
+      "question": "Find the mean of 3 and 7.",
+      "answer": "5, because 10 ÷ 2 = 5"
+     }
+    },
+    {
+     "title": "A new value joins",
+     "problem": "The mean of 4 values is 12. A new value 22 is included. What is the new mean?",
+     "page": 3,
+     "steps": [
+      {
+       "say": "Find the sum of the 4 values.",
+       "show": "4 × 12 = 48"
+      },
+      {
+       "say": "Add the new value.",
+       "show": "48 + 22 = 70"
+      },
+      {
+       "say": "Now there are 5 values.",
+       "show": "70 ÷ 5 = 14"
+      }
+     ],
+     "answer": "14",
+     "why": "A value greater than the mean pulls the mean up.",
+     "hint": "First find the sum from the old mean.",
+     "yourTurn": {
+      "question": "The mean of 4 values is 12. The value 2 is included. What is the new mean?",
+      "answer": "10, because (48 + 2) ÷ 5 = 10"
+     }
+    }
+   ],
+   "section": "5.1 The Balancing Act: Mean as a Balance Point",
+   "pages": [
+    1,
+    3
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp205.pdf",
+  "unit_no": 5,
+  "unit_title": "Tales by Dots and Lines",
+  "section_no": 2,
+  "section_title": "Changing All Values, and the Median",
+  "page_from": 4,
+  "page_to": 7,
+  "tutor": {
+   "intro": "What happens to the mean if every value grows by the same number or is doubled? And what can change the median?",
+   "keyIdea": "Add a number to all values and the mean grows by that number.",
+   "examples": [
+    {
+     "title": "Ten more for everyone",
+     "problem": "The data is 8, 3, 10, 13, 4, 6, 7, 7, 8, 8, 5. Every value is increased by 10. What are the mean of the first data and the new mean, to two decimal places?",
+     "page": 4,
+     "steps": [
+      {
+       "say": "Add the 11 values.",
+       "show": "8 + 3 + 10 + 13 + 4 + 6 + 7 + 7 + 8 + 8 + 5 = 79"
+      },
+      {
+       "say": "Divide by 11.",
+       "show": "79 ÷ 11 ≈ 7.18"
+      },
+      {
+       "say": "Every value is 10 more, so the mean is 10 more.",
+       "show": "7.18 + 10 = 17.18"
+      }
+     ],
+     "answer": "About 7.18 and about 17.18",
+     "why": "Each of the 11 values adds 10 to the sum, and 110 ÷ 11 = 10.",
+     "hint": "You do not need to add all the new values.",
+     "yourTurn": {
+      "question": "The mean of some data is 7. Every value is multiplied by 5. What is the new mean?",
+      "answer": "35, because 7 × 5 = 35"
+     }
+    },
+    {
+     "title": "Median after a new value",
+     "problem": "The middle values of some sorted data are 8 and 11 after a new value has been included. What is the median?",
+     "page": 7,
+     "steps": [
+      {
+       "say": "There are two middle values, so we take their average.",
+       "show": "8 + 11 = 19"
+      },
+      {
+       "say": "Divide by 2.",
+       "show": "19 ÷ 2 = 9.5"
+      }
+     ],
+     "answer": "9.5",
+     "why": "With an even number of values the median lies halfway between the two middle ones.",
+     "hint": "What do we do when there is no single middle value?",
+     "yourTurn": {
+      "question": "Find the median of 4, 6, 9 and 15.",
+      "answer": "7.5, because (6 + 9) ÷ 2 = 7.5"
+     }
+    }
+   ],
+   "section": "Changing All Values, and the Median",
+   "pages": [
+    4,
+    7
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp205.pdf",
+  "unit_no": 5,
+  "unit_title": "Tales by Dots and Lines",
+  "section_no": 3,
+  "section_title": "Finding the Unknown",
+  "page_from": 7,
+  "page_to": 8,
+  "tutor": {
+   "intro": "Sometimes a value is lost or is written wrongly. The mean helps us to find it or to correct the result.",
+   "keyIdea": "Sum of all values = mean × number of values.",
+   "examples": [
+    {
+     "title": "The smudged weight",
+     "problem": "The weights of 10 wrestlers in kg are 42, 40, 39, 33, 48, 38, 42, 35, 32 and w. The average is 39.2 kg. Find w.",
+     "page": 7,
+     "steps": [
+      {
+       "say": "Find the full sum from the mean.",
+       "show": "39.2 × 10 = 392"
+      },
+      {
+       "say": "Add the nine weights that we know.",
+       "show": "42 + 40 + 39 + 33 + 48 + 38 + 42 + 35 + 32 = 349"
+      },
+      {
+       "say": "Subtract to find the missing weight.",
+       "show": "392 − 349 = 43"
+      }
+     ],
+     "answer": "43 kg",
+     "why": "The mean tells the total, and the known values leave only one part of it open.",
+     "hint": "What must all ten weights add up to?",
+     "yourTurn": {
+      "question": "The mean of 5 numbers is 8. Four of them add up to 30. What is the fifth?",
+      "answer": "10, because 40 − 30 = 10"
+     }
+    },
+    {
+     "title": "A wrong count",
+     "problem": "The average harvest of 15 coconut trees was 25.6. One count was noted as 3 more than the actual number. Find the correct average.",
+     "page": 7,
+     "steps": [
+      {
+       "say": "Find the total that was noted.",
+       "show": "25.6 × 15 = 384"
+      },
+      {
+       "say": "Take away the 3 that are too many.",
+       "show": "384 − 3 = 381"
+      },
+      {
+       "say": "Divide by the number of trees.",
+       "show": "381 ÷ 15 = 25.4"
+      }
+     ],
+     "answer": "25.4",
+     "why": "Only the total changes, by 3, and the number of trees stays the same.",
+     "hint": "Correct the total first.",
+     "yourTurn": {
+      "question": "The mean of 10 marks is 20. One mark was noted 5 too low. What is the correct mean?",
+      "answer": "20.5, because 205 ÷ 10 = 20.5"
+     }
+    }
+   ],
+   "section": "Finding the Unknown",
+   "pages": [
+    7,
+    8
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp205.pdf",
+  "unit_no": 5,
+  "unit_title": "Tales by Dots and Lines",
+  "section_no": 4,
+  "section_title": "Mean and Median with Frequencies",
+  "page_from": 8,
+  "page_to": 13,
+  "tutor": {
+   "intro": "When a value comes many times we use a frequency table. We will find the mean and the median from it, by hand and with a spreadsheet.",
+   "keyIdea": "Multiply each value by its frequency, add, and divide by the total frequency.",
+   "examples": [
+    {
+     "title": "Average family size",
+     "problem": "Family sizes 3, 4, 5, 6, 7, 8, 9 and 10 have the frequencies 3, 11, 9, 7, 3, 1, 1 and 1. What is the average family size of this class?",
+     "page": 8,
+     "steps": [
+      {
+       "say": "Multiply each size by its frequency and add.",
+       "show": "3 × 3 + 4 × 11 + 5 × 9 + 6 × 7 + 7 × 3 + 8 + 9 + 10 = 188"
+      },
+      {
+       "say": "Add the frequencies to get the number of students.",
+       "show": "3 + 11 + 9 + 7 + 3 + 1 + 1 + 1 = 36"
+      },
+      {
+       "say": "Divide.",
+       "show": "188 ÷ 36 ≈ 5.22"
+      }
+     ],
+     "answer": "About 5.22",
+     "why": "The size 4 comes eleven times, so it must be added eleven times.",
+     "hint": "How many people do the eleven families of 4 have together?",
+     "yourTurn": {
+      "question": "The values 2 and 5 have the frequencies 2 and 1. What is the mean?",
+      "answer": "3, because (4 + 5) ÷ 3 = 3"
+     }
+    },
+    {
+     "title": "Median family size",
+     "problem": "In the same table there are 36 values. What is the median family size?",
+     "page": 8,
+     "steps": [
+      {
+       "say": "The middle places are the 18th and the 19th.",
+       "show": "36 ÷ 2 = 18"
+      },
+      {
+       "say": "Count up: sizes 3 and 4 together.",
+       "show": "3 + 11 = 14"
+      },
+      {
+       "say": "Add the students with size 5.",
+       "show": "14 + 9 = 23"
+      },
+      {
+       "say": "The 15th to the 23rd values are all 5, so the 18th and 19th are 5.",
+       "show": "(5 + 5) ÷ 2 = 5"
+      }
+     ],
+     "answer": "5",
+     "why": "Adding the frequencies one after another tells us which value stands at each place.",
+     "hint": "Up to which place do the values 3 and 4 go?",
+     "yourTurn": {
+      "question": "The values 1, 2 and 3 have the frequencies 2, 5 and 2. What is the median?",
+      "answer": "2, because the 5th of 9 values is 2"
+     }
+    },
+    {
+     "title": "Heights measured with shoes",
+     "problem": "The average height of 24 students was 150.2 cm. The shoes add 1 cm to each height. What is the correct average height?",
+     "page": 12,
+     "steps": [
+      {
+       "say": "Every height is 1 cm less without shoes.",
+       "show": "Change: 1 cm for each"
+      },
+      {
+       "say": "So the mean is also 1 cm less.",
+       "show": "150.2 − 1 = 149.2"
+      }
+     ],
+     "answer": "149.2 cm",
+     "why": "The same change to all values changes the mean by the same amount, so nobody needs to be measured again.",
+     "hint": "Is the change the same for every student?",
+     "yourTurn": {
+      "question": "Every student gets 2 more marks. The mean was 31. What is it now?",
+      "answer": "33, because 31 + 2 = 33"
+     }
+    }
+   ],
+   "section": "Mean and Median with Frequencies",
+   "pages": [
+    8,
+    13
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 8,
+  "book_code": "hegp2",
+  "pdf_file": "hegp205.pdf",
+  "unit_no": 5,
+  "unit_title": "Tales by Dots and Lines",
+  "section_no": 5,
+  "section_title": "5.2 Visualising and Interpreting Data",
+  "page_from": 14,
+  "page_to": 30,
+  "tutor": {
+   "intro": "Line graphs show how things change with time. We will read them in two steps: first what is given, then what it means.",
+   "keyIdea": "The steeper the line, the faster the change.",
+   "examples": [
+    {
+     "title": "Which state changes more?",
+     "problem": "In Punjab the monthly maximum temperature goes from about 19°C in January to 38°C in June. In Kerala it goes from about 29°C to 33°C. Which state has the larger change and by how much?",
+     "page": 16,
+     "steps": [
+      {
+       "say": "Find the change in Punjab.",
+       "show": "38 − 19 = 19"
+      },
+      {
+       "say": "Find the change in Kerala.",
+       "show": "33 − 29 = 4"
+      },
+      {
+       "say": "Compare the two changes.",
+       "show": "19 − 4 = 15"
+      }
+     ],
+     "answer": "Punjab. Its change is 15 degrees larger.",
+     "why": "The difference between the highest and the lowest point shows how much a line goes up and down.",
+     "hint": "Look for the highest and the lowest point of each line.",
+     "yourTurn": {
+      "question": "A city has 12°C in winter and 41°C in summer. How large is the change?",
+      "answer": "29 degrees, because 41 − 12 = 29"
+     }
+    },
+    {
+     "title": "Why a line graph?",
+     "problem": "Data for 13 years and 4 groups is shown as a clustered column graph. How many columns are there?",
+     "page": 18,
+     "steps": [
+      {
+       "say": "There is one cluster for each year.",
+       "show": "13 clusters"
+      },
+      {
+       "say": "Each cluster has 4 columns.",
+       "show": "13 × 4 = 52"
+      }
+     ],
+     "answer": "52 columns",
+     "why": "So many columns are hard to read. Four lines show the same data clearly.",
+     "hint": "Count the columns for one year first.",
+     "yourTurn": {
+      "question": "How many columns would 12 months and 3 cities need?",
+      "answer": "36, because 12 × 3 = 36"
+     }
+    },
+    {
+     "title": "A strip for one day",
+     "problem": "A strip has 48 boxes from midnight to midnight. Manoj colours 17 boxes for sleeping. How many hours does he sleep?",
+     "page": 23,
+     "steps": [
+      {
+       "say": "Find the time for one box.",
+       "show": "24 ÷ 48 = 0.5"
+      },
+      {
+       "say": "Multiply by the number of boxes.",
+       "show": "17 × 0.5 = 8.5"
+      }
+     ],
+     "answer": "8.5 hours",
+     "why": "Every box stands for half an hour.",
+     "hint": "How many boxes make one hour?",
+     "yourTurn": {
+      "question": "He colours 14 boxes for school. How many hours is that?",
+      "answer": "7, because 14 × 0.5 = 7"
+     }
+    }
+   ],
+   "section": "5.2 Visualising and Interpreting Data",
+   "pages": [
+    14,
+    30
+   ]
+  },
+  "model": "claude-opus-5-6"
+ }
+]
