@@ -1,6 +1,14 @@
 {
-  "buildCommand": "EXPO_NO_TELEMETRY=1 CI=1 npx expo export --platform web",
+  "buildCommand": "EXPO_NO_TELEMETRY=1 CI=1 npx expo export --platform web && node scripts/finish-web-build.js",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.aivorah.ai" }],
+      "destination": "https://aivorah.ai/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/_expo/static/js/web/((?!index-|__common-|__expo-metro-runtime-).*)",
@@ -25,6 +33,9 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!_expo/|assets/).*)", "destination": "/index.html" }
+    { "source": "/book-demo", "destination": "/book-demo.html" },
+    { "source": "/cbse", "destination": "/cbse/index.html" },
+    { "source": "/cbse/:page(class-\\d+)", "destination": "/cbse/:page.html" },
+    { "source": "/((?!_expo/|assets/).*)", "destination": "/app.html" }
   ]
 }

@@ -2,10 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script>
+/* This page is served at "/" (scripts/finish-web-build.js). Someone who is signed in, or who arrives
+   with a link meant for the app, goes straight on to the app, which lives at /app. Inside the app's
+   own iframe, and at /landing.html, nothing happens. */
+(function(){
+  if (window.self !== window.top || window.location.pathname !== '/') return;
+  var app = /[?&](signin|demo|qaPreview|qaProfile|verified|mode|oobCode)=/.test(window.location.search);
+  try {
+    app = app || !!window.localStorage.getItem('ai_mentor_user_profile')
+      || !!window.localStorage.getItem('aivorah_pending_verify_email')
+      || window.sessionStorage.getItem('aivorah_auth_this_session') === '1';
+  } catch (e) {}
+  if (app) window.location.replace('/app' + window.location.search + window.location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Aivorah: AI-Powered Adaptive Learning</title>
+<title>Aivorah: AI Tutor for CBSE, ICSE, IB and Cambridge</title>
 <meta name="description" content="A patient, personalised AI tutor for every student, with real-time classroom insight for teachers and weekly progress for parents. Aligned to IB, CBSE, ICSE and Cambridge." />
+<link rel="canonical" href="https://aivorah.ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aivorah">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://aivorah.ai/">
+<meta property="og:title" content="Aivorah: AI Tutor for CBSE, ICSE, IB and Cambridge">
+<meta property="og:description" content="A patient, personalised AI tutor for every student, with real-time classroom insight for teachers and weekly progress for parents. Aligned to IB, CBSE, ICSE and Cambridge.">
+<meta property="og:image" content="https://aivorah.ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aivorah, a personal AI tutor for every child">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://aivorah.ai/#organization","name":"Aivorah","url":"https://aivorah.ai/","logo":"https://aivorah.ai/favicon-192.png","email":"aivorah24@gmail.com","description":"AI-powered adaptive learning for every child, teacher and parent."},
+{"@type":"WebSite","@id":"https://aivorah.ai/#website","name":"Aivorah","url":"https://aivorah.ai/","inLanguage":"en-IN","publisher":{"@id":"https://aivorah.ai/#organization"}}
+]}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/brand/wordmark.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -866,7 +900,7 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
 <div class="nav-wrap" id="navWrap">
   <div class="container">
     <nav aria-label="Main">
-      <a href="#" class="logo"><img class="logo-img" src="/brand/aivorah-tree-logo.png" width="2048" height="2048" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></a>
+      <a href="#" class="logo"><img class="logo-img" src="/brand/aivorah-tree-logo-512.webp" width="512" height="512" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></a>
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#how">How It Works</a>
@@ -1000,7 +1034,7 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
           </div>
         </div>
         <div class="turn" id="t2">
-          <div class="tag brand-tag"><img class="logo-img" src="/brand/aivorah-tree-logo.png" width="2048" height="2048" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></div>
+          <div class="tag brand-tag"><img class="logo-img" src="/brand/aivorah-tree-logo-512.webp" width="512" height="512" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></div>
           <div class="bubble ai">
             Not quite. Let's try a simpler way. Imagine a pizza cut into equal slices…
             <div class="pizza" aria-hidden="true">
@@ -1021,7 +1055,7 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
           </div>
         </div>
         <div class="turn" id="t4">
-          <div class="tag brand-tag"><img class="logo-img" src="/brand/aivorah-tree-logo.png" width="2048" height="2048" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></div>
+          <div class="tag brand-tag"><img class="logo-img" src="/brand/aivorah-tree-logo-512.webp" width="512" height="512" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></div>
           <div class="bubble ai">
             Beautifully done. You found a common denominator on your own. That's the real skill. Ready for the next one?
           </div>
@@ -1290,7 +1324,7 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
 <section id="about">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow"><img class="logo-img" src="/brand/aivorah-tree-logo.png" width="2048" height="2048" alt="" aria-hidden="true">About <span class="brand-wordmark">Aivorah</span></span>
+      <span class="eyebrow"><img class="logo-img" src="/brand/aivorah-tree-logo-512.webp" width="512" height="512" alt="" aria-hidden="true">About <span class="brand-wordmark">Aivorah</span></span>
       <h2>Built so that <em>no child learns alone</em>.</h2>
       <p>Aivorah is an AI-powered adaptive learning platform on a simple mission: to give every child a patient, personalised tutor, while giving teachers and parents the insight to help them thrive. We believe every learner can flourish when taught at their own pace, in their own way.</p>
     </div>
@@ -1339,7 +1373,7 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
   <div class="container">
     <div class="foot-top">
       <div>
-        <a href="#" class="logo"><img class="logo-img" src="/brand/aivorah-tree-logo.png" width="2048" height="2048" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></a>
+        <a href="#" class="logo"><img class="logo-img" src="/brand/aivorah-tree-logo-512.webp" width="512" height="512" alt="" aria-hidden="true"><span class="brand-wordmark">Aivorah</span></a>
         <p class="foot-mission">AI-powered adaptive learning for every child, teacher and parent.</p>
       </div>
       <div class="foot-col">
@@ -1348,7 +1382,7 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
       </div>
       <div class="foot-col">
         <h5>Platform</h5>
-        <a href="#platform">For Students</a><a href="#teachers">For Teachers</a><a href="#parents">For Parents</a><a href="#schools">For Schools</a>
+        <a href="#platform">For Students</a><a href="#teachers">For Teachers</a><a href="#parents">For Parents</a><a href="#schools">For Schools</a><a href="/cbse" target="_top">CBSE Classes 3 to 12</a>
       </div>
       <div class="foot-col">
         <h5>Company</h5>
@@ -1823,7 +1857,7 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
   document.getElementById('csBack').addEventListener('click', hide);
   // "Book a Demo" buttons across the page are wired to window.__aivOpenDemo by the
   // host-integration script below.
-  csJoin.addEventListener('click', function(){ hide(); try{ window.parent.postMessage({type:'aivorah-auth', mode:'signup'}, '*'); }catch(e){} });
+  csJoin.addEventListener('click', hide); // the host-integration script below opens Sign up
   cs.addEventListener('click', function(e){ if(e.target === cs) hide(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') hide(); });
 })();
@@ -1945,7 +1979,10 @@ if (document.documentElement.classList.contains('motion') && !introSeen) {
 /* Aivorah host-app integration: route auth buttons to the REAL Login / Sign-up
    modal living in the host app (this page is embedded in an iframe). */
 (function(){
-  function send(mode){ try { window.parent.postMessage({ type:'aivorah-auth', mode:mode }, '*'); } catch(e){} }
+  function send(mode){
+    if(window.parent && window.parent !== window){ try { window.parent.postMessage({ type:'aivorah-auth', mode:mode }, '*'); } catch(e){} }
+    else { window.location.href = mode === 'login' ? '/signin' : '/signup'; }
+  }
   // Book a Demo is its own page (/book-demo). Inside the app the host switches
   // pages; opened on its own, go there directly.
   function nav(page){

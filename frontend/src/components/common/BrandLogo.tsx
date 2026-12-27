@@ -3,8 +3,8 @@ import { Image, Platform, StyleSheet, Text, View, useWindowDimensions } from 're
 import type { StyleProp, TextProps, ViewStyle } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 
-// Both platforms use the same unaltered official PNG.
-const WEB_LOGO = { uri: '/brand/aivorah-tree-logo.png' };
+// Both platforms show the same official artwork; the website loads a smaller copy of it (70 KB, not 4.5 MB).
+const WEB_LOGO = { uri: '/brand/aivorah-tree-logo-512.webp' };
 const NATIVE_LOGO = require('../../../public/brand/aivorah-tree-logo.png');
 
 // The visible artwork spans rows 24 through 1707 of the 2048px square canvas.

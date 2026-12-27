@@ -22,12 +22,12 @@ test('renders the tree logo at the requested height, keeping its aspect ratio', 
   expect(img.props.resizeMode).toBe('contain');
 });
 
-test('uses the same unaltered PNG as the homepage on web', async () => {
+test('uses the same logo file as the homepage on web', async () => {
   const platform = jest.replaceProperty(Platform, 'OS', 'web');
   try {
     await render(<BrandLogo height={28} />);
     const img = screen.getByTestId('brand-logo-image');
-    expect(img.props.source).toEqual({ uri: '/brand/aivorah-tree-logo.png' });
+    expect(img.props.source).toEqual({ uri: '/brand/aivorah-tree-logo-512.webp' });
     expect(StyleSheet.flatten(img.props.style)).toMatchObject({ height: 28, width: 28 });
     expect(img.props.resizeMode).toBe('contain');
   } finally {

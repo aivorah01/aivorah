@@ -147,6 +147,11 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StyleSheet, View, Platform, Text, TextInput, TouchableOpacity, Modal } from 'react-native';
 
+// "/" is the static homepage on the website; it sends signed-in visitors to /app, which is this app's own "/".
+if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location && /^\/app\/?$/.test(window.location.pathname)) {
+  window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
+}
+
 // The homepage intro video (public/landing.html) plays only when a browser tab opens on the homepage itself.
 // A tab that starts anywhere else (Login, Sign up, Book a Demo, the dashboard…) never shows it, so Back to home
 // and Logout open the homepage directly. landing.html sets the same flag once the intro has played.
