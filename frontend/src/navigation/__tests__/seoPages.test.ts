@@ -43,6 +43,13 @@ test('every page has a different title', () => {
   expect(new Set(titles).size).toBe(titles.length);
 });
 
+test('www redirects to the main address, homepage included', () => {
+  const [rule] = (vercel as any).redirects;
+  for (const a of ['/', '/cbse/class-10']) {
+    expect(a.replace(new RegExp(`^${rule.source}$`), rule.destination)).toBe(`https://aivorah.ai${a}`);
+  }
+});
+
 test('app addresses open the app page', () => {
   for (const a of ['/app', '/signin', '/dashboard', '/verify-success', '/cbse/other']) expect(fileFor(a)).toBe('app.html');
 });

@@ -3,9 +3,9 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.aivorah.ai" }],
-      "destination": "https://aivorah.ai/:path*",
+      "destination": "https://aivorah.ai/$1",
       "permanent": true
     }
   ],
