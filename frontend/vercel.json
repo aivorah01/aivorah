@@ -33,6 +33,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/demo-request", "destination": "https://aivorah-backend-345426001727.asia-south1.run.app/auth/website/demo-request" },
+    { "source": "/api/contact", "destination": "https://aivorah-backend-345426001727.asia-south1.run.app/auth/website/contact" },
     { "source": "/book-demo", "destination": "/book-demo.html" },
     { "source": "/cbse", "destination": "/cbse/index.html" },
     { "source": "/cbse/:page(class-\\d+)", "destination": "/cbse/:page.html" },

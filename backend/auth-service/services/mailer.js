@@ -516,8 +516,8 @@ async function sendContactEmail({ name, email, message, topic }) {
   return data;
 }
 
-// ── Demo request: notify the founder with a secure confirm link ──────────────
-async function sendDemoRequestToFounder({ inbox, req, confirmUrl }) {
+// ── Demo request: notify the founder ──────────────
+async function sendDemoRequestToFounder({ inbox, req }) {
   const to = inbox || process.env.CONTACT_INBOX || process.env.EMAIL_USER || 'aivorah24@gmail.com';
   const safe = (s) => String(s || '—').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const row = (k, v) => `<tr><td style="padding:6px 0;color:#888;width:140px;vertical-align:top">${k}</td><td style="padding:6px 0;color:#222">${safe(v)}</td></tr>`;
@@ -540,13 +540,8 @@ async function sendDemoRequestToFounder({ inbox, req, confirmUrl }) {
           ${row('Preferred times', req.preferred_times)}
         </table>
         ${req.message ? `<div style="background:#f7f7f7;border-radius:10px;padding:14px;margin-top:14px;white-space:pre-wrap;line-height:1.6;color:#222">${safe(req.message)}</div>` : ''}
-        <div style="text-align:center;margin:28px 0 8px">
-          <a href="${confirmUrl}" style="display:inline-block;background:#7C3AED;color:#fff;text-decoration:none;padding:13px 30px;border-radius:10px;font-size:15px;font-weight:700">
-            Review &amp; confirm a time
-          </a>
-        </div>
-        <p style="font-size:12px;color:#aaa;text-align:center;margin-top:8px">
-          Opening this link lets you set the meeting time and send the visitor a Google Meet invite.
+        <p style="font-size:12px;color:#aaa;text-align:center;margin-top:20px">
+          Reply to this email to confirm the time with the visitor. The website told them a Google Meet invite will follow.
         </p>
       </div>
     `,

@@ -63,3 +63,14 @@ test('the build puts the homepage at "/" and keeps the app page out of search', 
   expect(fs.readFileSync(path.join(dist, 'app.html'), 'utf8')).toContain('<meta name="robots" content="noindex">');
   fs.rmSync(dist, { recursive: true });
 });
+
+test('the website forms reach the backend, before the rule that opens the app', () => {
+  const rewrites = (vercel as any).rewrites as { source: string; destination: string }[];
+  const app = rewrites.findIndex((r) => r.destination === '/app.html');
+  for (const form of ['demo-request', 'contact']) {
+    const at = rewrites.findIndex((r) => r.source === `/api/${form}`);
+    expect(at).toBeGreaterThanOrEqual(0);
+    expect(at).toBeLessThan(app);
+    expect(rewrites[at].destination).toMatch(new RegExp(`^https://.+/auth/website/${form}$`));
+  }
+});
