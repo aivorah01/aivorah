@@ -1,13 +1,13 @@
 // Text helpers for Practise This Skill: comparing questions, grading typed
 // answers, and two small detectors used to explain a specific confusion.
 
-// Lower case, straight quotes, keep letters/digits/'/' only, single spaces.
+// Lower case, straight quotes, keep letters (with their vowel signs: कनक ने), digits and '/' only, single spaces.
 // '/' is kept so fractions like 2/3 still compare.
 function normalize(text) {
   return String(text ?? '')
     .toLowerCase()
     .replace(/[‘’“”]/g, "'")
-    .replace(/[^\p{L}\p{N}/ ]+/gu, ' ')
+    .replace(/[^\p{L}\p{M}\p{N}/ ]+/gu, ' ')
     .replace(/\s*\/\s*/g, '/')
     .replace(/\s+/g, ' ')
     .trim();

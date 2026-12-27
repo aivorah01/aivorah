@@ -209,6 +209,40 @@ describe('Practise This Skill', () => {
     expect(mockStore.db.generated.every((g) => g.payload.type === 'fill_blank')).toBe(true);
   });
 
+  test('a batch that loses every question to the checks is followed by a second one, and the reason is logged', async () => {
+    let batch = 0;
+    mockModel.mockImplementation(async (p) => {
+      if (/NEW practice questions that test the SAME idea/.test(p)) { batch += 1; return model(p); }
+      if (/Answer each question using only the lesson text/.test(p) && batch === 1) return JSON.stringify({ answers: [null, null, null] });
+      return model(p);
+    });
+    const r = await practise(0);
+    expect(r.status).toBe(200);
+    expect(r.body.question.question).toBeTruthy();
+    expect(batch).toBe(2);
+    expect(console.error).toHaveBeenCalledWith(expect.stringMatching(/batch 1: no question passed the answer check \(3 written, 3 valid\)/));
+  });
+
+  test('only questions on the very same fact, with the answers written as words: one is still shown', async () => {
+    mockStore.db.attempts[0] = { ...mockStore.db.attempts[0], topic: 'A Letter to God', subject: 'English', per_question_results: [
+      { question: "What was the only hope left in the hearts of Lencho's family?", studentAnswer: 'A new crop', correctAnswer: 'Help from God', isCorrect: false },
+    ] };
+    mockModel.mockImplementation(async (p) => (/NEW practice questions/.test(p)
+      ? JSON.stringify({ skillLabel: 'Hope', questions: [{ type: 'MCQ', question: "Where did the only hope of Lencho's family come from?", options: ['The mayor', 'Help from God', 'The rain'], answer: 'Help from God', hint: 'Think of the letter.', solution: 'They trusted God.' }] })
+      : JSON.stringify({ answers: ['1. Help from God'] })));
+    const r = await practise(0);
+    expect(r.status).toBe(200);
+    expect(r.body.question.question).toMatch(/only hope of Lencho/);
+  });
+
+  test('two batches with nothing usable: a clear message, nothing saved', async () => {
+    mockModel.mockImplementation(async (p) => (/Answer each question/.test(p) ? JSON.stringify({ answers: [] }) : model(p)));
+    const r = await practise(0);
+    expect(r.status).toBe(503);
+    expect(r.body.code).toBe('no_fresh_question');
+    expect(mockStore.db.generated).toHaveLength(0);
+  });
+
   test('the vetted catalogue is used first for a catalogue skill (equivalent fractions)', async () => {
     const r = await practise(1);
     expect(r.body.question.id).toMatch(/^ef-/);

@@ -181,30 +181,39 @@ async function pickOrGenerate({ c, f, skill, generated, responses, attemptExplan
   for (const r of responses) ctx.originalQuestions.add(normalize(r.question_text));
   const worked = attemptExplanations.flatMap((e) => [e.payload?.example, ...(e.payload?.steps || [])]).filter(Boolean);
   ctx.workedBlob = `${ctx.workedBlob} | ${normalize(worked.join(' | '))}`;
-  const fresh = (q) => !shown.has(q.id) && session.isFresh(q, ctx) && !worked.some((w) => session.overlap(w, q.question) >= 0.6);
+  const fresh = (q, opts) => !shown.has(q.id) && session.isFresh(q, ctx, opts) && !worked.some((w) => session.overlap(w, q.question) >= 0.6);
 
   const bank = (skill.questions || []).filter((q) => !String(q.id).startsWith('gq-') && !String(q.id).startsWith('tq-') && fresh(q));
   const mineGen = generated.filter((r) => r.origin_question_index === c.index)
     .map((r) => ({ ...r.payload, id: r.question_id, level: r.level }))
-    .filter(fresh)
+    .filter((q) => fresh(q, { close: true })) // checked and saved for this very question
     .sort((a, b) => Math.abs((a.level || 2) - level) - Math.abs((b.level || 2) - level));
   if (mineGen.length && (mineGen[0].level || 2) === level) return { question: mineGen[0] };
   if (bank.length) return { question: { ...bank[0], level: bank[0].level || 2 } };
 
-  try {
-    const avoid = [...c.attempt.per_question_results.filter(Boolean).map((q) => q.question), ...responses.map((r) => r.question_text), ...generated.map((g) => g.payload?.question)].filter(Boolean);
-    const out = await questionAi.generateQuestions(aiCtx(f, lessonText), { focus: c.focus, level, avoid, workedExamples: worked });
-    const existing = generated.map((g) => g.payload?.question).filter(Boolean);
-    const rows = out.questions
-      .filter((q) => fresh({ ...q, id: '' }) && !existing.some((e) => session.overlap(e, q.question) >= 0.7))
-      .map((q) => {
+  const avoid = [...c.attempt.per_question_results.filter(Boolean).map((q) => q.question), ...responses.map((r) => r.question_text), ...generated.map((g) => g.payload?.question)].filter(Boolean);
+  const existing = generated.map((g) => g.payload?.question).filter(Boolean);
+  // A batch can lose every question to the checks, so a second one is written before giving up.
+  for (let batch = 1; batch <= 2; batch += 1) {
+    try {
+      const out = await questionAi.generateQuestions(aiCtx(f, lessonText), { focus: c.focus, level, avoid, workedExamples: worked });
+      const isNew = (q) => !existing.some((e) => session.overlap(e, q.question) >= 0.7);
+      let good = out.questions.filter((q) => fresh({ ...q, id: '' }) && isNew(q));
+      // The same fact asked differently is better than no question at all; a copy still never comes back.
+      if (!good.length) good = out.questions.filter((q) => fresh({ ...q, id: '' }, { close: true }) && isNew(q));
+      const rows = good.map((q) => {
         const id = `gq-${Math.random().toString(36).slice(2, 10)}`;
         return { followup_id: f.id, question_id: id, origin_question_index: c.index, level, payload: { ...q, id, skillLabel: out.skillLabel }, fingerprint: normalize(q.question).slice(0, 300) };
       });
-    const inserted = await store.insertGeneratedQuestions(rows);
-    if (inserted.length) return { question: { ...inserted[0].payload, id: inserted[0].question_id, level }, generatedRows: inserted };
-  } catch (err) {
-    if (!(err instanceof topicSkill.GenerationError)) throw err;
+      const inserted = await store.insertGeneratedQuestions(rows);
+      if (inserted.length) return { question: { ...inserted[0].payload, id: inserted[0].question_id, level }, generatedRows: inserted };
+      console.error(`[practice-question] batch ${batch}: no fresh question (${out.questions.length} checked, ${good.length} fresh)`);
+      avoid.unshift(...out.questions.map((q) => q.question));
+    } catch (err) {
+      if (!(err instanceof topicSkill.GenerationError)) throw err;
+      console.error(`[practice-question] batch ${batch}: ${err.message}`);
+      if (!/^no /.test(err.message) || err.message === 'no JSON') break; // the model itself failed (it was already asked twice)
+    }
   }
   // Model unavailable or nothing passed the checks: an earlier fresh one at any level.
   if (mineGen.length) return { question: mineGen[0] };

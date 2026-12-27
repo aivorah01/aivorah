@@ -124,13 +124,14 @@ function overlap(a, b) {
   return both / (A.size + B.size - both);
 }
 
-function isFresh(q, ctx) {
+// `close`: also accept a question on the same fact as an original one, as long as it is not a copy of it.
+function isFresh(q, ctx, { close = false } = {}) {
   if (ctx.originalQuestions.has(normalize(q.question))) return false;
   // A reworded copy of an original test question isn't a new example either.
   for (const o of ctx.originalQuestions) if (overlap(o, q.question) >= 0.7) return false;
   // Same answer as an original question and similar wording: the same check again.
   const answer = normalize(q.type === 'mcq' ? q.options?.[q.answer] : q.answers?.[0]);
-  for (const o of ctx.originalPairs || []) {
+  if (!close) for (const o of ctx.originalPairs || []) {
     if (answer && o.answer && (answer === o.answer || answer.includes(o.answer) || o.answer.includes(answer)) && overlap(o.question, q.question) >= 0.3) return false;
   }
   for (const ex of q.examples || []) {

@@ -321,3 +321,45 @@ describe('topic skill packs (any topic)', () => {
     expect(session.isFresh({ type: 'mcq', question: 'What does the word "Ashtadiggajas" mean?', options: ['eight elephants', 'Ashtadiggajas'], answer: 0, examples: [] }, pairs)).toBe(true);
   });
 });
+
+describe('checked questions are not lost to the way a model writes its reply', () => {
+  const { verifiedOnly } = require('../../services/practiceFollowup/questionAi');
+  const options = ['Help from the government', 'A new crop', 'Help from God'];
+  const base = { type: 'mcq', question: 'Whom did the family trust?', options, hint: 'h', solution: 's' };
+
+  test('an option is named by number, letter or its own words; an unclear or contradicting reply names none', () => {
+    for (const v of [2, '2', '2. Help from God', 'C', 'c)', 'Help from God', 'help from god.', { question: 1, answer: 2 }]) expect(topicSkill.optionIndex(v, options)).toBe(2);
+    for (const v of [null, '', '7', 'Charity', '1. Help from God', 'A hundred pesos']) expect(topicSkill.optionIndex(v, options)).toBeNull();
+    expect(topicSkill.optionIndex('12', ['10', '12', '14'])).toBe(1);
+  });
+
+  test('cleanQuestion reads the type in any case, the key as words and a dotted blank', () => {
+    expect(topicSkill.cleanQuestion({ ...base, type: 'MCQ', answer: 'Help from God' })).toMatchObject({ type: 'mcq', answer: 2 });
+    expect(topicSkill.cleanQuestion({ ...base, answer: 'Charity' })).toBeNull();
+    expect(topicSkill.cleanQuestion({ ...base, answer: 5 })).toBeNull();
+    expect(topicSkill.cleanQuestion({ type: 'Fill-Blank', question: 'The family hoped for help from ……', answers: ['God'], hint: 'h', solution: 's' })).toMatchObject({ type: 'fill_blank', question: 'The family hoped for help from ____' });
+  });
+
+  test('the answer check still drops what the model solves differently', () => {
+    const mcq = { ...base, answer: 2 };
+    const fill = { type: 'fill_blank', question: 'They hoped for help from ____', answers: ['God'] };
+    expect(verifiedOnly([mcq, fill], { answers: ['Help from God', 'from God'] })).toHaveLength(2);
+    expect(verifiedOnly([mcq, fill], { answers: { 1: 2, 2: 'God' } })).toHaveLength(2);
+    expect(verifiedOnly([mcq, fill], { answers: [1, 'the government'] })).toHaveLength(0);
+    expect(verifiedOnly([mcq, fill], { answers: [null, 'nobody at all but not God either'] })).toHaveLength(0);
+  });
+
+  test('Hindi words keep their vowel signs, so a reworded copy is recognised', () => {
+    expect(normalize('मंजरी को किसने बचाया?')).toBe('मंजरी को किसने बचाया');
+    expect(session.overlap('मंजरी को डूबने से किसने बचाया?', 'मंजरी को डूबने से बचाया किसने?')).toBeGreaterThan(0.9);
+  });
+
+  test('a question on the same fact is accepted only with `close`; a copy never is', () => {
+    const ctx = session.exclusionContext({ teaching: { refresher: null, methods: [] } }, { per_question_results: [{ question: "What was the only hope left in the hearts of Lencho's family?", correctAnswer: 'Help from God' }] });
+    const near = { type: 'mcq', question: "Where did the only hope of Lencho's family come from?", options, answer: 2 };
+    const copy = { ...near, question: "What was the only hope left in the hearts of Lencho's family now?" };
+    expect(session.isFresh(near, ctx)).toBe(false);
+    expect(session.isFresh(near, ctx, { close: true })).toBe(true);
+    expect(session.isFresh(copy, ctx, { close: true })).toBe(false);
+  });
+});

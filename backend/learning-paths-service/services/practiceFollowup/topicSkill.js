@@ -8,6 +8,7 @@
 // server against these saved keys.
 const { callWithFallback } = require('../llm/fallback');
 const catalog = require('./catalog');
+const { normalize } = require('./text');
 
 const PREFIX = 'topic:';
 const MAX_LESSON_CHARS = 6000;
@@ -72,27 +73,45 @@ function cleanMethod(m, id, name) {
   return out;
 }
 
+// The option a model means: its 0-based number (2, "2", "2. God"), a letter ("C", "c)") or the option's own text. null when unclear.
+function optionIndex(value, options) {
+  const v = clip(value && typeof value === 'object' ? value.answer ?? value.index ?? value.option : value, 200);
+  if (!v) return null;
+  if (/^\d+$/.test(v) && Number(v) < options.length) return Number(v); // the option number is what was asked for
+  const same = options.findIndex((o) => normalize(o) === normalize(v));
+  if (same >= 0) return same;
+  const m = /^(?:option\s*)?(\d+|[a-d])(?:$|[.):\s])/i.exec(v);
+  if (!m) return null;
+  const i = /\d/.test(m[1]) ? Number(m[1]) : m[1].toLowerCase().charCodeAt(0) - 97;
+  if (i >= options.length) return null;
+  // "1. God" where option 1 is not God: the number and the words disagree.
+  const words = normalize(v.slice(m[0].length));
+  return words && normalize(options[i]) !== words ? null : i;
+}
+
 // One generated question -> a safe, gradable question, or null when any
 // part is missing or inconsistent (bad answer index, duplicate options, no
 // blank, an over-long typed answer). Shared by topic packs and the
 // one-at-a-time practice questions.
 function cleanQuestion(q) {
   if (!q || typeof q !== 'object') return null;
-  const question = clip(q.question, 400);
+  const type = String(q.type || '').toLowerCase().replace(/[^a-z]+/g, '_');
+  const question = clip(q.question, 400).replace(/…+|\.{4,}/g, type === 'fill_blank' ? '____' : '…');
   const hint = clip(q.hint, 300);
   const solution = clip(q.solution, 500);
   if (!question || !hint || !solution) return null;
   const keyIdea = clip(q.keyIdea, 240) || null;
-  if (q.type === 'mcq') {
+  if (type === 'mcq') {
     const options = Array.isArray(q.options) ? q.options.map((o) => clip(o, 200)).filter(Boolean) : [];
     const distinct = new Set(options.map((o) => o.toLowerCase()));
-    const answer = Number(q.answer);
+    // The key as a number is taken as it is (options may be numbers too); anything else must name one option.
+    const answer = typeof q.answer === 'number' ? q.answer : optionIndex(q.answer, options);
     if (options.length < 3 || options.length > 4 || distinct.size !== options.length || !Number.isInteger(answer) || answer < 0 || answer >= options.length) return null;
     const whyWrong = {};
     for (const [k, v] of Object.entries(q.whyWrong || {})) if (Number(k) !== answer && options[Number(k)] && clip(v, 300)) whyWrong[String(Number(k))] = clip(v, 300);
     return { type: 'mcq', question, options, answer, hint, solution, whyWrong, ...(keyIdea ? { keyIdea } : {}) };
   }
-  if (q.type === 'fill_blank') {
+  if (type === 'fill_blank') {
     if (!/_{2,}/.test(question)) return null;
     const answers = (Array.isArray(q.answers) ? q.answers : [q.answers]).map((a) => clip(a, 60)).filter((a) => a && a.split(' ').length <= 4).slice(0, 3);
     if (!answers.length) return null;
@@ -178,4 +197,4 @@ function displayNames(f) {
   };
 }
 
-module.exports = { cleanQuestion, parseJSON, withTimeout, clip, PREFIX, GenerationError, isTopicSkillId, topicSkillId, defaultLabel, buildPrompt, validatePack, generatePack, skillForFollowup, displayNames, MAX_LESSON_CHARS };
+module.exports = { cleanQuestion, optionIndex, parseJSON, withTimeout, clip, PREFIX, GenerationError, isTopicSkillId, topicSkillId, defaultLabel, buildPrompt, validatePack, generatePack, skillForFollowup, displayNames, MAX_LESSON_CHARS };

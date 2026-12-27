@@ -13,7 +13,7 @@
 // malformed, uncertain or slow reply raises GenerationError / returns
 // 'unclear' so nothing is guessed or saved.
 const { callWithFallback } = require('../llm/fallback');
-const { cleanQuestion, parseJSON, withTimeout, clip, GenerationError } = require('./topicSkill');
+const { cleanQuestion, optionIndex, parseJSON, withTimeout, clip, GenerationError } = require('./topicSkill');
 const { normalizeAnswer } = require('./text');
 
 const TIMEOUT_MS = Number(process.env.PRACTICE_GENERATION_TIMEOUT_MS) || 60000;
@@ -141,23 +141,29 @@ Return: {"answers": [ for each question in order: the option NUMBER for choose-o
 
 // Keeps only questions the model answers the same way without seeing the key.
 function verifiedOnly(questions, solved) {
-  const answers = Array.isArray(solved?.answers) ? solved.answers : [];
+  const raw = solved?.answers;
+  const answers = Array.isArray(raw) ? raw : Object.values(raw && typeof raw === 'object' ? raw : {});
   return questions.filter((q, i) => {
     const a = answers[i];
     if (a == null) return false;
-    if (q.type === 'mcq') return Number(a) === q.answer;
-    const given = normalizeAnswer(a);
-    return q.answers.some((k) => normalizeAnswer(k) === given);
+    if (q.type === 'mcq') return (typeof a === 'number' ? a : optionIndex(a, q.options)) === q.answer;
+    const given = normalizeAnswer(typeof a === 'object' ? a.answer : a);
+    // "from God" for the key "God" is the same answer; a long sentence that happens to hold the word is not.
+    return !!given && given.split(' ').length <= 5 && q.answers.some((k) => {
+      const key = normalizeAnswer(k);
+      return !!key && ` ${given} `.includes(` ${key} `) && given.split(' ').length <= key.split(' ').length + 2;
+    });
   });
 }
 
 async function generateQuestions(ctx, opts, deps = {}) {
   const raw = await ask(buildQuestionPrompt(ctx, opts), deps);
   const candidates = (Array.isArray(raw.questions) ? raw.questions : []).map(cleanQuestion).filter(Boolean).slice(0, 4);
-  if (!candidates.length) throw new GenerationError('no valid questions');
+  const written = Array.isArray(raw.questions) ? raw.questions.length : 0;
+  if (!candidates.length) throw new GenerationError(`no valid questions (${written} written)`);
   const solved = await ask(buildSolvePrompt(ctx, candidates), { ...deps, temperature: 0 });
   const verified = verifiedOnly(candidates, solved);
-  if (!verified.length) throw new GenerationError('no question passed the answer check');
+  if (!verified.length) throw new GenerationError(`no question passed the answer check (${written} written, ${candidates.length} valid)`);
   return { skillLabel: clip(raw.skillLabel, 60) || null, questions: verified };
 }
 
