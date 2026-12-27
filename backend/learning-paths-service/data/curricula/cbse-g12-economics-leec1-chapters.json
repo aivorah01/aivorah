@@ -8,7 +8,7 @@
   {
    "chapter": 1,
    "pdfFile": "leec101.pdf",
-   "title": "Chapter 1",
+   "title": "Introduction",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -58,20 +58,6 @@
    "pdfFile": "leec103.pdf",
    "title": "Money and Banking",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "3.1",
-     "title": "FUNCTIONS"
-    },
-    {
-     "section": "3.2",
-     "title": "DEMAND FOR MONEY AND SUPPLY OF MONEY"
-    },
-    {
-     "section": "3.3",
-     "title": "MONEY CREATION BY BANKING SYSTEM"
-    }
-   ],
    "bookPath": "grade12/economics/leec103.pdf",
    "pdfFiles": [
     "leec103.pdf"

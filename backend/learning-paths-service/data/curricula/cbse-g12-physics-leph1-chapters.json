@@ -92,70 +92,8 @@
   {
    "chapter": 2,
    "pdfFile": "leph102.pdf",
-   "title": "Chapter 2",
+   "title": "Electrostatic Potential and Capacitance",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "2.1",
-     "title": "Equation ("
-    },
-    {
-     "section": "2.2",
-     "title": "ELECTROSTATIC POTENTIAL"
-    },
-    {
-     "section": "2.3",
-     "title": "POTENTIAL DUE TO A POINT CHARGE"
-    },
-    {
-     "section": "2.4",
-     "title": "POTENTIAL DUE TO"
-    },
-    {
-     "section": "2.5",
-     "title": "POTENTIAL DUE TO A SYSTEM OF CHARGES"
-    },
-    {
-     "section": "2.6",
-     "title": "EQUIPOTENTIAL SURFACES"
-    },
-    {
-     "section": "2.7",
-     "title": "POTENTIAL ENERGY OF A SYSTEM OF CHARGES"
-    },
-    {
-     "section": "2.8",
-     "title": "POTENTIAL ENERGY IN AN EXTERNAL FIELD"
-    },
-    {
-     "section": "2.9",
-     "title": "ELECTROSTATICS OF CONDUCTORS"
-    },
-    {
-     "section": "2.10",
-     "title": "DIELECTRICS AND POLARISATION"
-    },
-    {
-     "section": "2.11",
-     "title": "CAPACITORS AND CAPACITANCE"
-    },
-    {
-     "section": "2.12",
-     "title": "THE PARALLEL PLATE CAPACITOR"
-    },
-    {
-     "section": "2.13",
-     "title": "EFFECT OF DIELECTRIC ON CAPACITANCE"
-    },
-    {
-     "section": "2.14",
-     "title": "COMBINATION OF CAPACITORS"
-    },
-    {
-     "section": "2.15",
-     "title": "ENERGY STORED IN A CAPACITOR"
-    }
-   ],
    "bookPath": "grade12/physics/leph102.pdf",
    "pdfFiles": [
     "leph102.pdf"

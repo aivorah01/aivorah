@@ -6,9 +6,29 @@
  "imageSubject": "History",
  "chapters": [
   {
-   "chapter": 2,
+   "chapter": 5,
+   "pdfFile": "lehs201.pdf",
+   "title": "Through the Eyes of Travellers",
+   "kind": "Non-fiction",
+   "subtopics": [
+    {
+     "section": "5.1",
+     "title": "The coconut and the paan"
+    },
+    {
+     "section": "5.2",
+     "title": "Ibn Battuta and Indian cities"
+    }
+   ],
+   "bookPath": "grade12/history/lehs201.pdf",
+   "pdfFiles": [
+    "lehs201.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
    "pdfFile": "lehs202.pdf",
-   "title": "Theme Six",
+   "title": "Bhakti-Sufi Traditions",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -34,9 +54,19 @@
    ]
   },
   {
-   "chapter": 3,
+   "chapter": 7,
+   "pdfFile": "lehs203.pdf",
+   "title": "An Imperial Capital: Vijayanagara",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/history/lehs203.pdf",
+   "pdfFiles": [
+    "lehs203.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
    "pdfFile": "lehs204.pdf",
-   "title": "Theme Eight",
+   "title": "Peasants, Zamindars and the State",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -59,26 +89,6 @@
    "bookPath": "grade12/history/lehs204.pdf",
    "pdfFiles": [
     "lehs204.pdf"
-   ]
-  },
-  {
-   "chapter": 5,
-   "pdfFile": "lehs201.pdf",
-   "title": "Theme Five",
-   "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "5.1",
-     "title": "The coconut and the paan"
-    },
-    {
-     "section": "5.2",
-     "title": "Ibn Battuta and Indian cities"
-    }
-   ],
-   "bookPath": "grade12/history/lehs201.pdf",
-   "pdfFiles": [
-    "lehs201.pdf"
    ]
   }
  ]

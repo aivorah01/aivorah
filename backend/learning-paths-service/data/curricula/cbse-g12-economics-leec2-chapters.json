@@ -8,7 +8,7 @@
   {
    "chapter": 1,
    "pdfFile": "leec201.pdf",
-   "title": "Chapter 1",
+   "title": "Introduction",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -40,7 +40,7 @@
   {
    "chapter": 2,
    "pdfFile": "leec202.pdf",
-   "title": "Theoryof Consumer Behaviour",
+   "title": "Theory of Consumer Behaviour",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -76,7 +76,7 @@
   {
    "chapter": 3,
    "pdfFile": "leec203.pdf",
-   "title": "Productionand Costs",
+   "title": "Production and Costs",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -116,7 +116,7 @@
   {
    "chapter": 4,
    "pdfFile": "leec204.pdf",
-   "title": "The Theoryofthe Firmunder Perfect Competition",
+   "title": "The Theory of the Firm under Perfect Competition",
    "kind": "Non-fiction",
    "subtopics": [
     {

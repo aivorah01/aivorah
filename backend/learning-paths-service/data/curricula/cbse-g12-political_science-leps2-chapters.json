@@ -7,6 +7,16 @@
  "seeded": true,
  "chapters": [
   {
+   "chapter": 1,
+   "pdfFile": "leps201.pdf",
+   "title": "Challenges of Nation Building",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/political_science/leps201.pdf",
+   "pdfFiles": [
+    "leps201.pdf"
+   ]
+  },
+  {
    "chapter": 2,
    "pdfFile": "leps202.pdf",
    "title": "Era of One-party Dominance",
@@ -63,12 +73,11 @@
   {
    "chapter": 8,
    "pdfFile": "leps208.pdf",
-   "title": "Chapter 8",
+   "title": "Recent Developments in Indian Politics",
    "bookPath": "grade12/political_science/leps208.pdf",
    "pdfFiles": [
     "leps208.pdf"
-   ],
-   "needsTitleReview": true
+   ]
   }
  ]
 }

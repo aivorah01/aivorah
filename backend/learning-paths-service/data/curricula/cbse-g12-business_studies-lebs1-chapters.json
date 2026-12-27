@@ -59,6 +59,26 @@
    "pdfFiles": [
     "lebs106.pdf"
    ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "lebs107.pdf",
+   "title": "Directing",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/business_studies/lebs107.pdf",
+   "pdfFiles": [
+    "lebs107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "lebs108.pdf",
+   "title": "Controlling",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/business_studies/lebs108.pdf",
+   "pdfFiles": [
+    "lebs108.pdf"
+   ]
   }
  ]
 }

@@ -6,9 +6,9 @@
  "imageSubject": "History",
  "chapters": [
   {
-   "chapter": 1,
+   "chapter": 9,
    "pdfFile": "lehs301.pdf",
-   "title": "Theme Nine",
+   "title": "Colonialism and the Countryside",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -42,9 +42,9 @@
    ]
   },
   {
-   "chapter": 5,
+   "chapter": 10,
    "pdfFile": "lehs302.pdf",
-   "title": "Theme Ten",
+   "title": "Rebels and the Raj",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -78,9 +78,9 @@
    ]
   },
   {
-   "chapter": 6,
+   "chapter": 11,
    "pdfFile": "lehs303.pdf",
-   "title": "Theme Eleven",
+   "title": "Mahatma Gandhi and the Nationalist Movement",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -106,9 +106,9 @@
    ]
   },
   {
-   "chapter": 7,
+   "chapter": 12,
    "pdfFile": "lehs304.pdf",
-   "title": "Theme Twelve",
+   "title": "Framing the Constitution",
    "kind": "Non-fiction",
    "bookPath": "grade12/history/lehs304.pdf",
    "pdfFiles": [

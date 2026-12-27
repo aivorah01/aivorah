@@ -395,20 +395,25 @@
   "rank": 1
  },
  "leac1": {
+  "title": "Accountancy Part I",
   "grade": 12,
   "subject": "Accountancy",
   "chapters": 4,
   "withLessons": 4,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "leac2": {
+  "title": "Accountancy Part II",
   "grade": 12,
   "subject": "Accountancy",
   "chapters": 6,
   "withLessons": 6,
-  "hidden": false
+  "hidden": false,
+  "rank": 2
  },
  "lebo1": {
+  "title": "Biology",
   "grade": 12,
   "subject": "Biology",
   "chapters": 13,
@@ -416,34 +421,43 @@
   "hidden": false
  },
  "lebs1": {
+  "title": "Business Studies Part I",
   "grade": 12,
   "subject": "Business Studies",
-  "chapters": 6,
-  "withLessons": 6,
-  "hidden": false
+  "chapters": 8,
+  "withLessons": 8,
+  "hidden": false,
+  "rank": 1
  },
  "lebs2": {
+  "title": "Business Studies Part II",
   "grade": 12,
   "subject": "Business Studies",
   "chapters": 3,
   "withLessons": 3,
-  "hidden": false
+  "hidden": false,
+  "rank": 2
  },
  "lech1": {
+  "title": "Chemistry Part I",
   "grade": 12,
   "subject": "Chemistry",
   "chapters": 5,
   "withLessons": 5,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "lech2": {
+  "title": "Chemistry Part II",
   "grade": 12,
   "subject": "Chemistry",
   "chapters": 5,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 2
  },
  "lecs1": {
+  "title": "Computer Science",
   "grade": 12,
   "subject": "Computer Science",
   "chapters": 13,
@@ -451,193 +465,245 @@
   "hidden": false
  },
  "leec1": {
+  "title": "Introductory Macroeconomics",
   "grade": 12,
   "subject": "Economics",
   "chapters": 6,
   "withLessons": 6,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "leec2": {
+  "title": "Introductory Microeconomics",
   "grade": 12,
   "subject": "Economics",
   "chapters": 5,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 2
  },
  "lefl1": {
+  "title": "Flamingo",
   "grade": 12,
   "subject": "English",
-  "chapters": 11,
-  "withLessons": 11,
-  "hidden": false
+  "chapters": 13,
+  "withLessons": 13,
+  "hidden": false,
+  "rank": 1
  },
  "lekl1": {
+  "title": "Kaleidoscope (Elective English)",
   "grade": 12,
   "subject": "English",
-  "chapters": 14,
-  "withLessons": 0,
-  "hidden": false
+  "chapters": 21,
+  "withLessons": 21,
+  "hidden": false,
+  "rank": 3
  },
  "levt1": {
+  "title": "Vistas",
   "grade": 12,
   "subject": "English",
   "chapters": 6,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 6,
+  "hidden": false,
+  "rank": 2
  },
  "lefa1": {
+  "title": "An Introduction to Indian Art Part II",
   "grade": 12,
   "subject": "Fine Art",
-  "chapters": 8,
-  "withLessons": 0,
-  "hidden": false
- },
- "legy1": {
-  "grade": 12,
-  "subject": "Geography",
-  "chapters": 8,
-  "withLessons": 0,
-  "hidden": false
- },
- "legy2": {
-  "grade": 12,
-  "subject": "Geography",
-  "chapters": 9,
-  "withLessons": 0,
-  "hidden": false
- },
- "legy3": {
-  "grade": 12,
-  "subject": "Geography",
-  "chapters": 4,
-  "withLessons": 0,
-  "hidden": false
- },
- "lhan1": {
-  "grade": 12,
-  "subject": "Hindi",
-  "chapters": 3,
-  "withLessons": 0,
-  "hidden": false
- },
- "lhar1": {
-  "grade": 12,
-  "subject": "Hindi",
-  "chapters": 15,
-  "withLessons": 0,
-  "hidden": false
- },
- "lhvt1": {
-  "grade": 12,
-  "subject": "Hindi",
-  "chapters": 3,
-  "withLessons": 0,
-  "hidden": false
- },
- "lehs1": {
-  "grade": 12,
-  "subject": "History",
-  "chapters": 3,
-  "withLessons": 3,
-  "hidden": false
- },
- "lehs2": {
-  "grade": 12,
-  "subject": "History",
-  "chapters": 3,
-  "withLessons": 0,
-  "hidden": false
- },
- "lehs3": {
-  "grade": 12,
-  "subject": "History",
-  "chapters": 4,
-  "withLessons": 0,
-  "hidden": false
- },
- "lehe1": {
-  "grade": 12,
-  "subject": "Home Science",
-  "chapters": 7,
-  "withLessons": 0,
-  "hidden": false
- },
- "lehe2": {
-  "grade": 12,
-  "subject": "Home Science",
-  "chapters": 7,
-  "withLessons": 0,
-  "hidden": false
- },
- "lehh1": {
-  "grade": 12,
-  "subject": "Home Science",
-  "chapters": 7,
-  "withLessons": 0,
-  "hidden": false
- },
- "lemh1": {
-  "grade": 12,
-  "subject": "Mathematics",
-  "chapters": 6,
-  "withLessons": 6,
-  "hidden": false
- },
- "lemh2": {
-  "grade": 12,
-  "subject": "Mathematics",
-  "chapters": 7,
-  "withLessons": 0,
-  "hidden": false
- },
- "leph1": {
-  "grade": 12,
-  "subject": "Physics",
   "chapters": 8,
   "withLessons": 8,
   "hidden": false
  },
+ "legy1": {
+  "title": "Fundamentals of Human Geography",
+  "grade": 12,
+  "subject": "Geography",
+  "chapters": 8,
+  "withLessons": 8,
+  "hidden": false,
+  "rank": 1
+ },
+ "legy2": {
+  "title": "India: People and Economy",
+  "grade": 12,
+  "subject": "Geography",
+  "chapters": 9,
+  "withLessons": 9,
+  "hidden": false,
+  "rank": 2
+ },
+ "legy3": {
+  "title": "Practical Work in Geography Part II",
+  "grade": 12,
+  "subject": "Geography",
+  "chapters": 4,
+  "withLessons": 4,
+  "hidden": false,
+  "rank": 3
+ },
+ "lhan1": {
+  "title": "अंतराल भाग 2 (Antral 2)",
+  "grade": 12,
+  "subject": "Hindi",
+  "chapters": 3,
+  "withLessons": 3,
+  "hidden": false,
+  "rank": 5
+ },
+ "lhar1": {
+  "title": "आरोह भाग 2 (Aroh 2)",
+  "grade": 12,
+  "subject": "Hindi",
+  "chapters": 15,
+  "withLessons": 15,
+  "hidden": false,
+  "rank": 1
+ },
+ "lhvt1": {
+  "title": "वितान भाग 2 (Vitan 2)",
+  "grade": 12,
+  "subject": "Hindi",
+  "chapters": 3,
+  "withLessons": 3,
+  "hidden": false,
+  "rank": 2
+ },
+ "lehs1": {
+  "title": "Themes in Indian History Part I",
+  "grade": 12,
+  "subject": "History",
+  "chapters": 4,
+  "withLessons": 4,
+  "hidden": false,
+  "rank": 1
+ },
+ "lehs2": {
+  "title": "Themes in Indian History Part II",
+  "grade": 12,
+  "subject": "History",
+  "chapters": 4,
+  "withLessons": 4,
+  "hidden": false,
+  "rank": 2
+ },
+ "lehs3": {
+  "title": "Themes in Indian History Part III",
+  "grade": 12,
+  "subject": "History",
+  "chapters": 4,
+  "withLessons": 4,
+  "hidden": false,
+  "rank": 3
+ },
+ "lehe1": {
+  "title": "Human Ecology and Family Sciences Part I",
+  "grade": 12,
+  "subject": "Home Science",
+  "chapters": 7,
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 1
+ },
+ "lehe2": {
+  "title": "Human Ecology and Family Sciences Part II",
+  "grade": 12,
+  "subject": "Home Science",
+  "chapters": 7,
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 2
+ },
+ "lehh1": {
+  "title": "मानव पारिस्थितिकी एवं परिवार विज्ञान भाग 1 (Hindi medium)",
+  "grade": 12,
+  "subject": "Home Science",
+  "chapters": 7,
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 3
+ },
+ "lemh1": {
+  "title": "Mathematics Part I",
+  "grade": 12,
+  "subject": "Mathematics",
+  "chapters": 6,
+  "withLessons": 6,
+  "hidden": false,
+  "rank": 1
+ },
+ "lemh2": {
+  "title": "Mathematics Part II",
+  "grade": 12,
+  "subject": "Mathematics",
+  "chapters": 7,
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 2
+ },
+ "leph1": {
+  "title": "Physics Part I",
+  "grade": 12,
+  "subject": "Physics",
+  "chapters": 8,
+  "withLessons": 8,
+  "hidden": false,
+  "rank": 1
+ },
  "leph2": {
+  "title": "Physics Part II",
   "grade": 12,
   "subject": "Physics",
   "chapters": 6,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 6,
+  "hidden": false,
+  "rank": 2
  },
  "leps1": {
+  "title": "Contemporary World Politics",
   "grade": 12,
   "subject": "Political Science",
   "chapters": 7,
   "withLessons": 7,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "leps2": {
+  "title": "Politics in India since Independence",
   "grade": 12,
   "subject": "Political Science",
-  "chapters": 7,
-  "withLessons": 7,
-  "hidden": false
+  "chapters": 8,
+  "withLessons": 8,
+  "hidden": false,
+  "rank": 2
  },
  "lepy1": {
+  "title": "Psychology",
   "grade": 12,
   "subject": "Psychology",
   "chapters": 7,
-  "withLessons": 0,
+  "withLessons": 7,
   "hidden": false
  },
  "lesy1": {
+  "title": "Indian Society",
   "grade": 12,
   "subject": "Sociology",
   "chapters": 7,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 1
  },
  "lesy2": {
+  "title": "Social Change and Development in India",
   "grade": 12,
   "subject": "Sociology",
   "chapters": 8,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 8,
+  "hidden": false,
+  "rank": 2
  },
  "bemr1": {
   "grade": 2,
@@ -1531,5 +1597,22 @@
   "chapters": 11,
   "withLessons": 11,
   "hidden": false
+ },
+ "lhsk1": {
+  "title": "भास्वती भाग 2 (Bhaswati 2)",
+  "grade": 12,
+  "subject": "Sanskrit",
+  "chapters": 10,
+  "withLessons": 10,
+  "hidden": false
+ },
+ "lhat1": {
+  "title": "अंतरा भाग 2 (Antra 2, Elective)",
+  "grade": 12,
+  "subject": "Hindi",
+  "chapters": 17,
+  "withLessons": 17,
+  "hidden": false,
+  "rank": 4
  }
 }

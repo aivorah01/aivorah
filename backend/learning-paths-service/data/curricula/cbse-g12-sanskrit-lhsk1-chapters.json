@@ -1,0 +1,110 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 12",
+ "subject": "Sanskrit",
+ "code": "lhsk1",
+ "book": "भास्वती भाग 2 (Bhaswati 2)",
+ "imageSubject": "Sanskrit",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "lhsk101.pdf",
+   "title": "अनुशासनम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk101.pdf",
+   "pdfFiles": [
+    "lhsk101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "lhsk102.pdf",
+   "title": "मातुराज्ञा गरीयसी",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk102.pdf",
+   "pdfFiles": [
+    "lhsk102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "lhsk103.pdf",
+   "title": "प्रजानुरञ्जको नृपः",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk103.pdf",
+   "pdfFiles": [
+    "lhsk103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "lhsk104.pdf",
+   "title": "दौवारिकस्य निष्ठा",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk104.pdf",
+   "pdfFiles": [
+    "lhsk104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "lhsk105.pdf",
+   "title": "सूक्तिसौरभम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk105.pdf",
+   "pdfFiles": [
+    "lhsk105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "lhsk106.pdf",
+   "title": "नैकेनापि समं गता वसुमती",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk106.pdf",
+   "pdfFiles": [
+    "lhsk106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "lhsk107.pdf",
+   "title": "हल्दीघाटी",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk107.pdf",
+   "pdfFiles": [
+    "lhsk107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "lhsk108.pdf",
+   "title": "मदालसा",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk108.pdf",
+   "pdfFiles": [
+    "lhsk108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "lhsk109.pdf",
+   "title": "कार्याकार्यव्यवस्थितिः",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk109.pdf",
+   "pdfFiles": [
+    "lhsk109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "lhsk110.pdf",
+   "title": "विद्यास्थानानि",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/sanskrit/lhsk110.pdf",
+   "pdfFiles": [
+    "lhsk110.pdf"
+   ]
+  }
+ ]
+}

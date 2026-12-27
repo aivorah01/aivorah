@@ -10,52 +10,72 @@
   {
    "chapter": 1,
    "pdfFile": "lchp101.pdf",
-   "title": "Management of Sporting Events"
+   "title": "Management of Sporting Events",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 2,
    "pdfFile": "lchp102.pdf",
-   "title": "Children and Women in Sports"
+   "title": "Children and Women in Sports",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 3,
    "pdfFile": "lchp103.pdf",
-   "title": "Yoga as Preventive Measure for Lifestyle Disease"
+   "title": "Yoga as Preventive Measure for Lifestyle Disease",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 4,
    "pdfFile": "lchp104.pdf",
-   "title": "Physical Education and Sports for CWSN"
+   "title": "Physical Education and Sports for CWSN",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 5,
    "pdfFile": "lchp105.pdf",
-   "title": "Sports and Nutrition"
+   "title": "Sports and Nutrition",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 6,
    "pdfFile": "lchp106.pdf",
-   "title": "Test and Measurement in Sports"
+   "title": "Test and Measurement in Sports",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 7,
    "pdfFile": "lchp107.pdf",
-   "title": "Physiology and Injuries in Sport"
+   "title": "Physiology and Injuries in Sport",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 8,
    "pdfFile": "lchp108.pdf",
-   "title": "Biomechanics and Sports"
+   "title": "Biomechanics and Sports",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 9,
    "pdfFile": "lchp109.pdf",
-   "title": "Psychology and Sports"
+   "title": "Psychology and Sports",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 10,
    "pdfFile": "lchp110.pdf",
-   "title": "Training in Sports"
+   "title": "Training in Sports",
+   "noBook": true,
+   "useSections": true
   }
  ]
 }

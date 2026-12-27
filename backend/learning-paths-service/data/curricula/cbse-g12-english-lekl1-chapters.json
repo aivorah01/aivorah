@@ -8,7 +8,7 @@
   {
    "chapter": 1,
    "pdfFile": "lekl101.pdf",
-   "title": "A Lecture Upon the Shadowjohn Donne",
+   "title": "I Sell My Dreams",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl101.pdf",
    "pdfFiles": [
@@ -18,7 +18,7 @@
   {
    "chapter": 2,
    "pdfFile": "lekl102.pdf",
-   "title": "Poems by Miltonjohn Milton",
+   "title": "Eveline",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl102.pdf",
    "pdfFiles": [
@@ -28,7 +28,7 @@
   {
    "chapter": 3,
    "pdfFile": "lekl103.pdf",
-   "title": "Poems by Blakewilliam Blake",
+   "title": "A Wedding in Brownsville",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl103.pdf",
    "pdfFiles": [
@@ -38,7 +38,7 @@
   {
    "chapter": 4,
    "pdfFile": "lekl104.pdf",
-   "title": "Kubla Khans.t.coleridge",
+   "title": "Tomorrow",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl104.pdf",
    "pdfFiles": [
@@ -48,7 +48,7 @@
   {
    "chapter": 5,
    "pdfFile": "lekl105.pdf",
-   "title": "Tr Eesemily Dickinson",
+   "title": "One Centimetre",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl105.pdf",
    "pdfFiles": [
@@ -58,7 +58,7 @@
   {
    "chapter": 11,
    "pdfFile": "lekl111.pdf",
-   "title": "90/Kaleidoscope Poetry",
+   "title": "A Lecture Upon the Shadow",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl111.pdf",
    "pdfFiles": [
@@ -68,7 +68,7 @@
   {
    "chapter": 12,
    "pdfFile": "lekl112.pdf",
-   "title": "Chapter 12",
+   "title": "Poems by Milton",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl112.pdf",
    "pdfFiles": [
@@ -78,9 +78,8 @@
   {
    "chapter": 13,
    "pdfFile": "lekl113.pdf",
-   "title": "Chapter 13",
+   "title": "Poems by Blake",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade12/english/lekl113.pdf",
    "pdfFiles": [
     "lekl113.pdf"
@@ -89,7 +88,7 @@
   {
    "chapter": 14,
    "pdfFile": "lekl114.pdf",
-   "title": "Task",
+   "title": "Kubla Khan",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl114.pdf",
    "pdfFiles": [
@@ -99,9 +98,8 @@
   {
    "chapter": 15,
    "pdfFile": "lekl115.pdf",
-   "title": "Chapter 15",
+   "title": "Trees",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade12/english/lekl115.pdf",
    "pdfFiles": [
     "lekl115.pdf"
@@ -110,7 +108,7 @@
   {
    "chapter": 16,
    "pdfFile": "lekl116.pdf",
-   "title": "Chapter 16",
+   "title": "The Wild Swans at Coole",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl116.pdf",
    "pdfFiles": [
@@ -120,7 +118,7 @@
   {
    "chapter": 17,
    "pdfFile": "lekl117.pdf",
-   "title": "Chapter 17",
+   "title": "Time and Time Again",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl117.pdf",
    "pdfFiles": [
@@ -130,9 +128,8 @@
   {
    "chapter": 18,
    "pdfFile": "lekl118.pdf",
-   "title": "Chapter 18",
+   "title": "Blood",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade12/english/lekl118.pdf",
    "pdfFiles": [
     "lekl118.pdf"
@@ -141,11 +138,81 @@
   {
    "chapter": 21,
    "pdfFile": "lekl121.pdf",
-   "title": "Task",
+   "title": "Freedom",
    "kind": "Non-fiction",
    "bookPath": "grade12/english/lekl121.pdf",
    "pdfFiles": [
     "lekl121.pdf"
+   ]
+  },
+  {
+   "chapter": 22,
+   "pdfFile": "lekl122.pdf",
+   "title": "The Mark on the Wall",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/english/lekl122.pdf",
+   "pdfFiles": [
+    "lekl122.pdf"
+   ]
+  },
+  {
+   "chapter": 23,
+   "pdfFile": "lekl123.pdf",
+   "title": "Film-making",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/english/lekl123.pdf",
+   "pdfFiles": [
+    "lekl123.pdf"
+   ]
+  },
+  {
+   "chapter": 24,
+   "pdfFile": "lekl124.pdf",
+   "title": "Why the Novel Matters",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/english/lekl124.pdf",
+   "pdfFiles": [
+    "lekl124.pdf"
+   ]
+  },
+  {
+   "chapter": 25,
+   "pdfFile": "lekl125.pdf",
+   "title": "The Argumentative Indian",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/english/lekl125.pdf",
+   "pdfFiles": [
+    "lekl125.pdf"
+   ]
+  },
+  {
+   "chapter": 26,
+   "pdfFile": "lekl126.pdf",
+   "title": "On Science Fiction",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/english/lekl126.pdf",
+   "pdfFiles": [
+    "lekl126.pdf"
+   ]
+  },
+  {
+   "chapter": 31,
+   "pdfFile": "lekl131.pdf",
+   "title": "Chandalika",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/english/lekl131.pdf",
+   "pdfFiles": [
+    "lekl131.pdf"
+   ]
+  },
+  {
+   "chapter": 32,
+   "pdfFile": "lekl132.pdf",
+   "title": "Broken Images",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/english/lekl132.pdf",
+   "pdfFiles": [
+    "lekl132.pdf"
    ]
   }
  ]

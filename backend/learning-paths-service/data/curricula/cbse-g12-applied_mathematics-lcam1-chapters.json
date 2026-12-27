@@ -10,52 +10,72 @@
   {
    "chapter": 1,
    "pdfFile": "lcam101.pdf",
-   "title": "Numbers, Quantification and Numerical Applications"
+   "title": "Numbers, Quantification and Numerical Applications",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 2,
    "pdfFile": "lcam102.pdf",
-   "title": "Algebra"
+   "title": "Algebra",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 3,
    "pdfFile": "lcam103.pdf",
-   "title": "Differentiation and its Applications"
+   "title": "Differentiation and its Applications",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 4,
    "pdfFile": "lcam104.pdf",
-   "title": "Integration and its Applications"
+   "title": "Integration and its Applications",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 5,
    "pdfFile": "lcam105.pdf",
-   "title": "Differential Equations and Modeling"
+   "title": "Differential Equations and Modeling",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 6,
    "pdfFile": "lcam106.pdf",
-   "title": "Probability Distributions"
+   "title": "Probability Distributions",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 7,
    "pdfFile": "lcam107.pdf",
-   "title": "Inferential Statistics"
+   "title": "Inferential Statistics",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 8,
    "pdfFile": "lcam108.pdf",
-   "title": "Index Numbers and Time Based Data"
+   "title": "Index Numbers and Time Based Data",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 9,
    "pdfFile": "lcam109.pdf",
-   "title": "Financial Mathematics"
+   "title": "Financial Mathematics",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 10,
    "pdfFile": "lcam110.pdf",
-   "title": "Linear Programming Problem"
+   "title": "Linear Programming Problem",
+   "noBook": true,
+   "useSections": true
   }
  ]
 }

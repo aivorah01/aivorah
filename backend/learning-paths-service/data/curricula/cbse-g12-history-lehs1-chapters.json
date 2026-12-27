@@ -6,9 +6,9 @@
  "imageSubject": "History",
  "chapters": [
   {
-   "chapter": 3,
+   "chapter": 1,
    "pdfFile": "lehs101.pdf",
-   "title": "Theme One",
+   "title": "Bricks, Beads and Bones",
    "kind": "Non-fiction",
    "bookPath": "grade12/history/lehs101.pdf",
    "pdfFiles": [
@@ -30,9 +30,9 @@
    ]
   },
   {
-   "chapter": 5,
+   "chapter": 2,
    "pdfFile": "lehs102.pdf",
-   "title": "Themes in Indian History",
+   "title": "Kings, Farmers and Towns",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -58,9 +58,9 @@
    ]
   },
   {
-   "chapter": 6,
+   "chapter": 3,
    "pdfFile": "lehs103.pdf",
-   "title": "Theme Two",
+   "title": "Kinship, Caste and Class",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -87,6 +87,16 @@
    "bookPath": "grade12/history/lehs103.pdf",
    "pdfFiles": [
     "lehs103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "lehs104.pdf",
+   "title": "Thinkers, Beliefs and Buildings",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/history/lehs104.pdf",
+   "pdfFiles": [
+    "lehs104.pdf"
    ]
   }
  ]

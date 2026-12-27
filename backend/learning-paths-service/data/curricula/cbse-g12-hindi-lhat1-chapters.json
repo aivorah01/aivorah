@@ -1,0 +1,180 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 12",
+ "subject": "Hindi",
+ "code": "lhat1",
+ "book": "अंतरा भाग 2 (Antra 2)",
+ "imageSubject": "Hindi",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "lhat101.pdf",
+   "title": "जयशंकर प्रसाद: देवसेना का गीत, कार्नेलिया का गीत",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat101.pdf",
+   "pdfFiles": [
+    "lhat101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "lhat102.pdf",
+   "title": "सूर्यकांत त्रिपाठी निराला: सरोज स्मृति",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat102.pdf",
+   "pdfFiles": [
+    "lhat102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "lhat103.pdf",
+   "title": "अज्ञेय: यह दीप अकेला, मैंने देखा एक बूँद",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat103.pdf",
+   "pdfFiles": [
+    "lhat103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "lhat104.pdf",
+   "title": "केदारनाथ सिंह: बनारस, दिशा",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat104.pdf",
+   "pdfFiles": [
+    "lhat104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "lhat105.pdf",
+   "title": "रघुवीर सहाय: वसंत आया, तोड़ो",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat105.pdf",
+   "pdfFiles": [
+    "lhat105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "lhat106.pdf",
+   "title": "तुलसीदास: भरत-राम का प्रेम, पद",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat106.pdf",
+   "pdfFiles": [
+    "lhat106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "lhat107.pdf",
+   "title": "मलिक मुहम्मद जायसी: बारहमासा",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat107.pdf",
+   "pdfFiles": [
+    "lhat107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "lhat108.pdf",
+   "title": "विद्यापति: पद",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat108.pdf",
+   "pdfFiles": [
+    "lhat108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "lhat109.pdf",
+   "title": "घनानंद: कवित्त",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat109.pdf",
+   "pdfFiles": [
+    "lhat109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "lhat110.pdf",
+   "title": "प्रेमघन की छाया-स्मृति",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat110.pdf",
+   "pdfFiles": [
+    "lhat110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "lhat111.pdf",
+   "title": "सुमिरिनी के मनके",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat111.pdf",
+   "pdfFiles": [
+    "lhat111.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "lhat112.pdf",
+   "title": "संवदिया",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat112.pdf",
+   "pdfFiles": [
+    "lhat112.pdf"
+   ]
+  },
+  {
+   "chapter": 13,
+   "pdfFile": "lhat113.pdf",
+   "title": "गांधी, नेहरू और यास्सेर अराफ़ात",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat113.pdf",
+   "pdfFiles": [
+    "lhat113.pdf"
+   ]
+  },
+  {
+   "chapter": 14,
+   "pdfFile": "lhat114.pdf",
+   "title": "शेर, पहचान, चार हाथ, साझा",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat114.pdf",
+   "pdfFiles": [
+    "lhat114.pdf"
+   ]
+  },
+  {
+   "chapter": 15,
+   "pdfFile": "lhat115.pdf",
+   "title": "जहाँ कोई वापसी नहीं",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat115.pdf",
+   "pdfFiles": [
+    "lhat115.pdf"
+   ]
+  },
+  {
+   "chapter": 16,
+   "pdfFile": "lhat116.pdf",
+   "title": "दूसरा देवदास",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat116.pdf",
+   "pdfFiles": [
+    "lhat116.pdf"
+   ]
+  },
+  {
+   "chapter": 17,
+   "pdfFile": "lhat117.pdf",
+   "title": "कुटज",
+   "kind": "Non-fiction",
+   "bookPath": "grade12/hindi/lhat117.pdf",
+   "pdfFiles": [
+    "lhat117.pdf"
+   ]
+  }
+ ]
+}

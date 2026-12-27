@@ -8,54 +8,50 @@
   {
    "chapter": 1,
    "pdfFile": "lehh101.pdf",
-   "title": "Chapter 1",
+   "title": "कार्य, आजीविका तथा जीविका",
    "kind": "Non-fiction",
    "bookPath": "grade12/home_science/lehh101.pdf"
   },
   {
    "chapter": 2,
    "pdfFile": "lehh102.pdf",
-   "title": "इकाई I कार्य, आजीविका तथा जीविका पोषण, खाद्य विज्ान और प्रौद्योविकी",
+   "title": "नैदानिक पोषण और आहारिकी",
    "kind": "Non-fiction",
    "bookPath": "grade12/home_science/lehh102.pdf"
   },
   {
    "chapter": 3,
    "pdfFile": "lehh103.pdf",
-   "title": "Chapter 3",
+   "title": "जनपोषण तथा स्वास्थ्य",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade12/home_science/lehh103.pdf"
   },
   {
    "chapter": 4,
    "pdfFile": "lehh104.pdf",
-   "title": "Chapter 4",
+   "title": "खाद्य प्रसंस्करण और प्रौद्योगिकी",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade12/home_science/lehh104.pdf"
   },
   {
    "chapter": 5,
    "pdfFile": "lehh105.pdf",
-   "title": "Chapter 5",
+   "title": "खाद्य गुणवत्ता और खाद्य सुरक्षा",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade12/home_science/lehh105.pdf"
   },
   {
    "chapter": 6,
    "pdfFile": "lehh106.pdf",
-   "title": "इकाई I कार्य, आजीविका तथा जीविका मानव ववकास अौर पररवार अध्‍य‍यन",
+   "title": "प्रारंभिक बाल्यावस्था देखभाल और शिक्षा",
    "kind": "Non-fiction",
    "bookPath": "grade12/home_science/lehh106.pdf"
   },
   {
    "chapter": 7,
    "pdfFile": "lehh107.pdf",
-   "title": "Chapter 7",
+   "title": "बच्चों, युवाओं और वृद्धजनों के लिए सहायक सेवाओं का प्रबंधन",
    "kind": "Non-fiction",
-   "needsTitleReview": true,
    "bookPath": "grade12/home_science/lehh107.pdf"
   }
  ]

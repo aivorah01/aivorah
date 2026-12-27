@@ -8,7 +8,7 @@
   {
    "chapter": 1,
    "pdfFile": "lesy201.pdf",
-   "title": "References",
+   "title": "Structural Change",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -28,7 +28,7 @@
   {
    "chapter": 2,
    "pdfFile": "lesy202.pdf",
-   "title": "References",
+   "title": "Cultural Change",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -44,7 +44,7 @@
   {
    "chapter": 3,
    "pdfFile": "lesy203.pdf",
-   "title": "References",
+   "title": "The Constitution and Social Change",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -64,7 +64,7 @@
   {
    "chapter": 4,
    "pdfFile": "lesy204.pdf",
-   "title": "References",
+   "title": "Change and Development in Rural Society",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -86,12 +86,6 @@
    "pdfFile": "lesy205.pdf",
    "title": "Change and Development in Industrial Society",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "5.1",
-     "title": "Images of IndustrIal socIety"
-    }
-   ],
    "bookPath": "grade12/sociology/lesy205.pdf",
    "pdfFiles": [
     "lesy205.pdf"
@@ -100,7 +94,7 @@
   {
    "chapter": 6,
    "pdfFile": "lesy206.pdf",
-   "title": "References",
+   "title": "Globalisation and Social Change",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -120,7 +114,7 @@
   {
    "chapter": 7,
    "pdfFile": "lesy207.pdf",
-   "title": "References",
+   "title": "Mass Media and Communications",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -140,7 +134,7 @@
   {
    "chapter": 8,
    "pdfFile": "lesy208.pdf",
-   "title": "References",
+   "title": "Social Movements",
    "kind": "Non-fiction",
    "subtopics": [
     {

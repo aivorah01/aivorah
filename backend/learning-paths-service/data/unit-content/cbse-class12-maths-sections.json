@@ -1,0 +1,2024 @@
+[
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam101.pdf",
+  "unit_no": 1,
+  "unit_title": "Numbers, Quantification and Numerical Applications",
+  "section_no": 1,
+  "section_title": "Remainders and Modular Arithmetic",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "On a clock, 5 hours after 10 is 3, not 15. We will calculate like a clock with any number.",
+   "keyIdea": "a mod n is the remainder when a is divided by n. Two numbers are congruent mod n when they leave the same remainder.",
+   "examples": [
+    {
+     "title": "The time on the clock",
+     "problem": "It is 9 o'clock. What will a 12-hour clock show after 50 hours?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Add the hours.",
+       "show": "9 + 50 = 59"
+      },
+      {
+       "say": "Divide by 12 and look for the remainder.",
+       "show": "59 = 12 × 4 + 11"
+      }
+     ],
+     "answer": "The clock will show 11.",
+     "why": "Each full round of 12 hours brings the hand back to the same place.",
+     "hint": "Take away full rounds of 12.",
+     "yourTurn": {
+      "question": "It is 4 o'clock. What will the clock show after 30 hours?",
+      "answer": "10, because 34 = 12 × 2 + 10."
+     }
+    },
+    {
+     "title": "Remainder of a sum and a product",
+     "problem": "Find (47 + 38) mod 7 and (47 × 38) mod 7.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find both remainders first.",
+       "show": "47 = 7 × 6 + 5; 38 = 7 × 5 + 3"
+      },
+      {
+       "say": "Add the remainders and reduce.",
+       "show": "5 + 3 = 8, and 8 = 7 × 1 + 1"
+      },
+      {
+       "say": "Multiply the remainders and reduce.",
+       "show": "5 × 3 = 15, and 15 = 7 × 2 + 1"
+      }
+     ],
+     "answer": "Both results are 1.",
+     "why": "The multiples of 7 do not change the remainder, so small remainders are enough.",
+     "hint": "Replace each number by its remainder first.",
+     "yourTurn": {
+      "question": "Find (29 × 16) mod 6.",
+      "answer": "2, because 29 leaves 5, 16 leaves 4, and 20 leaves 2."
+     }
+    },
+    {
+     "title": "The last digit of a power",
+     "problem": "Find the last digit of 3 to the power 50.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Write the last digits of the first powers of 3.",
+       "show": "3, 9, 7, 1, and then again 3"
+      },
+      {
+       "say": "The pattern has length 4. Divide the power by 4.",
+       "show": "50 = 4 × 12 + 2"
+      },
+      {
+       "say": "Take the second digit of the pattern.",
+       "show": "9"
+      }
+     ],
+     "answer": "The last digit is 9.",
+     "why": "Last digits are remainders mod 10, and they repeat.",
+     "hint": "Look for the length of the pattern.",
+     "yourTurn": {
+      "question": "Find the last digit of 2 to the power 15.",
+      "answer": "8, because the pattern is 2, 4, 8, 6 and 15 leaves 3 when divided by 4."
+     }
+    }
+   ],
+   "section": "Remainders and Modular Arithmetic",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam101.pdf",
+  "unit_no": 1,
+  "unit_title": "Numbers, Quantification and Numerical Applications",
+  "section_no": 2,
+  "section_title": "Mixtures, Boats, Pipes and Races",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Daily problems with mixing, flowing and racing need only a few ideas about rates.",
+   "keyIdea": "In a mixture the amounts balance around the mean. With flow, add the speed downstream and take it away upstream.",
+   "examples": [
+    {
+     "title": "Mixing two kinds of rice",
+     "problem": "Rice at 40 rupees and rice at 60 rupees a kilogram are mixed to sell at 45 rupees without profit. In what ratio?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find how far the dear rice is from the mean.",
+       "show": "60 - 45 = 15"
+      },
+      {
+       "say": "Find how far the cheap rice is from the mean.",
+       "show": "45 - 40 = 5"
+      },
+      {
+       "say": "The ratio of cheap to dear is the opposite way round.",
+       "show": "15 : 5 = 3 : 1"
+      }
+     ],
+     "answer": "Mix 3 parts of the cheap rice with 1 part of the dear rice.",
+     "why": "What is lost on one side must be won on the other side.",
+     "hint": "The kind nearer to the mean is needed more.",
+     "yourTurn": {
+      "question": "Tea at 200 and tea at 300 rupees is mixed to cost 220. Find the ratio.",
+      "answer": "4 : 1, because 300 - 220 = 80 and 220 - 200 = 20."
+     }
+    },
+    {
+     "title": "A boat in a stream",
+     "problem": "A boat goes 12 km/h in still water. The stream flows at 3 km/h. How long does it take for 30 km down and 30 km back?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the speed downstream and the time.",
+       "show": "12 + 3 = 15; 30 ÷ 15 = 2"
+      },
+      {
+       "say": "Find the speed upstream.",
+       "show": "12 - 3 = 9"
+      },
+      {
+       "say": "Find the time upstream.",
+       "show": "30 ÷ 9 = 3 1/3 hours, which is 3 hours 20 minutes"
+      }
+     ],
+     "answer": "It takes 5 hours 20 minutes in all.",
+     "why": "The stream helps for a shorter time than it hinders.",
+     "hint": "Work out the two ways one by one.",
+     "yourTurn": {
+      "question": "A boat makes 20 km/h downstream and 12 km/h upstream. Find the speed of the stream.",
+      "answer": "4 km/h, because (20 - 12) ÷ 2 = 4."
+     }
+    },
+    {
+     "title": "Two pipes and a tank",
+     "problem": "One pipe fills a tank in 6 hours, another empties it in 12 hours. Both are open. When is the tank full?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Write what the first pipe fills in one hour.",
+       "show": "1/6 = 2/12"
+      },
+      {
+       "say": "Take away what flows out in one hour.",
+       "show": "2/12 - 1/12 = 1/12"
+      },
+      {
+       "say": "One twelfth an hour means twelve hours.",
+       "show": "12 × 1/12 = 1"
+      }
+     ],
+     "answer": "The tank is full after 12 hours.",
+     "why": "We add and take away the work of one hour, not the times.",
+     "hint": "Think of the part of the tank in one hour.",
+     "yourTurn": {
+      "question": "Two pipes fill a tank in 10 and 15 hours. How long do both need together?",
+      "answer": "6 hours, because 1/10 + 1/15 = 1/6."
+     }
+    },
+    {
+     "title": "A race with a start",
+     "problem": "In a race of 100 m, Asha beats Bina by 10 m. Asha runs 100 m in 18 seconds. How fast is Bina?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Bina runs 90 m in the same time.",
+       "show": "100 - 10 = 90"
+      },
+      {
+       "say": "Divide the way by the time.",
+       "show": "90 ÷ 18 = 5"
+      }
+     ],
+     "answer": "Bina runs 5 metres a second.",
+     "why": "When the winner arrives, the other is still 10 m away.",
+     "hint": "Both have run for the same time.",
+     "yourTurn": {
+      "question": "In a race of 200 m Ravi beats Tom by 20 m in 30 seconds. Find Tom's speed.",
+      "answer": "6 metres a second, because 180 ÷ 30 = 6."
+     }
+    }
+   ],
+   "section": "Mixtures, Boats, Pipes and Races",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam102.pdf",
+  "unit_no": 2,
+  "unit_title": "Algebra",
+  "section_no": 1,
+  "section_title": "Matrices",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A price list for many shops is a table of numbers. We will learn to add and multiply such tables.",
+   "keyIdea": "Only matrices of the same order can be added. For a product, the columns of the first must equal the rows of the second.",
+   "examples": [
+    {
+     "title": "Adding stock lists",
+     "problem": "Shop A has 5 pens and 8 books, shop B 3 pens and 6 books. A delivery brings 10 pens and 2 books to A, and 4 pens and 7 books to B. Find the new stock.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Add the numbers in the same place for shop A.",
+       "show": "5 + 10 = 15; 8 + 2 = 10"
+      },
+      {
+       "say": "Do the same for shop B.",
+       "show": "3 + 4 = 7; 6 + 7 = 13"
+      }
+     ],
+     "answer": "The new matrix has the rows [15 10] and [7 13].",
+     "why": "The same place means the same shop and the same thing.",
+     "hint": "Keep rows and columns in the same order.",
+     "yourTurn": {
+      "question": "Add the rows [1 2] and [3 4] to the rows [5 0] and [1 6], place by place.",
+      "answer": "[6 2] and [4 10]."
+     }
+    },
+    {
+     "title": "Multiplying two matrices",
+     "problem": "A has the rows [1 2] and [3 4]. B has the rows [5 6] and [7 8]. Find AB.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "First row with first column.",
+       "show": "1 × 5 + 2 × 7 = 19"
+      },
+      {
+       "say": "First row with second column.",
+       "show": "1 × 6 + 2 × 8 = 22"
+      },
+      {
+       "say": "Second row with first column.",
+       "show": "3 × 5 + 4 × 7 = 43"
+      },
+      {
+       "say": "Second row with second column.",
+       "show": "3 × 6 + 4 × 8 = 50"
+      }
+     ],
+     "answer": "AB has the rows [19 22] and [43 50].",
+     "why": "Each place of the product joins one row of A with one column of B.",
+     "hint": "Move along the row and down the column.",
+     "yourTurn": {
+      "question": "With the same A and B find the place in the first row and first column of BA.",
+      "answer": "23, because 5 × 1 + 6 × 3 = 23. So AB and BA are different."
+     }
+    },
+    {
+     "title": "Matrix of a bill",
+     "problem": "One family buys 2 kg of rice and 3 kg of dal, another 4 kg and 1 kg. Rice costs 50 and dal 120 rupees a kilogram. Use a product.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "First family.",
+       "show": "2 × 50 + 3 × 120 = 460"
+      },
+      {
+       "say": "Second family.",
+       "show": "4 × 50 + 1 × 120 = 320"
+      }
+     ],
+     "answer": "The families pay 460 and 320 rupees.",
+     "why": "A 2 by 2 matrix times a 2 by 1 matrix gives one number for each family.",
+     "hint": "Amounts stand in the rows, prices in the column.",
+     "yourTurn": {
+      "question": "Prices change to 60 and 100. What does the first family pay?",
+      "answer": "420 rupees, because 2 × 60 + 3 × 100 = 420."
+     }
+    }
+   ],
+   "section": "Matrices",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam102.pdf",
+  "unit_no": 2,
+  "unit_title": "Algebra",
+  "section_no": 2,
+  "section_title": "Determinants and Equations",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Two unknown prices, two bills. A determinant tells if there is one answer, and it helps to find it.",
+   "keyIdea": "For the rows [a b] and [c d] the determinant is a × d - b × c. If it is zero, the matrix has no inverse.",
+   "examples": [
+    {
+     "title": "Finding a determinant",
+     "problem": "Find the determinant of the matrix with the rows [4 3] and [2 5].",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Multiply down the main diagonal.",
+       "show": "4 × 5 = 20"
+      },
+      {
+       "say": "Multiply the other diagonal.",
+       "show": "3 × 2 = 6"
+      },
+      {
+       "say": "Take away.",
+       "show": "20 - 6 = 14"
+      }
+     ],
+     "answer": "The determinant is 14.",
+     "why": "It is not zero, so the matrix has an inverse.",
+     "hint": "Main diagonal first.",
+     "yourTurn": {
+      "question": "Find the determinant for the rows [6 2] and [9 3].",
+      "answer": "0, because 6 × 3 - 2 × 9 = 0."
+     }
+    },
+    {
+     "title": "Cramer's rule",
+     "problem": "Solve 2x + 3y = 13 and x + 2y = 8.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Determinant of the numbers before x and y.",
+       "show": "2 × 2 - 3 × 1 = 1"
+      },
+      {
+       "say": "Put the right sides in the place of the x column.",
+       "show": "13 × 2 - 3 × 8 = 2"
+      },
+      {
+       "say": "Put the right sides in the place of the y column.",
+       "show": "2 × 8 - 13 × 1 = 3"
+      },
+      {
+       "say": "Divide both by the first determinant.",
+       "show": "x = 2 ÷ 1 = 2; y = 3 ÷ 1 = 3"
+      }
+     ],
+     "answer": "x = 2 and y = 3.",
+     "why": "Check: 2 × 2 + 3 × 3 = 13 and 2 + 2 × 3 = 8.",
+     "hint": "Always divide by the determinant of the coefficients.",
+     "yourTurn": {
+      "question": "Solve x + y = 7 and x - y = 1 by Cramer's rule.",
+      "answer": "x = 4 and y = 3."
+     }
+    },
+    {
+     "title": "Inverse of a 2 by 2 matrix",
+     "problem": "Find the inverse of the matrix with the rows [3 5] and [1 2].",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the determinant.",
+       "show": "3 × 2 - 5 × 1 = 1"
+      },
+      {
+       "say": "Swap the main diagonal and change the signs of the others.",
+       "show": "rows [2 -5] and [-1 3]"
+      },
+      {
+       "say": "Check the first place of the product.",
+       "show": "3 × 2 + 5 × (-1) = 1"
+      }
+     ],
+     "answer": "The inverse has the rows [2 -5] and [-1 3].",
+     "why": "The matrix times its inverse gives the unit matrix.",
+     "hint": "At the end divide each number by the determinant. Here it is 1.",
+     "yourTurn": {
+      "question": "Find the inverse for the rows [2 1] and [5 3].",
+      "answer": "Rows [3 -1] and [-5 2], because the determinant is 1."
+     }
+    }
+   ],
+   "section": "Determinants and Equations",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam103.pdf",
+  "unit_no": 3,
+  "unit_title": "Differentiation and its Applications",
+  "section_no": 1,
+  "section_title": "Derivatives, Tangents and Growth",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "How fast does cost rise when one more piece is made? The derivative answers this.",
+   "keyIdea": "The derivative of x to the power n is n times x to the power n - 1. It gives the slope of the curve at a point.",
+   "examples": [
+    {
+     "title": "Slope of a curve",
+     "problem": "Find the slope of y = x² - 4x + 7 at x = 5.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the derivative term by term.",
+       "show": "dy/dx = 2x - 4"
+      },
+      {
+       "say": "Put x = 5.",
+       "show": "2 × 5 - 4 = 6"
+      }
+     ],
+     "answer": "The slope at x = 5 is 6.",
+     "why": "The derivative is a formula for the slope at each point.",
+     "hint": "A constant has the derivative 0.",
+     "yourTurn": {
+      "question": "Find the slope of y = 3x² + 2 at x = 2.",
+      "answer": "12, because dy/dx = 6x."
+     }
+    },
+    {
+     "title": "Marginal cost",
+     "problem": "The cost of x chairs is C = 0.5x² + 20x + 300 rupees. Find the marginal cost at 40 chairs.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the derivative of C.",
+       "show": "C' = x + 20"
+      },
+      {
+       "say": "Put x = 40.",
+       "show": "40 + 20 = 60"
+      }
+     ],
+     "answer": "The marginal cost is 60 rupees.",
+     "why": "At this point one more chair costs about 60 rupees more.",
+     "hint": "The fixed cost of 300 does not matter for one more piece.",
+     "yourTurn": {
+      "question": "For C = 2x² + 10x + 50 find the marginal cost at x = 5.",
+      "answer": "30, because C' = 4x + 10."
+     }
+    },
+    {
+     "title": "Rising or falling",
+     "problem": "Where is y = x² - 6x + 5 rising?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the derivative.",
+       "show": "dy/dx = 2x - 6"
+      },
+      {
+       "say": "Find where it is zero.",
+       "show": "2 × 3 - 6 = 0"
+      },
+      {
+       "say": "Test a number greater than 3.",
+       "show": "2 × 4 - 6 = 2"
+      }
+     ],
+     "answer": "The function rises for x > 3 and falls for x < 3.",
+     "why": "A positive slope means that the curve goes up.",
+     "hint": "Zero of the derivative parts the two regions.",
+     "yourTurn": {
+      "question": "Where is y = x² + 2x falling?",
+      "answer": "For x < -1, because dy/dx = 2x + 2."
+     }
+    }
+   ],
+   "section": "Derivatives, Tangents and Growth",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam103.pdf",
+  "unit_no": 3,
+  "unit_title": "Differentiation and its Applications",
+  "section_no": 2,
+  "section_title": "Highest Profit and Lowest Cost",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Too few pieces earn little, too many cost too much. The best point lies where the slope is zero.",
+   "keyIdea": "At a maximum or minimum inside the region the first derivative is 0. A negative second derivative means maximum, a positive one minimum.",
+   "examples": [
+    {
+     "title": "Largest profit",
+     "problem": "The profit for x units is P = 120x - 2x² - 1000. For which x is it largest?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the derivative.",
+       "show": "P' = 120 - 4x"
+      },
+      {
+       "say": "Set it to zero.",
+       "show": "4 × 30 = 120, so x = 30"
+      },
+      {
+       "say": "The second derivative is negative, so it is a maximum.",
+       "show": "P'' = -4"
+      },
+      {
+       "say": "Find the profit.",
+       "show": "120 × 30 - 2 × 900 - 1000 = 800"
+      }
+     ],
+     "answer": "The largest profit is 800 at 30 units.",
+     "why": "Before 30 each unit adds profit, after 30 each unit takes some away.",
+     "hint": "Do not forget to test the second derivative.",
+     "yourTurn": {
+      "question": "For P = 80x - x² - 700 find the best x and the profit.",
+      "answer": "x = 40 and the profit is 900."
+     }
+    },
+    {
+     "title": "Largest field with a given fence",
+     "problem": "A fence of 40 m goes round a rectangular garden. Which sides give the largest area?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Length and width together are half of the fence.",
+       "show": "40 ÷ 2 = 20"
+      },
+      {
+       "say": "Write the area with one side x.",
+       "show": "A = x(20 - x) = 20x - x²"
+      },
+      {
+       "say": "Set the derivative 20 - 2x to zero.",
+       "show": "20 - 2 × 10 = 0"
+      },
+      {
+       "say": "Find the area.",
+       "show": "10 × 10 = 100"
+      }
+     ],
+     "answer": "A square of 10 m by 10 m gives the largest area, 100 square metres.",
+     "why": "Among rectangles with the same fence the square is the largest.",
+     "hint": "Use the fence to remove one unknown.",
+     "yourTurn": {
+      "question": "What is the largest area with a fence of 60 m?",
+      "answer": "225 square metres, with sides of 15 m."
+     }
+    },
+    {
+     "title": "Largest revenue",
+     "problem": "At a price of p = 100 - 2x rupees, x cakes are sold. For which x is the revenue largest?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Revenue is price times number.",
+       "show": "R = 100x - 2x²"
+      },
+      {
+       "say": "Set the derivative to zero.",
+       "show": "100 - 4 × 25 = 0"
+      },
+      {
+       "say": "Find price and revenue.",
+       "show": "100 - 2 × 25 = 50; 50 × 25 = 1250"
+      }
+     ],
+     "answer": "Sell 25 cakes at 50 rupees. The revenue is 1250 rupees.",
+     "why": "A lower price brings more buyers, but only up to this point.",
+     "hint": "First write R with x only.",
+     "yourTurn": {
+      "question": "For p = 60 - x find the x with the largest revenue.",
+      "answer": "x = 30, and the revenue is 900."
+     }
+    }
+   ],
+   "section": "Highest Profit and Lowest Cost",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam104.pdf",
+  "unit_no": 4,
+  "unit_title": "Integration and its Applications",
+  "section_no": 1,
+  "section_title": "Integrals: Going Back from the Slope",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "We know how fast something grows. How much is there in all? Integration goes back.",
+   "keyIdea": "The integral of x to the power n is x to the power n + 1 divided by n + 1, plus a constant C.",
+   "examples": [
+    {
+     "title": "An indefinite integral",
+     "problem": "Find the integral of 6x² + 4x - 5.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Raise each power by one and divide.",
+       "show": "6 ÷ 3 = 2 and 4 ÷ 2 = 2"
+      },
+      {
+       "say": "Write the result.",
+       "show": "2x³ + 2x² - 5x + C"
+      },
+      {
+       "say": "Check with the derivative.",
+       "show": "2 × 3 = 6; 2 × 2 = 4"
+      }
+     ],
+     "answer": "The integral is 2x³ + 2x² - 5x + C.",
+     "why": "Its derivative gives back what we started with.",
+     "hint": "Do not forget the constant C.",
+     "yourTurn": {
+      "question": "Find the integral of 9x² - 2.",
+      "answer": "3x³ - 2x + C."
+     }
+    },
+    {
+     "title": "A definite integral",
+     "problem": "Find the integral of 2x + 3 from x = 1 to x = 4.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find a function whose derivative is 2x + 3.",
+       "show": "F = x² + 3x"
+      },
+      {
+       "say": "Put the upper limit.",
+       "show": "4 × 4 + 3 × 4 = 28"
+      },
+      {
+       "say": "Put the lower limit.",
+       "show": "1 × 1 + 3 × 1 = 4"
+      },
+      {
+       "say": "Take away.",
+       "show": "28 - 4 = 24"
+      }
+     ],
+     "answer": "The value is 24.",
+     "why": "The constant C would cancel, so we leave it out.",
+     "hint": "Upper limit minus lower limit.",
+     "yourTurn": {
+      "question": "Find the integral of 4x from 0 to 3.",
+      "answer": "18, because F = 2x²."
+     }
+    },
+    {
+     "title": "Cost from marginal cost",
+     "problem": "The marginal cost is 4x + 10 rupees and the fixed cost is 200 rupees. Find the total cost of 20 units.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Integrate the marginal cost.",
+       "show": "C = 2x² + 10x + k"
+      },
+      {
+       "say": "The fixed cost is the cost for x = 0.",
+       "show": "k = 200"
+      },
+      {
+       "say": "Put x = 20.",
+       "show": "2 × 400 + 10 × 20 + 200 = 1200"
+      }
+     ],
+     "answer": "20 units cost 1200 rupees.",
+     "why": "The constant of integration has a meaning here: it is the fixed cost.",
+     "hint": "Use the fixed cost to find the constant.",
+     "yourTurn": {
+      "question": "The marginal cost is 6x and the fixed cost 50. Find the cost of 5 units.",
+      "answer": "125, because 3 × 25 + 50 = 125."
+     }
+    }
+   ],
+   "section": "Integrals: Going Back from the Slope",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam104.pdf",
+  "unit_no": 4,
+  "unit_title": "Integration and its Applications",
+  "section_no": 2,
+  "section_title": "Areas and Surplus",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Buyers often pay less than they would have paid. This hidden gain is an area.",
+   "keyIdea": "Consumer's surplus is the area under the demand curve minus price times quantity. Producer's surplus is price times quantity minus the area under the supply curve.",
+   "examples": [
+    {
+     "title": "Area under a curve",
+     "problem": "Find the area under y = x² from x = 0 to x = 3.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Integrate.",
+       "show": "F = x³ ÷ 3"
+      },
+      {
+       "say": "Put both limits.",
+       "show": "27 ÷ 3 = 9; 0 ÷ 3 = 0"
+      }
+     ],
+     "answer": "The area is 9 square units.",
+     "why": "The integral adds up very thin strips.",
+     "hint": "Draw the curve first.",
+     "yourTurn": {
+      "question": "Find the area under y = 2x from 0 to 5.",
+      "answer": "25 square units."
+     }
+    },
+    {
+     "title": "Consumer's surplus",
+     "problem": "Demand is p = 50 - 2x, and the market price is 30 rupees. Find the consumer's surplus.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the quantity at this price.",
+       "show": "50 - 2 × 10 = 30, so x = 10"
+      },
+      {
+       "say": "Area under the demand curve from 0 to 10.",
+       "show": "50 × 10 - 10 × 10 = 400"
+      },
+      {
+       "say": "Buyers really pay.",
+       "show": "30 × 10 = 300"
+      },
+      {
+       "say": "Take away.",
+       "show": "400 - 300 = 100"
+      }
+     ],
+     "answer": "The consumer's surplus is 100 rupees.",
+     "why": "The first buyers would have paid almost 50 rupees but paid 30.",
+     "hint": "F = 50x - x² belongs to the demand curve.",
+     "yourTurn": {
+      "question": "Demand is p = 20 - x and the price is 12. Find the surplus.",
+      "answer": "32, because x = 8 and 128 - 96 = 32."
+     }
+    },
+    {
+     "title": "Producer's surplus",
+     "problem": "Supply is p = 10 + 2x, and the price is 30 rupees. Find the producer's surplus.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the quantity.",
+       "show": "10 + 2 × 10 = 30, so x = 10"
+      },
+      {
+       "say": "Sellers get.",
+       "show": "30 × 10 = 300"
+      },
+      {
+       "say": "Area under the supply curve.",
+       "show": "10 × 10 + 10 × 10 = 200"
+      },
+      {
+       "say": "Take away.",
+       "show": "300 - 200 = 100"
+      }
+     ],
+     "answer": "The producer's surplus is 100 rupees.",
+     "why": "Some sellers would have sold for less than 30 rupees.",
+     "hint": "For sellers the area is taken away from the money they get.",
+     "yourTurn": {
+      "question": "Supply is p = 5 + x and the price is 11. Find the surplus.",
+      "answer": "18, because x = 6 and 66 - 48 = 18."
+     }
+    }
+   ],
+   "section": "Areas and Surplus",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam105.pdf",
+  "unit_no": 5,
+  "unit_title": "Differential Equations and Modeling",
+  "section_no": 1,
+  "section_title": "Forming and Solving Differential Equations",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Sometimes we know only how something changes. A differential equation turns this into a formula.",
+   "keyIdea": "The order is that of the highest derivative. To solve by separating, bring all y to one side and all x to the other, then integrate both.",
+   "examples": [
+    {
+     "title": "Order and degree",
+     "problem": "Find order and degree of the equation (y'')³ + 2y' = x.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Look for the highest derivative.",
+       "show": "y'' is the second derivative"
+      },
+      {
+       "say": "Read its power.",
+       "show": "3"
+      }
+     ],
+     "answer": "The order is 2 and the degree is 3.",
+     "why": "The order tells the kind of derivative, the degree its power.",
+     "hint": "The power of y' does not matter here.",
+     "yourTurn": {
+      "question": "Find order and degree of (y')² + y = 0.",
+      "answer": "Order 1 and degree 2."
+     }
+    },
+    {
+     "title": "Solve by direct integration",
+     "problem": "Solve dy/dx = 6x² with y = 5 at x = 1.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Integrate both sides.",
+       "show": "y = 2x³ + C"
+      },
+      {
+       "say": "Use the given point.",
+       "show": "5 = 2 × 1 + C, so C = 3"
+      },
+      {
+       "say": "Check the point.",
+       "show": "2 × 1 + 3 = 5"
+      }
+     ],
+     "answer": "y = 2x³ + 3.",
+     "why": "The given point picks one curve from the whole family.",
+     "hint": "Find C at the end.",
+     "yourTurn": {
+      "question": "Solve dy/dx = 4x with y = 1 at x = 0.",
+      "answer": "y = 2x² + 1."
+     }
+    },
+    {
+     "title": "Solve by separating",
+     "problem": "Solve dy/dx = x ÷ y with y = 3 at x = 0.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Bring y to one side.",
+       "show": "y dy = x dx"
+      },
+      {
+       "say": "Integrate both sides and double.",
+       "show": "y² = x² + C"
+      },
+      {
+       "say": "Use the given point.",
+       "show": "9 = 0 + C, so C = 9"
+      },
+      {
+       "say": "Test the value at x = 4.",
+       "show": "16 + 9 = 25, so y = 5"
+      }
+     ],
+     "answer": "y² = x² + 9.",
+     "why": "Each side has only one letter, so both can be integrated.",
+     "hint": "Put dy with y and dx with x.",
+     "yourTurn": {
+      "question": "Solve dy/dx = 2x ÷ y with y = 2 at x = 0.",
+      "answer": "y² = 2x² + 4."
+     }
+    }
+   ],
+   "section": "Forming and Solving Differential Equations",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam105.pdf",
+  "unit_no": 5,
+  "unit_title": "Differential Equations and Modeling",
+  "section_no": 2,
+  "section_title": "Growth and Decay",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Bacteria, money and radioactive stones follow the same rule: the change fits the amount that is there.",
+   "keyIdea": "From dy/dt = k × y follows y = y0 × e to the power kt. In equal times the amount is multiplied by the same number.",
+   "examples": [
+    {
+     "title": "Bacteria that double",
+     "problem": "A culture has 500 bacteria and doubles every 3 hours. How many are there after 12 hours?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Count the doubling times.",
+       "show": "12 ÷ 3 = 4"
+      },
+      {
+       "say": "Double four times.",
+       "show": "2 × 2 × 2 × 2 = 16"
+      },
+      {
+       "say": "Multiply.",
+       "show": "500 × 16 = 8000"
+      }
+     ],
+     "answer": "There are 8,000 bacteria.",
+     "why": "Growth that fits the amount multiplies in equal steps of time.",
+     "hint": "First ask how many doublings happen.",
+     "yourTurn": {
+      "question": "A culture of 200 doubles every 2 hours. How many are there after 6 hours?",
+      "answer": "1,600, because 200 × 8 = 1600."
+     }
+    },
+    {
+     "title": "Half-life",
+     "problem": "A medicine has a half-life of 6 hours. A patient gets 80 mg. How much is left after 24 hours?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Count the half-lives.",
+       "show": "24 ÷ 6 = 4"
+      },
+      {
+       "say": "Halve four times.",
+       "show": "80, 40, 20, 10, 5"
+      }
+     ],
+     "answer": "5 mg is left.",
+     "why": "In each half-life half of the amount that is there goes away.",
+     "hint": "Do not take away the same number each time.",
+     "yourTurn": {
+      "question": "The half-life is 5 years. How much of 160 g is left after 15 years?",
+      "answer": "20 g."
+     }
+    },
+    {
+     "title": "A growing town",
+     "problem": "A town had 1,00,000 people and grew to 1,20,000 in 10 years. How many will it have after 10 more years if growth stays the same?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the factor for 10 years.",
+       "show": "120000 ÷ 100000 = 1.2"
+      },
+      {
+       "say": "Use the factor again.",
+       "show": "120000 × 1.2 = 144000"
+      }
+     ],
+     "answer": "It will have 1,44,000 people.",
+     "why": "The same time gives the same factor, not the same number of people.",
+     "hint": "Look for the factor and not for the difference.",
+     "yourTurn": {
+      "question": "50,000 people became 60,000 in 5 years. How many are there after 5 more years?",
+      "answer": "72,000."
+     }
+    }
+   ],
+   "section": "Growth and Decay",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam106.pdf",
+  "unit_no": 6,
+  "unit_title": "Probability Distributions",
+  "section_no": 1,
+  "section_title": "Random Variables and Expected Value",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Is a game fair? The expected value gives the average result of many rounds.",
+   "keyIdea": "All probabilities add up to 1. The expected value is the sum of each value times its probability.",
+   "examples": [
+    {
+     "title": "Two coins",
+     "problem": "Two coins are thrown. X is the number of heads. Find the expected value.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Write the probabilities for 0, 1 and 2 heads.",
+       "show": "1/4, 2/4 and 1/4"
+      },
+      {
+       "say": "Check the sum.",
+       "show": "1/4 + 2/4 + 1/4 = 1"
+      },
+      {
+       "say": "Multiply and add.",
+       "show": "0 × 1/4 + 1 × 2/4 + 2 × 1/4 = 1"
+      }
+     ],
+     "answer": "The expected number of heads is 1.",
+     "why": "One head comes in two ways: head and tail, or tail and head.",
+     "hint": "List all four results.",
+     "yourTurn": {
+      "question": "A coin gives 1 for head and 0 for tail. Find the expected value.",
+      "answer": "0.5."
+     }
+    },
+    {
+     "title": "Is the game fair?",
+     "problem": "You pay 10 rupees and throw a die. For a six you get 48 rupees. What is your average gain?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Expected payment to you.",
+       "show": "48 × 1/6 = 8"
+      },
+      {
+       "say": "Take away the price.",
+       "show": "8 - 10 = -2"
+      }
+     ],
+     "answer": "You lose 2 rupees on average in each round.",
+     "why": "Over many rounds the average comes near to this value.",
+     "hint": "Think of six rounds: you pay 60 and get 48.",
+     "yourTurn": {
+      "question": "How much should a six pay to make this game fair?",
+      "answer": "60 rupees, because 60 × 1/6 = 10."
+     }
+    },
+    {
+     "title": "Variance",
+     "problem": "X takes 1, 2 and 3 with the probabilities 0.25, 0.5 and 0.25. Find the variance.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the mean.",
+       "show": "1 × 0.25 + 2 × 0.5 + 3 × 0.25 = 2"
+      },
+      {
+       "say": "Find the mean of the squares.",
+       "show": "1 × 0.25 + 4 × 0.5 + 9 × 0.25 = 4.5"
+      },
+      {
+       "say": "Take away the square of the mean.",
+       "show": "4.5 - 4 = 0.5"
+      }
+     ],
+     "answer": "The variance is 0.5.",
+     "why": "It shows how far the values lie from the mean.",
+     "hint": "Mean of the squares minus square of the mean.",
+     "yourTurn": {
+      "question": "X takes 0 and 4, each with probability 0.5. Find the variance.",
+      "answer": "4, because 8 - 4 = 4."
+     }
+    }
+   ],
+   "section": "Random Variables and Expected Value",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam106.pdf",
+  "unit_no": 6,
+  "unit_title": "Probability Distributions",
+  "section_no": 2,
+  "section_title": "Binomial, Poisson and Normal Distribution",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Three famous patterns cover many real cases: yes or no trials, rare events, and heights or marks.",
+   "keyIdea": "Binomial: n trials with chance p, mean n × p. Poisson: rare events with mean m. Normal: bell curve, use z = (x - mean) ÷ standard deviation.",
+   "examples": [
+    {
+     "title": "Binomial",
+     "problem": "A quiz has 4 questions with two choices each. Someone guesses all. Find the chance of exactly 3 right answers.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Count the ways to choose 3 of 4.",
+       "show": "4"
+      },
+      {
+       "say": "Chance of one such way.",
+       "show": "1/2 × 1/2 × 1/2 × 1/2 = 1/16"
+      },
+      {
+       "say": "Multiply.",
+       "show": "4 × 1/16 = 1/4"
+      }
+     ],
+     "answer": "The chance is 1/4.",
+     "why": "Each of the four questions may be the wrong one.",
+     "hint": "First count the ways.",
+     "yourTurn": {
+      "question": "Find the chance of 4 right answers.",
+      "answer": "1/16."
+     }
+    },
+    {
+     "title": "Poisson",
+     "problem": "A shop gets 2 complaints a day on average. Use e to the power -2 as 0.1353. Find the chance of no complaint and of one complaint.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "For none the formula leaves only the e term.",
+       "show": "0.1353"
+      },
+      {
+       "say": "For one multiply by the mean.",
+       "show": "0.1353 × 2 = 0.2706"
+      }
+     ],
+     "answer": "The chances are about 0.135 and 0.271.",
+     "why": "For k events the formula is e to the power -m, times m to the power k, divided by k factorial.",
+     "hint": "0 factorial and 1 factorial are both 1.",
+     "yourTurn": {
+      "question": "Find the chance of exactly 2 complaints.",
+      "answer": "About 0.271, because 0.1353 × 4 ÷ 2 = 0.2706."
+     }
+    },
+    {
+     "title": "Normal distribution",
+     "problem": "Heights have the mean 160 cm and the standard deviation 5 cm. What part is taller than 170 cm?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find z.",
+       "show": "(170 - 160) ÷ 5 = 2"
+      },
+      {
+       "say": "Read the table: up to z = 2 lies 0.9772.",
+       "show": "1 - 0.9772 = 0.0228"
+      }
+     ],
+     "answer": "About 2.3 percent are taller than 170 cm.",
+     "why": "z tells how many standard deviations a value lies from the mean.",
+     "hint": "The table gives the part to the left.",
+     "yourTurn": {
+      "question": "Which z has a height of 152.5 cm?",
+      "answer": "-1.5, because (152.5 - 160) ÷ 5 = -1.5."
+     }
+    }
+   ],
+   "section": "Binomial, Poisson and Normal Distribution",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam107.pdf",
+  "unit_no": 7,
+  "unit_title": "Inferential Statistics",
+  "section_no": 1,
+  "section_title": "Population, Sample and Estimates",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Nobody can taste all the soup. One spoon is enough, if it is well stirred. That is sampling.",
+   "keyIdea": "A parameter describes the population, a statistic the sample. The standard error of the mean is the standard deviation divided by the square root of n.",
+   "examples": [
+    {
+     "title": "Parameter or statistic",
+     "problem": "A town has 9,000 students. The mean height of 100 of them is 152 cm. Which number is a statistic?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Name the population and its size.",
+       "show": "9000 students"
+      },
+      {
+       "say": "Name the sample and its size.",
+       "show": "100 students"
+      },
+      {
+       "say": "The mean comes from the sample.",
+       "show": "152 cm"
+      }
+     ],
+     "answer": "152 cm is a statistic. The mean of all 9,000 is the parameter, and we do not know it.",
+     "why": "We use the known statistic to guess the unknown parameter.",
+     "hint": "Ask from whom the number was found.",
+     "yourTurn": {
+      "question": "All 40 students of a class are measured. The class is the population. What is their mean?",
+      "answer": "A parameter."
+     }
+    },
+    {
+     "title": "Standard error",
+     "problem": "The standard deviation of packets is 12 g. Find the standard error for samples of 36 packets.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the root of the sample size.",
+       "show": "6 × 6 = 36"
+      },
+      {
+       "say": "Divide.",
+       "show": "12 ÷ 6 = 2"
+      }
+     ],
+     "answer": "The standard error is 2 g.",
+     "why": "Means of samples vary less than single packets.",
+     "hint": "A sample four times as large halves the error.",
+     "yourTurn": {
+      "question": "Find the standard error for 144 packets.",
+      "answer": "1 g, because 12 ÷ 12 = 1."
+     }
+    },
+    {
+     "title": "A confidence interval",
+     "problem": "The mean of 36 packets is 500 g, and the standard error is 2 g. Give the interval for 95 percent.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Multiply the error by 1.96.",
+       "show": "1.96 × 2 = 3.92"
+      },
+      {
+       "say": "Take away and add.",
+       "show": "500 - 3.92 = 496.08; 500 + 3.92 = 503.92"
+      }
+     ],
+     "answer": "The mean of all packets lies between about 496.1 g and 503.9 g with 95 percent confidence.",
+     "why": "95 of 100 such intervals catch the true mean.",
+     "hint": "For 95 percent use 1.96.",
+     "yourTurn": {
+      "question": "Give the interval for a mean of 80 with a standard error of 5.",
+      "answer": "70.2 to 89.8."
+     }
+    }
+   ],
+   "section": "Population, Sample and Estimates",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam107.pdf",
+  "unit_no": 7,
+  "unit_title": "Inferential Statistics",
+  "section_no": 2,
+  "section_title": "The t-Test",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A machine should fill 100 g. The sample shows 103 g. Is it chance or a wrong setting?",
+   "keyIdea": "t = (sample mean - claimed mean) ÷ (s ÷ root of n), with n - 1 degrees of freedom. If t is larger than the table value, the claim is refused.",
+   "examples": [
+    {
+     "title": "One sample",
+     "problem": "16 bags have the mean 103 g and s = 8 g. The claim is 100 g. The table value for 15 degrees of freedom at 5 percent is 2.131. Test the claim.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the standard error.",
+       "show": "8 ÷ 4 = 2"
+      },
+      {
+       "say": "Find t.",
+       "show": "(103 - 100) ÷ 2 = 1.5"
+      },
+      {
+       "say": "Compare with the table.",
+       "show": "1.5 < 2.131"
+      }
+     ],
+     "answer": "The claim of 100 g is not refused.",
+     "why": "A difference of 3 g can easily come by chance with so few bags.",
+     "hint": "The root of 16 is 4.",
+     "yourTurn": {
+      "question": "With a mean of 105 g, what is t, and what follows?",
+      "answer": "t = 2.5, which is larger than 2.131, so the claim is refused."
+     }
+    },
+    {
+     "title": "Degrees of freedom",
+     "problem": "Two groups of 10 and 12 students are compared. How many degrees of freedom has the test?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Each group loses one.",
+       "show": "10 - 1 = 9; 12 - 1 = 11"
+      },
+      {
+       "say": "Add.",
+       "show": "9 + 11 = 20"
+      }
+     ],
+     "answer": "The test has 20 degrees of freedom.",
+     "why": "One is lost for each mean that we worked out from the data.",
+     "hint": "n1 + n2 - 2.",
+     "yourTurn": {
+      "question": "How many degrees of freedom have groups of 8 and 8?",
+      "answer": "14."
+     }
+    },
+    {
+     "title": "Two groups",
+     "problem": "Two groups have the means 72 and 66. The standard error of the difference is 2.5. The table value is 2.086. Do they differ?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the difference.",
+       "show": "72 - 66 = 6"
+      },
+      {
+       "say": "Divide by the standard error.",
+       "show": "6 ÷ 2.5 = 2.4"
+      },
+      {
+       "say": "Compare.",
+       "show": "2.4 > 2.086"
+      }
+     ],
+     "answer": "The groups differ in a significant way at the 5 percent level.",
+     "why": "Such a large t is rare if both groups are really equal.",
+     "hint": "Start with the claim that there is no difference.",
+     "yourTurn": {
+      "question": "The difference is 4 with the same error. What follows?",
+      "answer": "t = 1.6, so we cannot say that they differ."
+     }
+    }
+   ],
+   "section": "The t-Test",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam108.pdf",
+  "unit_no": 8,
+  "unit_title": "Index Numbers and Time Based Data",
+  "section_no": 1,
+  "section_title": "Index Numbers",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Milk cost 40 rupees, now 50. School fees rose too. How much dearer is life as a whole?",
+   "keyIdea": "An index compares with a base year that counts as 100. Laspeyres uses the old amounts, Paasche the new amounts, and Fisher the root of their product.",
+   "examples": [
+    {
+     "title": "A simple index",
+     "problem": "A basket cost 400 rupees in 2020 and 500 rupees in 2025. Find the index with base 2020.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Divide the new by the old.",
+       "show": "500 ÷ 400 = 1.25"
+      },
+      {
+       "say": "Multiply by 100.",
+       "show": "1.25 × 100 = 125"
+      }
+     ],
+     "answer": "The index is 125. Prices rose by 25 percent.",
+     "why": "The base year is always 100.",
+     "hint": "New over old.",
+     "yourTurn": {
+      "question": "A price goes from 80 to 92. Find the index.",
+      "answer": "115."
+     }
+    },
+    {
+     "title": "Laspeyres index",
+     "problem": "Rice: old price 40, new price 50, old amount 10. Oil: old price 100, new price 140, old amount 2. Find Laspeyres' index.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Old amounts at new prices.",
+       "show": "50 × 10 + 140 × 2 = 780"
+      },
+      {
+       "say": "Old amounts at old prices.",
+       "show": "40 × 10 + 100 × 2 = 600"
+      },
+      {
+       "say": "Divide and multiply by 100.",
+       "show": "780 ÷ 600 × 100 = 130"
+      }
+     ],
+     "answer": "The index is 130.",
+     "why": "The same old basket now costs 30 percent more.",
+     "hint": "Both times use the old amounts.",
+     "yourTurn": {
+      "question": "The new amounts are 8 and 3. Find Paasche's index to one decimal place.",
+      "answer": "132.3, because 820 ÷ 620 × 100 is about 132.3."
+     }
+    },
+    {
+     "title": "Real wages",
+     "problem": "A wage rose from 10,000 to 13,000 rupees while the index rose from 100 to 125. Did buying power grow?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Divide the new wage by the index and multiply by 100.",
+       "show": "13000 ÷ 125 × 100 = 10400"
+      },
+      {
+       "say": "Compare with the old wage.",
+       "show": "10400 - 10000 = 400"
+      }
+     ],
+     "answer": "The real wage grew by only 400 rupees.",
+     "why": "Most of the rise was eaten by higher prices.",
+     "hint": "Bring the new wage back to base year prices.",
+     "yourTurn": {
+      "question": "The wage is 15,000 and the index 150. Find the real wage.",
+      "answer": "10,000 rupees."
+     }
+    }
+   ],
+   "section": "Index Numbers",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam108.pdf",
+  "unit_no": 8,
+  "unit_title": "Index Numbers and Time Based Data",
+  "section_no": 2,
+  "section_title": "Time Series and Trend",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Umbrella sales jump each June. Are they also growing from year to year? We take the waves out.",
+   "keyIdea": "A time series has trend, seasonal, cyclic and irregular parts. Moving averages and the straight line of least squares show the trend.",
+   "examples": [
+    {
+     "title": "Three-year moving averages",
+     "problem": "Sales in five years were 20, 26, 23, 29, 32. Find the three-year moving averages.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "First three years.",
+       "show": "(20 + 26 + 23) ÷ 3 = 23"
+      },
+      {
+       "say": "Next three years.",
+       "show": "(26 + 23 + 29) ÷ 3 = 26"
+      },
+      {
+       "say": "Last three years.",
+       "show": "(23 + 29 + 32) ÷ 3 = 28"
+      }
+     ],
+     "answer": "The moving averages are 23, 26 and 28, for the years 2, 3 and 4.",
+     "why": "Ups and downs cancel, and the steady rise remains.",
+     "hint": "Each average belongs to the middle year.",
+     "yourTurn": {
+      "question": "Find the first moving average of 12, 18, 15, 21.",
+      "answer": "15."
+     }
+    },
+    {
+     "title": "The straight line trend",
+     "problem": "Values for the years x = -2, -1, 0, 1, 2 are 10, 13, 14, 17, 21. Find the line y = a + bx.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Because the x add up to 0, a is the mean of y.",
+       "show": "(10 + 13 + 14 + 17 + 21) ÷ 5 = 15"
+      },
+      {
+       "say": "Add the products x × y.",
+       "show": "-20 - 13 + 0 + 17 + 42 = 26"
+      },
+      {
+       "say": "Add the squares of x.",
+       "show": "4 + 1 + 0 + 1 + 4 = 10"
+      },
+      {
+       "say": "Divide for b.",
+       "show": "26 ÷ 10 = 2.6"
+      }
+     ],
+     "answer": "The trend line is y = 15 + 2.6x.",
+     "why": "The value grows by about 2.6 each year.",
+     "hint": "Put x = 0 in the middle year.",
+     "yourTurn": {
+      "question": "Forecast the value for x = 3 with this line.",
+      "answer": "22.8, because 15 + 2.6 × 3 = 22.8."
+     }
+    },
+    {
+     "title": "Which part is it?",
+     "problem": "Name the part of the series: ice cream sells more each summer; a flood stops sales for a week; sales grow for ten years.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "It comes back every year.",
+       "show": "seasonal"
+      },
+      {
+       "say": "It comes without a plan.",
+       "show": "irregular"
+      },
+      {
+       "say": "It goes in one direction for long.",
+       "show": "trend"
+      }
+     ],
+     "answer": "Seasonal, irregular and trend.",
+     "why": "Ups and downs of business over several years would be the cyclic part.",
+     "hint": "Ask how often and how long.",
+     "yourTurn": {
+      "question": "What is the rise of sweets before Diwali each year?",
+      "answer": "Seasonal."
+     }
+    }
+   ],
+   "section": "Time Series and Trend",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam109.pdf",
+  "unit_no": 9,
+  "unit_title": "Financial Mathematics",
+  "section_no": 1,
+  "section_title": "Perpetuity, Sinking Fund and EMI",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A loan, a prize for ever, a fund for a new machine: all rest on the value of money over time.",
+   "keyIdea": "Present value of a perpetuity is R ÷ i. In a sinking fund equal payments grow to a goal. An EMI pays interest and a part of the loan each month.",
+   "examples": [
+    {
+     "title": "A prize for ever",
+     "problem": "A school wants to give 6,000 rupees each year for ever. Money earns 8 percent. How much is needed?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Write the rate as a decimal.",
+       "show": "8 ÷ 100 = 0.08"
+      },
+      {
+       "say": "Divide the payment by the rate.",
+       "show": "6000 ÷ 0.08 = 75000"
+      }
+     ],
+     "answer": "75,000 rupees are needed.",
+     "why": "Each year the interest pays the prize, and the money itself stays.",
+     "hint": "The interest must be equal to the prize.",
+     "yourTurn": {
+      "question": "How much is needed for 5,000 rupees a year at 10 percent?",
+      "answer": "50,000 rupees."
+     }
+    },
+    {
+     "title": "A sinking fund",
+     "problem": "At the end of each of 3 years 10,000 rupees are paid into a fund with 10 percent. How much is there at the end?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The first payment grows for two years.",
+       "show": "10000 × 1.1 × 1.1 = 12100"
+      },
+      {
+       "say": "The second grows for one year.",
+       "show": "10000 × 1.1 = 11000"
+      },
+      {
+       "say": "Add all three.",
+       "show": "12100 + 11000 + 10000 = 33100"
+      }
+     ],
+     "answer": "The fund has 33,100 rupees.",
+     "why": "Early payments earn more interest.",
+     "hint": "The last payment earns nothing.",
+     "yourTurn": {
+      "question": "Do the same with 5,000 rupees a year for 2 years.",
+      "answer": "10,500 rupees."
+     }
+    },
+    {
+     "title": "EMI by the flat rate",
+     "problem": "A loan of 1,20,000 rupees runs for 2 years at a flat rate of 10 percent a year. Find the EMI.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Interest for two years.",
+       "show": "120000 × 0.1 × 2 = 24000"
+      },
+      {
+       "say": "Add the loan.",
+       "show": "120000 + 24000 = 144000"
+      },
+      {
+       "say": "Divide by 24 months.",
+       "show": "144000 ÷ 24 = 6000"
+      }
+     ],
+     "answer": "The EMI is 6,000 rupees.",
+     "why": "With the flat rate interest is always taken on the full loan. The reducing balance method costs less at the same rate.",
+     "hint": "Two years have 24 months.",
+     "yourTurn": {
+      "question": "Find the flat EMI for 60,000 rupees at 12 percent for 1 year.",
+      "answer": "5,600 rupees."
+     }
+    }
+   ],
+   "section": "Perpetuity, Sinking Fund and EMI",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam109.pdf",
+  "unit_no": 9,
+  "unit_title": "Financial Mathematics",
+  "section_no": 2,
+  "section_title": "Returns, Growth Rate and Depreciation",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "One friend made 5,000 rupees profit, another 8,000. Who did better? It depends on what they put in.",
+   "keyIdea": "CAGR = (end ÷ start) to the power 1/n, minus 1. Straight line depreciation = (cost - scrap value) ÷ years of use.",
+   "examples": [
+    {
+     "title": "Rate of return",
+     "problem": "Shares bought for 20,000 rupees paid 1,000 rupees dividend and were sold for 23,000 rupees after a year. Find the return.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the gain in price.",
+       "show": "23000 - 20000 = 3000"
+      },
+      {
+       "say": "Add the dividend.",
+       "show": "3000 + 1000 = 4000"
+      },
+      {
+       "say": "Divide by the money put in.",
+       "show": "4000 ÷ 20000 × 100 = 20"
+      }
+     ],
+     "answer": "The return is 20 percent.",
+     "why": "Both the higher price and the dividend are earnings.",
+     "hint": "Divide by the first price.",
+     "yourTurn": {
+      "question": "Bought for 50,000, sold for 54,000, dividend 2,000. Find the return.",
+      "answer": "12 percent."
+     }
+    },
+    {
+     "title": "CAGR",
+     "problem": "An investment grew from 10,000 to 14,400 rupees in 2 years. Find the compound annual growth rate.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the total factor.",
+       "show": "14400 ÷ 10000 = 1.44"
+      },
+      {
+       "say": "Take the square root for two years.",
+       "show": "1.2 × 1.2 = 1.44"
+      },
+      {
+       "say": "Take away 1.",
+       "show": "1.2 - 1 = 0.2"
+      }
+     ],
+     "answer": "The CAGR is 20 percent a year.",
+     "why": "It is the steady yearly rate that gives the same end.",
+     "hint": "For two years use the square root.",
+     "yourTurn": {
+      "question": "A value grows from 1,000 to 1,331 in 3 years. Find the CAGR.",
+      "answer": "10 percent, because 1.1 × 1.1 × 1.1 = 1.331."
+     }
+    },
+    {
+     "title": "Straight line depreciation",
+     "problem": "A machine costs 80,000 rupees, lasts 6 years, and is then worth 8,000 rupees. Find the yearly depreciation and the value after 2 years.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the total loss of value.",
+       "show": "80000 - 8000 = 72000"
+      },
+      {
+       "say": "Divide by the years.",
+       "show": "72000 ÷ 6 = 12000"
+      },
+      {
+       "say": "Take away two years.",
+       "show": "80000 - 2 × 12000 = 56000"
+      }
+     ],
+     "answer": "It loses 12,000 rupees a year and is worth 56,000 after 2 years.",
+     "why": "Each year carries the same part of the cost.",
+     "hint": "First take away the scrap value.",
+     "yourTurn": {
+      "question": "Cost 50,000, scrap value 5,000, 9 years. Find the yearly depreciation.",
+      "answer": "5,000 rupees."
+     }
+    }
+   ],
+   "section": "Returns, Growth Rate and Depreciation",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam110.pdf",
+  "unit_no": 10,
+  "unit_title": "Linear Programming Problem",
+  "section_no": 1,
+  "section_title": "Linear Programming",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Wood and time are limited. How many chairs and tables bring the most money? A drawing finds it.",
+   "keyIdea": "Conditions make a region. For a region with corners, the best value of the aim lies at a corner.",
+   "examples": [
+    {
+     "title": "Set up the problem",
+     "problem": "A chair needs 1 hour and a table 2 hours. There are 40 hours. A chair brings 50 rupees, a table 80. At most 30 chairs can be sold. Write the problem.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Let x be the chairs and y the tables. Write the aim.",
+       "show": "Z = 50x + 80y"
+      },
+      {
+       "say": "Write the limit of time.",
+       "show": "x + 2y ≤ 40"
+      },
+      {
+       "say": "Write the limit of sales and that numbers are not negative.",
+       "show": "x ≤ 30, x ≥ 0, y ≥ 0"
+      }
+     ],
+     "answer": "Make Z = 50x + 80y as large as possible with these conditions.",
+     "why": "Each sentence of the story becomes one line.",
+     "hint": "First say what x and y mean.",
+     "yourTurn": {
+      "question": "A cake needs 2 eggs and a bread 1 egg. There are 24 eggs. Write the condition.",
+      "answer": "2x + y ≤ 24, for x cakes and y breads."
+     }
+    },
+    {
+     "title": "Test the corners",
+     "problem": "Use the corners (0, 0), (30, 0), (30, 5) and (0, 20) of this region. Find the best plan.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Corner (30, 0).",
+       "show": "50 × 30 + 80 × 0 = 1500"
+      },
+      {
+       "say": "Corner (30, 5).",
+       "show": "50 × 30 + 80 × 5 = 1900"
+      },
+      {
+       "say": "Corner (0, 20).",
+       "show": "50 × 0 + 80 × 20 = 1600"
+      }
+     ],
+     "answer": "30 chairs and 5 tables bring the most: 1,900 rupees.",
+     "why": "The lines of equal profit leave the region last at a corner.",
+     "hint": "Make a table of corners and values.",
+     "yourTurn": {
+      "question": "What is the best plan if a table brings 120 rupees?",
+      "answer": "(0, 20) gives 2,400 and (30, 5) gives 2,100, so make 20 tables."
+     }
+    },
+    {
+     "title": "A cheapest diet",
+     "problem": "Food A costs 6 and food B 4 rupees. The corners of the region are (0, 8), (2, 3) and (6, 0). Find the least cost.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Corner (0, 8).",
+       "show": "6 × 0 + 4 × 8 = 32"
+      },
+      {
+       "say": "Corner (2, 3).",
+       "show": "6 × 2 + 4 × 3 = 24"
+      },
+      {
+       "say": "Corner (6, 0).",
+       "show": "6 × 6 + 4 × 0 = 36"
+      }
+     ],
+     "answer": "2 units of A and 3 of B cost least: 24 rupees.",
+     "why": "The region is open upwards, but a cost cannot fall further there, since both prices are positive.",
+     "hint": "Now look for the smallest value.",
+     "yourTurn": {
+      "question": "Which corner is cheapest if both cost 5 rupees?",
+      "answer": "(2, 3) with 25 rupees."
+     }
+    }
+   ],
+   "section": "Linear Programming",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 12,
+  "book_code": "lcam1",
+  "pdf_file": "lcam110.pdf",
+  "unit_no": 10,
+  "unit_title": "Linear Programming Problem",
+  "section_no": 2,
+  "section_title": "Special Cases and the Graph",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Sometimes there are many best plans, sometimes none. The drawing shows why.",
+   "keyIdea": "Two corners with the same best value mean that all points between them are best. Conditions that do not fit together give no region.",
+   "examples": [
+    {
+     "title": "Find a corner",
+     "problem": "Find where x + y = 10 and 2x + y = 16 meet.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Take the first equation from the second.",
+       "show": "16 - 10 = 6, so x = 6"
+      },
+      {
+       "say": "Put x into the first.",
+       "show": "10 - 6 = 4, so y = 4"
+      },
+      {
+       "say": "Check in the second.",
+       "show": "2 × 6 + 4 = 16"
+      }
+     ],
+     "answer": "The corner is (6, 4).",
+     "why": "A corner lies on both lines.",
+     "hint": "Take away to remove y.",
+     "yourTurn": {
+      "question": "Find where x + y = 8 and x - y = 2 meet.",
+      "answer": "(5, 3)."
+     }
+    },
+    {
+     "title": "Many best plans",
+     "problem": "Z = 3x + 3y with the corners (0, 0), (8, 0), (6, 4) and (0, 10). Where is Z largest?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Corner (8, 0).",
+       "show": "3 × 8 + 3 × 0 = 24"
+      },
+      {
+       "say": "Corner (6, 4).",
+       "show": "3 × 6 + 3 × 4 = 30"
+      },
+      {
+       "say": "Corner (0, 10).",
+       "show": "3 × 0 + 3 × 10 = 30"
+      }
+     ],
+     "answer": "The largest value is 30 at (6, 4), at (0, 10), and at all points between them.",
+     "why": "The line of equal value runs along this side of the region.",
+     "hint": "Two equal best corners are the sign.",
+     "yourTurn": {
+      "question": "Is (3, 7) also a best point?",
+      "answer": "Yes, because 3 × 3 + 3 × 7 = 30."
+     }
+    },
+    {
+     "title": "No solution",
+     "problem": "The conditions are x + y ≤ 4, x ≥ 3 and y ≥ 3. Is there a plan?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Take the smallest allowed values.",
+       "show": "3 + 3 = 6"
+      },
+      {
+       "say": "Compare with the limit.",
+       "show": "6 > 4"
+      }
+     ],
+     "answer": "There is no plan, because the region is empty.",
+     "why": "The conditions contradict each other.",
+     "hint": "Test the least values first.",
+     "yourTurn": {
+      "question": "Change the limit to x + y ≤ 6. How many plans are there now?",
+      "answer": "Only one, (3, 3)."
+     }
+    }
+   ],
+   "section": "Special Cases and the Graph",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ }
+]

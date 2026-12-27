@@ -10,72 +10,100 @@
   {
    "chapter": 1,
    "pdfFile": "lcls101.pdf",
-   "title": "Judiciary"
+   "title": "Judiciary",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 2,
    "pdfFile": "lcls102.pdf",
-   "title": "Alternative Dispute Resolution in India"
+   "title": "Alternative Dispute Resolution in India",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 3,
    "pdfFile": "lcls103.pdf",
-   "title": "Law of Contract"
+   "title": "Law of Contract",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 4,
    "pdfFile": "lcls104.pdf",
-   "title": "Law of Torts"
+   "title": "Law of Torts",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 5,
    "pdfFile": "lcls105.pdf",
-   "title": "Law of Property"
+   "title": "Law of Property",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 6,
    "pdfFile": "lcls106.pdf",
-   "title": "Intellectual Property Law"
+   "title": "Intellectual Property Law",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 7,
    "pdfFile": "lcls107.pdf",
-   "title": "Law and Sustainable Development"
+   "title": "Law and Sustainable Development",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 8,
    "pdfFile": "lcls108.pdf",
-   "title": "Forms of Legal Entities"
+   "title": "Forms of Legal Entities",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 9,
    "pdfFile": "lcls109.pdf",
-   "title": "Criminal Laws in India"
+   "title": "Criminal Laws in India",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 10,
    "pdfFile": "lcls110.pdf",
-   "title": "Human Rights in India"
+   "title": "Human Rights in India",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 11,
    "pdfFile": "lcls111.pdf",
-   "title": "Human Rights Violations - Complaint Mechanism"
+   "title": "Human Rights Violations - Complaint Mechanism",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 12,
    "pdfFile": "lcls112.pdf",
-   "title": "International Law"
+   "title": "International Law",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 13,
    "pdfFile": "lcls113.pdf",
-   "title": "Legal Profession in India"
+   "title": "Legal Profession in India",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 14,
    "pdfFile": "lcls114.pdf",
-   "title": "Legal Services"
+   "title": "Legal Services",
+   "noBook": true,
+   "useSections": true
   }
  ]
 }
