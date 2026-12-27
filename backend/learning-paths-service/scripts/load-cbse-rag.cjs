@@ -4,9 +4,10 @@
  *   aivorah_curriculum_chunks_v1    lesson text, read by the AI Coach, assignments and the Learning Path
  *   aivorah_chapter_practice_v1     practice questions, FAQs and rubrics (services/chapterPractice)
  *
- * A chapter is missing when nothing is stored for its PDF under its present subject. Its lesson text is taken from the
- * ready lessons of the app: data/unit-content/*.json, or the live Learning Path for lessons that are only in the
- * database. Its practice is taken from data/chapter-practice/*.json.
+ * The text of a chapter is missing when none of the app's lessons are stored for its PDF under its present subject and
+ * it has at most THIN pieces of text, or its lessons are kept in data/unit-content. The text is taken from the ready
+ * lessons of the app: data/unit-content/*.json, or the live Learning Path for lessons that are only in the database.
+ * Practice is missing when none is stored for the PDF; it is taken from data/chapter-practice/*.json.
  *
  *   node scripts/load-cbse-rag.cjs --grades 6,7                    # check only
  *   node scripts/load-cbse-rag.cjs --grades 6,7 --apply            # add what is missing
@@ -27,6 +28,8 @@ const PRACTICE = practiceShape.COLLECTION;
 const LIVE = 'https://aivorah-backend-345426001727.asia-south1.run.app/learning-paths';
 const DATA = path.join(__dirname, '..', 'data');
 const MAX_CHARS = 900; // all-MiniLM-L6-v2 reads about 256 tokens, so a longer chunk would be searched by its start only
+
+const THIN = 2; // a chapter with so few pieces of text is only a heading or an introduction
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : null; };
 
@@ -114,11 +117,12 @@ async function scroll(client, collection, filter, fields) {
 const pdfOf = (p) => (String(p.source || p.source_reference || '').match(/([a-z0-9]+\.pdf)/i) || [])[1]?.toLowerCase() || '(no file name)';
 
 async function stored(client, grade) {
-  const chunks = new Map(); // "<subject>|<pdf>" -> { text, image }
-  for (const { payload: p } of await scroll(client, CHUNKS, { must: [{ key: 'grade', match: { value: grade } }] }, ['subject', 'source', 'source_reference', 'content_type'])) {
+  const chunks = new Map(); // "<subject>|<pdf>" -> { text, image, own }
+  for (const { payload: p } of await scroll(client, CHUNKS, { must: [{ key: 'grade', match: { value: grade } }] }, ['subject', 'source', 'source_reference', 'content_type', 'origin'])) {
     const key = `${p.subject}|${pdfOf(p)}`;
-    const e = chunks.get(key) || { text: 0, image: 0 };
+    const e = chunks.get(key) || { text: 0, image: 0, own: 0 };
     e[p.content_type === 'image' ? 'image' : 'text'] += 1;
+    if (p.origin === 'aivorah-lessons') e.own += 1;
     chunks.set(key, e);
   }
   const practice = new Map(); // chapter_key -> points
@@ -139,6 +143,7 @@ function compare(grade, have) {
       used.add(key);
       rows.push({
         ch, subject, pdf, text: have.chunks.get(key)?.text || 0, practice: have.practice.get(pdf) || 0,
+        own: have.chunks.get(key)?.own || 0,
         otherSubjects: [...have.chunks].filter(([k, v]) => k.endsWith(`|${pdf}`) && k !== key && v.text).map(([k, v]) => `${k.split('|')[0]} (${v.text})`),
       });
     }
@@ -146,6 +151,9 @@ function compare(grade, have) {
   const extra = [...have.chunks].filter(([k]) => !used.has(k)).map(([k, v]) => ({ key: k, ...v }));
   return { rows, extra };
 }
+
+/** True when the app's lessons of this chapter still have to be added. */
+const lacksText = (r) => !r.own && (r.text <= THIN || Boolean(readyLessons(r.pdf)));
 
 /** A maths lesson is kept as worked examples (math_tutor_sections): the same text as lesson blocks. */
 function tutorBlocks(t) {
@@ -224,14 +232,14 @@ async function main() {
   for (const grade of grades) {
     const { rows, extra } = compare(grade, await stored(client, grade));
     report[grade] = { chapters: rows.map(({ ch, ...r }) => ({ chapter: ch.chapter, title: ch.title, ...r })), extra };
-    missing.push(...rows.filter((r) => !r.text || !r.practice));
+    missing.push(...rows.filter((r) => lacksText(r) || !r.practice));
     console.log(`\nClass ${grade}`);
     for (const subject of [...new Set(rows.map((r) => r.subject))]) {
       const mine = rows.filter((r) => r.subject === subject);
       const list = (l) => (l.length ? ` [${l.map((r) => r.pdf.replace('.pdf', '')).join(' ')}]` : '');
-      const noText = mine.filter((r) => !r.text);
+      const noText = mine.filter(lacksText);
       const noPractice = mine.filter((r) => !r.practice);
-      console.log(`  ${subject}: ${mine.length} chapters, ${mine.reduce((n, r) => n + r.text, 0)} text chunks; without text ${noText.length}${list(noText)}; without practice ${noPractice.length}${list(noPractice)}`);
+      console.log(`  ${subject}: ${mine.length} chapters, ${mine.reduce((n, r) => n + r.text, 0)} text chunks; lessons to add ${noText.length}${list(noText)}; without practice ${noPractice.length}${list(noPractice)}`);
     }
     const bySubject = {};
     for (const e of extra) { const [s, pdf] = e.key.split('|'); const b = pdf.replace(/\d{2}\.pdf$/, ''); const k = `${s} ${b}`; bySubject[k] = (bySubject[k] || 0) + e.text; }
@@ -242,8 +250,9 @@ async function main() {
   const chunks = [];
   const practice = [];
   const noSource = [];
-  for (const { ch, pdf, text, practice: n } of missing) {
-    if (!text) {
+  for (const row of missing) {
+    const { ch, pdf, practice: n } = row;
+    if (lacksText(row)) {
       const pts = chunkPoints(ch, readyLessons(pdf) || await liveLessons(ch));
       if (pts.length) chunks.push(...pts); else noSource.push(`${pdf} lesson text`);
     }
@@ -269,4 +278,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message || e); process.exit(1); });
 
-module.exports = { blockText, chunkTexts, chunkPoints, practicePoints, compare, tutorBlocks, readyLessons, MAX_CHARS };
+module.exports = { blockText, chunkTexts, chunkPoints, practicePoints, compare, lacksText, tutorBlocks, readyLessons, MAX_CHARS };

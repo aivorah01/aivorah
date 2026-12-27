@@ -1,5 +1,5 @@
 // What scripts/load-cbse-rag.cjs finds missing in the RAG and the points it makes.
-const { chunkTexts, chunkPoints, practicePoints, compare, blockText, readyLessons, MAX_CHARS } = require('../../scripts/load-cbse-rag.cjs');
+const { chunkTexts, chunkPoints, practicePoints, compare, lacksText, blockText, readyLessons, MAX_CHARS } = require('../../scripts/load-cbse-rag.cjs');
 const { chaptersFor } = require('../../services/syllabus-map');
 const { fromPoints, pointId } = require('../../services/chapterPractice/shape');
 const { getBuiltIn } = require('../../services/chapterPractice/builtIn');
@@ -78,4 +78,12 @@ test('a maths lesson kept as worked examples is read in full', () => {
   const parts = [intro, keyIdea, ...examples.flatMap((e) => [e.problem, ...e.steps.map((x) => x.show), e.answer])].filter(Boolean);
   expect(parts.length).toBeGreaterThan(5);
   for (const p of parts) expect(text).toContain(p);
+});
+
+test('lessons are added to a chapter with almost no text or with ready lessons, unless they are already stored', () => {
+  expect(lacksText({ pdf: 'kebo101.pdf', text: 0, own: 0 })).toBe(true);
+  expect(lacksText({ pdf: 'kebo101.pdf', text: 2, own: 0 })).toBe(true);
+  expect(lacksText({ pdf: 'kebo101.pdf', text: 30, own: 0 })).toBe(false);
+  expect(lacksText({ pdf: 'kcls101.pdf', text: 30, own: 0 })).toBe(true);
+  expect(lacksText({ pdf: 'kcls101.pdf', text: 2, own: 1 })).toBe(false);
 });
