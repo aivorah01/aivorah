@@ -17,6 +17,9 @@ jest.mock('../../../practice-followup/components/TopicPractice', () => {
   return { __esModule: true, lessonTextOf: () => 'lesson text', default: (props: any) => { mockPractice(props); return <T testID="coach">coach</T>; } };
 });
 
+let mockUser: any = null;
+jest.mock('../../../../../../context/AuthContext', () => ({ useAuth: () => ({ user: mockUser }) }));
+
 const COLORS: any = { primary: '#B8860B', textMain: '#111', textMuted: '#666', borderColor: '#ddd', cardDark: '#fff', bgDark: '#fff', accentYellow: '#B8860B', accentGreen: '#5A8A70' };
 
 test('only the AI Teacher is in the scrollable column, with the topic as context', async () => {
@@ -31,12 +34,14 @@ test('only the AI Teacher is in the scrollable column, with the topic as context
   const column = within(screen.getByTestId('ask-tab-scroll'));
   expect(column.getByTestId('ai-teacher')).toBeTruthy();
   expect(screen.queryByText('Practice This Skill')).toBeNull();
+  expect(screen.queryByTestId('coach-buddy')).toBeNull();
   expect(screen.queryByTestId('book-pane')).toBeNull();
   expect(mockPanel.mock.calls.at(-1)[0].context).toEqual({ subject: 'English', chapter: 'Wit and Wisdom', topic: 'Wisdom Paves the Way' });
   expect(screen.getByText(/Context loaded: Grade 8 · English · Unit 1 · Wisdom Paves the Way/)).toBeTruthy();
 });
 
 test('opened from a Test Report: the coach for that question is above the AI Teacher and leads back to the report', async () => {
+  mockUser = { learningBuddy: { buddyId: 'meera', customName: 'Mimi', costumeId: 'school', emotion: 'happy' } };
   const back = jest.fn();
   const request = { attemptId: 'a1', questionIndex: 2, mode: 'explain' as const, nonce: 1 };
   await render(
@@ -49,6 +54,8 @@ test('opened from a Test Report: the coach for that question is above the AI Tea
   );
   const column = within(screen.getByTestId('ask-tab-scroll'));
   expect(column.getByText('Practice This Skill')).toBeTruthy();
+  expect(column.getByLabelText('Mimi, your Learning Buddy')).toBeTruthy();
+  expect(column.getByText('Talk to Mimi')).toBeTruthy();
   expect(column.getByTestId('coach')).toBeTruthy();
   expect(column.getByTestId('ai-teacher')).toBeTruthy();
   const props = mockPractice.mock.calls.at(-1)[0];

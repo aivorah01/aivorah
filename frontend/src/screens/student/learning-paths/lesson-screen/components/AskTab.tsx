@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../../theme';
 import { fonts, radius, spacing } from '../../../../../theme';
 import AITeacherPanel from '../../../ai-teacher/components/AITeacherPanel';
+import CoachBuddy from './CoachBuddy';
 import { makeStyles } from '../styles';
 import TopicPractice, { lessonTextOf, type CoachRequest } from '../../practice-followup/components/TopicPractice';
 
@@ -35,10 +36,13 @@ export default function AskTab({
   styles: ReturnType<typeof makeStyles>;
 }) {
   const { width } = useWindowDimensions();
+  const scroller = useRef<ScrollView>(null);
+  const teacherTop = useRef(0);
   return (
     <View style={styles.dualPane}>
       <View style={styles.leftPaneFull}>
         <ScrollView
+          ref={scroller}
           style={styles.leftScroll}
           contentContainerStyle={{ padding: width < 768 ? spacing.md : spacing.xl, flexGrow: 1, gap: spacing.lg }}
           showsVerticalScrollIndicator
@@ -57,6 +61,7 @@ export default function AskTab({
               <Feather name="target" size={18} color={colors.primary} />
               <Text accessibilityRole="header" style={{ color: colors.textHeading, fontFamily: fonts.title, fontSize: 19, fontWeight: '700', flexShrink: 1 }}>Practice This Skill</Text>
             </View>
+            <CoachBuddy colors={colors} onTalk={() => scroller.current?.scrollTo({ y: teacherTop.current, animated: true })} />
             <TopicPractice
               request={coachRequest}
               topicName={topic.name}
@@ -70,7 +75,7 @@ export default function AskTab({
         )}
         {/* AI Teacher: typed or spoken questions about this topic, answered aloud on a teaching board.
             Keyed by topic so a new topic starts a fresh conversation. Capped so it stays readable on TVs. */}
-        <View style={{ width: '100%', maxWidth: 1280, alignSelf: 'center' }}>
+        <View onLayout={(e) => { teacherTop.current = e.nativeEvent.layout.y; }} style={{ width: '100%', maxWidth: 1280, alignSelf: 'center' }}>
           <AITeacherPanel
             key={`${subject}|${chapter?.title || ''}|${topic.name}`}
             context={{ subject, chapter: chapter?.title || undefined, topic: topic.name }}
