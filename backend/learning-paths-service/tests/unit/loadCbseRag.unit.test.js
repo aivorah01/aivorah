@@ -1,9 +1,9 @@
 // What scripts/load-cbse-rag.cjs finds missing in the RAG and the points it makes.
-const { chunkTexts, chunkPoints, practicePoints, compare, blockText, MAX_CHARS } = require('../../scripts/load-cbse-rag.cjs');
+const { chunkTexts, chunkPoints, practicePoints, compare, blockText, readyLessons, MAX_CHARS } = require('../../scripts/load-cbse-rag.cjs');
 const { chaptersFor } = require('../../services/syllabus-map');
 const { fromPoints, pointId } = require('../../services/chapterPractice/shape');
 const { getBuiltIn } = require('../../services/chapterPractice/builtIn');
-const rows = ['6', '7'].flatMap((g) => require(`../../data/unit-content/cbse-class${g}-sections.json`));
+const rows = ['6', '7', '8', '9', '10', '11', '12'].flatMap((g) => require(`../../data/unit-content/cbse-class${g}-sections.json`));
 
 const chapter = (grade, subject, pdf) => chaptersFor(grade, subject).find((c) => c.pdfFile === pdf);
 const lessonsOf = (pdf) => rows.filter((r) => r.pdf_file === pdf).map((r) => ({ title: r.section_title, lang: r.lang, blocks: r.learn.blocks }));
@@ -69,4 +69,13 @@ test('a chapter is missing when its text is only under another subject; a file n
   expect(r.find((x) => x.pdf === 'gekb101.pdf')).toMatchObject({ text: 0, otherSubjects: ['Physical Education and Well Being (5)'] });
   expect(r.find((x) => x.pdf === 'gecu101.pdf')).toMatchObject({ text: 9, practice: 12 });
   expect(extra.map((e) => e.key)).toEqual(['Physical Education and Well Being|gekb101.pdf', 'Hindi|ghvs101.pdf']);
+});
+
+test('a maths lesson kept as worked examples is read in full', () => {
+  const [row] = require('../../data/unit-content/cbse-class12-maths-sections.json');
+  const text = readyLessons(row.pdf_file)[0].blocks.map(blockText).join('\n');
+  const { intro, keyIdea, examples } = row.tutor;
+  const parts = [intro, keyIdea, ...examples.flatMap((e) => [e.problem, ...e.steps.map((x) => x.show), e.answer])].filter(Boolean);
+  expect(parts.length).toBeGreaterThan(5);
+  for (const p of parts) expect(text).toContain(p);
 });

@@ -147,6 +147,18 @@ function compare(grade, have) {
   return { rows, extra };
 }
 
+/** A maths lesson is kept as worked examples (math_tutor_sections): the same text as lesson blocks. */
+function tutorBlocks(t) {
+  return [
+    { type: 'paragraph', text: t.intro },
+    { type: 'paragraph', title: 'Key idea', text: t.keyIdea },
+    ...(t.examples || []).map((e) => ({
+      type: 'worked_example', title: e.title, problem: e.problem, finalAnswer: e.answer,
+      steps: (e.steps || []).map((x) => ({ explanation: x.say, calculation: x.show })),
+    })),
+  ];
+}
+
 // ── Lessons of the app ──────────────────────────────────────────────────
 let _ready;
 function readyLessons(pdf) {
@@ -156,7 +168,7 @@ function readyLessons(pdf) {
     for (const f of fs.readdirSync(dir).filter((x) => /^cbse-.*-sections\.json$/.test(x))) {
       for (const r of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) {
         if (!_ready.has(r.pdf_file)) _ready.set(r.pdf_file, []);
-        _ready.get(r.pdf_file).push({ title: r.section_title, lang: r.lang, blocks: r.learn.blocks });
+        _ready.get(r.pdf_file).push({ title: r.section_title, lang: r.lang, blocks: r.learn ? r.learn.blocks : tutorBlocks(r.tutor) });
       }
     }
   }
@@ -257,4 +269,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message || e); process.exit(1); });
 
-module.exports = { blockText, chunkTexts, chunkPoints, practicePoints, compare, MAX_CHARS };
+module.exports = { blockText, chunkTexts, chunkPoints, practicePoints, compare, tutorBlocks, readyLessons, MAX_CHARS };
