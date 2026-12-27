@@ -2,13 +2,18 @@ import React from 'react';
 import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../../theme';
-import { spacing } from '../../../../../theme';
+import { fonts, radius, spacing } from '../../../../../theme';
 import AITeacherPanel from '../../../ai-teacher/components/AITeacherPanel';
 import { makeStyles } from '../styles';
+import TopicPractice, { lessonTextOf, type CoachRequest } from '../../practice-followup/components/TopicPractice';
 
-// Ask Aivorah: only the AI Teacher card, across the full content width. Practice This Skill
-// has its own page (PracticeSkillScreen) and the book stays in the View in Book tab.
+// Ask Aivorah: the AI Teacher card, across the full content width. Opened from a Test Report's
+// "Explain This Question" / "Practise This Skill", the coach for that wrong question is above it.
+// The book stays in the View in Book tab.
 export default function AskTab({
+  coachRequest,
+  onBackToReport,
+  topicId,
   topic,
   chapter,
   grade,
@@ -17,6 +22,9 @@ export default function AskTab({
   colors,
   styles,
 }: {
+  coachRequest?: CoachRequest | null;
+  onBackToReport?: (attemptId: string) => void;
+  topicId?: string;
   topic: any;
   chapter: any;
   grade: string;
@@ -43,6 +51,23 @@ export default function AskTab({
             Context loaded: {grade} · {subject} · Unit {chapterIndex + 1} · {topic.name}
           </Text>
         </View>
+        {!!coachRequest && (
+          <View style={{ width: '100%', maxWidth: 1280, gap: spacing.md, alignSelf: 'center', padding: spacing.md, borderWidth: 1, borderRadius: radius.lg, borderColor: colors.borderColor, backgroundColor: colors.cardDark }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Feather name="target" size={18} color={colors.primary} />
+              <Text accessibilityRole="header" style={{ color: colors.textHeading, fontFamily: fonts.title, fontSize: 19, fontWeight: '700', flexShrink: 1 }}>Practice This Skill</Text>
+            </View>
+            <TopicPractice
+              request={coachRequest}
+              topicName={topic.name}
+              subject={subject}
+              topicId={topicId}
+              lessonText={lessonTextOf(topic)}
+              colors={colors}
+              onBackToReport={(id) => onBackToReport?.(id)}
+            />
+          </View>
+        )}
         {/* AI Teacher: typed or spoken questions about this topic, answered aloud on a teaching board.
             Keyed by topic so a new topic starts a fresh conversation. Capped so it stays readable on TVs. */}
         <View style={{ width: '100%', maxWidth: 1280, alignSelf: 'center' }}>

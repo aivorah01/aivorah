@@ -51,6 +51,7 @@ jest.mock('../components/QuizResult', () => {
         {!!props.takenAt && <Text testID="taken-at">{props.takenAt}</Text>}
         <Text testID="spoken-in-report">{String(props.perQuestionResults.some((q: any) => q.type === 'spoken'))}</Text>
         <TouchableOpacity testID="result-history" onPress={props.onHistory}><Text>history</Text></TouchableOpacity>
+        <>{props.wrongActions?.(1)}</>
         <TouchableOpacity testID="result-retry" onPress={props.onRetry}><Text>retry</Text></TouchableOpacity>
       </>
     ),
@@ -235,5 +236,31 @@ describe('QuizScreen — back navigation', () => {
     fireEvent.press(await screen.findByTestId('practice-take-test'));
     fireEvent.press(await screen.findByTestId('quiz-question'));
     expect(nav.goBack).toHaveBeenCalled();
+  });
+});
+
+describe('QuizScreen — Explain This Question / Practise This Skill', () => {
+  const openReport = async (params: any) => {
+    mockFetch({ attempts: ATTEMPTS });
+    const navigation = navProp();
+    await render(<QuizScreen navigation={navigation} route={routeProp(params)} />);
+    fireEvent.press(await screen.findByTestId('practice-history'));
+    await waitFor(() => expect(screen.getAllByTestId('history-row')).toHaveLength(2));
+    fireEvent.press(screen.getAllByTestId('history-row')[1]);
+    await screen.findByText('score:1/3 review');
+    return navigation;
+  };
+
+  test.each([['explain-question-1', 'explain'], ['practise-skill-1', 'practice']])('%s opens Ask Aivorah in the lesson the test came from', async (button, coachMode) => {
+    const returnParams = { byNameTopic: 'Fractions', chapterIndex: 2, grade: 'Grade 3', subject: 'Mathematics' };
+    const navigation = await openReport({ returnTo: 'LessonScreen', returnParams });
+    fireEvent.press(screen.getByTestId(button));
+    expect(navigation.navigate).toHaveBeenCalledWith('LessonScreen', expect.objectContaining({ ...returnParams, mode: 'ask', attemptId: 'old', questionIndex: 1, coachMode }));
+  });
+
+  test('without the lesson (after a page refresh) the coach opens on its own page', async () => {
+    const navigation = await openReport({ returnTo: 'LessonScreen', returnParams: '[object Object]', passageText: 'Halves and quarters.' });
+    fireEvent.press(screen.getByTestId('explain-question-1'));
+    expect(navigation.navigate).toHaveBeenCalledWith('PracticeSkill', expect.objectContaining({ topicName: 'Fractions', lessonText: 'Halves and quarters.', attemptId: 'old', questionIndex: 1, coachMode: 'explain' }));
   });
 });

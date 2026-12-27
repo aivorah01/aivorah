@@ -1,7 +1,7 @@
 /**
- * Practice This Skill — its own page, opened from a Test Report's "Explain This Question" /
- * "Practise This Skill" for one wrong question of one test. It shows the same coach the Ask
- * Aivorah tab used to hold (TopicPractice → QuestionCoach), across the full content width.
+ * Practice This Skill as its own page. A Test Report's "Explain This Question" / "Practise This
+ * Skill" open the lesson's Ask Aivorah tab; this page shows the same coach (TopicPractice →
+ * QuestionCoach) when the lesson isn't known (after a page refresh) and for saved links.
  * Back returns to that exact Test Report.
  */
 import React, { useMemo } from 'react';

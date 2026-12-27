@@ -101,15 +101,20 @@ function QuizSession({ navigation, route }: any) {
   }, [navigation, workedOn.reload]);
   const openCoach = (questionIndex: number, coachMode: 'explain' | 'practice') => {
     if (!reportAttemptId) return;
-    const lessonParams = returnTo === 'LessonScreen' && returnParams ? returnParams : {};
-    // Both buttons open the dedicated Practice This Skill page, with this question and action.
-    navigation.navigate('PracticeSkill', {
-      subject, grade, curriculum, topicId, topicName: topic,
-      chapterIndex: lessonParams.chapterIndex, chapterTitle: lessonParams.chapterTitle,
-      // The lesson text the coach is grounded in (what the Ask tab used to send).
-      lessonText: [passageText, ...(Array.isArray(keyPoints) ? keyPoints : [])].filter(Boolean).join('\n').slice(0, 6000) || undefined,
+    const request = {
       attemptId: reportAttemptId, questionIndex, coachMode, followupNonce: Date.now(),
       followupReturn: { params: { ...(route?.params || {}), openAttemptId: undefined, openNonce: undefined } },
+    };
+    // Both buttons open the Ask Aivorah tab of the lesson this test came from, with this question and action.
+    if (returnTo === 'LessonScreen' && returnParams && typeof returnParams === 'object') {
+      navigation.navigate('LessonScreen', { ...returnParams, mode: 'ask', ...request });
+      return;
+    }
+    // The lesson isn't known (e.g. after a page refresh): the same coach on its own page.
+    navigation.navigate('PracticeSkill', {
+      subject, grade, curriculum, topicId, topicName: topic,
+      lessonText: [passageText, ...(Array.isArray(keyPoints) ? keyPoints : [])].filter(Boolean).join('\n').slice(0, 6000) || undefined,
+      ...request,
     });
   };
   const wrongActions = (quiz.phase === 'result' && quiz.attemptSaveFailed) ? undefined : (idx: number) => (
