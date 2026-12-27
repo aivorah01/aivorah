@@ -265,48 +265,6 @@
    "bookPath": "grade11/physics/keph205.pdf",
    "pdfFiles": [
     "keph205.pdf"
-   ],
-   "subtopics": [
-    {
-     "section": "12.1",
-     "title": "Estimate the fraction of molecular volume to the actual volume"
-    },
-    {
-     "section": "12.2",
-     "title": "MOLECULAR NATURE OF MATTER"
-    },
-    {
-     "section": "12.3",
-     "title": "Behaviour of gases"
-    },
-    {
-     "section": "12.4",
-     "title": "Kinetic theory of an ideal gas"
-    },
-    {
-     "section": "12.5",
-     "title": "Law of equipartition of energy"
-    },
-    {
-     "section": "12.6",
-     "title": "Specific heat capacity"
-    },
-    {
-     "section": "12.7",
-     "title": "Mean free path"
-    },
-    {
-     "section": "12.8",
-     "title": "Three vessels of equal capacity have gases at the same tempera"
-    },
-    {
-     "section": "12.9",
-     "title": "At what temperature is the root mean square speed of"
-    },
-    {
-     "section": "12.10",
-     "title": "Estimate the mean free path and collision frequency of"
-    }
    ]
   },
   {
@@ -384,7 +342,7 @@
   {
    "chapter": 14,
    "pdfFile": "keph207.pdf",
-   "title": "Wavess",
+   "title": "Waves",
    "kind": "Non-fiction",
    "bookPath": "grade11/physics/keph207.pdf",
    "pdfFiles": [

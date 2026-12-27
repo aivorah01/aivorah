@@ -8,7 +8,7 @@
   {
    "chapter": 1,
    "pdfFile": "kehe101.pdf",
-   "title": "Syllabus",
+   "title": "Introduction: Human Ecology and Family Sciences",
    "kind": "Non-fiction",
    "bookPath": "grade11/home_science/kehe101.pdf",
    "pdfFiles": [
@@ -18,11 +18,61 @@
   {
    "chapter": 2,
    "pdfFile": "kehe102.pdf",
-   "title": "Unit I",
+   "title": "Understanding Oneself: Adolescence",
    "kind": "Non-fiction",
    "bookPath": "grade11/home_science/kehe102.pdf",
    "pdfFiles": [
     "kehe102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "kehe103.pdf",
+   "title": "Food, Nutrition, Health and Fitness",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/home_science/kehe103.pdf",
+   "pdfFiles": [
+    "kehe103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "kehe104.pdf",
+   "title": "Management of Resources",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/home_science/kehe104.pdf",
+   "pdfFiles": [
+    "kehe104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "kehe105.pdf",
+   "title": "Fabrics Around Us",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/home_science/kehe105.pdf",
+   "pdfFiles": [
+    "kehe105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "kehe106.pdf",
+   "title": "Media and Communication Technology",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/home_science/kehe106.pdf",
+   "pdfFiles": [
+    "kehe106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "kehe107.pdf",
+   "title": "Concerns and Needs in Diverse Contexts",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/home_science/kehe107.pdf",
+   "pdfFiles": [
+    "kehe107.pdf"
    ]
   }
  ]

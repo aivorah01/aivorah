@@ -8,7 +8,7 @@
   {
    "chapter": 1,
    "pdfFile": "kebt101.pdf",
-   "title": "Chapter 1",
+   "title": "An Introduction to Biotechnology",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -142,32 +142,6 @@
    "pdfFile": "kebt105.pdf",
    "title": "Cellular Processes",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "5.1",
-     "title": "Cell Signaling"
-    },
-    {
-     "section": "5.2",
-     "title": "Metabolic Pathways"
-    },
-    {
-     "section": "5.3",
-     "title": "Cell Cycle"
-    },
-    {
-     "section": "5.4",
-     "title": "Programmed Cell"
-    },
-    {
-     "section": "5.5",
-     "title": "Cell Differentiation"
-    },
-    {
-     "section": "5.6",
-     "title": "Cell Migration"
-    }
-   ],
    "bookPath": "grade11/biotechnology/kebt105.pdf",
    "pdfFiles": [
     "kebt105.pdf"
@@ -264,7 +238,7 @@
   {
    "chapter": 8,
    "pdfFile": "kebt108.pdf",
-   "title": "Genetic Disorder",
+   "title": "Genetic Disorders",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -327,6 +301,16 @@
    "bookPath": "grade11/biotechnology/kebt110.pdf",
    "pdfFiles": [
     "kebt110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "kebt111.pdf",
+   "title": "Programming and Systems Biology",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/biotechnology/kebt111.pdf",
+   "pdfFiles": [
+    "kebt111.pdf"
    ]
   },
   {

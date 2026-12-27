@@ -126,20 +126,25 @@
   "rank": 3
  },
  "keac1": {
+  "title": "Financial Accounting Part I",
   "grade": 11,
   "subject": "Accountancy",
   "chapters": 7,
   "withLessons": 7,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "keac2": {
+  "title": "Financial Accounting Part II",
   "grade": 11,
   "subject": "Accountancy",
   "chapters": 2,
   "withLessons": 2,
-  "hidden": false
+  "hidden": false,
+  "rank": 2
  },
  "kebo1": {
+  "title": "Biology",
   "grade": 11,
   "subject": "Biology",
   "chapters": 19,
@@ -147,13 +152,15 @@
   "hidden": false
  },
  "kebt1": {
+  "title": "Biotechnology",
   "grade": 11,
   "subject": "Biotechnology",
-  "chapters": 11,
-  "withLessons": 0,
+  "chapters": 12,
+  "withLessons": 12,
   "hidden": false
  },
  "kebs1": {
+  "title": "Business Studies",
   "grade": 11,
   "subject": "Business Studies",
   "chapters": 11,
@@ -161,104 +168,131 @@
   "hidden": false
  },
  "kech1": {
+  "title": "Chemistry Part I",
   "grade": 11,
   "subject": "Chemistry",
   "chapters": 6,
   "withLessons": 6,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "kech2": {
+  "title": "Chemistry Part II",
   "grade": 11,
   "subject": "Chemistry",
   "chapters": 3,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 3,
+  "hidden": false,
+  "rank": 2
  },
  "kecs1": {
+  "title": "Computer Science",
   "grade": 11,
   "subject": "Computer Science",
-  "chapters": 7,
-  "withLessons": 7,
+  "chapters": 11,
+  "withLessons": 11,
   "hidden": false
  },
  "keec1": {
+  "title": "Indian Economic Development",
   "grade": 11,
   "subject": "Economics",
   "chapters": 8,
   "withLessons": 8,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "kest1": {
+  "title": "Statistics for Economics",
   "grade": 11,
   "subject": "Economics",
   "chapters": 8,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 8,
+  "hidden": false,
+  "rank": 2
  },
  "kesp1": {
+  "title": "Snapshots",
   "grade": 11,
   "subject": "English",
   "chapters": 5,
   "withLessons": 5,
-  "hidden": false
+  "hidden": false,
+  "rank": 2
  },
  "keww1": {
+  "title": "Woven Words (Elective English)",
   "grade": 11,
   "subject": "English",
   "chapters": 20,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 20,
+  "hidden": false,
+  "rank": 3
  },
  "kefa1": {
+  "title": "An Introduction to Indian Art Part I",
   "grade": 11,
   "subject": "Fine Art",
   "chapters": 8,
-  "withLessons": 0,
+  "withLessons": 8,
   "hidden": false
  },
  "kegy1": {
+  "title": "India: Physical Environment",
   "grade": 11,
   "subject": "Geography",
   "chapters": 6,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 6,
+  "hidden": false,
+  "rank": 2
  },
  "kegy3": {
+  "title": "Practical Work in Geography Part I",
   "grade": 11,
   "subject": "Geography",
   "chapters": 6,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 6,
+  "hidden": false,
+  "rank": 3
  },
  "kham1": {
+  "title": "अभिव्यक्ति और माध्यम (Abhivyakti aur Madhyam)",
   "grade": 11,
   "subject": "Hindi",
   "chapters": 16,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 16,
+  "hidden": false,
+  "rank": 4
  },
  "khan1": {
+  "title": "अंतराल भाग 1 (Antral 1)",
   "grade": 11,
   "subject": "Hindi",
   "chapters": 2,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 2,
+  "hidden": false,
+  "rank": 3
  },
  "khar1": {
+  "title": "आरोह भाग 1 (Aroh 1)",
   "grade": 11,
   "subject": "Hindi",
   "chapters": 16,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 16,
+  "hidden": false,
+  "rank": 1
  },
  "khvt1": {
+  "title": "वितान भाग 1 (Vitan 1)",
   "grade": 11,
   "subject": "Hindi",
   "chapters": 5,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 2
  },
  "kehs1": {
+  "title": "Themes in World History",
   "grade": 11,
   "subject": "History",
   "chapters": 7,
@@ -266,20 +300,25 @@
   "hidden": false
  },
  "kehe1": {
+  "title": "Human Ecology and Family Sciences Part I",
   "grade": 11,
   "subject": "Home Science",
-  "chapters": 2,
-  "withLessons": 0,
-  "hidden": false
+  "chapters": 7,
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 1
  },
  "kehe2": {
+  "title": "Human Ecology and Family Sciences Part II",
   "grade": 11,
   "subject": "Home Science",
   "chapters": 4,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 4,
+  "hidden": false,
+  "rank": 2
  },
  "kemh1": {
+  "title": "Mathematics",
   "grade": 11,
   "subject": "Mathematics",
   "chapters": 14,
@@ -287,60 +326,73 @@
   "hidden": false
  },
  "kehp1": {
+  "title": "Health and Physical Education",
   "grade": 11,
   "subject": "Health and Physical Education",
   "chapters": 11,
-  "withLessons": 0,
+  "withLessons": 11,
   "hidden": false
  },
  "keph1": {
+  "title": "Physics Part I",
   "grade": 11,
   "subject": "Physics",
   "chapters": 7,
   "withLessons": 7,
-  "hidden": false
+  "hidden": false,
+  "rank": 1
  },
  "keph2": {
+  "title": "Physics Part II",
   "grade": 11,
   "subject": "Physics",
   "chapters": 7,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 7,
+  "hidden": false,
+  "rank": 2
  },
  "keps1": {
+  "title": "Political Theory",
   "grade": 11,
   "subject": "Political Science",
   "chapters": 8,
   "withLessons": 8,
-  "hidden": false
+  "hidden": false,
+  "rank": 2
  },
  "kepy1": {
+  "title": "Introduction to Psychology",
   "grade": 11,
   "subject": "Psychology",
   "chapters": 8,
-  "withLessons": 0,
+  "withLessons": 8,
   "hidden": false
  },
  "keks1": {
+  "title": "Knowledge Traditions and Practices of India",
   "grade": 11,
-  "subject": "Science",
+  "subject": "Knowledge Traditions of India",
   "chapters": 9,
-  "withLessons": 0,
+  "withLessons": 9,
   "hidden": false
  },
  "keps2": {
+  "title": "Indian Constitution at Work",
   "grade": 11,
-  "subject": "Science",
+  "subject": "Political Science",
   "chapters": 10,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 10,
+  "hidden": false,
+  "rank": 1
  },
  "kesy1": {
+  "title": "Introducing Sociology",
   "grade": 11,
   "subject": "Sociology",
   "chapters": 5,
-  "withLessons": 0,
-  "hidden": false
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 1
  },
  "leac1": {
   "grade": 12,
@@ -1443,6 +1495,41 @@
   "subject": "Sanskrit",
   "chapters": 10,
   "withLessons": 10,
+  "hidden": false
+ },
+ "kehb1": {
+  "title": "Hornbill",
+  "grade": 11,
+  "subject": "English",
+  "chapters": 12,
+  "withLessons": 12,
+  "hidden": false,
+  "rank": 1
+ },
+ "kegy2": {
+  "title": "Fundamentals of Physical Geography",
+  "grade": 11,
+  "subject": "Geography",
+  "chapters": 14,
+  "withLessons": 14,
+  "hidden": false,
+  "rank": 1
+ },
+ "kesy2": {
+  "title": "Understanding Society",
+  "grade": 11,
+  "subject": "Sociology",
+  "chapters": 5,
+  "withLessons": 5,
+  "hidden": false,
+  "rank": 2
+ },
+ "khsk1": {
+  "title": "भास्वती भाग 1 (Bhaswati 1)",
+  "grade": 11,
+  "subject": "Sanskrit",
+  "chapters": 11,
+  "withLessons": 11,
   "hidden": false
  }
 }

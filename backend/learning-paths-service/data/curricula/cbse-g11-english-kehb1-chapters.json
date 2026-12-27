@@ -1,0 +1,130 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 11",
+ "subject": "English",
+ "code": "kehb1",
+ "book": "Hornbill",
+ "imageSubject": "English",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "kehb101.pdf",
+   "title": "The Portrait of a Lady",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb101.pdf",
+   "pdfFiles": [
+    "kehb101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "kehb102.pdf",
+   "title": "We're Not Afraid to Die... if We Can All Be Together",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb102.pdf",
+   "pdfFiles": [
+    "kehb102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "kehb103.pdf",
+   "title": "Discovering Tut: the Saga Continues",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb103.pdf",
+   "pdfFiles": [
+    "kehb103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "kehb104.pdf",
+   "title": "The Ailing Planet: the Green Movement's Role",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb104.pdf",
+   "pdfFiles": [
+    "kehb104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "kehb105.pdf",
+   "title": "The Adventure",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb105.pdf",
+   "pdfFiles": [
+    "kehb105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "kehb106.pdf",
+   "title": "Silk Road",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb106.pdf",
+   "pdfFiles": [
+    "kehb106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "kehb111.pdf",
+   "title": "Note-making",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb111.pdf",
+   "pdfFiles": [
+    "kehb111.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "kehb112.pdf",
+   "title": "Summarising",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb112.pdf",
+   "pdfFiles": [
+    "kehb112.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "kehb113.pdf",
+   "title": "Sub-titling",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb113.pdf",
+   "pdfFiles": [
+    "kehb113.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "kehb114.pdf",
+   "title": "Essay-writing",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb114.pdf",
+   "pdfFiles": [
+    "kehb114.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "kehb115.pdf",
+   "title": "Letter-writing",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb115.pdf",
+   "pdfFiles": [
+    "kehb115.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "kehb116.pdf",
+   "title": "Creative Writing",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/english/kehb116.pdf",
+   "pdfFiles": [
+    "kehb116.pdf"
+   ]
+  }
+ ]
+}

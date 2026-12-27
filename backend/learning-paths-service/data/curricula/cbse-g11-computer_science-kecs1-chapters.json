@@ -9,14 +9,8 @@
   {
    "chapter": 1,
    "pdfFile": "kecs101.pdf",
-   "title": "Chapter 1",
+   "title": "Computer System",
    "bookPath": "grade11/computer_science/kecs101.pdf",
-   "subtopics": [
-    {
-     "section": "1.1",
-     "title": "IntroductIon to computer SyStem"
-    }
-   ],
    "pdfFiles": [
     "kecs101.pdf"
    ]
@@ -24,14 +18,8 @@
   {
    "chapter": 2,
    "pdfFile": "kecs102.pdf",
-   "title": "Data",
+   "title": "Encoding Schemes and Number System",
    "bookPath": "grade11/computer_science/kecs102.pdf",
-   "subtopics": [
-    {
-     "section": "2.3",
-     "title": "Conversion between number systems"
-    }
-   ],
    "pdfFiles": [
     "kecs102.pdf"
    ]
@@ -39,26 +27,8 @@
   {
    "chapter": 3,
    "pdfFile": "kecs103.pdf",
-   "title": "Big Data",
+   "title": "Emerging Trends",
    "bookPath": "grade11/computer_science/kecs103.pdf",
-   "subtopics": [
-    {
-     "section": "3.2",
-     "title": "ArtIfIcIAl IntellIgence (AI)"
-    },
-    {
-     "section": "3.3",
-     "title": "BIg dAtA"
-    },
-    {
-     "section": "3.4",
-     "title": "Internet of thIngs (Iot)"
-    },
-    {
-     "section": "3.7",
-     "title": "BlockchAIns"
-    }
-   ],
    "pdfFiles": [
     "kecs103.pdf"
    ]
@@ -66,22 +36,8 @@
   {
    "chapter": 4,
    "pdfFile": "kecs104.pdf",
-   "title": "Input",
+   "title": "Introduction to Problem Solving",
    "bookPath": "grade11/computer_science/kecs104.pdf",
-   "subtopics": [
-    {
-     "section": "4.2",
-     "title": "StepS for problem SolvIng"
-    },
-    {
-     "section": "4.3",
-     "title": "Algorithm"
-    },
-    {
-     "section": "4.6",
-     "title": "Verifying Algorithms"
-    }
-   ],
    "pdfFiles": [
     "kecs104.pdf"
    ]
@@ -89,14 +45,8 @@
   {
    "chapter": 5,
    "pdfFile": "kecs105.pdf",
-   "title": "We Have Written Algorithms for Different Problems in",
+   "title": "Getting Started with Python",
    "bookPath": "grade11/computer_science/kecs105.pdf",
-   "subtopics": [
-    {
-     "section": "5.1",
-     "title": "IntroductIon to Python"
-    }
-   ],
    "pdfFiles": [
     "kecs105.pdf"
    ]
@@ -104,27 +54,8 @@
   {
    "chapter": 6,
    "pdfFile": "kecs106.pdf",
-   "title": "Chapter 6",
-   "needsTitleReview": true,
+   "title": "Flow of Control",
    "bookPath": "grade11/computer_science/kecs106.pdf",
-   "subtopics": [
-    {
-     "section": "6.1",
-     "title": "Write a menu driven program that has options to"
-    },
-    {
-     "section": "6.2",
-     "title": "SelectIon"
-    },
-    {
-     "section": "6.3",
-     "title": "IndentatIon"
-    },
-    {
-     "section": "6.5",
-     "title": "Break and contInue Statement"
-    }
-   ],
    "pdfFiles": [
     "kecs106.pdf"
    ]
@@ -132,16 +63,50 @@
   {
    "chapter": 7,
    "pdfFile": "kecs107.pdf",
-   "title": "Speed Thrills But Kills",
+   "title": "Functions",
    "bookPath": "grade11/computer_science/kecs107.pdf",
-   "subtopics": [
-    {
-     "section": "7.2",
-     "title": "FunctIons"
-    }
-   ],
    "pdfFiles": [
     "kecs107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "kecs108.pdf",
+   "title": "Strings",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/computer_science/kecs108.pdf",
+   "pdfFiles": [
+    "kecs108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "kecs109.pdf",
+   "title": "Lists",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/computer_science/kecs109.pdf",
+   "pdfFiles": [
+    "kecs109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "kecs110.pdf",
+   "title": "Tuples and Dictionaries",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/computer_science/kecs110.pdf",
+   "pdfFiles": [
+    "kecs110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "kecs111.pdf",
+   "title": "Societal Impact",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/computer_science/kecs111.pdf",
+   "pdfFiles": [
+    "kecs111.pdf"
    ]
   }
  ]

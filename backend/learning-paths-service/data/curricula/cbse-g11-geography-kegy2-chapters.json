@@ -1,0 +1,150 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 11",
+ "subject": "Geography",
+ "code": "kegy2",
+ "book": "Fundamentals of Physical Geography",
+ "imageSubject": "Geography",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "kegy201.pdf",
+   "title": "Geography as a Discipline",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy201.pdf",
+   "pdfFiles": [
+    "kegy201.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "kegy202.pdf",
+   "title": "The Origin and Evolution of the Earth",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy202.pdf",
+   "pdfFiles": [
+    "kegy202.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "kegy203.pdf",
+   "title": "Interior of the Earth",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy203.pdf",
+   "pdfFiles": [
+    "kegy203.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "kegy204.pdf",
+   "title": "Distribution of Oceans and Continents",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy204.pdf",
+   "pdfFiles": [
+    "kegy204.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "kegy205.pdf",
+   "title": "Geomorphic Processes",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy205.pdf",
+   "pdfFiles": [
+    "kegy205.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "kegy206.pdf",
+   "title": "Landforms and their Evolution",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy206.pdf",
+   "pdfFiles": [
+    "kegy206.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "kegy207.pdf",
+   "title": "Composition and Structure of Atmosphere",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy207.pdf",
+   "pdfFiles": [
+    "kegy207.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "kegy208.pdf",
+   "title": "Solar Radiation, Heat Balance and Temperature",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy208.pdf",
+   "pdfFiles": [
+    "kegy208.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "kegy209.pdf",
+   "title": "Atmospheric Circulation and Weather Systems",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy209.pdf",
+   "pdfFiles": [
+    "kegy209.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "kegy210.pdf",
+   "title": "Water in the Atmosphere",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy210.pdf",
+   "pdfFiles": [
+    "kegy210.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "kegy211.pdf",
+   "title": "World Climate and Climate Change",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy211.pdf",
+   "pdfFiles": [
+    "kegy211.pdf"
+   ]
+  },
+  {
+   "chapter": 12,
+   "pdfFile": "kegy212.pdf",
+   "title": "Water (Oceans)",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy212.pdf",
+   "pdfFiles": [
+    "kegy212.pdf"
+   ]
+  },
+  {
+   "chapter": 13,
+   "pdfFile": "kegy213.pdf",
+   "title": "Movements of Ocean Water",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy213.pdf",
+   "pdfFiles": [
+    "kegy213.pdf"
+   ]
+  },
+  {
+   "chapter": 14,
+   "pdfFile": "kegy214.pdf",
+   "title": "Biodiversity and Conservation",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/geography/kegy214.pdf",
+   "pdfFiles": [
+    "kegy214.pdf"
+   ]
+  }
+ ]
+}

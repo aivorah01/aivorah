@@ -1,0 +1,2218 @@
+[
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam101.pdf",
+  "unit_no": 1,
+  "unit_title": "Numbers and Quantification",
+  "section_no": 1,
+  "section_title": "Binary Numbers",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Computers count with only two digits. We will change numbers from our system to theirs and back.",
+   "keyIdea": "In a binary number each place is worth twice the place on its right: 1, 2, 4, 8, 16, 32.",
+   "examples": [
+    {
+     "title": "From binary to decimal",
+     "problem": "Write the binary number 10110 as a decimal number.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Write the place values above the digits from the right.",
+       "show": "16, 8, 4, 2, 1"
+      },
+      {
+       "say": "Keep only the places with the digit 1.",
+       "show": "1, 0, 1, 1, 0 gives 16, 4 and 2"
+      },
+      {
+       "say": "Add them.",
+       "show": "16 + 4 + 2 = 22"
+      }
+     ],
+     "answer": "10110 in binary is 22.",
+     "why": "Each 1 switches its place value on, and each 0 switches it off.",
+     "hint": "Start with the last digit. It is worth 1.",
+     "yourTurn": {
+      "question": "Write the binary number 1101 as a decimal number.",
+      "answer": "13, because 8 + 4 + 1 = 13."
+     }
+    },
+    {
+     "title": "From decimal to binary",
+     "problem": "Write 25 as a binary number.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Divide by 2 and note the remainder.",
+       "show": "25 = 2 × 12 + 1"
+      },
+      {
+       "say": "Go on with the quotient.",
+       "show": "12 = 2 × 6 + 0"
+      },
+      {
+       "say": "Again.",
+       "show": "6 = 2 × 3 + 0"
+      },
+      {
+       "say": "Again.",
+       "show": "3 = 2 × 1 + 1"
+      },
+      {
+       "say": "The last quotient is 1, and 1 divided by 2 leaves 1.",
+       "show": "1 = 2 × 0 + 1"
+      },
+      {
+       "say": "Read the remainders from the last to the first.",
+       "show": "1, 1, 0, 0, 1"
+      }
+     ],
+     "answer": "25 is 11001 in binary.",
+     "why": "Each remainder says if one unit of that place is left over.",
+     "hint": "Read the remainders from the bottom to the top.",
+     "yourTurn": {
+      "question": "Write 18 as a binary number.",
+      "answer": "10010, because 16 + 2 = 18."
+     }
+    },
+    {
+     "title": "Adding binary numbers",
+     "problem": "Add the binary numbers 1011 and 110.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "From the right: 1 and 0 make 1.",
+       "show": "last digit 1"
+      },
+      {
+       "say": "Then 1 and 1 make 10. Write 0 and carry 1.",
+       "show": "digit 0, carry 1"
+      },
+      {
+       "say": "Then 0 and 1 and the carry make 10.",
+       "show": "digit 0, carry 1"
+      },
+      {
+       "say": "Then 1 and the carry make 10.",
+       "show": "digits 1 and 0"
+      },
+      {
+       "say": "Check with decimal numbers.",
+       "show": "11 + 6 = 17"
+      }
+     ],
+     "answer": "The sum is 10001, which is 17.",
+     "why": "In binary, two make a new place, just as ten do in our system.",
+     "hint": "Remember that 1 + 1 is written as 10.",
+     "yourTurn": {
+      "question": "Add the binary numbers 101 and 11.",
+      "answer": "1000, because 5 + 3 = 8."
+     }
+    }
+   ],
+   "section": "Binary Numbers",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam101.pdf",
+  "unit_no": 1,
+  "unit_title": "Numbers and Quantification",
+  "section_no": 2,
+  "section_title": "Indices and Logarithms",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A logarithm answers one question: which power do I need? We will use it for growth.",
+   "keyIdea": "If a to the power x is N, then the log of N to the base a is x. Logs turn products into sums.",
+   "examples": [
+    {
+     "title": "Reading a logarithm",
+     "problem": "Find the log of 81 to the base 3.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Ask which power of 3 gives 81.",
+       "show": "3 × 3 × 3 × 3 = 81"
+      },
+      {
+       "say": "Count the factors.",
+       "show": "four factors of 3"
+      }
+     ],
+     "answer": "The logarithm is 4.",
+     "why": "3 raised to the power 4 is 81, so 4 is the logarithm.",
+     "hint": "Multiply 3 again and again until you reach 81.",
+     "yourTurn": {
+      "question": "Find the log of 32 to the base 2.",
+      "answer": "5, because 2 multiplied five times gives 32."
+     }
+    },
+    {
+     "title": "Using the laws",
+     "problem": "Given log 2 = 0.3010 and log 3 = 0.4771, find log 12.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Split 12 into factors.",
+       "show": "12 = 2 × 2 × 3"
+      },
+      {
+       "say": "The log of a product is the sum of the logs.",
+       "show": "log 12 = log 2 + log 2 + log 3"
+      },
+      {
+       "say": "Put the values in.",
+       "show": "0.3010 + 0.3010 + 0.4771 = 1.0791"
+      }
+     ],
+     "answer": "log 12 = 1.0791",
+     "why": "The law log mn = log m + log n changes multiplication into addition.",
+     "hint": "Which small primes make 12?",
+     "yourTurn": {
+      "question": "Find log 6 with the same values.",
+      "answer": "0.7781, because 0.3010 + 0.4771 = 0.7781."
+     }
+    },
+    {
+     "title": "How long until money doubles?",
+     "problem": "Money grows by 8% each year. After how many years does it double? Use log 2 = 0.3010 and log 1.08 = 0.0334.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Write the condition for n years.",
+       "show": "1.08ⁿ = 2"
+      },
+      {
+       "say": "Take logs on both sides.",
+       "show": "n × log 1.08 = log 2"
+      },
+      {
+       "say": "Divide.",
+       "show": "n = 0.3010 ÷ 0.0334"
+      },
+      {
+       "say": "Work it out.",
+       "show": "n is about 9.01"
+      }
+     ],
+     "answer": "It takes about 9 years.",
+     "why": "The log brings the unknown power down, so that we can divide.",
+     "hint": "The number of years stands in the power. A log frees it.",
+     "yourTurn": {
+      "question": "The price of a flat grows by 5% a year. How long until it doubles, if log 1.05 = 0.0212?",
+      "answer": "About 14.2 years, because 0.3010 ÷ 0.0212 is about 14.2."
+     }
+    }
+   ],
+   "section": "Indices and Logarithms",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam102.pdf",
+  "unit_no": 2,
+  "unit_title": "Numbers in Day-to-Day Life",
+  "section_no": 1,
+  "section_title": "Averages, Clocks and Calendars",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "These puzzles come in many entrance tests. Each has one small idea that makes it easy.",
+   "keyIdea": "A total is the average times the number of items. The minute hand gains 5.5 degrees on the hour hand each minute. Days repeat after 7.",
+   "examples": [
+    {
+     "title": "The missing score",
+     "problem": "The average of 5 tests is 72. After the sixth test it is 74. What was the sixth score?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Total of five tests.",
+       "show": "5 × 72 = 360"
+      },
+      {
+       "say": "Total of six tests.",
+       "show": "6 × 74 = 444"
+      },
+      {
+       "say": "The difference is the sixth score.",
+       "show": "444 − 360 = 84"
+      }
+     ],
+     "answer": "The sixth score is 84.",
+     "why": "The new score must lift itself to the average and also lift the other five.",
+     "hint": "Work with totals and not with averages.",
+     "yourTurn": {
+      "question": "The average of 4 numbers is 15. A fifth number makes the average 16. What is it?",
+      "answer": "20, because 5 × 16 − 4 × 15 = 80 − 60 = 20."
+     }
+    },
+    {
+     "title": "Angle of the clock",
+     "problem": "What is the angle between the hands at 3:20?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The hour hand moves 30 degrees in an hour and half a degree in a minute.",
+       "show": "3 × 30 + 20 × 0.5 = 100"
+      },
+      {
+       "say": "The minute hand moves 6 degrees in a minute.",
+       "show": "20 × 6 = 120"
+      },
+      {
+       "say": "Take the difference.",
+       "show": "120 − 100 = 20"
+      }
+     ],
+     "answer": "The angle is 20 degrees.",
+     "why": "At 3:20 the hour hand is no longer on 3. It has moved on.",
+     "hint": "Do not forget that the hour hand also moves.",
+     "yourTurn": {
+      "question": "What is the angle at 2:30?",
+      "answer": "105 degrees, because the hour hand is at 75 and the minute hand at 180."
+     }
+    },
+    {
+     "title": "Which day is it?",
+     "problem": "1 March 2027 is a Monday. Which day is 1 May 2027?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Count the days of March and April.",
+       "show": "31 + 30 = 61"
+      },
+      {
+       "say": "Divide by 7 and keep the remainder.",
+       "show": "61 = 7 × 8 + 5"
+      },
+      {
+       "say": "Go 5 days on from Monday.",
+       "show": "Tuesday, Wednesday, Thursday, Friday, Saturday"
+      }
+     ],
+     "answer": "1 May 2027 is a Saturday.",
+     "why": "Whole weeks bring us back to the same day, so only the remainder counts.",
+     "hint": "After 7 days it is Monday again.",
+     "yourTurn": {
+      "question": "If today is Wednesday, which day is it after 100 days?",
+      "answer": "Friday, because 100 = 7 × 14 + 2."
+     }
+    }
+   ],
+   "section": "Averages, Clocks and Calendars",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam102.pdf",
+  "unit_no": 2,
+  "unit_title": "Numbers in Day-to-Day Life",
+  "section_no": 2,
+  "section_title": "Work, Speed and Mensuration",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "How long do two people need together? How long is a train on a bridge? We will use parts of a job and simple formulas.",
+   "keyIdea": "If a person needs n days, the person does one nth of the work in a day. Distance is speed times time.",
+   "examples": [
+    {
+     "title": "Working together",
+     "problem": "A paints a wall in 12 hours, B in 6 hours. How long do they need together?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Take a wall with 12 parts, because 12 is a multiple of both.",
+       "show": "12 parts"
+      },
+      {
+       "say": "A does one part an hour.",
+       "show": "12 ÷ 12 = 1"
+      },
+      {
+       "say": "B does two parts an hour.",
+       "show": "12 ÷ 6 = 2"
+      },
+      {
+       "say": "Together.",
+       "show": "1 + 2 = 3"
+      },
+      {
+       "say": "Time for 12 parts.",
+       "show": "12 ÷ 3 = 4"
+      }
+     ],
+     "answer": "They need 4 hours.",
+     "why": "Rates can be added, times cannot.",
+     "hint": "How much does each one do in one hour?",
+     "yourTurn": {
+      "question": "One pipe fills a tank in 10 hours, another in 15 hours. How long together?",
+      "answer": "6 hours, because of 30 parts they fill 3 + 2 = 5 parts an hour."
+     }
+    },
+    {
+     "title": "A train on a bridge",
+     "problem": "A train 150 m long runs at 72 km/h. How long does it need to cross a bridge of 250 m?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Change the speed into metres per second.",
+       "show": "72 × 1000 ÷ 3600 = 20"
+      },
+      {
+       "say": "The train must go its own length and the bridge.",
+       "show": "150 + 250 = 400"
+      },
+      {
+       "say": "Divide distance by speed.",
+       "show": "400 ÷ 20 = 20"
+      }
+     ],
+     "answer": "It needs 20 seconds.",
+     "why": "The crossing ends when the last coach leaves the bridge.",
+     "hint": "The front must go further than the bridge.",
+     "yourTurn": {
+      "question": "A train of 120 m runs at 54 km/h. How long does it need to pass a pole?",
+      "answer": "8 seconds, because the speed is 15 m/s and 120 ÷ 15 = 8."
+     }
+    },
+    {
+     "title": "A water tank",
+     "problem": "A round tank has radius 0.7 m and height 2 m. How many litres does it hold? Take π as 22/7.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Area of the base.",
+       "show": "22 ÷ 7 × 0.7 × 0.7 = 1.54"
+      },
+      {
+       "say": "Volume in cubic metres.",
+       "show": "1.54 × 2 = 3.08"
+      },
+      {
+       "say": "One cubic metre holds 1000 litres.",
+       "show": "3.08 × 1000 = 3080"
+      }
+     ],
+     "answer": "The tank holds 3080 litres.",
+     "why": "The volume of a cylinder is base area times height.",
+     "hint": "First find the area of the circle.",
+     "yourTurn": {
+      "question": "How many litres does a box of 2 m by 1 m by 0.5 m hold?",
+      "answer": "1000 litres, because the volume is 1 cubic metre."
+     }
+    }
+   ],
+   "section": "Work, Speed and Mensuration",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam103.pdf",
+  "unit_no": 3,
+  "unit_title": "Mathematical Logic",
+  "section_no": 1,
+  "section_title": "Reasoning: Odd One Out, Codes and Relations",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Here you need no formula. You look for the rule, say it in words and test it.",
+   "keyIdea": "Find one rule that fits all but one. In a code look at the step from letter to letter. Draw a family tree for relations.",
+   "examples": [
+    {
+     "title": "Odd one out",
+     "problem": "Which number does not fit: 9, 16, 25, 40, 49?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Try squares.",
+       "show": "3 × 3 = 9"
+      },
+      {
+       "say": "Next.",
+       "show": "4 × 4 = 16"
+      },
+      {
+       "say": "Next.",
+       "show": "5 × 5 = 25"
+      },
+      {
+       "say": "40 lies between two squares.",
+       "show": "6 × 6 = 36"
+      },
+      {
+       "say": "The last one.",
+       "show": "7 × 7 = 49"
+      }
+     ],
+     "answer": "40 is the odd one out.",
+     "why": "All the others are square numbers.",
+     "hint": "Are these numbers a number times itself?",
+     "yourTurn": {
+      "question": "Which does not fit: 2, 3, 5, 9, 11?",
+      "answer": "9, because it is not a prime number."
+     }
+    },
+    {
+     "title": "A letter code",
+     "problem": "In a code CAT is written ECV. How is DOG written?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Compare the letters.",
+       "show": "C to E is 2 steps on"
+      },
+      {
+       "say": "Test the rule on the others.",
+       "show": "A to C and T to V are 2 steps on"
+      },
+      {
+       "say": "Use it on DOG.",
+       "show": "D to F, O to Q, G to I"
+      }
+     ],
+     "answer": "DOG is written FQI.",
+     "why": "The same step must work for every letter of the word.",
+     "hint": "How many letters lie between C and E?",
+     "yourTurn": {
+      "question": "With the same code, which word is written JCV?",
+      "answer": "HAT, going two steps back."
+     }
+    },
+    {
+     "title": "Who is it?",
+     "problem": "Pointing to a photo Ravi says: She is the daughter of the only son of my father's father. How is she related to Ravi?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Start at the end. The only son of his father's father is his father.",
+       "show": "grandfather to father"
+      },
+      {
+       "say": "She is the daughter of his father.",
+       "show": "father to daughter"
+      }
+     ],
+     "answer": "She is his sister.",
+     "why": "Two children of the same father are brother and sister.",
+     "hint": "Begin with the last words and go forward step by step.",
+     "yourTurn": {
+      "question": "Meena says: His mother is the only daughter of my mother. How is he related to Meena?",
+      "answer": "He is her son."
+     }
+    }
+   ],
+   "section": "Reasoning: Odd One Out, Codes and Relations",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam103.pdf",
+  "unit_no": 3,
+  "unit_title": "Mathematical Logic",
+  "section_no": 2,
+  "section_title": "Syllogisms",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "From two statements we draw a third one. Pictures with circles show whether it really follows.",
+   "keyIdea": "A conclusion follows only if it is true in every picture that fits the statements.",
+   "examples": [
+    {
+     "title": "All and all",
+     "problem": "All roses are flowers. All flowers are plants. Does it follow that all roses are plants?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Draw a circle for roses inside a circle for flowers.",
+       "show": "roses inside flowers"
+      },
+      {
+       "say": "Draw the circle for flowers inside a circle for plants.",
+       "show": "flowers inside plants"
+      },
+      {
+       "say": "So the first circle lies inside the last one.",
+       "show": "roses inside plants"
+      }
+     ],
+     "answer": "Yes, it follows.",
+     "why": "What lies inside an inner circle lies inside the outer one too.",
+     "hint": "Draw three circles.",
+     "yourTurn": {
+      "question": "All squares are rectangles. All rectangles have four corners. What follows?",
+      "answer": "All squares have four corners."
+     }
+    },
+    {
+     "title": "Some is weak",
+     "problem": "Some students are singers. Some singers are dancers. Does it follow that some students are dancers?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Draw students and singers so that they overlap.",
+       "show": "overlap 1"
+      },
+      {
+       "say": "Draw dancers so that they overlap singers at another place.",
+       "show": "overlap 2"
+      },
+      {
+       "say": "The circles of students and dancers need not touch.",
+       "show": "no common part is needed"
+      }
+     ],
+     "answer": "No, it does not follow.",
+     "why": "One picture where it fails is enough to reject the conclusion.",
+     "hint": "Try to draw it so that students and dancers do not meet.",
+     "yourTurn": {
+      "question": "No cat is a dog. Some pets are cats. What follows?",
+      "answer": "Some pets are not dogs."
+     }
+    }
+   ],
+   "section": "Syllogisms",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam104.pdf",
+  "unit_no": 4,
+  "unit_title": "Sets",
+  "section_no": 1,
+  "section_title": "Sets and Their Operations",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A set is a well described collection. We will join sets, find common elements and count them.",
+   "keyIdea": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B). What lies in both sets must not be counted twice.",
+   "examples": [
+    {
+     "title": "Union and intersection",
+     "problem": "A = {1, 2, 3, 4} and B = {3, 4, 5}. Find A ∪ B, A ∩ B and A − B.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The union has all elements, each one once.",
+       "show": "{1, 2, 3, 4, 5}"
+      },
+      {
+       "say": "The intersection has the common elements.",
+       "show": "{3, 4}"
+      },
+      {
+       "say": "A − B has what is in A but not in B.",
+       "show": "{1, 2}"
+      }
+     ],
+     "answer": "A ∪ B = {1, 2, 3, 4, 5}, A ∩ B = {3, 4}, A − B = {1, 2}.",
+     "why": "An element is in a set or not. Writing it twice changes nothing.",
+     "hint": "Mark the elements that you see in both sets.",
+     "yourTurn": {
+      "question": "P = {a, b, c}, Q = {b, d}. Find P ∩ Q and P − Q.",
+      "answer": "{b} and {a, c}."
+     }
+    },
+    {
+     "title": "Tea and coffee",
+     "problem": "Of 50 people 30 like tea, 25 like coffee and 10 like both. How many like neither?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Count those who like at least one.",
+       "show": "30 + 25 − 10 = 45"
+      },
+      {
+       "say": "Take them from all people.",
+       "show": "50 − 45 = 5"
+      }
+     ],
+     "answer": "5 people like neither.",
+     "why": "The 10 people who like both were counted in both groups.",
+     "hint": "First find the number in the union.",
+     "yourTurn": {
+      "question": "Of 40 students 22 play cricket, 15 play chess and 7 play both. How many play neither?",
+      "answer": "10, because 22 + 15 − 7 = 30."
+     }
+    },
+    {
+     "title": "How many subsets?",
+     "problem": "How many subsets does {a, b, c} have?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Each element can be taken or left.",
+       "show": "2 choices each"
+      },
+      {
+       "say": "Multiply the choices.",
+       "show": "2 × 2 × 2 = 8"
+      }
+     ],
+     "answer": "It has 8 subsets, among them the empty set and the set itself.",
+     "why": "A set with n elements has 2ⁿ subsets.",
+     "hint": "List them by size: none, one, two, three elements.",
+     "yourTurn": {
+      "question": "How many subsets does a set with 5 elements have?",
+      "answer": "32"
+     }
+    }
+   ],
+   "section": "Sets and Their Operations",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam105.pdf",
+  "unit_no": 5,
+  "unit_title": "Relations",
+  "section_no": 1,
+  "section_title": "Ordered Pairs and Relations",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A relation links elements of two sets. We will write it as pairs and test its features.",
+   "keyIdea": "A × B is the set of all pairs (a, b). A relation is any part of it.",
+   "examples": [
+    {
+     "title": "Building the product",
+     "problem": "A = {1, 2}, B = {x, y, z}. Write A × B and count the pairs.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Pair 1 with each element of B.",
+       "show": "(1, x), (1, y), (1, z)"
+      },
+      {
+       "say": "Pair 2 with each element of B.",
+       "show": "(2, x), (2, y), (2, z)"
+      },
+      {
+       "say": "Count.",
+       "show": "2 × 3 = 6"
+      }
+     ],
+     "answer": "A × B has 6 pairs.",
+     "why": "Each of the 2 elements meets each of the 3.",
+     "hint": "Take one element of A at a time.",
+     "yourTurn": {
+      "question": "How many pairs has B × B for the same B?",
+      "answer": "9"
+     }
+    },
+    {
+     "title": "Domain and range",
+     "problem": "On {1, 2, 3, 4, 5, 6} the relation R holds for (x, y) if y = 2x. Write R, its domain and its range.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Try x = 1.",
+       "show": "2 × 1 = 2"
+      },
+      {
+       "say": "Try x = 2.",
+       "show": "2 × 2 = 4"
+      },
+      {
+       "say": "Try x = 3.",
+       "show": "2 × 3 = 6"
+      },
+      {
+       "say": "For x = 4 the partner is outside the set.",
+       "show": "2 × 4 = 8"
+      }
+     ],
+     "answer": "R = {(1, 2), (2, 4), (3, 6)}, domain {1, 2, 3}, range {2, 4, 6}.",
+     "why": "The domain has the first parts, the range has the second parts.",
+     "hint": "Stop when 2x is larger than 6.",
+     "yourTurn": {
+      "question": "On {1, 2, 3, 4} let y = x + 1. Write the range.",
+      "answer": "{2, 3, 4}"
+     }
+    },
+    {
+     "title": "Three tests",
+     "problem": "On the set of all straight lines in a plane, is parallel to is the relation. We say that a line is parallel to itself. Is it reflexive, symmetric and transitive?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Each line is parallel to itself.",
+       "show": "reflexive"
+      },
+      {
+       "say": "If a is parallel to b, then b is parallel to a.",
+       "show": "symmetric"
+      },
+      {
+       "say": "If a is parallel to b and b to c, then a is parallel to c.",
+       "show": "transitive"
+      }
+     ],
+     "answer": "Yes, all three. It is an equivalence relation.",
+     "why": "Lines with the same direction form one class.",
+     "hint": "Test one feature after the other.",
+     "yourTurn": {
+      "question": "Is the relation is taller than symmetric?",
+      "answer": "No. If A is taller than B, then B is not taller than A."
+     }
+    }
+   ],
+   "section": "Ordered Pairs and Relations",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam106.pdf",
+  "unit_no": 6,
+  "unit_title": "Sequences and Series",
+  "section_no": 1,
+  "section_title": "Arithmetic Progressions",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Rows of seats, savings that grow by the same sum, steps of a ladder: here the difference is always equal.",
+   "keyIdea": "The nth term is a + (n − 1)d. The sum of n terms is n ÷ 2 × (first + last).",
+   "examples": [
+    {
+     "title": "A far term",
+     "problem": "Find the 20th term of 5, 8, 11, 14 and so on.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the difference.",
+       "show": "8 − 5 = 3"
+      },
+      {
+       "say": "From term 1 to term 20 there are 19 steps.",
+       "show": "19 × 3 = 57"
+      },
+      {
+       "say": "Add the first term.",
+       "show": "5 + 57 = 62"
+      }
+     ],
+     "answer": "The 20th term is 62.",
+     "why": "The first term needs no step, so we use n − 1 steps.",
+     "hint": "How many steps lead from the first to the twentieth term?",
+     "yourTurn": {
+      "question": "Find the 15th term of 2, 6, 10 and so on.",
+      "answer": "58, because 2 + 14 × 4 = 58."
+     }
+    },
+    {
+     "title": "Rows in a hall",
+     "problem": "The first row has 20 seats and each next row has 2 more. How many seats are in 15 rows?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Last row.",
+       "show": "20 + 14 × 2 = 48"
+      },
+      {
+       "say": "Add the first and the last row.",
+       "show": "20 + 48 = 68"
+      },
+      {
+       "say": "Multiply by half the number of rows.",
+       "show": "15 ÷ 2 × 68 = 510"
+      }
+     ],
+     "answer": "There are 510 seats.",
+     "why": "First plus last, second plus last but one: each pair has 68 seats.",
+     "hint": "Find the last row first.",
+     "yourTurn": {
+      "question": "Find the sum 1 + 2 + 3 and so on up to 100.",
+      "answer": "5050, because 100 ÷ 2 × 101 = 5050."
+     }
+    }
+   ],
+   "section": "Arithmetic Progressions",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam106.pdf",
+  "unit_no": 6,
+  "unit_title": "Sequences and Series",
+  "section_no": 2,
+  "section_title": "Geometric Progressions",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "When something is multiplied by the same number again and again, it grows or falls quickly.",
+   "keyIdea": "The nth term is a times r to the power n − 1. The sum of n terms is a(rⁿ − 1) ÷ (r − 1).",
+   "examples": [
+    {
+     "title": "A chain message",
+     "problem": "One person tells 3 friends, each of them tells 3 others and so on. How many people hear it in the fifth round?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Round one.",
+       "show": "3"
+      },
+      {
+       "say": "Round two.",
+       "show": "3 × 3 = 9"
+      },
+      {
+       "say": "Round three.",
+       "show": "9 × 3 = 27"
+      },
+      {
+       "say": "Round four.",
+       "show": "27 × 3 = 81"
+      },
+      {
+       "say": "Round five.",
+       "show": "81 × 3 = 243"
+      }
+     ],
+     "answer": "243 people hear it in the fifth round.",
+     "why": "Each round is three times the round before.",
+     "hint": "Multiply by 3 for each new round.",
+     "yourTurn": {
+      "question": "Find the 6th term of 5, 10, 20 and so on.",
+      "answer": "160, because 5 × 32 = 160."
+     }
+    },
+    {
+     "title": "Adding the terms",
+     "problem": "Find the sum of the first 6 terms of 2, 6, 18 and so on.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The ratio.",
+       "show": "6 ÷ 2 = 3"
+      },
+      {
+       "say": "The sixth power of 3.",
+       "show": "3 × 3 × 3 × 3 × 3 × 3 = 729"
+      },
+      {
+       "say": "Take away 1.",
+       "show": "729 − 1 = 728"
+      },
+      {
+       "say": "Multiply by a and divide by r − 1.",
+       "show": "2 × 728 ÷ 2 = 728"
+      }
+     ],
+     "answer": "The sum is 728.",
+     "why": "Three times the sum minus the sum leaves only the last and the first part.",
+     "hint": "Here r − 1 is 2.",
+     "yourTurn": {
+      "question": "Find the sum of the first 5 terms of 1, 2, 4 and so on.",
+      "answer": "31"
+     }
+    },
+    {
+     "title": "A sum without end",
+     "problem": "Find the sum of 8, 4, 2, 1 and so on without end.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The ratio is smaller than 1.",
+       "show": "4 ÷ 8 = 0.5"
+      },
+      {
+       "say": "Use a ÷ (1 − r).",
+       "show": "1 − 0.5 = 0.5"
+      },
+      {
+       "say": "Divide.",
+       "show": "8 ÷ 0.5 = 16"
+      }
+     ],
+     "answer": "The sum comes as near to 16 as we like, so we say it is 16.",
+     "why": "The terms become so small that the sum never passes 16.",
+     "hint": "This works only when r is between −1 and 1.",
+     "yourTurn": {
+      "question": "Find the sum of 9, 3, 1 and so on without end.",
+      "answer": "13.5, because 9 ÷ (2/3) = 13.5."
+     }
+    }
+   ],
+   "section": "Geometric Progressions",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam107.pdf",
+  "unit_no": 7,
+  "unit_title": "Calculus",
+  "section_no": 1,
+  "section_title": "Functions, Limits and Continuity",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A function is a machine: one number goes in and exactly one comes out. A limit tells where the output is heading.",
+   "keyIdea": "The limit looks at the way to the point, not at the point itself. A function is continuous where limit and value agree.",
+   "examples": [
+    {
+     "title": "Domain of a function",
+     "problem": "For which real x is f(x) = √(x − 3) defined?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Under a root there must be no negative number.",
+       "show": "x − 3 ≥ 0"
+      },
+      {
+       "say": "Solve it.",
+       "show": "x ≥ 3"
+      },
+      {
+       "say": "Test one value.",
+       "show": "7 − 3 = 4, and the root of 4 is 2"
+      }
+     ],
+     "answer": "The domain is all x with x ≥ 3.",
+     "why": "The square of a real number is never negative.",
+     "hint": "What must be true for the number under the root?",
+     "yourTurn": {
+      "question": "For which x is 1 ÷ (x − 5) not defined?",
+      "answer": "For x = 5, because we cannot divide by 0."
+     }
+    },
+    {
+     "title": "A limit by factors",
+     "problem": "Find the limit of (x² − 9) ÷ (x − 3) as x goes to 3.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Putting 3 in gives 0 over 0, so we change the form.",
+       "show": "x² − 9 = (x − 3)(x + 3)"
+      },
+      {
+       "say": "Cancel x − 3, which is not zero on the way to 3.",
+       "show": "x + 3"
+      },
+      {
+       "say": "Now put 3 in.",
+       "show": "3 + 3 = 6"
+      }
+     ],
+     "answer": "The limit is 6.",
+     "why": "On the way to 3 the fraction and x + 3 have the same values.",
+     "hint": "Remember a² − b² = (a − b)(a + b).",
+     "yourTurn": {
+      "question": "Find the limit of (x² − 16) ÷ (x − 4) as x goes to 4.",
+      "answer": "8"
+     }
+    },
+    {
+     "title": "Is there a jump?",
+     "problem": "f(x) = x + 1 for x < 2 and f(x) = 5 for x ≥ 2. Is f continuous at 2?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Come from the left.",
+       "show": "2 + 1 = 3"
+      },
+      {
+       "say": "Come from the right.",
+       "show": "5"
+      },
+      {
+       "say": "Compare.",
+       "show": "3 and 5 are different"
+      }
+     ],
+     "answer": "No, there is a jump at x = 2.",
+     "why": "You could not draw this graph without lifting the pencil.",
+     "hint": "Find the value that you reach from each side.",
+     "yourTurn": {
+      "question": "Which number must stand in place of 5 to make f continuous?",
+      "answer": "3"
+     }
+    }
+   ],
+   "section": "Functions, Limits and Continuity",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam107.pdf",
+  "unit_no": 7,
+  "unit_title": "Calculus",
+  "section_no": 2,
+  "section_title": "Derivatives",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "The derivative tells how fast something changes at one moment, like the speed on the meter of a car.",
+   "keyIdea": "The derivative of xⁿ is n times x to the power n − 1. For a product use u′v + uv′, for a quotient (u′v − uv′) ÷ v².",
+   "examples": [
+    {
+     "title": "A simple derivative",
+     "problem": "Find the derivative of y = 4x³ − 5x + 7.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Bring the power 3 down and lower it by one.",
+       "show": "4 × 3 = 12, so the first part is 12x²"
+      },
+      {
+       "say": "The derivative of 5x is 5, that of a constant is 0.",
+       "show": "12x² − 5"
+      }
+     ],
+     "answer": "y′ = 12x² − 5",
+     "why": "A constant does not change, so its rate of change is 0.",
+     "hint": "Go term by term.",
+     "yourTurn": {
+      "question": "Find the derivative of 3x² + 2x − 9.",
+      "answer": "6x + 2"
+     }
+    },
+    {
+     "title": "Marginal cost",
+     "problem": "The cost of x bags is C = 2x² + 30x + 500 rupees. How fast does the cost grow at x = 10?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Find the derivative.",
+       "show": "C′ = 4x + 30"
+      },
+      {
+       "say": "Put x = 10 in.",
+       "show": "4 × 10 + 30 = 70"
+      }
+     ],
+     "answer": "The marginal cost is 70 rupees for each bag.",
+     "why": "It tells about how much one more bag costs at this point.",
+     "hint": "Fixed costs of 500 rupees do not matter here.",
+     "yourTurn": {
+      "question": "For C = x² + 8x + 90 find the marginal cost at x = 6.",
+      "answer": "20 rupees, because 2 × 6 + 8 = 20."
+     }
+    },
+    {
+     "title": "The product rule",
+     "problem": "Find the derivative of y = (x + 2)(x² + 1).",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Name the parts and their derivatives.",
+       "show": "u = x + 2, u′ = 1, v = x² + 1, v′ = 2x"
+      },
+      {
+       "say": "Use u′v + uv′.",
+       "show": "(x² + 1) + (x + 2) · 2x"
+      },
+      {
+       "say": "Collect the terms.",
+       "show": "3x² + 4x + 1"
+      }
+     ],
+     "answer": "y′ = 3x² + 4x + 1",
+     "why": "Both parts change, so each one gives its own share.",
+     "hint": "Do not simply multiply the two derivatives.",
+     "yourTurn": {
+      "question": "Find the derivative of x(x + 5).",
+      "answer": "2x + 5"
+     }
+    }
+   ],
+   "section": "Derivatives",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam108.pdf",
+  "unit_no": 8,
+  "unit_title": "Combinatorics",
+  "section_no": 1,
+  "section_title": "Permutations and Combinations",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "How many passwords, teams or queues are possible? We count without writing them all down.",
+   "keyIdea": "If the order matters, use permutations. If it does not matter, use combinations and divide by the orders of the chosen ones.",
+   "examples": [
+    {
+     "title": "Counting choices",
+     "problem": "A shop has 4 shirts, 3 trousers and 2 caps. How many sets of one each are possible?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "For each shirt there are 3 trousers.",
+       "show": "4 × 3 = 12"
+      },
+      {
+       "say": "For each pair there are 2 caps.",
+       "show": "12 × 2 = 24"
+      }
+     ],
+     "answer": "24 sets are possible.",
+     "why": "This is the fundamental principle of counting: multiply the choices.",
+     "hint": "Think of a tree with branches.",
+     "yourTurn": {
+      "question": "How many two-digit numbers can be made from 1, 2, 3, 4, 5 without using a digit twice?",
+      "answer": "20, because 5 × 4 = 20."
+     }
+    },
+    {
+     "title": "Order matters",
+     "problem": "In how many ways can gold, silver and bronze go to 8 runners?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Gold can go to 8 runners.",
+       "show": "8"
+      },
+      {
+       "say": "Silver to the 7 others and bronze to the 6 others.",
+       "show": "8 × 7 × 6 = 336"
+      }
+     ],
+     "answer": "There are 336 ways.",
+     "why": "A with gold and B with silver is not the same as B with gold and A with silver.",
+     "hint": "After each medal one runner less is left.",
+     "yourTurn": {
+      "question": "In how many ways can 5 books stand on a shelf?",
+      "answer": "120"
+     }
+    },
+    {
+     "title": "Order does not matter",
+     "problem": "In how many ways can we choose 3 of 8 students for a committee?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Count as if the order mattered.",
+       "show": "8 × 7 × 6 = 336"
+      },
+      {
+       "say": "Each group of 3 has been counted in all its orders.",
+       "show": "3 × 2 × 1 = 6"
+      },
+      {
+       "say": "Divide.",
+       "show": "336 ÷ 6 = 56"
+      }
+     ],
+     "answer": "There are 56 committees.",
+     "why": "Asha, Ben and Chitra are the same committee in every order.",
+     "hint": "How many orders has one group of three?",
+     "yourTurn": {
+      "question": "How many handshakes are there among 10 people?",
+      "answer": "45, because 10 × 9 ÷ 2 = 45."
+     }
+    }
+   ],
+   "section": "Permutations and Combinations",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam109.pdf",
+  "unit_no": 9,
+  "unit_title": "Probability",
+  "section_no": 1,
+  "section_title": "Probability and Conditional Probability",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "We measure chance with numbers from 0 to 1, and see how new information changes it.",
+   "keyIdea": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B). P(A given B) = P(A ∩ B) ÷ P(B).",
+   "examples": [
+    {
+     "title": "Two dice",
+     "problem": "Two dice are thrown. What is the chance of the sum 8?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "All pairs.",
+       "show": "6 × 6 = 36"
+      },
+      {
+       "say": "Pairs with the sum 8.",
+       "show": "(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)"
+      },
+      {
+       "say": "Divide.",
+       "show": "5/36"
+      }
+     ],
+     "answer": "The probability is 5/36.",
+     "why": "All 36 pairs are equally likely, so we may count.",
+     "hint": "(2, 6) and (6, 2) are two different results.",
+     "yourTurn": {
+      "question": "What is the chance of the sum 11?",
+      "answer": "2/36 = 1/18"
+     }
+    },
+    {
+     "title": "With new information",
+     "problem": "Of 100 students 60 study commerce, 25 of them play chess. Of all students 40 play chess. A student who plays chess is chosen. What is the chance that he or she studies commerce?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Look only at the chess players.",
+       "show": "40 students"
+      },
+      {
+       "say": "Of them count those in commerce.",
+       "show": "25 students"
+      },
+      {
+       "say": "Divide.",
+       "show": "25 ÷ 40 = 0.625"
+      }
+     ],
+     "answer": "The probability is 0.625.",
+     "why": "The information makes the group smaller: from 100 to 40.",
+     "hint": "Which students are still possible?",
+     "yourTurn": {
+      "question": "A commerce student is chosen. What is the chance that he or she plays chess?",
+      "answer": "25 ÷ 60, about 0.42."
+     }
+    },
+    {
+     "title": "Bayes with numbers",
+     "problem": "Machine A makes 60% of the pens and 2% of them are bad. Machine B makes 40% and 5% of them are bad. A bad pen is found. What is the chance that it is from B?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Think of 1000 pens. Pens from A.",
+       "show": "1000 × 0.6 = 600"
+      },
+      {
+       "say": "Bad ones from A.",
+       "show": "600 × 0.02 = 12"
+      },
+      {
+       "say": "Bad ones from B.",
+       "show": "400 × 0.05 = 20"
+      },
+      {
+       "say": "All bad pens.",
+       "show": "12 + 20 = 32"
+      },
+      {
+       "say": "Share of B.",
+       "show": "20 ÷ 32 = 0.625"
+      }
+     ],
+     "answer": "The chance is 0.625.",
+     "why": "B makes fewer pens, but more of its pens are bad.",
+     "hint": "Count real pens in place of per cents.",
+     "yourTurn": {
+      "question": "What is the chance that the bad pen is from A?",
+      "answer": "0.375, because 12 ÷ 32 = 0.375."
+     }
+    }
+   ],
+   "section": "Probability and Conditional Probability",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam110.pdf",
+  "unit_no": 10,
+  "unit_title": "Measures of Dispersion and Percentiles",
+  "section_no": 1,
+  "section_title": "Dispersion, Percentiles and Shape",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Two teams can have the same average and still be very different. We measure how far the values spread.",
+   "keyIdea": "The variance is the mean of the squared distances from the mean. The standard deviation is its square root.",
+   "examples": [
+    {
+     "title": "Standard deviation",
+     "problem": "Find the standard deviation of 2, 4, 6, 8, 10.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Mean.",
+       "show": "(2 + 4 + 6 + 8 + 10) ÷ 5 = 6"
+      },
+      {
+       "say": "Squares of the distances.",
+       "show": "16, 4, 0, 4, 16"
+      },
+      {
+       "say": "Their mean.",
+       "show": "(16 + 4 + 0 + 4 + 16) ÷ 5 = 8"
+      },
+      {
+       "say": "Take the root.",
+       "show": "√8 is about 2.83"
+      }
+     ],
+     "answer": "The standard deviation is about 2.83.",
+     "why": "Squares keep plus and minus distances from cancelling each other.",
+     "hint": "First find the mean.",
+     "yourTurn": {
+      "question": "Find the variance of 1, 3, 5.",
+      "answer": "8/3, about 2.67."
+     }
+    },
+    {
+     "title": "Which batter is steadier?",
+     "problem": "A has a mean of 50 and a standard deviation of 10. B has a mean of 40 and a standard deviation of 6. Who is steadier?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Coefficient of variation of A.",
+       "show": "10 ÷ 50 × 100 = 20"
+      },
+      {
+       "say": "Of B.",
+       "show": "6 ÷ 40 × 100 = 15"
+      }
+     ],
+     "answer": "B is steadier, because 15% is less than 20%.",
+     "why": "The coefficient of variation compares the spread with the mean.",
+     "hint": "Divide each deviation by its mean.",
+     "yourTurn": {
+      "question": "Mean 80, standard deviation 4. Find the coefficient of variation.",
+      "answer": "5%"
+     }
+    },
+    {
+     "title": "Percentile rank",
+     "problem": "Of 200 students 170 scored less than Neha. No other student has her score. What is her percentile rank, if we count the share below her?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Share of students below her.",
+       "show": "170 ÷ 200 = 0.85"
+      },
+      {
+       "say": "In per cent.",
+       "show": "0.85 × 100 = 85"
+      }
+     ],
+     "answer": "Her percentile rank is 85.",
+     "why": "It says that 85 per cent of the students are below her. It is not 85 marks.",
+     "hint": "Compare the number below with all students.",
+     "yourTurn": {
+      "question": "Of 50 students 45 scored less than Om. Find his percentile rank in the same way.",
+      "answer": "90"
+     }
+    }
+   ],
+   "section": "Dispersion, Percentiles and Shape",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam111.pdf",
+  "unit_no": 11,
+  "unit_title": "Correlation Analysis",
+  "section_no": 1,
+  "section_title": "Correlation",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Do taller people weigh more? Does more study bring more marks? The correlation coefficient gives a number from −1 to 1.",
+   "keyIdea": "r near 1 means that both rise together. r near −1 means that one falls when the other rises. r near 0 means no straight-line link.",
+   "examples": [
+    {
+     "title": "Karl Pearson's coefficient",
+     "problem": "x: 1, 2, 3, 4, 5 and y: 2, 4, 5, 4, 5. Find r.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Means.",
+       "show": "(1 + 2 + 3 + 4 + 5) ÷ 5 = 3"
+      },
+      {
+       "say": "Mean of y.",
+       "show": "(2 + 4 + 5 + 4 + 5) ÷ 5 = 4"
+      },
+      {
+       "say": "Products of the distances: (−2)(−2), (−1)(0), (0)(1), (1)(0), (2)(1).",
+       "show": "4 + 0 + 0 + 0 + 2 = 6"
+      },
+      {
+       "say": "Sum of the squares for x.",
+       "show": "4 + 1 + 0 + 1 + 4 = 10"
+      },
+      {
+       "say": "Sum of the squares for y.",
+       "show": "4 + 0 + 1 + 0 + 1 = 6"
+      },
+      {
+       "say": "Divide 6 by the root of 10 × 6.",
+       "show": "6 ÷ √60 is about 0.77"
+      }
+     ],
+     "answer": "r is about 0.77, a fairly strong positive link.",
+     "why": "The bottom part brings the result between −1 and 1.",
+     "hint": "Make a table with five columns.",
+     "yourTurn": {
+      "question": "What is r if y is always 2x + 1?",
+      "answer": "1, because the points lie on a rising line."
+     }
+    },
+    {
+     "title": "Spearman's ranks",
+     "problem": "Two judges rank five dancers: 1, 2, 3, 4, 5 and 2, 1, 4, 3, 5. Find the rank correlation.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Differences of the ranks.",
+       "show": "−1, 1, −1, 1, 0"
+      },
+      {
+       "say": "Sum of their squares.",
+       "show": "1 + 1 + 1 + 1 + 0 = 4"
+      },
+      {
+       "say": "Six times this sum.",
+       "show": "6 × 4 = 24"
+      },
+      {
+       "say": "n times (n² − 1).",
+       "show": "5 × 24 = 120"
+      },
+      {
+       "say": "Take the quotient from 1.",
+       "show": "1 − 24 ÷ 120 = 0.8"
+      }
+     ],
+     "answer": "The rank correlation is 0.8.",
+     "why": "Small differences of rank mean that the judges mostly agree.",
+     "hint": "Check that the differences add up to 0.",
+     "yourTurn": {
+      "question": "What is the rank correlation if both judges give the same ranks?",
+      "answer": "1"
+     }
+    }
+   ],
+   "section": "Correlation",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam112.pdf",
+  "unit_no": 12,
+  "unit_title": "Regression Analysis",
+  "section_no": 1,
+  "section_title": "Regression Lines",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Correlation says how close the link is. Regression gives a line with which we can estimate.",
+   "keyIdea": "The line of y on x goes through the two means and has the slope byx = Sxy ÷ Sxx.",
+   "examples": [
+    {
+     "title": "Finding the line",
+     "problem": "x: 1, 2, 3, 4, 5 and y: 2, 4, 5, 4, 5. The means are 3 and 4, Sxy = 6 and Sxx = 10. Find the line of y on x.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Slope.",
+       "show": "6 ÷ 10 = 0.6"
+      },
+      {
+       "say": "The line passes through the means.",
+       "show": "y − 4 = 0.6(x − 3)"
+      },
+      {
+       "say": "Find the constant.",
+       "show": "4 − 0.6 × 3 = 2.2"
+      }
+     ],
+     "answer": "y = 0.6x + 2.2",
+     "why": "If x is average, the best estimate for y is its average.",
+     "hint": "Use the point (3, 4).",
+     "yourTurn": {
+      "question": "Estimate y for x = 6.",
+      "answer": "5.8, because 0.6 × 6 + 2.2 = 5.8."
+     }
+    },
+    {
+     "title": "Two slopes and r",
+     "problem": "The regression coefficients are byx = 0.8 and bxy = 0.45. Find r.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The product is the square of r.",
+       "show": "0.8 × 0.45 = 0.36"
+      },
+      {
+       "say": "Take the root.",
+       "show": "√0.36 = 0.6"
+      },
+      {
+       "say": "Both coefficients are positive, so r is positive.",
+       "show": "r = 0.6"
+      }
+     ],
+     "answer": "r = 0.6",
+     "why": "r is the geometric mean of the two coefficients and has their sign.",
+     "hint": "Multiply the two coefficients first.",
+     "yourTurn": {
+      "question": "byx = −0.9 and bxy = −0.4. Find r.",
+      "answer": "−0.6, because the product is 0.36 and both are negative."
+     }
+    }
+   ],
+   "section": "Regression Lines",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam113.pdf",
+  "unit_no": 13,
+  "unit_title": "Interests and Annuities",
+  "section_no": 1,
+  "section_title": "Simple and Compound Interest",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Interest can be paid only on the first sum, or on the sum together with old interest. Over years this makes a great difference.",
+   "keyIdea": "Compound amount = P(1 + i)ⁿ, where i is the rate for one period and n the number of periods.",
+   "examples": [
+    {
+     "title": "Two kinds of interest",
+     "problem": "Find simple and compound interest on ₹10,000 at 10% a year for 2 years.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Simple interest.",
+       "show": "10000 × 0.10 × 2 = 2000"
+      },
+      {
+       "say": "Compound amount.",
+       "show": "10000 × 1.1 × 1.1 = 12100"
+      },
+      {
+       "say": "Compound interest.",
+       "show": "12100 − 10000 = 2100"
+      }
+     ],
+     "answer": "Simple interest is ₹2,000 and compound interest is ₹2,100.",
+     "why": "The extra ₹100 is interest on the interest of the first year.",
+     "hint": "In year two the base is ₹11,000.",
+     "yourTurn": {
+      "question": "Find the compound interest on ₹5,000 at 20% for 2 years.",
+      "answer": "₹2,200, because 5000 × 1.44 = 7200."
+     }
+    },
+    {
+     "title": "Effective rate",
+     "problem": "A bank pays 12% a year, added every six months. What is the real rate for the year?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Rate for six months.",
+       "show": "12 ÷ 2 = 6"
+      },
+      {
+       "say": "One rupee after two periods.",
+       "show": "1.06 × 1.06 = 1.1236"
+      },
+      {
+       "say": "Take away the rupee.",
+       "show": "1.1236 − 1 = 0.1236"
+      }
+     ],
+     "answer": "The effective rate is 12.36%.",
+     "why": "The interest of the first half also earns interest.",
+     "hint": "How much does one rupee become in a year?",
+     "yourTurn": {
+      "question": "Find the effective rate for 8% added every six months.",
+      "answer": "8.16%, because 1.04 × 1.04 = 1.0816."
+     }
+    }
+   ],
+   "section": "Simple and Compound Interest",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam113.pdf",
+  "unit_no": 13,
+  "unit_title": "Interests and Annuities",
+  "section_no": 2,
+  "section_title": "Annuities",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Many people put aside the same sum each month or pay the same instalment. This is an annuity.",
+   "keyIdea": "Future value of payments of R at the end of each period: R × ((1 + i)ⁿ − 1) ÷ i.",
+   "examples": [
+    {
+     "title": "Saving each year",
+     "problem": "You put ₹1,000 into an account at the end of each year for 3 years at 10%. How much do you have?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The first payment grows for 2 years.",
+       "show": "1000 × 1.1 × 1.1 = 1210"
+      },
+      {
+       "say": "The second one grows for 1 year.",
+       "show": "1000 × 1.1 = 1100"
+      },
+      {
+       "say": "Add the third one, which has no time to grow.",
+       "show": "1210 + 1100 + 1000 = 3310"
+      }
+     ],
+     "answer": "You have ₹3,310.",
+     "why": "The formula adds the same terms at once: 1000 × 0.331 ÷ 0.1 = 3310.",
+     "hint": "How long does each payment stay in the bank?",
+     "yourTurn": {
+      "question": "Find the value of 2 payments of ₹500 at the end of each year at 8%.",
+      "answer": "₹1,040, because 540 + 500 = 1040."
+     }
+    },
+    {
+     "title": "Value today",
+     "problem": "You will get ₹1,100 after one year and ₹1,210 after two years. What is this worth today at 10%?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Take one year back.",
+       "show": "1100 ÷ 1.1 = 1000"
+      },
+      {
+       "say": "Take two years back.",
+       "show": "1210 ÷ 1.21 = 1000"
+      },
+      {
+       "say": "Add.",
+       "show": "1000 + 1000 = 2000"
+      }
+     ],
+     "answer": "It is worth ₹2,000 today.",
+     "why": "Money later is worth less than the same money now, because money now can earn interest.",
+     "hint": "Going back in time means dividing.",
+     "yourTurn": {
+      "question": "What is ₹2,100 after one year worth today at 5%?",
+      "answer": "₹2,000"
+     }
+    }
+   ],
+   "section": "Annuities",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam114.pdf",
+  "unit_no": 14,
+  "unit_title": "Tax and Utility Bills",
+  "section_no": 1,
+  "section_title": "Tax and GST",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Tax rates change from year to year. We learn the method with given rates, and you can use it with the rates of any year.",
+   "keyIdea": "In a slab system each part of the income has its own rate. Only the part inside a slab is taxed with its rate.",
+   "examples": [
+    {
+     "title": "A slab tax",
+     "problem": "For practice take these rates: up to ₹3,00,000 nothing, the next ₹4,00,000 5%, above that 10%. Find the tax on ₹8,00,000.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The first 300000 rupees are free.",
+       "show": "800000 − 300000 = 500000"
+      },
+      {
+       "say": "Tax on the next 400000.",
+       "show": "400000 × 0.05 = 20000"
+      },
+      {
+       "say": "The rest.",
+       "show": "500000 − 400000 = 100000"
+      },
+      {
+       "say": "Tax on the rest.",
+       "show": "100000 × 0.10 = 10000"
+      },
+      {
+       "say": "Add.",
+       "show": "20000 + 10000 = 30000"
+      }
+     ],
+     "answer": "The tax is ₹30,000 with these practice rates.",
+     "why": "The higher rate is only for the part above the limit, not for the whole income.",
+     "hint": "Cut the income into slabs first.",
+     "yourTurn": {
+      "question": "Find the tax on ₹6,00,000 with the same rates.",
+      "answer": "₹15,000, because 300000 × 0.05 = 15000."
+     }
+    },
+    {
+     "title": "GST on a bill",
+     "problem": "A bag costs ₹1,500 without tax. GST is 18%. The shop and the buyer are in the same State. Find the parts and the total.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "GST.",
+       "show": "1500 × 0.18 = 270"
+      },
+      {
+       "say": "Half goes to the State and half to the Union.",
+       "show": "270 ÷ 2 = 135"
+      },
+      {
+       "say": "Total.",
+       "show": "1500 + 270 = 1770"
+      }
+     ],
+     "answer": "CGST ₹135, SGST ₹135, total ₹1,770.",
+     "why": "Inside one State the tax is shared. Between States it is one IGST.",
+     "hint": "18% is split into 9% and 9%.",
+     "yourTurn": {
+      "question": "An item costs ₹800 and GST is 5%. Find the total.",
+      "answer": "₹840"
+     }
+    },
+    {
+     "title": "Taking the tax out",
+     "problem": "A price of ₹590 already has 18% GST in it. What is the price without tax?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "The price with tax is 118% of the price without tax.",
+       "show": "590 ÷ 1.18 = 500"
+      },
+      {
+       "say": "Check.",
+       "show": "500 × 1.18 = 590"
+      }
+     ],
+     "answer": "The price without tax is ₹500.",
+     "why": "The 18% belong to the smaller price, so we divide and do not take 18% off ₹590.",
+     "hint": "What per cent is the full price?",
+     "yourTurn": {
+      "question": "A price of ₹1,120 has 12% GST in it. Find the price without tax.",
+      "answer": "₹1,000"
+     }
+    }
+   ],
+   "section": "Tax and GST",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam114.pdf",
+  "unit_no": 14,
+  "unit_title": "Tax and Utility Bills",
+  "section_no": 2,
+  "section_title": "Electricity and Water Bills",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "Can you check the electricity bill at home? You need units, a slab table and patience.",
+   "keyIdea": "One unit is 1 kilowatt hour. Units = power in kW × hours.",
+   "examples": [
+    {
+     "title": "Units of a fan",
+     "problem": "A fan of 75 W runs 8 hours a day for 30 days. How many units does it use?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Power in kilowatt.",
+       "show": "75 ÷ 1000 = 0.075"
+      },
+      {
+       "say": "Hours.",
+       "show": "8 × 30 = 240"
+      },
+      {
+       "say": "Units.",
+       "show": "0.075 × 240 = 18"
+      }
+     ],
+     "answer": "It uses 18 units.",
+     "why": "Watts must be changed into kilowatts first.",
+     "hint": "1000 W are 1 kW.",
+     "yourTurn": {
+      "question": "An AC of 1.5 kW runs 6 hours a day for 30 days. How many units?",
+      "answer": "270"
+     }
+    },
+    {
+     "title": "A slab bill",
+     "problem": "For practice take ₹3 a unit for the first 100 units, ₹5 for the next 100, ₹7 above, and a fixed charge of ₹60. Find the bill for 250 units.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "First 100 units.",
+       "show": "100 × 3 = 300"
+      },
+      {
+       "say": "Next 100 units.",
+       "show": "100 × 5 = 500"
+      },
+      {
+       "say": "The other 50 units.",
+       "show": "50 × 7 = 350"
+      },
+      {
+       "say": "Add all with the fixed charge.",
+       "show": "300 + 500 + 350 + 60 = 1210"
+      }
+     ],
+     "answer": "The bill is ₹1,210.",
+     "why": "A slab bill makes the last units the dearest, so saving pays.",
+     "hint": "Split 250 into 100, 100 and 50.",
+     "yourTurn": {
+      "question": "Find the bill for 150 units with the same rates.",
+      "answer": "₹610, because 300 + 250 + 60 = 610."
+     }
+    }
+   ],
+   "section": "Electricity and Water Bills",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam115.pdf",
+  "unit_no": 15,
+  "unit_title": "Straight Lines",
+  "section_no": 1,
+  "section_title": "Straight Lines",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A straight line can show a taxi fare, a salary or a cost. Two numbers are enough: slope and start.",
+   "keyIdea": "The slope is the change of y divided by the change of x. In y = mx + c, m is the slope and c the value at x = 0.",
+   "examples": [
+    {
+     "title": "A line through two points",
+     "problem": "Find the line through (1, 3) and (4, 9).",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Slope.",
+       "show": "(9 − 3) ÷ (4 − 1) = 2"
+      },
+      {
+       "say": "Put the first point into y = 2x + c.",
+       "show": "3 − 2 × 1 = 1"
+      },
+      {
+       "say": "Check with the second point.",
+       "show": "2 × 4 + 1 = 9"
+      }
+     ],
+     "answer": "y = 2x + 1",
+     "why": "Between any two points of a line the slope is the same.",
+     "hint": "Change of y first, then divide by the change of x.",
+     "yourTurn": {
+      "question": "Find the line through (0, 5) and (2, 1).",
+      "answer": "y = −2x + 5"
+     }
+    },
+    {
+     "title": "Fixed and variable cost",
+     "problem": "10 cakes cost ₹700 to make, 30 cakes ₹1,500. The cost follows a line. Find the fixed cost.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Cost of one more cake.",
+       "show": "(1500 − 700) ÷ (30 − 10) = 40"
+      },
+      {
+       "say": "Take the cost of 10 cakes away.",
+       "show": "700 − 10 × 40 = 300"
+      }
+     ],
+     "answer": "The fixed cost is ₹300, and C = 40x + 300.",
+     "why": "The slope is the cost of one more cake. The start is the cost without any cake.",
+     "hint": "How much more do 20 more cakes cost?",
+     "yourTurn": {
+      "question": "A taxi takes ₹90 for 4 km and ₹150 for 8 km. Find the starting charge.",
+      "answer": "₹30, because one km costs ₹15 and 90 − 60 = 30."
+     }
+    },
+    {
+     "title": "Parallel or not",
+     "problem": "Are 2x − y + 3 = 0 and 4x − 2y − 5 = 0 parallel?",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Write the first as y = mx + c.",
+       "show": "y = 2x + 3"
+      },
+      {
+       "say": "Write the second in the same way.",
+       "show": "y = 2x − 2.5"
+      },
+      {
+       "say": "Compare the slopes.",
+       "show": "2 = 2"
+      }
+     ],
+     "answer": "Yes, they are parallel.",
+     "why": "Equal slopes and different starts mean that the lines never meet.",
+     "hint": "Solve both for y.",
+     "yourTurn": {
+      "question": "Which slope has a line at right angles to y = 2x?",
+      "answer": "−1/2, because the product of the slopes is −1."
+     }
+    }
+   ],
+   "section": "Straight Lines",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ },
+ {
+  "curriculum": "CBSE",
+  "grade": 11,
+  "book_code": "kcam1",
+  "pdf_file": "kcam116.pdf",
+  "unit_no": 16,
+  "unit_title": "Circle and Parabola",
+  "section_no": 1,
+  "section_title": "Circle and Parabola",
+  "page_from": 1,
+  "page_to": 1,
+  "tutor": {
+   "intro": "A circle has all points with the same distance from one point. A parabola is the path of a ball and the shape of a dish antenna.",
+   "keyIdea": "Circle: (x − h)² + (y − k)² = r². Parabola y² = 4ax has its focus at (a, 0) and the directrix x = −a.",
+   "examples": [
+    {
+     "title": "Equation of a circle",
+     "problem": "Find the circle with centre (2, −3) and radius 4.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Put the centre in.",
+       "show": "(x − 2)² + (y + 3)²"
+      },
+      {
+       "say": "Square the radius.",
+       "show": "4 × 4 = 16"
+      }
+     ],
+     "answer": "(x − 2)² + (y + 3)² = 16",
+     "why": "The equation says that the squared distance from the centre is always 16.",
+     "hint": "Minus minus 3 becomes plus 3.",
+     "yourTurn": {
+      "question": "Find the circle with centre (0, 0) through (3, 4).",
+      "answer": "x² + y² = 25"
+     }
+    },
+    {
+     "title": "Centre and radius",
+     "problem": "Find centre and radius of x² + y² − 6x + 4y − 12 = 0.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Half of −6 with the other sign is the first coordinate.",
+       "show": "6 ÷ 2 = 3"
+      },
+      {
+       "say": "Half of 4 with the other sign is the second.",
+       "show": "−4 ÷ 2 = −2"
+      },
+      {
+       "say": "Square of the radius.",
+       "show": "9 + 4 + 12 = 25"
+      },
+      {
+       "say": "Take the root.",
+       "show": "√25 = 5"
+      }
+     ],
+     "answer": "The centre is (3, −2) and the radius is 5.",
+     "why": "We complete the squares: (x − 3)² + (y + 2)² = 25.",
+     "hint": "Bring x terms and y terms together first.",
+     "yourTurn": {
+      "question": "Find the centre of x² + y² + 8x − 2y = 0.",
+      "answer": "(−4, 1)"
+     }
+    },
+    {
+     "title": "Focus of a parabola",
+     "problem": "For y² = 12x find the focus, the directrix and the length of the latus rectum.",
+     "page": 1,
+     "steps": [
+      {
+       "say": "Compare with y² = 4ax.",
+       "show": "12 ÷ 4 = 3"
+      },
+      {
+       "say": "Focus and directrix.",
+       "show": "(3, 0) and x = −3"
+      },
+      {
+       "say": "Length of the latus rectum 4a.",
+       "show": "4 × 3 = 12"
+      }
+     ],
+     "answer": "Focus (3, 0), directrix x = −3, latus rectum 12.",
+     "why": "Each point of the parabola is as far from the focus as from the directrix.",
+     "hint": "Find a first.",
+     "yourTurn": {
+      "question": "Find the focus of y² = 20x.",
+      "answer": "(5, 0)"
+     }
+    }
+   ],
+   "section": "Circle and Parabola",
+   "pages": [
+    1,
+    1
+   ]
+  },
+  "model": "claude-opus-5-6"
+ }
+]

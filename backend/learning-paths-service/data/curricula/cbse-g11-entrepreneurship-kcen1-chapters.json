@@ -10,37 +10,51 @@
   {
    "chapter": 1,
    "pdfFile": "kcen101.pdf",
-   "title": "Entrepreneurship: Concept and Functions"
+   "title": "Entrepreneurship: Concept and Functions",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 2,
    "pdfFile": "kcen102.pdf",
-   "title": "An Entrepreneur"
+   "title": "An Entrepreneur",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 3,
    "pdfFile": "kcen103.pdf",
-   "title": "Entrepreneurship Journey"
+   "title": "Entrepreneurship Journey",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 4,
    "pdfFile": "kcen104.pdf",
-   "title": "Entrepreneurship as Innovation and Problem Solving"
+   "title": "Entrepreneurship as Innovation and Problem Solving",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 5,
    "pdfFile": "kcen105.pdf",
-   "title": "Understanding the Market"
+   "title": "Understanding the Market",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 6,
    "pdfFile": "kcen106.pdf",
-   "title": "Business Finance and Arithmetic"
+   "title": "Business Finance and Arithmetic",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 7,
    "pdfFile": "kcen107.pdf",
-   "title": "Resource Mobilization"
+   "title": "Resource Mobilization",
+   "noBook": true,
+   "useSections": true
   }
  ]
 }

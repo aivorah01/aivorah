@@ -186,16 +186,6 @@
    "pdfFile": "kebo107.pdf",
    "title": "Structural Organisation in Animals",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "7.1",
-     "title": "ORGAN AND ORGAN SYSTEM"
-    },
-    {
-     "section": "7.2",
-     "title": "Frogs"
-    }
-   ],
    "bookPath": "grade11/biology/kebo107.pdf",
    "pdfFiles": [
     "kebo107.pdf"
@@ -204,7 +194,7 @@
   {
    "chapter": 8,
    "pdfFile": "kebo108.pdf",
-   "title": "Cell : The Unit of Life",
+   "title": "Cell: The Unit of Life",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -238,40 +228,6 @@
    "pdfFile": "kebo109.pdf",
    "title": "Biomolecules",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "9.1",
-     "title": "HOW TO ANALYSE CHEMICAL COMPOSITION"
-    },
-    {
-     "section": "9.2",
-     "title": "Primary and"
-    },
-    {
-     "section": "9.3",
-     "title": "Biomacromolecules"
-    },
-    {
-     "section": "9.4",
-     "title": "Proteins"
-    },
-    {
-     "section": "9.5",
-     "title": "Polysaccharides"
-    },
-    {
-     "section": "9.6",
-     "title": "Nucleic Acids"
-    },
-    {
-     "section": "9.7",
-     "title": "Structure of"
-    },
-    {
-     "section": "9.8",
-     "title": "Enzymes"
-    }
-   ],
    "bookPath": "grade11/biology/kebo109.pdf",
    "pdfFiles": [
     "kebo109.pdf"

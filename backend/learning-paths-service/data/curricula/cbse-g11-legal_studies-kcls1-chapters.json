@@ -10,27 +10,37 @@
   {
    "chapter": 1,
    "pdfFile": "kcls101.pdf",
-   "title": "Introduction to Political Institutions"
+   "title": "Introduction to Political Institutions",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 2,
    "pdfFile": "kcls102.pdf",
-   "title": "Basic Features of the Constitution of India"
+   "title": "Basic Features of the Constitution of India",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 3,
    "pdfFile": "kcls103.pdf",
-   "title": "Jurisprudence, Nature and Sources of Laws"
+   "title": "Jurisprudence, Nature and Sources of Laws",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 4,
    "pdfFile": "kcls104.pdf",
-   "title": "Judiciary: Constitutional, Civil and Criminal Courts and Processes"
+   "title": "Judiciary: Constitutional, Civil and Criminal Courts and Processes",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 5,
    "pdfFile": "kcls105.pdf",
-   "title": "Family Justice System"
+   "title": "Family Justice System",
+   "noBook": true,
+   "useSections": true
   }
  ]
 }

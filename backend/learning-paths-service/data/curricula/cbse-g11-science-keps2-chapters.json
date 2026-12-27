@@ -1,14 +1,14 @@
 {
  "curriculum": "CBSE",
  "grade": "Grade 11",
- "subject": "Science",
+ "subject": "Political Science",
  "code": "keps2",
- "imageSubject": "Science",
+ "imageSubject": "Political_Science",
  "chapters": [
   {
    "chapter": 1,
    "pdfFile": "keps201.pdf",
-   "title": "Why Do We Need a Constitution",
+   "title": "Constitution: Why and How?",
    "kind": "Non-fiction",
    "bookPath": "grade11/science/keps201.pdf",
    "pdfFiles": [

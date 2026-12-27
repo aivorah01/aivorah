@@ -109,6 +109,8 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
           pdfFile: ch.noBook ? null : (ch.pdfFile || null),
           // A learning unit with no textbook PDF can still have practice, kept under its unit key (dropped below if it has none).
           ...(ch.noBook && ch.pdfFile ? { practiceFile: ch.pdfFile } : {}),
+          // Such a unit whose lessons are the built sections (Class 11 Applied Mathematics) shows them, not the old loose topics.
+          ...(ch.noBook && ch.useSections ? { useSections: true } : {}),
           subtopics: (ch.subtopics || []).map(s => s.title),
           // Real DB-linked topics (teacher-uploaded) take priority when they
           // exist; otherwise show the real Qdrant topics for this chapter —
@@ -148,8 +150,9 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
   // "Chapter N" name gives way to the book's first section title.
   try {
     const { sectionsByPdf } = require('./curriculum/bookSections');
-    // A unit with no textbook keeps the topics it has; its sections are used only when it has none (Class 7 Computer Science).
-    const sectionKey = (u) => u.pdfFile || (u.pending ? u.practiceFile : null);
+    // A unit with no textbook keeps the topics it has; its sections are used only when it has none (Class 7 Computer Science)
+    // or when the chapter list asks for them (useSections).
+    const sectionKey = (u) => u.pdfFile || (u.pending || u.useSections ? u.practiceFile : null);
     const bySection = await sectionsByPdf(subject, units.map(sectionKey).filter(Boolean));
     units = units.map((u) => {
       const key = String(sectionKey(u) || '').toLowerCase();

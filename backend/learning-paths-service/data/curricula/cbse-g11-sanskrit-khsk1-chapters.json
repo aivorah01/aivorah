@@ -1,0 +1,120 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 11",
+ "subject": "Sanskrit",
+ "code": "khsk1",
+ "book": "भास्वती भाग 1 (Bhaswati 1)",
+ "imageSubject": "Sanskrit",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "khsk101.pdf",
+   "title": "कुशलप्रशासनम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk101.pdf",
+   "pdfFiles": [
+    "khsk101.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "khsk102.pdf",
+   "title": "सूक्तिसुधा",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk102.pdf",
+   "pdfFiles": [
+    "khsk102.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "khsk103.pdf",
+   "title": "ऋतुचर्या",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk103.pdf",
+   "pdfFiles": [
+    "khsk103.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "khsk104.pdf",
+   "title": "वीरः सर्वदमनः",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk104.pdf",
+   "pdfFiles": [
+    "khsk104.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "khsk105.pdf",
+   "title": "शुकशावकोदन्तः",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk105.pdf",
+   "pdfFiles": [
+    "khsk105.pdf"
+   ]
+  },
+  {
+   "chapter": 6,
+   "pdfFile": "khsk106.pdf",
+   "title": "भव्यः सत्याग्रहाश्रमः",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk106.pdf",
+   "pdfFiles": [
+    "khsk106.pdf"
+   ]
+  },
+  {
+   "chapter": 7,
+   "pdfFile": "khsk107.pdf",
+   "title": "सङ्गीतानुरागी सुब्बण्णः",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk107.pdf",
+   "pdfFiles": [
+    "khsk107.pdf"
+   ]
+  },
+  {
+   "chapter": 8,
+   "pdfFile": "khsk108.pdf",
+   "title": "वस्त्रविक्रयः",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk108.pdf",
+   "pdfFiles": [
+    "khsk108.pdf"
+   ]
+  },
+  {
+   "chapter": 9,
+   "pdfFile": "khsk109.pdf",
+   "title": "यद्भूतहितं तत्सत्यम्",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk109.pdf",
+   "pdfFiles": [
+    "khsk109.pdf"
+   ]
+  },
+  {
+   "chapter": 10,
+   "pdfFile": "khsk110.pdf",
+   "title": "स मे प्रियः",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk110.pdf",
+   "pdfFiles": [
+    "khsk110.pdf"
+   ]
+  },
+  {
+   "chapter": 11,
+   "pdfFile": "khsk111.pdf",
+   "title": "अथ शिक्षां प्रवक्ष्यामि",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sanskrit/khsk111.pdf",
+   "pdfFiles": [
+    "khsk111.pdf"
+   ]
+  }
+ ]
+}

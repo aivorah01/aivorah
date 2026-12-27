@@ -2,6 +2,7 @@
 const mockSections = [
   { pdf_file: 'g7cs101.pdf', section_no: 1, section_title: 'Cells, Rows and Columns', page_from: 1 },
   { pdf_file: 'g7ct101.pdf', section_no: 1, section_title: 'Place Value Machines', page_from: 2 },
+  { pdf_file: 'kcen101.pdf', section_no: 1, section_title: 'Functions of an Entrepreneur', page_from: 1 },
   { pdf_file: 'a1art101.pdf', section_no: 1, section_title: 'Not for this unit', page_from: 1 },
 ];
 let mockTopics = new Map();
@@ -36,4 +37,11 @@ test('a unit with no book that already has topics keeps them (Class 1 Arts)', as
   mockTopics = new Map([['a1art101.pdf', [topic]]]);
   const [unit] = await currentUnits({ grade: 'Grade 1', subject: 'Arts' });
   expect(unit.topics).toEqual([topic]);
+});
+
+test('a unit with no book that asks for its built lessons shows them, not the old loose topics (Class 11 Entrepreneurship)', async () => {
+  mockTopics = new Map([['kcen101.pdf', [{ id: 'q2', name: 'Loose topic', kind: 'qdrant', page: '', pdfFile: 'kcen101.pdf' }]]]);
+  const [unit] = await currentUnits({ grade: 'Grade 11', subject: 'Entrepreneurship' });
+  expect(unit).toMatchObject({ pdfFile: null, pending: false });
+  expect(unit.topics).toEqual([{ name: 'Functions of an Entrepreneur', kind: 'section', page: null, pdfFile: 'kcen101.pdf' }]);
 });

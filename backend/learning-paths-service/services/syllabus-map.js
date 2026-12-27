@@ -133,6 +133,7 @@ function load() {
         // A learning unit with no textbook (CBSE Class 1 Arts and PE): its
         // pdfFile only links the unit to its lesson content in Qdrant.
         noBook: ch.noBook === true,
+        ...(ch.useSections ? { useSections: true } : {}),
         book: info.title || doc.book || null,
         // A title still reading "Chapter N" means extraction could not read that
         // PDF (or produced unusable mojibake) — surfaced so validation can flag

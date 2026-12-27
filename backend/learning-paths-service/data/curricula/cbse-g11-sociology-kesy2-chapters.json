@@ -1,0 +1,60 @@
+{
+ "curriculum": "CBSE",
+ "grade": "Grade 11",
+ "subject": "Sociology",
+ "code": "kesy2",
+ "book": "Understanding Society",
+ "imageSubject": "Sociology",
+ "chapters": [
+  {
+   "chapter": 1,
+   "pdfFile": "kesy201.pdf",
+   "title": "Social Structure, Stratification and Social Processes in Society",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sociology/kesy201.pdf",
+   "pdfFiles": [
+    "kesy201.pdf"
+   ]
+  },
+  {
+   "chapter": 2,
+   "pdfFile": "kesy202.pdf",
+   "title": "Social Change and Social Order in Rural and Urban Society",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sociology/kesy202.pdf",
+   "pdfFiles": [
+    "kesy202.pdf"
+   ]
+  },
+  {
+   "chapter": 3,
+   "pdfFile": "kesy203.pdf",
+   "title": "Environment and Society",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sociology/kesy203.pdf",
+   "pdfFiles": [
+    "kesy203.pdf"
+   ]
+  },
+  {
+   "chapter": 4,
+   "pdfFile": "kesy204.pdf",
+   "title": "Introducing Western Sociologists",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sociology/kesy204.pdf",
+   "pdfFiles": [
+    "kesy204.pdf"
+   ]
+  },
+  {
+   "chapter": 5,
+   "pdfFile": "kesy205.pdf",
+   "title": "Indian Sociologists",
+   "kind": "Non-fiction",
+   "bookPath": "grade11/sociology/kesy205.pdf",
+   "pdfFiles": [
+    "kesy205.pdf"
+   ]
+  }
+ ]
+}

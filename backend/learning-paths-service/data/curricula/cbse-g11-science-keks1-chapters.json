@@ -1,7 +1,7 @@
 {
  "curriculum": "CBSE",
  "grade": "Grade 11",
- "subject": "Science",
+ "subject": "Knowledge Traditions of India",
  "code": "keks1",
  "imageSubject": "Science",
  "chapters": [
@@ -68,7 +68,7 @@
   {
    "chapter": 7,
    "pdfFile": "keks107.pdf",
-   "title": "Introducing Ayurveda: the Science of",
+   "title": "Introducing Ayurveda: the Science of Health and Disease",
    "kind": "Non-fiction",
    "bookPath": "grade11/science/keks107.pdf",
    "pdfFiles": [

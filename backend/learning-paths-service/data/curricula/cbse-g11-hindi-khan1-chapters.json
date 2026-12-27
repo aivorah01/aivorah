@@ -9,15 +9,13 @@
   {
    "chapter": 1,
    "pdfFile": "khan101.pdf",
-   "title": "Chapter 1",
-   "needsTitleReview": true,
+   "title": "हुसैन की कहानी अपनी ज़बानी",
    "bookPath": "grade11/hindi/khan101.pdf"
   },
   {
    "chapter": 2,
    "pdfFile": "khan102.pdf",
-   "title": "Chapter 2",
-   "needsTitleReview": true,
+   "title": "आवारा मसीहा (दिशाहारा)",
    "bookPath": "grade11/hindi/khan102.pdf"
   }
  ]

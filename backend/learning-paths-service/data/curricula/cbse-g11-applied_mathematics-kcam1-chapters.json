@@ -10,82 +10,114 @@
   {
    "chapter": 1,
    "pdfFile": "kcam101.pdf",
-   "title": "Numbers and Quantification"
+   "title": "Numbers and Quantification",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 2,
    "pdfFile": "kcam102.pdf",
-   "title": "Numbers in Day-to-Day Life"
+   "title": "Numbers in Day-to-Day Life",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 3,
    "pdfFile": "kcam103.pdf",
-   "title": "Mathematical Logic"
+   "title": "Mathematical Logic",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 4,
    "pdfFile": "kcam104.pdf",
-   "title": "Sets"
+   "title": "Sets",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 5,
    "pdfFile": "kcam105.pdf",
-   "title": "Relations"
+   "title": "Relations",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 6,
    "pdfFile": "kcam106.pdf",
-   "title": "Sequences and Series"
+   "title": "Sequences and Series",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 7,
    "pdfFile": "kcam107.pdf",
-   "title": "Calculus"
+   "title": "Calculus",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 8,
    "pdfFile": "kcam108.pdf",
-   "title": "Combinatorics"
+   "title": "Combinatorics",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 9,
    "pdfFile": "kcam109.pdf",
-   "title": "Probability"
+   "title": "Probability",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 10,
    "pdfFile": "kcam110.pdf",
-   "title": "Measures of Dispersion and Percentiles"
+   "title": "Measures of Dispersion and Percentiles",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 11,
    "pdfFile": "kcam111.pdf",
-   "title": "Correlation Analysis"
+   "title": "Correlation Analysis",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 12,
    "pdfFile": "kcam112.pdf",
-   "title": "Regression Analysis"
+   "title": "Regression Analysis",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 13,
    "pdfFile": "kcam113.pdf",
-   "title": "Interests and Annuities"
+   "title": "Interests and Annuities",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 14,
    "pdfFile": "kcam114.pdf",
-   "title": "Tax and Utility Bills"
+   "title": "Tax and Utility Bills",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 15,
    "pdfFile": "kcam115.pdf",
-   "title": "Straight Lines"
+   "title": "Straight Lines",
+   "noBook": true,
+   "useSections": true
   },
   {
    "chapter": 16,
    "pdfFile": "kcam116.pdf",
-   "title": "Circle and Parabola"
+   "title": "Circle and Parabola",
+   "noBook": true,
+   "useSections": true
   }
  ]
 }

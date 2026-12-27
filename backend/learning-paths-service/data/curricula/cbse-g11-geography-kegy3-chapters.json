@@ -48,7 +48,7 @@
   {
    "chapter": 5,
    "pdfFile": "kegy305.pdf",
-   "title": "Methods of Relief Representation",
+   "title": "Topographical Maps",
    "kind": "Non-fiction",
    "bookPath": "grade11/geography/kegy305.pdf",
    "pdfFiles": [
@@ -58,18 +58,8 @@
   {
    "chapter": 6,
    "pdfFile": "kegy306.pdf",
-   "title": "Natural Sensorobject Surface",
+   "title": "Introduction to Remote Sensing",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "6.7",
-     "title": "Whiskbroom Scanners"
-    },
-    {
-     "section": "6.8",
-     "title": "Pushbroom Scanners"
-    }
-   ],
    "bookPath": "grade11/geography/kegy306.pdf",
    "pdfFiles": [
     "kegy306.pdf"

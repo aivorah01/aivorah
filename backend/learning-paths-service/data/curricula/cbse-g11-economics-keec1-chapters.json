@@ -52,7 +52,7 @@
   {
    "chapter": 2,
    "pdfFile": "keec102.pdf",
-   "title": "Indian Economy",
+   "title": "Indian Economy 1950-1990",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -84,7 +84,7 @@
   {
    "chapter": 3,
    "pdfFile": "keec103.pdf",
-   "title": "Liberalisation, Privatisation and Globalisation: an Appraisal",
+   "title": "Liberalisation, Privatisation and Globalisation: An Appraisal",
    "kind": "Non-fiction",
    "subtopics": [
     {
@@ -154,32 +154,6 @@
    "pdfFile": "keec105.pdf",
    "title": "Rural Development",
    "kind": "Non-fiction",
-   "subtopics": [
-    {
-     "section": "5.2",
-     "title": "WHAT IS R"
-    },
-    {
-     "section": "5.3",
-     "title": "CREDIT A"
-    },
-    {
-     "section": "5.4",
-     "title": "AGRICULTURAL MARKET SYSTEM"
-    },
-    {
-     "section": "5.5",
-     "title": "DIVERSIFI"
-    },
-    {
-     "section": "5.6",
-     "title": "SUSTAINABLE DEVELOPMENT AND"
-    },
-    {
-     "section": "5.7",
-     "title": "CONCLUSION"
-    }
-   ],
    "bookPath": "grade11/economics/keec105.pdf",
    "pdfFiles": [
     "keec105.pdf"
@@ -264,7 +238,7 @@
   {
    "chapter": 8,
    "pdfFile": "keec108.pdf",
-   "title": "Comparative Development Experiences of",
+   "title": "Comparative Development Experiences of India and its Neighbours",
    "kind": "Non-fiction",
    "subtopics": [
     {
