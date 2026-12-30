@@ -158,7 +158,7 @@ export default function TeacherStudentsScreen({ navigation, route }: any) {
             </View>
           </View>
 
-          <StudentStatsRow stats={stats} colors={colors} gold={gold} styles={styles} />
+          <StudentStatsRow stats={stats} loading={loading && students.length === 0} colors={colors} gold={gold} styles={styles} />
 
           <View style={styles.searchRow}>
             <View style={styles.searchWrap}>

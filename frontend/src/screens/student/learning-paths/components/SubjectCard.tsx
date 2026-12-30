@@ -73,7 +73,7 @@ export default function SubjectCard({
           <Text style={[cardStyles.statMini, { color: sub }]}>{countLabel}</Text>
           {progress?.pct === null && <Text style={[cardStyles.statMini, { color: sub }]}>Topic totals unavailable</Text>}
           {pct !== null && <Text style={[cardStyles.statMini, { color: sub }]}>
-            {progress ? `${done} / ${progress.total} topics complete` : `${done} completed`}
+            {progress ? `${done} / ${progress.total} topics complete` : `${done} ${done === 1 ? 'topic' : 'topics'} completed`}
           </Text>}
         </View>
         <View style={[cardStyles.track, { backgroundColor: neutral ? colors.cardHover : accent + '40' }]}>

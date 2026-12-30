@@ -116,7 +116,7 @@ export function buildDashboardStats(students: any[], insights: any, activityFeed
       label: 'Study Time',
       title: totalStudyMins > 0 ? `${formatStudyTime(medianStudyMins)} median per student` : 'No Study Yet',
       body: totalStudyMins > 0
-        ? `${formatStudyTime(totalStudyMins)} total across ${totalStudents} student${totalStudents !== 1 ? 's' : ''}.`
+        ? `${formatStudyTime(totalStudyMins)} in lessons across ${totalStudents} student${totalStudents !== 1 ? 's' : ''}.`
         : 'Study time appears once students start learning.',
       screen: 'TeacherProgress',
     },

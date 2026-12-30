@@ -36,7 +36,7 @@ describe('SubjectCard counts', () => {
   test('completed topics of the subject show in the count and percent', async () => {
     const data = { ...cbse, topicCount: 4, topics: [{ topic: 'A' }, { topic: 'B' }, { topic: 'C' }, { topic: 'D' }] };
     await render(<SubjectCard data={data} completedSet={new Set(['A', 'C'])} onPress={() => {}} width="100%" />);
-    expect(screen.getByText('2 completed')).toBeTruthy();
+    expect(screen.getByText('2 topics completed')).toBeTruthy();
     expect(screen.getByText('50%')).toBeTruthy();
   });
 });

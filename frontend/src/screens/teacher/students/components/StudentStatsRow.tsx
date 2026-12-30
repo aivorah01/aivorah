@@ -6,12 +6,14 @@ import type { StudentStats } from '../types';
 
 interface Props {
   stats: StudentStats;
+  /** The list has not arrived yet: show no numbers, since 0 would look like a real count. */
+  loading?: boolean;
   colors: AppColors;
   gold: string;
   styles: any;
 }
 
-export default function StudentStatsRow({ stats, colors, gold, styles }: Props) {
+export default function StudentStatsRow({ stats, loading = false, colors, gold, styles }: Props) {
   return (
     <View style={styles.statsRow}>
       {[
@@ -24,7 +26,7 @@ export default function StudentStatsRow({ stats, colors, gold, styles }: Props) 
         <View key={s.key} testID={`teacher-students-stat-${s.key}`} style={[styles.statCard, { backgroundColor: `${s.color}16` }]}>
           <View style={[styles.statIcon, { backgroundColor: `${s.color}22` }]}><Feather name={s.icon as React.ComponentProps<typeof Feather>['name']} size={19} color={s.color} /></View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.statValue}>{s.value}</Text>
+            <Text style={styles.statValue}>{loading ? '…' : s.value}</Text>
             <Text style={styles.statLabel}>{s.label}</Text>
           </View>
         </View>

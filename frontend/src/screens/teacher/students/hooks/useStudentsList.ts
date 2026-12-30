@@ -18,7 +18,8 @@ export function useStudentsList(user: any) {
   const load = useCallback(async () => {
     try {
       const email = userEmail || '';
-      if (!email) { setLoading(false); setRefreshing(false); return; }
+      // Not signed in yet: keep the loading sign, or the page says 0 students until the list comes.
+      if (!email) { setRefreshing(false); return; }
       const res = await fetchStudentsByTeacher(email);
       if (res.ok) {
         const data = await res.json();
@@ -32,10 +33,9 @@ export function useStudentsList(user: any) {
       // error (useTeacherDashboardData.ts). Previously this always reset to
       // [] (or demo data), so one flaky poll made this screen's count/list
       // diverge from the Dashboard's until the next successful refetch.
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
     }
+    setLoading(false);
+    setRefreshing(false);
   }, [userEmail]);
 
   // Initial load + auto-refresh every 15s so a student's name/profile edit shows
