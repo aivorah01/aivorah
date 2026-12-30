@@ -533,7 +533,8 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   // it can't affect the student/parent notification path. Non-admins never poll.
   useEffect(() => {
     const role = user?.role;
-    const isAdmin = role === 'school_admin' || role === 'super_admin';
+    // Join requests belong to one school; a platform admin has none, so the server always refuses them.
+    const isAdmin = role === 'school_admin';
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset tied to the polling-subscription effect below, external sync
     if (!user?.email || !isAdmin) { setUnreadJoinRequests(0); return; }
     let cancelled = false;
