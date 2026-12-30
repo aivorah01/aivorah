@@ -92,7 +92,7 @@ export default function OverviewPanel({ data, onAction }: { data: Overview; onAc
             <Feather name={r.kind === 'class' ? 'layers' : 'user'} size={17} color={colors.primary} />
             <View style={{ flex: 1, minWidth: 180 }}>
               <Text style={{ fontFamily: fonts.sans, fontWeight: '800', fontSize: 15, color: colors.textHeading }}>{r.label}</Text>
-              <Text style={{ fontFamily: fonts.sans, fontSize: 13.5, color: colors.textMuted }}>{r.kind === 'class' ? 'Class timetable' : 'Teacher timetable'} · v{r.versionNo} · {r.lessons} lessons{r.source === 'upload' ? ' · uploaded' : r.source === 'restore' ? ' · restored' : ''}</Text>
+              <Text style={{ fontFamily: fonts.sans, fontSize: 13.5, color: colors.textMuted }}>{r.kind === 'class' ? 'Class timetable' : 'Teacher timetable'} · v{r.versionNo}{r.lessons == null ? '' : ` · ${r.lessons} lessons`}{r.source === 'upload' ? ' · uploaded' : r.source === 'restore' ? ' · restored' : ''}</Text>
             </View>
             <Text style={{ fontFamily: fonts.sans, fontSize: 13.5, color: colors.textMuted }}>{fmtDateTime(r.updatedAt)}{r.updatedBy ? ` · ${r.updatedBy}` : ''}</Text>
             <TTBadge tone={STATUS_TONE[r.status] || 'neutral'} label={STATUS_LABEL[r.status as keyof typeof STATUS_LABEL] || r.status} />

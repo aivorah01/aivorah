@@ -91,6 +91,7 @@ router.get('/overview', handle('GET /manage/overview', async (req, res) => {
   // Is the live schedule consistent? (Check every live version as a candidate.)
   const live = [...liveClass, ...liveTeacher];
   const sync = checkTimetables({ candidates: live, live: [], teachers: ctx.teachers, classes: ctx.classes, assignments: ctx.assignments });
+  const liveLessons = new Map(live.map((v) => [v.id, teachingCount(v)]));
   const attention = new Set(sync.errors.map((i) => i.targetKey));
 
   const tally = (state, keys) => {
@@ -136,7 +137,7 @@ router.get('/overview', handle('GET /manage/overview', async (req, res) => {
       issues: sync.errors.slice(0, 20),
     },
     lastUpdated: latest ? { at: latest.updatedAt, by: latest.updatedBy, label: label(latest), kind: latest.kind, status: latest.status } : null,
-    recent: recentRows.slice(0, 8).map((v) => ({ ...summary(v), kind: v.kind, label: label(v), grade: v.grade, section: v.section, teacherId: v.teacherId })),
+    recent: recentRows.slice(0, 8).map((v) => ({ ...summary(v), lessons: liveLessons.get(v.id) ?? null, kind: v.kind, label: label(v), grade: v.grade, section: v.section, teacherId: v.teacherId })),
     today: todayIn(),
   });
 }));
@@ -192,10 +193,10 @@ router.get('/classes', handle('GET /manage/classes', async (req, res) => {
   ]);
   // The list rows leave out the lessons themselves, so they are counted from the live timetables.
   const lessonCount = new Map(live.map((v) => [v.targetKey, teachingCount(v)]));
-  // PYP, MYP and DP are IB names: not for a class whose students all follow another board.
+  // PYP, MYP and DP are IB names: not for a grade where most students follow another board.
   const programme = (c) => {
     const b = boards.get(lower(c.grade));
-    return b && ![...b].some((x) => /\bIB\b|^ib/i.test(x)) ? null : c.programme;
+    return b && b.ib * 2 < b.total ? null : c.programme;
   };
   const teacherName = new Map(ctx.teachers.map((t) => [t.email, t.name]));
   res.json({

@@ -246,14 +246,17 @@ async function childrenOf(parentEmail) {
   return (kids || []).filter((k) => k.status !== 'archived');
 }
 
-// Which boards the students of each grade follow: Map(grade in lower case -> Set of curriculum names).
+// How many students of each grade follow IB: Map(grade in lower case -> { ib, total }).
 async function studentBoards(schoolId) {
   const { data } = await supabase.from('users').select('grade, curriculum').eq('school_id', schoolId).eq('role', 'student').limit(5000);
   const out = new Map();
   for (const u of data || []) {
     if (!u.grade || !u.curriculum) continue;
     const g = String(u.grade).trim().toLowerCase();
-    out.set(g, (out.get(g) || new Set()).add(String(u.curriculum)));
+    const n = out.get(g) || { ib: 0, total: 0 };
+    n.total += 1;
+    if (/\bIB\b|^ib/i.test(String(u.curriculum))) n.ib += 1;
+    out.set(g, n);
   }
   return out;
 }

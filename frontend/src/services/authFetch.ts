@@ -6,6 +6,9 @@ import { LEGACY_ACCOUNT_BACKEND } from '../config/localServices';
 
 const OWN_SERVICE = /^(https:\/\/aivorah-[a-z0-9-]+\.onrender\.com|http:\/\/localhost:\d+)(\/|$)/i;
 const RESTORE_WAIT_MS = 3000;
+// On a slow connection restoring the saved sign-in takes longer than that. The request has then gone out unsigned and
+// the server refused it (401, nothing was done), so it is sent once more as soon as the sign-in is there.
+const LATE_RESTORE_WAIT_MS = 20000;
 
 type TokenSource = { currentUser: { getIdToken(): Promise<string> } | null; authStateReady?: () => Promise<void> };
 
@@ -14,10 +17,10 @@ export function isOwnServiceUrl(url: string): boolean {
     (LEGACY_ACCOUNT_BACKEND !== undefined && url.startsWith(`${LEGACY_ACCOUNT_BACKEND}/user/`));
 }
 
-async function currentToken(auth: TokenSource): Promise<string | null> {
+async function currentToken(auth: TokenSource, waitMs = RESTORE_WAIT_MS): Promise<string | null> {
   try {
     if (auth.authStateReady) {
-      await Promise.race([auth.authStateReady(), new Promise((r) => setTimeout(r, RESTORE_WAIT_MS))]);
+      await Promise.race([auth.authStateReady(), new Promise((r) => setTimeout(r, waitMs))]);
     }
     return (await auth.currentUser?.getIdToken()) ?? null;
   } catch {
@@ -35,7 +38,14 @@ export function withAuthToken(baseFetch: typeof fetch, getAuth: () => TokenSourc
     if (headers.has('authorization')) return baseFetch(input, init);
 
     const token = await currentToken(getAuth());
-    if (!token) return baseFetch(input, init);
+    if (!token) {
+      const response = await baseFetch(input, init);
+      const canRepeat = typeof input === 'string' || input instanceof URL;
+      const late = response.status === 401 && canRepeat ? await currentToken(getAuth(), LATE_RESTORE_WAIT_MS) : null;
+      if (!late) return response;
+      headers.set('Authorization', `Bearer ${late}`);
+      return baseFetch(input, { ...init, headers });
+    }
     headers.set('Authorization', `Bearer ${token}`);
     return baseFetch(input, { ...init, headers });
   };

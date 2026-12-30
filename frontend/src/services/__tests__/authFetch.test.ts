@@ -48,3 +48,24 @@ test('token error: request still goes through unchanged', async () => {
   await f('https://aivorah-auth-service.onrender.com/user/sync', { method: 'POST' });
   expect(base).toHaveBeenCalledWith('https://aivorah-auth-service.onrender.com/user/sync', { method: 'POST' });
 });
+
+test('slow sign-in restore: a refused request is sent again once the sign-in is there', async () => {
+  jest.useFakeTimers();
+  try {
+    const auth: any = { currentUser: null, authStateReady: () => new Promise<void>((r) => setTimeout(() => { auth.currentUser = user; r(); }, 5600)) };
+    const ready = auth.authStateReady();
+    auth.authStateReady = () => ready;
+    const base = jest.fn(async (_u: any, init?: RequestInit) => new Response('{}', { status: new Headers(init?.headers).has('authorization') ? 200 : 401 }));
+    const pending = withAuthToken(base as any, () => auth)('https://aivorah-auth-service.onrender.com/user/sync');
+    await jest.advanceTimersByTimeAsync(6000);
+    expect((await pending).status).toBe(200);
+    expect(base).toHaveBeenCalledTimes(2);
+  } finally { jest.useRealTimers(); }
+});
+
+test('signed out: a refused request is not repeated', async () => {
+  const base = jest.fn(async () => new Response('{}', { status: 401 }));
+  const f = withAuthToken(base as any, () => ({ currentUser: null, authStateReady: async () => {} }));
+  expect((await f('https://aivorah-auth-service.onrender.com/user/sync')).status).toBe(401);
+  expect(base).toHaveBeenCalledTimes(1);
+});

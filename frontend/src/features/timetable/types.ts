@@ -145,7 +145,7 @@ export interface Overview {
   periodSettings: { configured: boolean; workingDays: DayCode[] | null; periods: number; scopes: string[] };
   sync: { status: 'empty' | 'in_sync' | 'conflicts'; errors: number; warnings: number; mismatches: number; conflicts: number; issues: Issue[] };
   lastUpdated: { at: string; by: string | null; label: string; kind: TimetableKind; status: VersionStatus } | null;
-  recent: (VersionSummary & { kind: TimetableKind; label: string; grade: string | null; section: string | null; teacherId: string | null })[];
+  recent: (Omit<VersionSummary, 'lessons'> & { lessons: number | null;  kind: TimetableKind; label: string; grade: string | null; section: string | null; teacherId: string | null })[];
   today: string;
 }
 export interface Tally { published: number; drafts: number; scheduled: number; notCreated: number; needsAttention: number; total: number }
