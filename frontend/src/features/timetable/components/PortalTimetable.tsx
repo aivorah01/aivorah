@@ -86,7 +86,7 @@ export function ClassTimetableView({ role, school, onAddChild }: { role: 'studen
   const ready = role === 'student' || (children !== null && (children.length === 0 || !!childId));
   const noKids = role === 'parent' && children?.length === 0;
   const fetchView = useCallback(
-    () => (ready && !noKids ? fetchClassView(role === 'parent' ? { childId } : {}) : Promise.resolve(null)),
+    () => (ready && !noKids ? fetchClassView(role === 'parent' ? { childId, as: 'parent' } : {}) : Promise.resolve(null)),
     [ready, noKids, role, childId],
   );
   const { data, error, loading, reload } = useLoad<PortalClassView | null>(fetchView);

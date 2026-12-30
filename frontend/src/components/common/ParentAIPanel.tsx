@@ -111,7 +111,7 @@ export default function ParentAIPanel() {
   // Build child context summary for AI
   const childSummary = selectedChild
     ? `Child: ${selectedChild.name}, ${selectedChild.grade}
-Progress: ${selectedChild.progressPct ?? Math.round(((selectedChild.completedTopics?.length ?? 0) / 14) * 100)}%
+Topics completed: ${selectedChild.completedTopics?.length ?? 0}${selectedChild.totalTopics ? ` of ${selectedChild.totalTopics} (${Math.min(100, Math.round(((selectedChild.completedTopics?.length ?? 0) / selectedChild.totalTopics) * 100))}% of the year's topics)` : ''}
 Completed topics: ${(selectedChild.completedTopics ?? []).join(', ') || 'none yet'}
 Current streak: ${selectedChild.currentStreak ?? 0} days
 XP points: ${selectedChild.xpPoints ?? 0}

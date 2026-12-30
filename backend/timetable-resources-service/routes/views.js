@@ -15,6 +15,8 @@ const store = require('../services/versionStore');
 const ops = require('../services/manageOps');
 const { norm, lower, classLabel, classTarget, teacherTarget, minutes, isTeachingPeriod, DEFAULT_DAYS } = require('../services/ttModel');
 
+const { viewRole } = require('../../shared/viewRole');
+
 const router = express.Router();
 
 const fail = (label, res, err) => {
@@ -35,7 +37,7 @@ async function classForViewer(user, query) {
     if (!norm(user.grade)) return { empty: 'no_class' };
     return { grade: norm(user.grade), section: norm(user.section) };
   }
-  if (user.role === 'parent') {
+  if (viewRole(user, query) === 'parent') {
     const kids = await store.childrenOf(user.email);
     if (!kids.length) return { empty: 'no_child' };
     const kid = query.childId ? kids.find((k) => k.id === query.childId) : (kids.length === 1 ? kids[0] : kids[0]);
@@ -85,7 +87,7 @@ router.get('/class', async (req, res) => {
 
 router.get('/children', async (req, res) => {
   const user = req.user;
-  if (user.role !== 'parent') return res.status(403).json({ error: 'Only parents have linked children.' });
+  if (viewRole(user, req.query) !== 'parent') return res.status(403).json({ error: 'Only parents have linked children.' });
   try {
     const kids = await store.childrenOf(user.email);
     res.json({ children: kids.map((k) => ({ id: k.id, name: k.name, grade: k.grade || '', section: k.section || '', label: k.grade ? classLabel(k.grade, k.section) : '' })) });

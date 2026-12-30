@@ -93,11 +93,11 @@ export default function ParentAssignmentsScreen({ navigation, route }: any) {
             </ScrollView>
           )}
 
-          {/* This week at a glance */}
+          {/* All work at a glance */}
           <View style={styles.glanceCard}>
             <View style={styles.glanceHeader}>
               <View>
-                <Text style={styles.glanceTitle}>This week at a glance</Text>
+                <Text style={styles.glanceTitle}>All work at a glance</Text>
                 <Text style={styles.glanceSub}>School vs parent tasks · Mon–Sun</Text>
               </View>
               {child && (
@@ -119,7 +119,7 @@ export default function ParentAssignmentsScreen({ navigation, route }: any) {
               </View>
               <View style={styles.glanceDivider} />
               <View style={styles.glanceStat}>
-                <Text style={styles.glanceStatLabel}>Study Time</Text>
+                <Text style={styles.glanceStatLabel}>Total study time</Text>
                 <Text style={styles.glanceStatValue}>{Math.floor(totalStudyMins / 60)}.{Math.floor((totalStudyMins % 60) / 6)}<Text style={styles.glanceStatTotal}>h</Text></Text>
               </View>
             </View>

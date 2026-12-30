@@ -78,7 +78,7 @@ function jsonRes(url: string, childrenPayload: any[]) {
       json: async () => ({
         subjectPerformance: [],
         metrics: { xp: 500, level: 3, currentStreak: 3, topicsCompleted: 4, assignmentsDone: 2, activeDaysThisWeek: 5 },
-        report: { summary: 'Anaya is progressing well.', strengths: ['Fractions'], areas_for_improvement: [], recommendations: [], encouragement: 'Keep it up!' },
+        report: { learning_pattern_insight: 'Anaya is progressing well.', whats_going_well: 'Fractions', this_week_actions: ['Read together'], message_to_child: 'Keep it up!' },
       }),
     });
   }
@@ -293,6 +293,17 @@ describe('ParentDashboardScreen', () => {
     expect(screen.getByText('Keep it up!', { exact: false })).toBeTruthy();
     // Did NOT navigate away — this is the in-place modal, not the full screen.
     expect(navigation.navigate).not.toHaveBeenCalledWith('ParentAIReports', expect.anything());
+  });
+
+  test('a child with no activity yet gets a clear message instead of a crash', async () => {
+    global.fetch = jest.fn((url: string) => (url.includes('/ai-report')
+      ? Promise.resolve({ ok: true, json: async () => ({ student: { name: 'Anaya' }, noData: true }) })
+      : jsonRes(url, [rawChild()]))) as any;
+    const user = userEvent.setup();
+    await render(<ParentDashboardScreen navigation={navigation} route={{ params: {} }} />);
+    await waitFor(() => expect(screen.getByTestId('ai-insight-view-report')).toBeTruthy());
+    await user.press(screen.getByTestId('ai-insight-view-report'));
+    await waitFor(() => expect(screen.getByText(/not enough activity for a report yet/)).toBeTruthy());
   });
 
   test('closing the Report modal removes it, and the dashboard is still on screen underneath', async () => {

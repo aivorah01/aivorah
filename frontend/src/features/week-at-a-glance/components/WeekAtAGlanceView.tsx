@@ -40,7 +40,7 @@ export default function WeekAtAGlanceView({ role, navigation, onShowCalendar, in
   const s = useMemo(() => makeStyles(colors, isPhone, isTV), [colors, isPhone, isTV]);
   const chip = useMemo(() => chipStyles(colors), [colors]);
 
-  const w = useWeekAtAGlance({ childId: initialChildId, classKey: initialClassKey });
+  const w = useWeekAtAGlance({ childId: initialChildId, classKey: initialClassKey, asParent: role === 'parent' });
   const { data, loading, error } = w;
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const [filter, setFilter] = useState('all');

@@ -1,4 +1,5 @@
 const express  = require('express');
+const { shownStreak } = require('../../shared/streak');
 const router   = express.Router();
 const supabase = require('../services/supabase');
 const { scopeLinks, teacherClassRole, classKey } = require('../services/teacherScope');
@@ -465,7 +466,7 @@ router.get('/by-teacher/:teacherId', async (req, res) => {
         hasStarted,
         xpPoints:       s.xp_points        ?? 0,
         level:          s.level            ?? 1,
-        currentStreak:  s.current_streak   ?? 0,
+        currentStreak:  shownStreak(s),
         studyTime:      s.study_time_minutes ?? 0,
         // learningPathTime is subject-scoped once real subjects are tracked (via
         // student_subject_time); falls back to the pre-existing combined total

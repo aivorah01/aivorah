@@ -109,9 +109,9 @@ router.get('/:parentEmail/children/:childId/screen-time', async (req, res) => {
       .eq('student_id', childId)
       .maybeSingle();
 
-    // Weekly usage from daily log (last 7 days)
+    // This week's usage from the daily log, from Monday like the Dashboard and Progress pages.
     const today = new Date();
-    const weekStart = new Date(); weekStart.setDate(today.getDate() - 6);
+    const weekStart = new Date(today); weekStart.setUTCDate(today.getUTCDate() - ((today.getUTCDay() + 6) % 7));
     const { data: weekLogs } = await supabase
       .from('student_daily_log')
       .select('log_date, study_minutes')

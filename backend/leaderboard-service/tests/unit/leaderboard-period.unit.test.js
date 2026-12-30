@@ -92,9 +92,9 @@ const ROSTER = [
   { id: 'c', name: 'Chitra', grade: 'Grade 5' },
 ];
 const STATS = [
-  { student_id: 'a', xp_points: 900, level: 3, current_streak: 4, completed_topics: ['t1'] },
-  { student_id: 'b', xp_points: 200, level: 1, current_streak: 1, completed_topics: [] },
-  { student_id: 'c', xp_points: 500, level: 2, current_streak: 0, completed_topics: [] },
+  { student_id: 'a', xp_points: 900, level: 3, current_streak: 4, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: ['t1'] },
+  { student_id: 'b', xp_points: 200, level: 1, current_streak: 1, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
+  { student_id: 'c', xp_points: 500, level: 2, current_streak: 0, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
 ];
 const LOGS = [
   { student_id: 'a', log_date: '2026-10-20', xp_earned: 500 }, // last month

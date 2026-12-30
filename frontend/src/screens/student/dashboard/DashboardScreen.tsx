@@ -1,3 +1,4 @@
+import { CSS_LOOPS } from '../../../utils/cssLoop';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -416,6 +417,7 @@ export default function DashboardScreen({ navigation, route }: any) {
   }, [loading]);
 
   useEffect(() => {
+    if (CSS_LOOPS) return; // AICoachBanner moves with CSS on web
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(pulseAnim, { toValue: 1.04, duration: 2000, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
       Animated.timing(pulseAnim, { toValue: 1,    duration: 2000, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),

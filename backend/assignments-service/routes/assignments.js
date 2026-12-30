@@ -84,6 +84,7 @@ const { client: qdrantClient } = require('../services/qdrant');
 const { embed } = require('../services/embeddings');
 
 const { withTextFallback } = require('../services/groqResilient');
+const { keepSingleAnswer, askedCount, EXTRA } = require('../services/quizCheck');
 const groq = withTextFallback(new Groq({ apiKey: process.env.GROQ_API_KEY }));
 // Result badge from the score itself (the model used to pick unrelated labels)
 function stampForScore(score) {
@@ -94,6 +95,14 @@ function stampForScore(score) {
 async function completeJson(prompt) {
   const c = await groq.chat.completions.create({
     model: 'openai/gpt-oss-120b', temperature: 0.4, max_tokens: 3000,
+    messages: [{ role: 'user', content: prompt }], response_format: { type: 'json_object' },
+  });
+  return c.choices[0]?.message?.content || '{}';
+}
+// Same, for checking answers: no creativity wanted
+async function checkJson(prompt) {
+  const c = await groq.chat.completions.create({
+    model: 'openai/gpt-oss-120b', temperature: 0, max_tokens: 3000,
     messages: [{ role: 'user', content: prompt }], response_format: { type: 'json_object' },
   });
   return c.choices[0]?.message?.content || '{}';
@@ -1665,7 +1674,7 @@ router.post('/ai-generate', async (req, res) => {
   const { prompt = '', subject = 'Mathematics', grade = 'Grade 3', curriculum = 'IB PYP', count = 5, type: reqType = '' } = req.body;
   if (!prompt.trim()) return res.status(400).json({ error: 'prompt required' });
 
-  const questionCount = Math.max(3, Math.min(10, Number(count) || 5));
+  const questionCount = askedCount(prompt) || Math.max(3, Math.min(10, Number(count) || 5));
   const wantQuiz = (reqType || 'quiz') === 'quiz';
   // For a QUIZ, generate multiple-choice questions with 4 options + the correct
   // answer, so the child answers by picking an option (matching the teacher flow).
@@ -1685,10 +1694,10 @@ Return ONLY valid JSON — no markdown, no explanation — in this exact shape:
 }
 Rules:
 - Keep language simple and age-appropriate for ${grade}
-- Generate exactly ${questionCount} questions matching the difficulty of ${grade} ${subject}
+- Generate exactly ${questionCount + EXTRA} questions matching the difficulty of ${grade} ${subject}
 - EVERY question MUST have EXACTLY 4 options and a "correct" that equals one of those 4 options verbatim
 - options MUST be the REAL answer choices (actual numbers or words the child chooses between), NEVER placeholder letters like "A", "B", "C", "D"
-- exactly one option is correct; the other three must be plausible but wrong
+- exactly one option is correct; the other three must be plausible but clearly wrong (check that no other option is also true or equal in value)
 - note should be warm, encouraging, and motivating for a young learner
 - Align content to ${curriculum} standards`
     : `You are an expert ${curriculum} ${grade} ${subject} teacher.
@@ -1715,7 +1724,8 @@ Rules:
         { role: 'user', content: `Parent request: "${prompt.trim()}"` },
       ],
       temperature: 0.7,
-      max_tokens: 1200,
+      reasoning_effort: 'low',
+      max_tokens: 3000,
       response_format: { type: 'json_object' },
     });
 
@@ -1730,7 +1740,8 @@ Rules:
     let quizQuestions = [];
     let questions = [];
     if (outType === 'quiz') {
-      quizQuestions = normalizeQuizQuestions(rawQuestions);
+      quizQuestions = (await keepSingleAnswer(normalizeQuizQuestions(rawQuestions), { subject, grade, topic: result.chapter }, checkJson)).slice(0, questionCount);
+      if (!quizQuestions.length) return res.status(502).json({ error: 'The quiz did not pass our answer check. Please try again.' });
       questions = quizQuestions.map(q => q.question);
     } else {
       questions = rawQuestions.map(q => (typeof q === 'string' ? q : (q && q.question) || '')).filter(Boolean);
@@ -1909,7 +1920,7 @@ router.post('/generate-quiz', async (req, res) => {
       : '';
 
     const makeMcqPrompt = (n) => `${contextBlock}${notesBlock}Generate ${n} MCQ questions for ${baseContext}.${langDirective}
-Each question: type "mcq", exactly 4 options, "correct" is the exact text of the correct option, include "hint" and "explanation".
+Each question: type "mcq", exactly 4 options with exactly ONE right answer (no other option may also be true or equal in value), "correct" is the exact text of the correct option, include "hint" and "explanation".
 Respond ONLY as valid JSON: {"questions":[{"id":"q1","question":"...","type":"mcq","options":["A","B","C","D"],"correct":"A","hint":"...","explanation":"..."}]}`;
 
     // Primary 70B model, then fall back to the 8B model on rate-limit / failure so
@@ -1924,26 +1935,31 @@ Respond ONLY as valid JSON: {"questions":[{"id":"q1","question":"...","type":"mc
       }
     };
 
+    // Only questions with exactly one right option reach the teacher.
+    const checked = async (result, n) => (await keepSingleAnswer(
+      normalizeQuizQuestions(Array.isArray(result.questions) ? result.questions : [], n + EXTRA),
+      { subject: cleanSubject, grade: cleanGrade, topic: cleanChapter }, checkJson)).slice(0, n);
+
     let generated = [];
 
     if (quizType === 'fill_blank') {
       // Generate as MCQ then convert all to fill_blank
-      const completion = await mcqCompletion(makeMcqPrompt(requestedCount));
+      const completion = await mcqCompletion(makeMcqPrompt(requestedCount + EXTRA));
       const result = JSON.parse(completion.choices[0].message.content);
-      const mcqQs = normalizeQuizQuestions(Array.isArray(result.questions) ? result.questions : [], requestedCount);
+      const mcqQs = await checked(result, requestedCount);
       generated = mcqQs.map(q => mcqToFillBlank(q));
     } else if (quizType === 'mixed') {
       const totalNeeded = requestedCount;
-      const completion = await mcqCompletion(makeMcqPrompt(totalNeeded));
+      const completion = await mcqCompletion(makeMcqPrompt(totalNeeded + EXTRA));
       const result = JSON.parse(completion.choices[0].message.content);
-      const allMcq = normalizeQuizQuestions(Array.isArray(result.questions) ? result.questions : [], totalNeeded);
+      const allMcq = await checked(result, totalNeeded);
       // Convert every other question to fill_blank
       generated = allMcq.map((q, i) => i % 2 === 1 ? mcqToFillBlank(q) : q);
     } else {
       // MCQ only
-      const completion = await mcqCompletion(makeMcqPrompt(requestedCount));
+      const completion = await mcqCompletion(makeMcqPrompt(requestedCount + EXTRA));
       const result = JSON.parse(completion.choices[0].message.content);
-      generated = normalizeQuizQuestions(Array.isArray(result.questions) ? result.questions : [], requestedCount);
+      generated = await checked(result, requestedCount);
     }
     if (generated.length === 0) {
       const fallbackQuestions = buildFallbackQuiz({

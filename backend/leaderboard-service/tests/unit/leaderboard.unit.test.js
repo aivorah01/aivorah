@@ -18,8 +18,8 @@ beforeEach(() => {
   // Default: no filters, no teacherEmail path -> the stats query resolves directly.
   supabase._chain.limit.mockResolvedValue({
     data: [
-      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, completed_topics: ['t1', 't2', 't1'] },
-      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, completed_topics: [] },
+      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: ['t1', 't2', 't1'] },
+      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
     ],
     error: null,
   });
@@ -110,8 +110,8 @@ describe('getLeaderboard — parent/scoped leaderboard (grade/school/curriculum 
   test('scopes to only students matching ALL provided filters', async () => {
     const usersChain = makeThenableChain([{ id: 's1', name: 'Aanya', grade: 'Grade 4', school: 'Greenwood', curriculum: 'IB PYP' }]);
     const statsChain = makeScopedStatsChain([
-      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, completed_topics: [] },
-      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, completed_topics: [] },
+      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
+      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
     ]);
 
     supabase.from.mockImplementation((table) => {
@@ -162,8 +162,8 @@ describe('getLeaderboard — teacher (class) leaderboard', () => {
     let usersCallCount = 0;
     const rosterChain = makeThenableChain([{ id: 's1', name: 'Aanya', grade: 'Grade 5' }]);
     const statsChain = makeScopedStatsChain([
-      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, completed_topics: [] },
-      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, completed_topics: [] },
+      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
+      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
     ]);
     supabase.from.mockImplementation((table) => {
       if (table === 'users') {
@@ -185,8 +185,8 @@ describe('getLeaderboard — teacher (class) leaderboard', () => {
     let usersCallCount = 0;
     const rosterChain = makeThenableChain([{ id: 's1', name: 'Aanya', grade: 'Grade 4' }]);
     const statsChain = makeScopedStatsChain([
-      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, completed_topics: [] },
-      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, completed_topics: [] },
+      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
+      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
     ]);
     supabase.from.mockImplementation((table) => {
       if (table === 'users') {
@@ -220,8 +220,8 @@ describe('getLeaderboard — teacher (class) leaderboard', () => {
     let usersCallCount = 0;
     const rosterChain = makeThenableChain([{ id: 's1', name: 'Aanya', grade: 'Grade 4' }]);
     const statsChain = makeScopedStatsChain([
-      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, completed_topics: [] },
-      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, completed_topics: [] },
+      { student_id: 's1', xp_points: 500, level: 3, current_streak: 5, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
+      { student_id: 's2', xp_points: 300, level: 2, current_streak: 2, last_active_date: new Date().toISOString().slice(0, 10), completed_topics: [] },
     ]);
     supabase.from.mockImplementation((table) => {
       if (table === 'users') {

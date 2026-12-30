@@ -58,7 +58,8 @@ async function canReadClass(user, grade, section) {
   if (user.role === 'parent') return (await linkedClassStudents(user, grade, section)).length > 0;
   if (user.role !== 'teacher') return canViewClass(user, user.school_id, grade, section);
   // Home Class teacher, or a subject teacher of the class (Teaching Class or timetable period).
-  return (await teacherClassRole(user, grade, section)).allowed;
+  // Or a teacher whose own child is in the class.
+  return (await teacherClassRole(user, grade, section)).allowed || (await linkedClassStudents(user, grade, section)).length > 0;
 }
 
 async function canReadPost(user, post, scope) {

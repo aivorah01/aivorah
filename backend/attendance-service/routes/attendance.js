@@ -35,8 +35,11 @@ router.get('/class', async (req, res) => {
       : await store.roster(req.user.school_id, grade, section);
     const records = finalized ?? session?.draft ?? await store.recordsFor(students.map((s) => s.id), date, req.user.school_id, grade, section);
     const marks = new Map(records.map((row) => [row.student_id, row]));
+    // Students of this grade with no section are in no class list, so nobody can mark them until they get one.
+    const noSection = grades.find((g) => String(g.name).trim() === String(grade).trim())?.unassignedCount || 0;
     return res.json({
       date,
+      noSectionCount: noSection,
       version: session?.version ?? 0,
       state: session?.finalized ? 'submitted' : session?.draft ? 'draft' : records.length ? 'recorded' : 'unmarked',
       updatedAt: session?.updated_at ?? null,
@@ -141,7 +144,8 @@ router.get('/student/:studentId/summary', async (req, res) => {
     const student = await store.getStudent(studentId);
     if (!student || student.role !== 'student') return res.status(404).json({ error: 'Student not found' });
     let allowed = user.id === student.id;
-    if (!allowed && user.role === 'parent') allowed = await store.isParentOf(user.email, student.id);
+    // A teacher can be a parent too, so the saved family link decides, not the account's main role.
+    if (!allowed && user.role !== 'student' && user.email) allowed = await store.isParentOf(user.email, student.id);
     if (!allowed && user.school_id && user.school_id === student.school_id) {
       if (ADMIN_ROLES.includes(user.role)) allowed = true;
       else if (user.role === 'teacher') {

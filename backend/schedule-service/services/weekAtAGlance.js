@@ -511,7 +511,8 @@ function teacherClassOptions(teacher, grades, linkedStudents) {
     const key = classKey(st.grade, st.section);
     if (!map.has(key)) map.set(key, { key, grade: String(st.grade).trim(), section: String(st.section || '').trim(), label: classLabel(st.grade, st.section), homeroom: false });
   }
-  return [...map.values()].sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }));
+  // The teacher's own (homeroom) class comes first, so the page opens on it.
+  return [...map.values()].sort((a, b) => Number(b.homeroom) - Number(a.homeroom) || a.label.localeCompare(b.label, undefined, { numeric: true }));
 }
 
 // Returns the requested option, the first one when nothing was requested, or

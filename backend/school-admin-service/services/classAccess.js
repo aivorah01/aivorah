@@ -7,6 +7,7 @@
  * school_admin/global admin role hierarchy.
  */
 const supabase = require('./supabase');
+const { withParentSchool } = require('../../shared/parentSchool');
 const { buildGradesSectionsView } = require('./academicStructure');
 
 // Returns { ok: true } or { ok: false, statusCode, error }.
@@ -36,7 +37,7 @@ async function getUserContext(email) {
     .eq('email', String(email).toLowerCase().trim())
     .maybeSingle();
   if (error) throw error;
-  return data || null;
+  return withParentSchool(supabase, data || null);
 }
 
 // Can this reader (student/parent) see content for grade+section at this

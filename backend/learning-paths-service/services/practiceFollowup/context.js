@@ -3,6 +3,7 @@ const store = require('./store');
 const catalog = require('./catalog');
 const topicSkill = require('./topicSkill');
 const { recommendForAttempt } = require('./recommend');
+const { lessonByTitle } = require('../curriculum/lessonText');
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Server clock; tests replace now() to simulate coming back a week later.
@@ -71,6 +72,8 @@ async function lessonTextFor(f, given) {
   if (sent) return sent;
   const stored = await store.getTopicLessonText(f.topic_id).catch(() => '');
   if (stored) return stored;
+  const built = await lessonByTitle(f.grade, f.subject, f.topic).catch(() => null);
+  if (built) return built.text.slice(0, topicSkill.MAX_LESSON_CHARS);
   const cat = catalog.getSkill(f.skill_id);
   if (cat) return [cat.teaching?.refresher?.body, ...(cat.teaching?.methods || []).map((m) => m.body)].filter(Boolean).join('\n');
   return '';

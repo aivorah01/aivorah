@@ -7,6 +7,7 @@
  * see avatar/TalkingFace.tsx), breathes gently, and tilts a little while
  * thinking.
  */
+import { CSS_LOOPS, cssLoop } from '../../../../utils/cssLoop';
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Animated, Easing, StyleSheet, Platform, AccessibilityInfo } from 'react-native';
 import Icon from '../../../../components/common/Icon';
@@ -37,6 +38,7 @@ export default function AvatarPanel({ source, name, status, caption, active, mic
 
   // Idle breathing (always on, subtle).
   useEffect(() => {
+    if (CSS_LOOPS) return undefined;
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(breathe, { toValue: 1, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
       Animated.timing(breathe, { toValue: 0, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
@@ -48,6 +50,7 @@ export default function AvatarPanel({ source, name, status, caption, active, mic
   // Thinking tilt / listening bars.
   useEffect(() => {
     const anim = status === 'thinking' ? tilt : status === 'listening' ? bars : null;
+    if (CSS_LOOPS) return undefined;
     if (!anim) { tilt.setValue(0); return undefined; }
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(anim, { toValue: 1, duration: status === 'thinking' ? 700 : 420, useNativeDriver: true }),
@@ -69,6 +72,7 @@ export default function AvatarPanel({ source, name, status, caption, active, mic
   }, [webMotionQuery]);
   const listening = status === 'listening';
   useEffect(() => {
+    if (CSS_LOOPS) return undefined;
     if (!listening || reduceMotion) { pulse.stopAnimation(); pulse.setValue(0); return undefined; }
     const loop = Animated.loop(Animated.timing(pulse, { toValue: 1, duration: 1400, easing: Easing.out(Easing.quad), useNativeDriver: true }));
     loop.start();
@@ -87,11 +91,11 @@ export default function AvatarPanel({ source, name, status, caption, active, mic
             <Icon name={status === 'listening' ? 'mic' : status === 'speaking' ? 'megaphone' : 'sparkles'} size={15} color={colors.accentGreen} />
             <Text style={[styles.chipText, { color: colors.textMain }]}>{STATUS_LABEL[status]}</Text>
             {status === 'listening' && [0.5, 1, 0.7, 1, 0.6].map((h, i) => (
-              <Animated.View key={i} style={[styles.bar, { backgroundColor: colors.accentGreen, transform: [{ scaleY: bars.interpolate({ inputRange: [0, 1], outputRange: [h * 0.5, i % 2 ? h : h * 0.8] }) }] }]} />
+              <Animated.View key={i} style={[styles.bar, CSS.bar, { backgroundColor: colors.accentGreen }, !CSS_LOOPS && { transform: [{ scaleY: bars.interpolate({ inputRange: [0, 1], outputRange: [h * 0.5, i % 2 ? h : h * 0.8] }) }] }]} />
             ))}
           </View>
         )}
-        <Animated.View style={[styles.avatar, { transform: [{ scale }, { rotate }] }]}>
+        <Animated.View style={[styles.avatar, CSS_LOOPS ? !reduceMotion && (status === 'thinking' ? CSS.tilt : CSS.breathe) : { transform: [{ scale }, { rotate }] }]}>
           <TalkingFace source={source} name={name} lips={lips} />
         </Animated.View>
         {!!caption && (
@@ -103,8 +107,7 @@ export default function AvatarPanel({ source, name, status, caption, active, mic
       <View style={styles.controls}>
         <View style={styles.buttonWrap}>
           {listening && !reduceMotion && (
-            <Animated.View pointerEvents="none" testID="ai-teacher-mic-pulse" style={[styles.pulse, {
-              borderColor: colors.primary,
+            <Animated.View pointerEvents="none" testID="ai-teacher-mic-pulse" style={[styles.pulse, CSS.pulse, { borderColor: colors.primary }, !CSS_LOOPS && {
               opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.55, 0] }),
               transform: [{ scaleX: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }, { scaleY: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.35] }) }],
             }]} />
@@ -120,6 +123,13 @@ export default function AvatarPanel({ source, name, status, caption, active, mic
     </View>
   );
 }
+
+const CSS = {
+  breathe: cssLoop({ '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.012)' }, '100%': { transform: 'scale(1)' } }, 3600),
+  tilt: cssLoop({ '0%': { transform: 'rotate(-1.5deg)' }, '50%': { transform: 'rotate(1.5deg)' }, '100%': { transform: 'rotate(-1.5deg)' } }, 1400),
+  bar: cssLoop({ '0%': { transform: 'scaleY(0.4)' }, '50%': { transform: 'scaleY(1)' }, '100%': { transform: 'scaleY(0.4)' } }, 840),
+  pulse: cssLoop({ '0%': { opacity: 0.55, transform: 'scale(1, 1)' }, '100%': { opacity: 0, transform: 'scale(1.12, 1.35)' } }, 1400, 'ease-out'),
+};
 
 const styles = StyleSheet.create({
   wrap: { borderWidth: 1, borderRadius: 20, padding: 10, gap: 12 },

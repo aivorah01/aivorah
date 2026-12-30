@@ -1,4 +1,11 @@
 const express  = require('express');
+// Monday of this week (UTC, like the daily log), as YYYY-MM-DD.
+function mondayOf(now = new Date()) {
+  const d = new Date(now);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
 const router   = express.Router();
 const { appOrigin } = require('../../shared/appOrigin');
 const { assignmentsDone: countAssignmentsDone } = require('../../shared/assignmentsDone');
@@ -511,7 +518,7 @@ ABSOLUTE RULES — breaking even one makes the report invalid:
       metrics: {
         xp, level, studyTimeMinutes: studyMinutes,
         recentStudyMinutes: totalRecentMinutes,
-        activeDays, activeDaysThisWeek: Math.min(activeDays, 7), avgDailyMinutes, currentStreak: streak,
+        activeDays, activeDaysThisWeek: dailyLogs.filter((d) => (d.study_minutes ?? 0) > 0 && String(d.log_date).slice(0, 10) >= mondayOf()).length, avgDailyMinutes, currentStreak: streak,
         topicsCompleted: completedTopics.length, completedTopics,
         assignmentsDone, avgAssignmentScore, assignmentTrend,
         challengesCompleted, avgChallengeScore,
@@ -679,7 +686,7 @@ router.post('/:parentEmail/children', async (req, res) => {
     // child, since this was a plain email lookup. Same bug independently
     // found and fixed in the monolith's copy of this route.
     const { data: child, error: lookupErr } = await supabase
-      .from('users').select('id, name, email, grade, school, role')
+      .from('users').select('id, name, email, grade, school, school_id, role')
       .eq('email', childEmail.toLowerCase().trim()).maybeSingle();
     if (lookupErr || !child || child.role !== 'student') {
       return res.status(404).json({ error: 'No student found with that email. Ask your child to register first.' });
@@ -703,6 +710,13 @@ router.post('/:parentEmail/children', async (req, res) => {
     if (linkErr) {
       if (linkErr.code === '23505') return res.status(409).json({ error: 'This child is already linked to your account.' });
       return res.status(500).json({ error: linkErr.message });
+    }
+
+    // A parent who signed up alone gets the child's school, so its announcements and class feed open.
+    if (child.school_id) {
+      await supabase.from('users').update({ school_id: child.school_id, school: child.school || '' })
+        .eq('email', cleanParentEmail).eq('role', 'parent').is('school_id', null)
+        .then(({ error }) => error && console.warn('[parent/children] school not saved:', error.message));
     }
 
     res.json({ success: true, child: { id: child.id, name: child.name, email: child.email, grade: child.grade, school: child.school } });

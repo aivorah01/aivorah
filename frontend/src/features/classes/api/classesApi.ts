@@ -17,9 +17,9 @@ export interface MyClass {
 // Supabase project and trusted a bare ?email= query param) onto
 // aivorah-attendance-service's enriched version of the same route, behind
 // a real Firebase token.
-export async function fetchMyClasses(): Promise<MyClass[]> {
+export async function fetchMyClasses(asParent = false): Promise<MyClass[]> {
   const headers = await authHeader();
-  const res = await fetch(`${ATTENDANCE_SERVER_URL}/classes/mine`, { headers });
+  const res = await fetch(`${ATTENDANCE_SERVER_URL}/classes/mine${asParent ? '?as=parent' : ''}`, { headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data?.error || `Request failed (${res.status})`);
   return Array.isArray(data?.classes) ? data.classes : [];

@@ -73,6 +73,7 @@ export interface WeekQuery {
   today: string;
   childId?: string;
   classKey?: string;
+  asParent?: boolean;
   teacherCalendar?: boolean;
 }
 
@@ -90,6 +91,7 @@ export async function fetchWeekAtAGlance(q: WeekQuery, signal?: AbortSignal): Pr
     today: q.today,
     tz: String(new Date().getTimezoneOffset()),
   });
+  if (q.asParent) params.set('as', 'parent'); // a teacher who is also a parent, in the parent portal
   if (q.childId) params.set('childId', q.childId);
   if (q.classKey) params.set('classKey', q.classKey);
   if (q.teacherCalendar) params.set('view', 'teacher-calendar');

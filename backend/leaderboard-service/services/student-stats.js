@@ -25,6 +25,8 @@ async function fetchTotalTopics(curriculum, grade) {
   }
 }
 
+const { shownStreak } = require('../../shared/streak');
+
 function todayISO() {
   return new Date().toISOString().split('T')[0];
 }
@@ -75,7 +77,7 @@ function normalise(row) {
     topicsExplored:         row.topics_explored,
     challengesCompleted:    row.challenges_completed,
     assignmentsDone:        row.assignments_done,
-    currentStreak:          row.current_streak,
+    currentStreak:          shownStreak(row),
     lastActiveDate:         row.last_active_date,
     todayStudyMinutes:      row.today_study_minutes,
     todayXP:                row.today_xp,
@@ -179,7 +181,8 @@ async function updateStudentStats(id, body) {
   if (body.topicsExplored      != null) patch.topics_explored      = body.topicsExplored;
   if (body.challengesCompleted != null) patch.challenges_completed = body.challengesCompleted;
   if (body.assignmentsDone     != null) patch.assignments_done     = body.assignmentsDone;
-  if (body.currentStreak       != null) patch.current_streak       = body.currentStreak;
+  // The streak is counted on the server only: the app is sent the shown number (today included),
+  // so saving what it sends back would count today twice.
   if (body.todayXP             != null) patch.today_xp             = body.todayXP;
   // completed_topics and all study-time fields stay excluded — see the
   // monolith's original comment: they're owned exclusively by

@@ -18,6 +18,7 @@
  * Read on every request, so removed access ends on the next one. Teachers
  * without a school (independent accounts) keep their links as before.
  */
+const { isTestAccount } = require('../../shared/testAccounts');
 const supabase = require('./supabase');
 
 const MANUAL_LINK = 'Linked by teacher'; // same value as students-service services/teacherClasses.js
@@ -103,11 +104,13 @@ async function scopeLinks(teacherId, links) {
   const [classes, { data: linkedRows }] = await Promise.all([
     allowedClasses(teacher),
     linked.size
-      ? supabase.from('users').select('id, school, school_id, grade, section, status').in('id', [...linked])
+      ? supabase.from('users').select('id, name, email, school, school_id, grade, section, status').in('id', [...linked])
       : { data: [] },
   ]);
+  // Our own automatic checks use pretend students; real teachers do not see them.
+  const hide = (s) => !isTestAccount(teacher) && isTestAccount(s);
   const ok = new Set((linkedRows || [])
-    .filter((s) => s.status !== 'archived' && (
+    .filter((s) => !hide(s) && s.status !== 'archived' && (
       (s.school_id === teacher.school_id && classes.has(classKey(s.grade, s.section)))
       || (manual.has(s.id) && sameSchool(teacher, s))))
     .map((s) => s.id));
@@ -115,7 +118,7 @@ async function scopeLinks(teacherId, links) {
   await saveClassLinks(teacher.id, unlinked, classes);
   return [
     ...list.filter((l) => ok.has(l.student_id)),
-    ...unlinked.map((s) => ({ student_id: s.id, subject: null, users: s })),
+    ...unlinked.filter((s) => !hide(s)).map((s) => ({ student_id: s.id, subject: null, users: s })),
   ];
 }
 

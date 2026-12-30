@@ -1,3 +1,4 @@
+import { CSS_LOOPS, cssLoop } from '../../../../../utils/cssLoop';
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Animated, Easing, AccessibilityInfo, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
@@ -20,6 +21,8 @@ function useReduceMotion() {
   return reduce;
 }
 
+const BEAT = cssLoop({ '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.035)' }, '100%': { transform: 'scale(1)' } }, 1300);
+
 function ChainCardView({ card, index, active, done, reduceMotion, colors }: {
   card: ChainCard; index: number; active: boolean; done: boolean; reduceMotion: boolean; colors: AppColors;
 }) {
@@ -29,6 +32,7 @@ function ChainCardView({ card, index, active, done, reduceMotion, colors }: {
   useEffect(() => {
     if (!active) { Animated.timing(scale, { toValue: 1, duration: 200, useNativeDriver: true }).start(); return undefined; }
     if (reduceMotion) { scale.setValue(1.02); return undefined; }
+    if (CSS_LOOPS) return undefined;
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(scale, { toValue: 1.035, duration: 650, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
       Animated.timing(scale, { toValue: 1, duration: 650, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
@@ -43,8 +47,7 @@ function ChainCardView({ card, index, active, done, reduceMotion, colors }: {
       accessible
       accessibilityLabel={`Step ${index + 1}, ${card.label}: ${card.text}${active ? '. Now playing' : ''}`}
       accessibilityState={{ selected: active }}
-      style={{
-        transform: [{ scale }],
+      style={[CSS_LOOPS ? active && !reduceMotion && BEAT : { transform: [{ scale }] }, {
         opacity: active ? 1 : done ? 0.85 : 0.6,
         borderRadius: 16,
         borderWidth: active ? 3 : 1.5,
@@ -54,7 +57,7 @@ function ChainCardView({ card, index, active, done, reduceMotion, colors }: {
         flexDirection: 'row',
         gap: 12,
         alignItems: 'flex-start',
-      }}
+      }]}
     >
       <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: accent, alignItems: 'center', justifyContent: 'center' }}>
         {done && !active

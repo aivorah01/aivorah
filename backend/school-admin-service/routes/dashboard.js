@@ -43,11 +43,11 @@ router.get('/overview', async (req, res) => {
     if (announcementIds.length) {
       const { data: announcements } = await supabase
         .from('announcements')
-        .select('id, title, severity, status, created_at, starts_at')
+        .select('id, title, severity, status, created_at, starts_at, expires_at')
         .in('id', announcementIds)
         .order('created_at', { ascending: false });
       for (const a of announcements || []) {
-        if (a.status === 'published') counts.publishedAnnouncements++;
+        if (a.status === 'published') { if (!a.expires_at || new Date(a.expires_at) > new Date()) counts.publishedAnnouncements++; }
         else if (a.status === 'scheduled') counts.scheduledAnnouncements++;
         else if (a.status === 'draft') counts.draftAnnouncements++;
       }

@@ -214,6 +214,9 @@ export default function TeacherAttendanceScreen({ navigation, route }: any) {
                   <Action {...ui} label="Retry" icon="refresh-cw" onPress={() => { void attendance.reload(); }} />
                 </View>
               ) : <>
+                {!!day?.noSectionCount && <View style={styles.panel} testID="attendance-no-section"><Text style={styles.label}>
+                  {day.noSectionCount === 1 ? '1 student' : `${day.noSectionCount} students`} of {selected.grade} {day.noSectionCount === 1 ? 'has' : 'have'} no section, so they are not in any attendance list. The school admin can set the section in Students.
+                </Text></View>}
                 <StatsRow stats={stats} compact={phone} {...ui} />
                 {locked && <View style={styles.panel}><Text style={styles.label}>Submitted attendance is locked for teachers.</Text></View>}
                 <View style={styles.toolbar}>

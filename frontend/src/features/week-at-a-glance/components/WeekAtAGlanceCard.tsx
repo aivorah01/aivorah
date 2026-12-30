@@ -34,7 +34,7 @@ export default function WeekAtAGlanceCard({ role, navigation, childId, classKey 
   const { width } = useWindowDimensions();
   const isPhone = width < 600;
   const s = useMemo(() => makeStyles(colors, isPhone), [colors, isPhone]);
-  const { data: response, loading, error, reload } = useWeekAtAGlance({ childId, classKey });
+  const { data: response, loading, error, reload } = useWeekAtAGlance({ childId, classKey, asParent: role === 'parent' });
   const data = !classKey || response?.class?.key === classKey ? response : null;
 
   const openFullWeek = () => navigation.navigate(SCHEDULE_ROUTE[role], {

@@ -13,7 +13,7 @@ const { normalizeAnswer, levenshtein } = require('../practiceFollowup/text');
 const { GenerationError } = require('../practiceFollowup/topicSkill');
 
 const MAX_TRANSCRIPT = 300;
-const GENERIC = new Set('give me a an another one more new different question questions problem problems sum sums solve to please quick timed timer minute minutes seconds second example examples explain again it this that show can you i want try let us lets do some with in for of the and teach tell about what is are now समझाओ बताओ क्या है में के की का को'.split(' '));
+const GENERIC = new Set('give me a an another one more new different question questions practise practice practising practicing test quiz ask problem problems sum sums solve to please quick timed timer minute minutes seconds second example examples explain again it this that show can you i want try let us lets do some with in for of the and teach tell about what is are now समझाओ बताओ क्या है में के की का को'.split(' '));
 
 const langOf = (subject) => (/hindi/i.test(String(subject || '')) ? 'hi' : 'en');
 const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || 'there';

@@ -35,7 +35,7 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 export const exercisesApi = {
   load: (pdfFile: string) => call<ChapterExercises>(`/${encodeURIComponent(pdfFile)}`),
   check: (pdfFile: string, questionKey: string, answer: string) =>
-    call<{ verdict: Verdict; feedback: string }>(`/${encodeURIComponent(pdfFile)}/check`, { questionKey, answer }),
+    call<{ verdict: Verdict; feedback: string; saved?: boolean }>(`/${encodeURIComponent(pdfFile)}/check`, { questionKey, answer }),
 };
 
 // Same key the server uses: section index + printed question number (+ part label), e.g. "0:5(a)".

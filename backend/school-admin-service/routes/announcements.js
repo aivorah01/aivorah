@@ -5,6 +5,7 @@ const multer = require('multer');
 const cloudinary = require('cloudinary').v2;
 const router = express.Router();
 const supabase = require('../services/supabase');
+const { withParentSchool } = require('../../shared/parentSchool');
 const { requireAdminScope, canManageAnnouncement } = require('../services/adminScope');
 const { keepFor } = require('../../shared/keepFor');
 const {
@@ -47,7 +48,7 @@ async function getUserContext(email) {
     .eq('email', String(email).toLowerCase().trim())
     .maybeSingle();
   if (error) throw error;
-  return data || null;
+  return withParentSchool(supabase, data || null);
 }
 
 async function getTaughtByTeacherIds(userCtx) {

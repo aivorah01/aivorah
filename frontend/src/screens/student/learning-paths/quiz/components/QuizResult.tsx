@@ -1,3 +1,4 @@
+import { CSS_LOOPS, cssLoop } from '../../../../../utils/cssLoop';
 import React, { useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Animated, Easing } from 'react-native';
 import ActivityIndicator from '../../../../../components/common/AivorahLoader';
@@ -13,6 +14,8 @@ import { makeStyles } from '../styles';
 import { countOutcomes, helpUsed } from '../../../../../features/practice/outcomes';
 import { Choices, OutcomeCounts } from '../../../../../features/practice/ui';
 import SpokenReport from './SpokenReport';
+
+const NEXT_GLOW = cssLoop({ '0%': { transform: 'scale(1)', opacity: 0.94 }, '50%': { transform: 'scale(1.02)', opacity: 1 }, '100%': { transform: 'scale(1)', opacity: 0.94 } }, 1800);
 
 export default function QuizResult({
   topic,
@@ -94,6 +97,7 @@ export default function QuizResult({
   const [glow] = React.useState(() => new Animated.Value(0));
   useEffect(() => {
     if (!passed || !nextTopic || review) return; // the next-topic button is hidden in a past test's report
+    if (CSS_LOOPS) return;
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(glow, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: false }),
       Animated.timing(glow, { toValue: 0, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: false }),
@@ -175,13 +179,12 @@ export default function QuizResult({
           )}
 
           {passed && !review && nextTopic && onNextTopic && (
-            <Animated.View style={{
-              width: '100%', marginTop: 12, borderRadius: 14,
+            <Animated.View style={[{ width: '100%', marginTop: 12, borderRadius: 14 }, NEXT_GLOW ?? {
               shadowColor: gold, shadowOffset: { width: 0, height: 0 },
               shadowOpacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.25, 0.8] }) as any,
               shadowRadius: glow.interpolate({ inputRange: [0, 1], outputRange: [6, 18] }) as any,
               transform: [{ scale: glow.interpolate({ inputRange: [0, 1], outputRange: [1, 1.02] }) }],
-            }}>
+            }]}>
               <TouchableOpacity
                 testID="quiz-next-topic"
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: gold, borderRadius: 14, paddingVertical: 14, paddingHorizontal: 18 }}

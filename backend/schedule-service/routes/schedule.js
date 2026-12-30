@@ -321,7 +321,10 @@ router.get('/ical', async (req, res) => {
     const { data: events, error } = await query;
     if (error) throw error;
 
-    const ical = buildICalendar((events || []).map(mapRow));
+    // Same rule as the calendar on the screen: only this student's own teachers and class.
+    const visible = studentId ? await scopeAllEvents(events || [], (await getStudentProfile(studentId)).userId) : events || [];
+
+    const ical = buildICalendar(visible.map(mapRow));
 
     res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="aivorah-schedule.ics"');

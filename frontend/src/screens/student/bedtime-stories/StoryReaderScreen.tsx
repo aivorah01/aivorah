@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet, ScrollView, Animated, Platform, useWindowDimensions } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Animated, Platform, useWindowDimensions } from 'react-native';
 import ActivityIndicator from '../../../components/common/AivorahLoader';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../../context/ThemeContext';
@@ -29,6 +29,17 @@ export default function StoryReaderScreen({ route, navigation }: any) {
     pauseAudio, stopAudio, resumeAudio, speakPage, goToPage, retryAudio,
   } = useStoryReader(storyId);
 
+  if (!loading && !story) return (
+    <ScreenLayout>
+      <View style={styles.loadingScreen}>
+        <Text style={[styles.hint, { color: colors.textMuted, textAlign: 'center' }]}>We could not open this story. Please pick it again from the list.</Text>
+        <TouchableOpacity onPress={() => navigation.navigate('BhagavathaStories')} accessibilityRole="button" style={{ marginTop: 14, paddingVertical: 10, paddingHorizontal: 18 }}>
+          <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 15 }}>See all stories</Text>
+        </TouchableOpacity>
+      </View>
+    </ScreenLayout>
+  );
+
   if (loading || !story) return (
     <ScreenLayout>
       <View style={styles.loadingScreen}>
@@ -38,7 +49,7 @@ export default function StoryReaderScreen({ route, navigation }: any) {
     </ScreenLayout>
   );
 
-  const page        = story.pages[currentPage];
+  const page        = story.pages[currentPage] ?? story.pages[0];
   const isFirst     = currentPage === 0;
   const isLast      = currentPage === story.pages.length - 1;
   // Page art: each page shows ITS OWN scene-matched image (no repeated/cover fallback).

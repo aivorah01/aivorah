@@ -210,3 +210,17 @@ describe('uuidv4', () => {
     expect(uuidv4()).not.toBe(uuidv4());
   });
 });
+
+test('the due date of another grade\'s assignment is not shown', async () => {
+  const tables = {
+    teacher_student: [{ teacher_id: 't1' }],
+    assignments: [{ id: 'a6', grade: 'Grade 6', curriculum: null }, { id: 'a8', grade: 'Grade 8', curriculum: null }],
+  };
+  supabase.from.mockImplementation((t) => {
+    const q = { select: () => q, eq: () => q, in: () => q, maybeSingle: async () => ({ data: { grade: 'Grade 8', curriculum: 'CBSE' } }), then: (f, r) => Promise.resolve({ data: tables[t] || [] }).then(f, r) };
+    return q;
+  });
+  const ev = (id, a) => ({ id, student_id: 'all', created_by: 'teacher', created_by_id: 't1', type: 'deadline', assignment_id: a });
+  const out = await scopeAllEvents([ev('e1', 'a6'), ev('e2', 'a8')], 'u1');
+  expect(out.map((e) => e.id)).toEqual(['e2']);
+});

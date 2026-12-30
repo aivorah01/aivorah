@@ -39,7 +39,7 @@ export function useChapterExercises(pdfFile: string) {
     try {
       const r = await exercisesApi.check(pdfFile, key, text);
       setAnswers((a) => ({ ...a, [key]: { answer: text, verdict: r.verdict, feedback: r.feedback } }));
-      setChecks((c) => ({ ...c, [key]: { checking: false, error: null } }));
+      setChecks((c) => ({ ...c, [key]: { checking: false, error: r.saved === false ? 'Your answer was checked but could not be saved. Please press Check again.' : null } }));
     } catch (e: unknown) {
       setChecks((c) => ({ ...c, [key]: { checking: false, error: (e as Error)?.message || 'Could not check your answer.' } }));
     }

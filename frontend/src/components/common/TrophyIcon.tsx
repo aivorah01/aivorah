@@ -4,7 +4,7 @@
  * Scales up with a bounce on mount.
  */
 import React, { useEffect, useMemo } from 'react';
-import { Animated, Easing } from 'react-native';
+import { Animated } from 'react-native';
 import Svg, { Path, Rect, Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 type Props = {
@@ -21,25 +21,10 @@ const TIER_COLORS = {
 
 export default function TrophyIcon({ size = 80, tier = 'gold' }: Props) {
   const scale = useMemo(() => new Animated.Value(0), []);
-  const glow  = useMemo(() => new Animated.Value(0), []);
   const t = TIER_COLORS[tier];
 
   useEffect(() => {
-    Animated.sequence([
-      Animated.spring(scale, {
-        toValue: 1,
-        friction: 4,
-        tension: 80,
-        useNativeDriver: true,
-        delay: 200,
-      }),
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(glow, { toValue: 1, duration: 1500, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-          Animated.timing(glow, { toValue: 0, duration: 1500, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-        ])
-      ),
-    ]).start();
+    Animated.spring(scale, { toValue: 1, friction: 4, tension: 80, useNativeDriver: true, delay: 200 }).start();
   }, []);
 
   return (

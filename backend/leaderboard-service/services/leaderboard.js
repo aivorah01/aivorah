@@ -1,5 +1,6 @@
 const supabase = require('./supabase');
 const { isTestAccount } = require('../../shared/testAccounts');
+const { shownStreak } = require('../../shared/streak');
 
 const PERIODS = new Set(['all', 'today', 'week', 'month', 'custom']);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -72,7 +73,7 @@ function toEntry(s, user, rank, score) {
     grade:   user.grade || 'Grade 3',
     score,
     level:   s.level ?? 1,
-    streak:  s.current_streak ?? 0,
+    streak:  shownStreak(s),
     topics:  [...new Set(s.completed_topics ?? [])].length,
   };
 }
@@ -106,7 +107,7 @@ async function getPeriodLeaderboard({ range, allowedUsers, limit }) {
 
   const stats = await fetchAllPages(() => supabase
     .from('student_stats')
-    .select('student_id, xp_points, level, current_streak, completed_topics')
+    .select('student_id, xp_points, level, current_streak, completed_topics, last_active_date, today_study_minutes, today_xp')
     .in('student_id', candidateIds)
     .order('student_id', { ascending: true }));
   if (stats.length === 0) return [];
@@ -214,7 +215,7 @@ async function getLeaderboard({
 
   let sq = supabase
     .from('student_stats')
-    .select('student_id, xp_points, level, current_streak, completed_topics')
+    .select('student_id, xp_points, level, current_streak, completed_topics, last_active_date, today_study_minutes, today_xp')
     .order('xp_points', { ascending: false });
 
   if (allowedUsers) {

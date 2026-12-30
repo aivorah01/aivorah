@@ -72,11 +72,27 @@ async function scopeAllEvents(rows, userId) {
     (tlinks || []).forEach(l => { if (l.teacher_id) linkedTeacherIds.add(l.teacher_id); });
   }
 
+  const otherClassWork = userId ? await workOfOtherClasses(teacherAllRows, userId) : new Set();
+
   return (rows || []).filter(e => {
     if (e.student_id !== 'all' || e.created_by !== 'teacher') return true;
+    if (e.assignment_id && otherClassWork.has(e.assignment_id)) return false;
     if (!e.created_by_id || !userId) return false;
     return linkedTeacherIds.has(e.created_by_id);
   });
+}
+
+// A teacher can teach several classes. The due date of an assignment set for one grade is saved for
+// "all" students, so students of the teacher's other grades must not see it.
+async function workOfOtherClasses(events, userId) {
+  const ids = [...new Set(events.filter(e => e.type === 'deadline' && e.assignment_id).map(e => e.assignment_id))];
+  if (!ids.length) return new Set();
+  const [{ data: student }, { data: assignments }] = await Promise.all([
+    supabase.from('users').select('grade,curriculum').eq('id', userId).maybeSingle(),
+    supabase.from('assignments').select('id,grade,curriculum').in('id', ids),
+  ]);
+  return new Set((assignments || []).filter(a =>
+    (a.grade && a.grade !== student?.grade) || (a.curriculum && a.curriculum !== student?.curriculum)).map(a => a.id));
 }
 
 // A deadline event's underlying assignment/challenge may already be completed by

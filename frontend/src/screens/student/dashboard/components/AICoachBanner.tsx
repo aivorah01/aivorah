@@ -1,3 +1,4 @@
+import { cssLoop } from '../../../../utils/cssLoop';
 import { BrandLockup, BrandWordmark } from '../../../../components/common/BrandLogo';
 import React from 'react';
 import { Animated, TouchableOpacity, View, Text } from 'react-native';
@@ -5,6 +6,8 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { makeStyles } from '../DashboardScreen';
 import { useTheme } from '../../../../context/ThemeContext';
+
+const PULSE = cssLoop({ '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.04)' }, '100%': { transform: 'scale(1)' } }, 4000);
 
 interface AICoachBannerProps {
   styles: ReturnType<typeof makeStyles>;
@@ -17,7 +20,7 @@ interface AICoachBannerProps {
 export function AICoachBanner({ styles, pulseAnim, navigation }: AICoachBannerProps) {
   const { colors } = useTheme();
   return (
-    <Animated.View style={{ transform: [{ scale: pulseAnim }] }}>
+    <Animated.View style={PULSE ?? { transform: [{ scale: pulseAnim }] }}>
       <TouchableOpacity onPress={() => navigation.navigate('AICoach')} activeOpacity={0.88}>
         <LinearGradient
           colors={[colors.cardDark, colors.cardDark]}

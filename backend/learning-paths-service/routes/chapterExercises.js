@@ -94,11 +94,11 @@ router.post('/:pdfFile/check', requireStudentAuth, async (req, res) => {
         return res.status(503).json({ code: 'check_failed', error: "I couldn't check your answer just now. Please try again." });
       }
     }
-    await deps.store.saveAnswer({
+    const saved = await deps.store.saveAnswer({
       student_id: req.auth.studentId, pdf_file: row.pdf_file, question_key: questionKey,
       answer, verdict: result.verdict, feedback: result.feedback,
-    }).catch((err) => console.error('[chapter-exercises] save failed:', err.message));
-    res.json(result);
+    }, row).then(() => true).catch((err) => { console.error('[chapter-exercises] save failed:', err.message); return false; });
+    res.json(saved ? result : { ...result, saved: false });
   } catch (err) {
     console.error('[chapter-exercises] check route failed:', err.message);
     res.status(500).json({ error: 'Could not check the answer.' });

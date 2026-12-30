@@ -7,6 +7,8 @@ interface Options {
   /** Parent: the child to show (the dashboard's selected child, or a route param). */
   childId?: string;
   classKey?: string;
+  /** The parent portal is open (also for staff who are parents). */
+  asParent?: boolean;
   teacherCalendar?: boolean;
   initialDate?: string;
 }
@@ -18,7 +20,7 @@ const sundayOf = (iso: string) => addDaysISO(iso, -fromISODate(iso).getDay());
  * class and child selection. Reloads when the screen regains focus so work
  * submitted elsewhere shows up when the user comes back.
  */
-export function useWeekAtAGlance({ childId: givenChildId, classKey: givenClassKey, teacherCalendar, initialDate }: Options = {}) {
+export function useWeekAtAGlance({ childId: givenChildId, classKey: givenClassKey, asParent, teacherCalendar, initialDate }: Options = {}) {
   const startOfWeek = teacherCalendar ? sundayOf : mondayOf;
   const [weekStart, setWeekStart] = useState(() => startOfWeek(initialDate ?? toISODate(new Date())));
   // A pick made in the view wins over the given child; with no pick the
@@ -38,7 +40,7 @@ export function useWeekAtAGlance({ childId: givenChildId, classKey: givenClassKe
     setLoading(true);
     setError(null);
     try {
-      const res = await fetchWeekAtAGlance({ weekStart, today: toISODate(new Date()), childId, classKey, ...(teacherCalendar && { teacherCalendar }) });
+      const res = await fetchWeekAtAGlance({ weekStart, today: toISODate(new Date()), childId, classKey, ...(asParent && { asParent }), ...(teacherCalendar && { teacherCalendar }) });
       if (id !== requestRef.current) return;
       setData(res);
     } catch (e: any) {
@@ -47,7 +49,7 @@ export function useWeekAtAGlance({ childId: givenChildId, classKey: givenClassKe
     } finally {
       if (id === requestRef.current) setLoading(false);
     }
-  }, [weekStart, childId, classKey, teacherCalendar]);
+  }, [weekStart, childId, classKey, asParent, teacherCalendar]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- data fetch when the week/child/class changes, external sync
   useEffect(() => { load(); }, [load]);

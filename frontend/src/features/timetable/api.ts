@@ -123,7 +123,7 @@ export async function downloadTemplate(t: Target, format: 'xlsx' | 'csv', blank 
 }
 
 // ---------------------------------------------------------------- portals
-export const fetchClassView = (p: { grade?: string; section?: string; childId?: string } = {}) =>
+export const fetchClassView = (p: { grade?: string; section?: string; childId?: string; as?: 'parent' } = {}) =>
   send<PortalClassView>(`/timetable/view/class?${qs(p)}`, {}, 'Could not load the timetable');
 export const fetchMyTeacherView = () => send<PortalTeacherView>('/timetable/view/mine', {}, 'Could not load your timetable');
-export const fetchChildren = async () => (await send<{ children: LinkedChild[] }>('/timetable/view/children', {}, 'Could not load your children')).children;
+export const fetchChildren = async () => (await send<{ children: LinkedChild[] }>('/timetable/view/children?as=parent', {}, 'Could not load your children')).children;

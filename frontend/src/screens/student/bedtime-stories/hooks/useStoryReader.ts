@@ -58,10 +58,12 @@ export function useStoryReader(storyId: string) {
   }, [resumedFrom]);
 
   useEffect(() => {
+    // Without a story id (browser Back, an old link) or with a failed answer there is no story to show.
+    if (!storyId) { setLoading(false); return undefined; } // eslint-disable-line react-hooks/set-state-in-effect
     fetch(`${SERVER_URL}/stories/${storyId}`)
-      .then(r => r.json())
-      .then((data: Story) => {
-        setStory(data);
+      .then(r => (r.ok ? r.json() : null))
+      .then((data: Story | null) => {
+        setStory(data && Array.isArray(data.pages) && data.pages.length ? data : null);
         setLoading(false);
       })
       .catch(() => setLoading(false));

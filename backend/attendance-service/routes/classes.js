@@ -6,6 +6,9 @@ const store = require('../services/attendanceStore');
 const reportStore = require('../services/reportStore');
 const { teacherMyClasses } = require('../services/myClasses');
 
+const { viewRole } = require('../../shared/viewRole');
+const { withParentSchool } = require('../../shared/parentSchool');
+
 const router = express.Router();
 
 async function resolveTeacherName(email) {
@@ -50,11 +53,12 @@ async function classCard(grades, grade, section) {
 // "My Classes" (student/parent homeroom card) adds classTeacherEmail/Name,
 // studentCount and a short code, previously only on the monolith's route.
 router.get('/mine', async (req, res) => {
-  const user = req.user;
+  const role = viewRole(req.user, req.query);
   try {
+    const user = role === 'parent' ? await withParentSchool(supabase, { ...req.user, role }) : req.user;
     if (!user.school_id) return res.json({ classes: [] });
 
-    if (user.role === 'teacher') {
+    if (role === 'teacher') {
       const [grades, teaching, timetables] = await Promise.all([
         buildGradesSectionsView(user.school_id),
         reportStore.teacherSlots(user.school_id, user.id),
@@ -78,7 +82,7 @@ router.get('/mine', async (req, res) => {
       return res.json({ classes: card ? [card] : [] });
     }
 
-    if (user.role === 'parent') {
+    if (role === 'parent') {
       const kids = await store.childrenOf(user.email);
       const grades = await buildGradesSectionsView(user.school_id);
       const classes = [];

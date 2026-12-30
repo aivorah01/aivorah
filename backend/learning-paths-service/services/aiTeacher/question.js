@@ -13,6 +13,7 @@ async function generateQuestion({ topic, grade, language, lessonText, avoid = []
   const hi = language === 'hi';
   const prompt = `You are a school teacher. Write 3 NEW short-answer questions on "${topic.title}" (${topic.subject}, ${grade || ''}) that a student can answer OUT LOUD in 1-4 words. ${hi ? 'Write them in Hindi using Devanagari script.' : 'Write them in simple English.'} Reply with JSON only.
 ${lessonText ? `Use only facts from this curriculum text:\n"""\n${clip(lessonText, 3000)}\n"""` : 'Use only well-known facts a student of this grade learns.'}
+Every question must be about "${topic.title}" itself, not another topic.
 Do not ask any of these again: ${avoid.slice(0, 15).map((q) => `"${clip(q, 120)}"`).join('; ') || 'none'}
 Return {"questions":[{"question":"...","answers":["the answer","an accepted variant"],"explanation":"one sentence why"}]}`;
   const raw = parseJSON(await withTimeout(Promise.resolve(call(prompt, 0.5)), deps.timeoutMs || 45000));
@@ -46,7 +47,12 @@ async function curriculumContent(topic, deps = {}) {
   };
   // Both names are looked up together, so a slow first answer leaves time for the second.
   const names = [...new Set([topic.title, topic.chapterTitle].filter(Boolean))];
-  const found = await Promise.all(names.map((name) => limited(resolveTopicContent(board, gradeLabel, topic.subject, name))));
+  // The lesson the page itself shows comes first: it is stored under the page's own title.
+  const [lesson, ...found] = await Promise.all([
+    limited(Promise.resolve().then(() => (deps.lesson || require('../curriculum/lessonText')).lessonByTitle(gradeLabel, topic.subject, [topic.title]))),
+    ...names.map((name) => limited(resolveTopicContent(board, gradeLabel, topic.subject, name))),
+  ]);
+  if (lesson) return { text: lesson.text, images: lesson.images.slice(0, 6).map((im) => ({ url: im.url, caption: clip(im.caption, 140) })), source: null };
   const c = found.find(Boolean) || await limited(closestPassages(topic, board, gradeLabel, deps));
   if (!c) return null;
   const text = [c.intro, ...(Array.isArray(c.body) ? c.body : [])].filter((x) => typeof x === 'string').join('\n').trim();

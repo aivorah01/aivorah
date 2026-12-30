@@ -27,7 +27,9 @@ export default function MyClassesScreen({ navigation }: any) {
   const email = user?.email || '';
   // B2C / independent account: no school link — show the connect bridge instead
   // of fetching a roster that will always be empty for them.
-  const isB2C = !user?.schoolId;
+  // A parent's school comes from their children, so the server decides for parents.
+  const isParent = user?.role === 'parent';
+  const isB2C = !user?.schoolId && !isParent;
   // Teachers get Home Classes + Teaching Classes (TeacherMyClasses); students and parents keep the homeroom list.
   const isTeacher = user?.role === 'teacher';
 
@@ -40,13 +42,13 @@ export default function MyClassesScreen({ navigation }: any) {
     setLoading(true);
     setError('');
     try {
-      setClasses(await fetchMyClasses());
+      setClasses(await fetchMyClasses(isParent));
     } catch (e: any) {
       setError(e?.message || 'Failed to load classes');
     } finally {
       setLoading(false);
     }
-  }, [email]);
+  }, [email, isParent]);
 
   useFocusEffect(useCallback(() => { if (!isB2C && !isTeacher) load(); }, [load, isB2C, isTeacher]));
 

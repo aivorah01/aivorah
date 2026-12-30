@@ -5,7 +5,7 @@ export type AttendanceStatus = 'present' | 'absent' | 'late' | 'excused';
 export type AttendanceClass = { grade: string; section: string; label?: string; code?: string; studentCount?: number };
 export type RosterStudent = { id: string; name: string; email?: string; identifier?: string | null; photoUrl?: string | null; status: AttendanceStatus | null; note?: string };
 export type AttendanceState = 'unmarked' | 'draft' | 'recorded' | 'submitted';
-export type AttendanceDay = { date: string; students: RosterStudent[]; version: number; state: AttendanceState; updatedAt: string | null; canCorrect: boolean };
+export type AttendanceDay = { date: string; students: RosterStudent[]; version: number; state: AttendanceState; updatedAt: string | null; canCorrect: boolean; noSectionCount?: number };
 export type AttendanceCounts = { present: number; absent: number; late: number; excused: number };
 export type AttendanceRecord = { date: string; studentId: string; name: string; identifier: string | null; status: AttendanceStatus };
 export type AttendanceRange = {
@@ -51,7 +51,7 @@ export async function fetchAttendanceDay(grade: string, section: string, date: s
       || (student.status !== null && !['present', 'absent', 'late', 'excused'].includes(student.status)))) {
     throw new Error('The attendance service returned an invalid roster. Try again.');
   }
-  return { date, students: data.students, version: data.version ?? 0, state: data.state ?? (data.students.some(s => s.status) ? 'recorded' : 'unmarked'), updatedAt: data.updatedAt ?? null, canCorrect: data.canCorrect ?? false };
+  return { date, students: data.students, version: data.version ?? 0, state: data.state ?? (data.students.some(s => s.status) ? 'recorded' : 'unmarked'), updatedAt: data.updatedAt ?? null, canCorrect: data.canCorrect ?? false, noSectionCount: data.noSectionCount ?? 0 };
 }
 
 export function saveClassAttendance(body: { grade: string; section: string; date: string; records: Record<string, AttendanceStatus> }) {

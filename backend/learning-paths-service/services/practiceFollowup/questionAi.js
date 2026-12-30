@@ -49,7 +49,7 @@ const fence = (tag, text) => `<${tag}>\n${clip(String(text || '').replace(/[<>]/
 function context({ grade, subject, topic, lessonText }) {
   const lesson = clip(lessonText, 5000);
   return `Student: ${grade || ''} ${subject || ''}. Topic: "${topic}".
-${lesson ? `LESSON TEXT (the only source of facts; no outside knowledge):\n"""\n${lesson}\n"""` : 'No lesson text: use only facts in the question and its correct answer.'}`;
+${lesson ? `LESSON TEXT (the only source of facts; no outside knowledge):\n"""\n${lesson}\n"""` : 'No lesson text: use only facts in the question and its correct answer, and well-known facts a student of this class learns.'}`;
 }
 
 // ── Explanations ────────────────────────────────────────────────────────
@@ -120,7 +120,7 @@ Do NOT ask any of these again, even reworded:
 ${[focus.question, ...avoid].slice(0, 25).map((q) => `- ${clip(q, 200)}`).join('\n')}
 ${workedExamples.length ? `Do not reuse these worked examples:\n${workedExamples.slice(0, 8).map((e) => `- ${clip(e, 200)}`).join('\n')}` : ''}
 
-Each question must be answerable from the lesson text and have exactly one correct answer. Mix types:
+Each question must be answerable from ${ctx.lessonText ? 'the lesson text' : 'what a student of this class learns about this topic'} and have exactly one correct answer. Mix types:
 - mcq: "question", "options" (3-4 short distinct options), "answer" (0-based index), "hint" (a small clue, not the answer), "solution" (1-2 sentences), "whyWrong" (option index -> one kind sentence), "keyIdea" (one sentence a correct explanation would mention).
 - fill_blank: "question" with ____ for the blank, "answers" (1-3 accepted answers, 1-4 words each), "hint", "solution", "wrongFeedback", "keyIdea".
 
@@ -128,7 +128,7 @@ Return: {"skillLabel": "the idea in max 6 words", "questions": [ ... ]}`;
 }
 
 function buildSolvePrompt(ctx, questions) {
-  return `Answer each question using only the lesson text. Reply with JSON only.
+  return `Answer each question using ${ctx.lessonText ? 'only the lesson text' : 'what a student of this class learns about this topic'}. Reply with JSON only.
 
 ${context(ctx)}
 

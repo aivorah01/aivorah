@@ -25,6 +25,8 @@ const {
   isIsoDate, weekBounds, buildStudentWeek, buildTeacherWeek, pickOption,
 } = require('../services/weekAtAGlance');
 
+const { viewRole } = require('../../shared/viewRole');
+
 const router = express.Router();
 
 function serverToday(tz) {
@@ -51,16 +53,17 @@ router.get('/', requireUser, async (req, res) => {
   if (parsed.error) return res.status(400).json({ error: parsed.error });
   const { tz, today, week } = parsed;
   const user = req.user;
-  const base = { role: user.role, week: { start: week.start, end: week.end, today } };
+  const role = viewRole(user, req.query);
+  const base = { role, week: { start: week.start, end: week.end, today } };
 
   try {
-    if (user.role === 'student') {
+    if (role === 'student') {
       const rows = await data.loadStudentRows(user, week);
       const built = buildStudentWeek({ student: user, rows, week, today, tz, viewer: 'student' });
       return res.json({ ...base, student: studentCard(user), ...built });
     }
 
-    if (user.role === 'parent') {
+    if (role === 'parent') {
       const children = await data.linkedChildren(user.email);
       const picked = pickOption(children, req.query.childId, (c) => c.id);
       if (!picked) return res.status(403).json({ error: 'That child is not linked to your account' });
@@ -72,7 +75,7 @@ router.get('/', requireUser, async (req, res) => {
       return res.json({ ...base, children: options, student: studentCard(child), ...built });
     }
 
-    if (user.role === 'teacher') {
+    if (role === 'teacher') {
       const { linked, classes } = await data.teacherClasses(user);
       const picked = pickOption(classes, req.query.classKey, (c) => c.key);
       if (!picked) return res.status(403).json({ error: 'That class is not one of yours' });

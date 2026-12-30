@@ -34,8 +34,26 @@ async function latestAnswers(studentId, pdfFile) {
   return out;
 }
 
-async function saveAnswer(row) {
-  const { error } = await supabase.from('chapter_exercise_answers').insert(row);
+// `chapter` is the chapter the answer belongs to. A chapter whose questions come from the question
+// bank has no row of its own, and answers must point at one (foreign key), so a held-back ('draft')
+// row is added the first time. Draft rows never reach students, and an existing row is left as it is.
+async function saveAnswer(row, chapter) {
+  let { error } = await supabase.from('chapter_exercise_answers').insert(row);
+  if (error?.code === '23503' && chapter) {
+    const pdf = String(row.pdf_file).toLowerCase();
+    const added = await supabase.from('chapter_exercises').upsert({
+      pdf_file: pdf,
+      curriculum: chapter.curriculum || 'CBSE',
+      grade: parseInt(String(chapter.grade ?? '').replace(/\D/g, ''), 10) || 0,
+      subject: chapter.subject || 'General',
+      book_code: chapter.book_code || pdf.replace(/\d{2}\.pdf$/, '').replace(/\.pdf$/, ''),
+      chapter_no: Number(chapter.chapter_no) > 0 ? Number(chapter.chapter_no) : 1,
+      chapter_title: chapter.chapter_title || null,
+      status: 'draft', source: 'manual',
+    }, { onConflict: 'pdf_file', ignoreDuplicates: true });
+    if (added.error) fail(added.error);
+    ({ error } = await supabase.from('chapter_exercise_answers').insert({ ...row, pdf_file: pdf }));
+  }
   if (error) fail(error);
 }
 
