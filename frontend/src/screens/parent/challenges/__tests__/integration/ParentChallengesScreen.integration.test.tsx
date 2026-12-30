@@ -192,7 +192,7 @@ describe('ParentChallengesScreen', () => {
     await waitFor(() => expect(screen.getByText('Class Leaderboard')).toBeTruthy());
 
     fireEvent.press(screen.getByText('Class Leaderboard'));
-    expect(navigation.navigate).toHaveBeenCalledWith('ParentLeaderboard');
+    expect(navigation.navigate).toHaveBeenCalledWith('ParentLeaderboard', { scope: 'grade' });
   });
 
   test('an already-assigned or completed challenge shows its status badge instead of the Assign button', async () => {

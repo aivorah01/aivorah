@@ -70,6 +70,13 @@ export function fmtHour12(hhmm: string): string {
 // previous day once converted). This was the "scheduled on the 23rd, saved
 // as the 22nd" bug — every caller here wants the calendar day the user is
 // actually looking at, not a UTC-shifted one.
+// '2026-12-31' -> '31 Dec'
+export function shortDay(iso: string): string {
+  const [, m, d] = String(iso || '').slice(0, 10).split('-').map(Number);
+  const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1];
+  return month && d ? `${d} ${month}` : iso;
+}
+
 export function dateISO(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');

@@ -19,6 +19,7 @@ import WeekGrid, { makeGridStyles, GRID_TIME_LABEL_WIDTH } from '../../component
 import { ScheduleTabsBar, useScheduleTab } from '../../features/week-at-a-glance/components/ScheduleTabs';
 import WeekAtAGlanceView from '../../features/week-at-a-glance/components/WeekAtAGlanceView';
 import TimetableScreen from '../../screens/shared/timetable/TimetableScreen';
+import { shortDay } from '../../screens/student/schedule/utils/dateHelpers';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 const DAYS_SHORT = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
@@ -232,7 +233,8 @@ export default function ParentScheduleScreen({ navigation, route }: any) {
       const dayFetches = weekDates.map(d =>
         fetch(`${SCHEDULE_SERVER_URL}/schedule?studentId=${child.id}&date=${d}`, { headers })
           .then(r => r.ok ? r.json() : [])
-          .then((evs: ScheduleEvent[]) => ({ date: d, events: evs }))
+          // Open work is also sent on the days before it is due; the calendar shows it on its own day only.
+          .then((evs: ScheduleEvent[]) => ({ date: d, events: evs.filter(e => !e.date || e.date === d) }))
           .catch(() => ({ date: d, events: [] }))
       );
       const [dlRes, monthRes, ...dayResults] = await Promise.all([
@@ -475,7 +477,7 @@ export default function ParentScheduleScreen({ navigation, route }: any) {
                     >
                       <Feather name={isCompleted ? 'check' : e.type === 'challenge' ? 'award' : 'flag'} size={11} color={chipTextCol} style={{ marginRight: 5, flexShrink: 0 }} />
                       <Text style={[g.allDayChipText, { color: chipTextCol, textDecorationLine: isCompleted ? 'line-through' : 'none' }]} numberOfLines={1}>
-                        {isMultiDay ? `Due ${e.date.slice(5)} · ` : ''}{e.title}
+                        {isMultiDay ? `Due ${shortDay(e.date)} · ` : ''}{e.title}
                       </Text>
                     </TouchableOpacity>
                   );
@@ -568,7 +570,7 @@ export default function ParentScheduleScreen({ navigation, route }: any) {
                   deadlines.map((d) => {
                     const urgent   = d.date === todayISO;
                     const dueColor = urgent || d.date < todayISO ? colors.accentRed : colors.accentYellow;
-                    const dueLabel = urgent ? 'Due Today' : d.date;
+                    const dueLabel = urgent ? 'Due Today' : shortDay(d.date);
                     return (
                       <View key={d.id} style={styles.deadlineItem}>
                         <View style={[styles.deadlineIcon, { backgroundColor: dueColor + '18' }]}>

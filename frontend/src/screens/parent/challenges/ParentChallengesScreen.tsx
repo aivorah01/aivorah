@@ -121,7 +121,7 @@ export default function ParentChallengesScreen({ navigation, route }: any) {
 
           <TouchableOpacity
             style={[styles.leaderCTA, { borderColor: colors.accentYellow + '40', backgroundColor: colors.accentYellow + '0C' }]}
-            onPress={() => navigation.navigate('ParentLeaderboard')}
+            onPress={() => navigation.navigate('ParentLeaderboard', { scope: 'grade' })}
             activeOpacity={0.8}
           >
             <Feather name="award" size={16} color={colors.accentYellow} />

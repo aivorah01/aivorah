@@ -39,7 +39,7 @@ function initials(name: string) {
   return name.split(' ').map((p: string) => p[0]).join('').slice(0, 2).toUpperCase();
 }
 
-export default function ParentLeaderboardScreen({ navigation }: any) {
+export default function ParentLeaderboardScreen({ navigation, route }: any) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { user } = useAuth();
@@ -52,6 +52,9 @@ export default function ParentLeaderboardScreen({ navigation }: any) {
   const [children, setChildren] = useState<Child[]>([]);
   const [selectedChildIdx, setSelectedChildIdx] = useState(0);
   const [tab, setTab] = useState<Scope>('school');
+  // "Class Leaderboard" opens this page on the child's own class.
+  const askedScope = route?.params?.scope;
+  useEffect(() => { if (askedScope === 'grade' || askedScope === 'school') setTab(askedScope); }, [askedScope]);
   const [childrenLoaded, setChildrenLoaded] = useState(false);
 
   const childIds = useMemo(() => new Set(children.map(c => c.id)), [children]);

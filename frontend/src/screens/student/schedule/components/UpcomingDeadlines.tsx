@@ -3,7 +3,7 @@ import { View, Text } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 import type { ScheduleEvent } from '../types';
-import { typeColors } from '../utils/dateHelpers';
+import { typeColors, shortDay } from '../utils/dateHelpers';
 
 interface Props {
   deadlines: ScheduleEvent[];
@@ -26,7 +26,7 @@ export default function UpcomingDeadlines({ deadlines, styles }: Props) {
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={styles.deadlineTitle}>{dl.title}</Text>
-              <Text style={[styles.deadlineDue, { color: accent }]}>Due {dl.date}</Text>
+              <Text style={[styles.deadlineDue, { color: accent }]}>Due {shortDay(dl.date)}</Text>
             </View>
           </View>
         );

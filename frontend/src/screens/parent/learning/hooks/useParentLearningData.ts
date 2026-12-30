@@ -60,12 +60,15 @@ export function useParentLearningData(parentEmail: string, targetChildId?: strin
       const [stats, report, subs] = await Promise.all([
         fetchStudentStats(child.id),
         fetchChildReport(parentEmail, child.id),
-        fetchCurriculumSubjects(childGrade, childCurriculum),
+        // The topic lists load right after the subjects, without waiting for the report.
+        fetchCurriculumSubjects(childGrade, childCurriculum).then((list) => {
+          setSubjects(list);
+          return withSyllabusTopics(list, childCurriculum, childGrade);
+        }),
       ]);
       setCompletedTopics(stats.completedTopics);
       setAnalyticsReport(report);
       setSubjects(subs);
-      setSubjects(await withSyllabusTopics(subs, childCurriculum, childGrade));
     } finally {
       setLoading(false);
       setRefreshing(false);

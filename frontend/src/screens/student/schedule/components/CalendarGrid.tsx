@@ -5,7 +5,7 @@ import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 import type { ScheduleEvent, DragPreview } from '../types';
 import WeekGrid, { makeGridStyles } from '../../../../components/schedule/WeekGrid';
-import { typeColors, calcEventTop, calcEventHeight, toTitleCase } from '../utils/dateHelpers';
+import { typeColors, calcEventTop, calcEventHeight, toTitleCase, shortDay } from '../utils/dateHelpers';
 
 interface Props {
   loading: boolean;
@@ -110,7 +110,7 @@ export default function CalendarGrid({
               style={{ marginRight: 5, flexShrink: 0 }}
             />
             <Text style={[g.allDayChipText, { color: chipTextCol, textDecorationLine: isCompleted ? 'line-through' : 'none' }]} numberOfLines={1}>
-              {isMultiDay ? `Due ${e.date.slice(5)} · ` : ''}{e.title}
+              {isMultiDay ? `Due ${shortDay(e.date)} · ` : ''}{e.title}
             </Text>
           </TouchableOpacity>
         );

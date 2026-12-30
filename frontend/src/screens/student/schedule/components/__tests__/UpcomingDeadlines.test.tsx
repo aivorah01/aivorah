@@ -18,7 +18,7 @@ describe('UpcomingDeadlines', () => {
   test('renders real deadline titles and due dates', async () => {
     await render(<UpcomingDeadlines deadlines={[dl({ title: 'Fractions Worksheet', date: '2026-04-22' })]} styles={{}} colors={colors} />);
     expect(screen.getByText('Fractions Worksheet')).toBeTruthy();
-    expect(screen.getByText('Due 2026-04-22')).toBeTruthy();
+    expect(screen.getByText('Due 22 Apr')).toBeTruthy();
   });
 
   test('caps the visible list at 6 items even when more are given', async () => {

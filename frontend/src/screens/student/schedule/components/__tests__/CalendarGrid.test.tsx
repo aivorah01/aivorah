@@ -105,7 +105,7 @@ describe('CalendarGrid — all-day lane', () => {
     await render(<CalendarGrid {...baseProps({
       eventsMap: { '2026-04-13': [ev({ startTime: '23:59', title: 'Long Assignment', date: '2026-04-13', startDate: '2026-04-10' })] },
     })} />);
-    expect(screen.getByText(/Due 04-13/)).toBeTruthy();
+    expect(screen.getByText(/Due 13 Apr/)).toBeTruthy();
   });
 
   test('pressing the empty all-day lane calls onAllDaySlotPress with the real day', async () => {

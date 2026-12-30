@@ -74,7 +74,7 @@ export type ParentDrawerParamList = {
   ParentLearning: { childId?: string } | undefined;
   ParentAssignments: undefined;
   ParentChallenges: undefined;
-  ParentLeaderboard: undefined;
+  ParentLeaderboard: { scope?: 'school' | 'grade' } | undefined;
   ParentProgress: { childId?: string } | undefined;
   ParentAIReports: undefined;
   ParentControls: undefined;
