@@ -243,7 +243,7 @@ describe('ParentChallengesScreen', () => {
     await waitFor(() => expect(screen.getByText('3 Days')).toBeTruthy());
 
     fireEvent.press(screen.getByText('3 Days'));
-    await waitFor(() => expect(screen.getByText(/Due: 2026-/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Due: 20\d\d-/)).toBeTruthy());
     fireEvent.press(screen.getByText('Assign'));
 
     await waitFor(() =>
