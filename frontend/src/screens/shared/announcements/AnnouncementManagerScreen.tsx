@@ -29,6 +29,7 @@ import {
   adminUploadAttachment, adminDraftAnnouncement, AnnouncementDraft,
 } from './services/announcementsApi';
 import { SEVERITY_LABEL, severityColor } from './utils/severity';
+import { dateTimeLabel } from '../../../utils/dateLabels';
 import { audienceLabel } from './utils/audience';
 import { displayStatus, DisplayStatus } from './utils/displayStatus';
 import { Announcement, AnnouncementAttachment } from './types';
@@ -217,9 +218,9 @@ export default function AnnouncementManagerScreen({ navigation, route }: any) {
                   </Text>
                   <Text style={styles.cardDates} numberOfLines={1}>
                     {shown === 'scheduled' && item.startsAt
-                      ? `Goes live ${toDateInput(item.startsAt)}`
-                      : `Created ${toDateInput(item.createdAt)}`}
-                    {item.expiresAt ? `  ·  ${shown === 'expired' ? 'Expired' : 'Expires'} ${toDateInput(item.expiresAt)}` : ''}
+                      ? `Goes live ${dateTimeLabel(item.startsAt)}`
+                      : `Created ${dateTimeLabel(item.createdAt)}`}
+                    {item.expiresAt ? `  ·  ${shown === 'expired' ? 'Expired' : 'Expires'} ${dateTimeLabel(item.expiresAt)}` : ''}
                   </Text>
                 </View>
                 <View style={styles.cardActions}>
