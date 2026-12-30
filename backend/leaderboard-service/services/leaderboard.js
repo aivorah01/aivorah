@@ -1,4 +1,5 @@
 const supabase = require('./supabase');
+const { isTestAccount } = require('../../shared/testAccounts');
 
 const PERIODS = new Set(['all', 'today', 'week', 'month', 'custom']);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -114,7 +115,7 @@ async function getPeriodLeaderboard({ range, allowedUsers, limit }) {
   if (!userMap) {
     const { data: users } = await supabase
       .from('users')
-      .select('id, name, grade')
+      .select('id, name, email, grade')
       .in('id', stats.map(s => s.student_id));
     userMap = {};
     (users ?? []).forEach(u => { userMap[u.id] = u; });
@@ -122,7 +123,7 @@ async function getPeriodLeaderboard({ range, allowedUsers, limit }) {
 
   // Highest XP in the period first; ties go to all-time XP, then name, so the
   // order is stable between refreshes.
-  const sorted = [...stats].sort((a, b) =>
+  const sorted = stats.filter(s => allowedUsers || !isTestAccount(userMap[s.student_id])).sort((a, b) =>
     (periodXP[b.student_id] || 0) - (periodXP[a.student_id] || 0)
     || (b.xp_points || 0) - (a.xp_points || 0)
     || String(userMap[a.student_id]?.name || '').localeCompare(String(userMap[b.student_id]?.name || '')));
@@ -151,7 +152,7 @@ async function getLeaderboard({
     // Scoped (parent) leaderboard: students matching ALL provided filters.
     let uq = supabase
       .from('users')
-      .select('id, name, grade, school, curriculum')
+      .select('id, name, email, grade, school, curriculum')
       .eq('role', 'student');
 
     if (gradeFilter.length > 0) uq = uq.in('grade', gradeFilter);
@@ -160,7 +161,7 @@ async function getLeaderboard({
 
     const { data: us } = await uq;
     allowedUsers = {};
-    (us || []).forEach(u => { allowedUsers[u.id] = u; });
+    (us || []).filter(u => !isTestAccount(u)).forEach(u => { allowedUsers[u.id] = u; });
   }
 
   if (teacherEmail) {
@@ -230,13 +231,14 @@ async function getLeaderboard({
     const ids = stats.map(s => s.student_id);
     const { data: users } = await supabase
       .from('users')
-      .select('id, name, grade')
+      .select('id, name, email, grade')
       .in('id', ids);
     userMap = {};
     (users ?? []).forEach(u => { userMap[u.id] = u; });
   }
 
-  return stats.map((s, i) => toEntry(s, userMap[s.student_id] ?? {}, i + 1, s.xp_points ?? 0));
+  const shown = allowedUsers ? stats : stats.filter(s => !isTestAccount(userMap[s.student_id]));
+  return shown.map((s, i) => toEntry(s, userMap[s.student_id] ?? {}, i + 1, s.xp_points ?? 0));
 }
 
 module.exports = { getLeaderboard, resolvePeriodRange };

@@ -75,7 +75,7 @@ function pageTopic(context, scope) {
     const exact = own.find((t) => same(t.title, title));
     if (exact) return exact;
   }
-  return { key: null, page: true, title, subject: subjectRaw || 'General', grade: scope.grade, chapterTitle };
+  return { key: null, page: true, title, subject: subjectRaw || 'General', grade: scope.grade, chapterTitle, curriculum: scope.curriculum || null };
 }
 const pageSource = (t) => [t.subject, t.chapterTitle, t.title].filter(Boolean).join(' · ');
 const sourceOf = (t) => (t?.key ? curriculum.sourceLabel(t) : t?.page ? pageSource(t) : null);

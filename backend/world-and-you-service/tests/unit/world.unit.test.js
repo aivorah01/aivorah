@@ -189,3 +189,12 @@ describe('pickEvents (child-safety filter)', () => {
     expect(picked.map((e) => e.year)).toEqual([1992, 1959]);
   });
 });
+
+test('a puzzle about a picture is not used: the page shows words only', async () => {
+  mockGroqCreate.mockResolvedValue(groqResponse(JSON.stringify({ challenges: [
+    { grade: 'Grade 1', question: 'How many apples are in the picture?', answer: '5' },
+    { grade: 'Grade 2', question: 'What has hands but cannot clap?', answer: 'A clock' },
+  ] })));
+  expect(JSON.stringify(await getWorldDaily('Grade 1', { now: NOW }))).not.toContain('picture');
+  expect((await getWorldDaily('Grade 2', { now: NOW })).funChallenge.answer).toBe('A clock');
+});

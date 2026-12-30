@@ -130,3 +130,25 @@ describe('model lessons are validated before they are spoken', () => {
     expect(checkInputSafety('explain LCM').safe).toBe(true);
   });
 });
+
+describe('curriculumContent: finding the lesson in the book', () => {
+  const { curriculumContent } = require('../../services/aiTeacher/question');
+  const topic = { page: true, title: 'Magic of three', chapterTitle: 'Number Play', subject: 'Mathematics', grade: 8, curriculum: 'CBSE' };
+  const ragWith = (score) => ({ retrieveCurriculumContext: jest.fn(async () => ({ context: 'Numbers divisible by 3…', sources: [{ score }], images: [] })) });
+
+  test('uses the chapter when the topic name is not in the book, with the own board', async () => {
+    const qdrant = { resolveTopicContent: jest.fn(async (b, g, s, name) => (name === 'Number Play' ? { intro: 'Chapter text', body: [] } : null)) };
+    const c = await curriculumContent({ ...topic, curriculum: 'ICSE' }, { qdrant, rag: ragWith(0.9) });
+    expect(c.text).toBe('Chapter text');
+    expect(qdrant.resolveTopicContent).toHaveBeenCalledWith('ICSE', 'Grade 8', 'Mathematics', 'Magic of three');
+  });
+  test('neither name in the book: the nearest passages, only when they are close', async () => {
+    const qdrant = { resolveTopicContent: jest.fn(async () => null) };
+    expect((await curriculumContent(topic, { qdrant, rag: ragWith(0.7) })).text).toContain('divisible by 3');
+    expect(await curriculumContent(topic, { qdrant, rag: ragWith(0.3) })).toBeNull();
+  });
+  test('a failing book store never breaks the answer', async () => {
+    const fail = async () => { throw new Error('down'); };
+    expect(await curriculumContent(topic, { qdrant: { resolveTopicContent: fail }, rag: { retrieveCurriculumContext: fail } })).toBeNull();
+  });
+});

@@ -3,6 +3,7 @@
 // Mounted at /school-access, NOT /school-admin: the caller is not an admin.
 const express = require('express');
 const router = express.Router();
+const { isTestSchool } = require('../../shared/testAccounts');
 const supabase = require('../services/supabase');
 const { verifyIdToken } = require('../services/firebaseToken');
 const { buildGradesSectionsView } = require('../services/academicStructure');
@@ -22,7 +23,7 @@ router.use(async (req, res, next) => {
 router.get('/schools', async (_req, res) => {
   const { data, error } = await supabase.from('schools').select('id, name').order('name');
   if (error) return res.status(500).json({ error: 'Could not load schools' });
-  res.json(data || []);
+  res.json((data || []).filter((s) => !isTestSchool(s)));
 });
 
 router.get('/structure', async (req, res) => {

@@ -1,5 +1,6 @@
 /** The people each role can message (GET /messages/contacts). */
 const supabase = require('./supabase');
+const { isTestAccount } = require('../../shared/testAccounts');
 
 const uniq = (list) => [...new Set(list.filter(Boolean))];
 const card = (user, role, context) => ({ id: user.id, name: user.name || user.email, email: user.email, role, context });
@@ -113,7 +114,8 @@ const BY_ROLE = { parent: forParent, teacher: forTeacher, school_admin: forSchoo
 async function contactsFor(me, role, verified) {
   const list = BY_ROLE[role] ? await BY_ROLE[role](me, verified) : [];
   const seen = new Set();
-  return list.filter((c) => c.email && !seen.has(c.email) && seen.add(c.email));
+  const hideTests = !isTestAccount(me);
+  return list.filter((c) => c.email && !(hideTests && isTestAccount(c)) && !seen.has(c.email) && seen.add(c.email));
 }
 
 module.exports = { contactsFor };

@@ -84,7 +84,7 @@ describe('data/gk-events.json', () => {
   const text = (e) => [e.event_name, e.description, e.why_special, e.how_celebrated, e.story, e.quote, ...e.facts].join(' ');
 
   test('every event has a name, a valid date and a description', () => {
-    expect(events.length).toBeGreaterThan(350);
+    expect(events.length).toBeGreaterThan(200);
     for (const e of events) {
       expect(e.event_name).toBeTruthy();
       expect(e.description).toBeTruthy();

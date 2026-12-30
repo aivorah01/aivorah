@@ -36,18 +36,35 @@ Return {"questions":[{"question":"...","answers":["the answer","an accepted vari
 async function curriculumContent(topic, deps = {}) {
   // Syllabus topics, and a Learning Paths page's own topic (looked up by its title).
   if (!topic?.key && !topic?.page) return null;
+  const board = topic.curriculum || 'CBSE';
+  const gradeLabel = `Grade ${topic.grade}`;
   const { resolveTopicContent } = deps.qdrant || require('../qdrant');
-  const timeout = new Promise((resolve) => setTimeout(() => resolve(null), deps.timeoutMs || 8000));
-  let c = null;
-  for (const name of [topic.title, topic.chapterTitle].filter(Boolean)) {
-    c = await Promise.race([resolveTopicContent('CBSE', `Grade ${topic.grade}`, topic.subject, name).catch(() => null), timeout]);
-    if (c) break;
-  }
+  const limited = (p) => {
+    let timer;
+    const late = new Promise((resolve) => { timer = setTimeout(() => resolve(null), deps.timeoutMs || 8000); });
+    return Promise.race([Promise.resolve(p).catch(() => null), late]).finally(() => clearTimeout(timer));
+  };
+  // Both names are looked up together, so a slow first answer leaves time for the second.
+  const names = [...new Set([topic.title, topic.chapterTitle].filter(Boolean))];
+  const found = await Promise.all(names.map((name) => limited(resolveTopicContent(board, gradeLabel, topic.subject, name))));
+  const c = found.find(Boolean) || await limited(closestPassages(topic, board, gradeLabel, deps));
   if (!c) return null;
   const text = [c.intro, ...(Array.isArray(c.body) ? c.body : [])].filter((x) => typeof x === 'string').join('\n').trim();
   const images = (Array.isArray(c.images) ? c.images : []).filter((im) => im && /^https:\/\//.test(im.url || '')).slice(0, 6)
     .map((im) => ({ url: im.url, caption: clip(im.caption || im.description || '', 140) }));
   return text || images.length ? { text, images, source: c.sourceReference || null } : null;
+}
+
+// The book often files a lesson under a slightly different name than the page
+// shows. Then the nearest passages of the same class and subject are used, but
+// only when they are clearly about this topic.
+const CLOSE_ENOUGH = 0.5;
+async function closestPassages(topic, curriculum, grade, deps = {}) {
+  const { retrieveCurriculumContext } = deps.rag || require('../../../ai-coach-service/services/rag');
+  const question = [topic.title, topic.chapterTitle].filter(Boolean).join(' - ');
+  const found = await retrieveCurriculumContext({ question, curriculum, grade, subject: topic.subject, maxSources: 5 });
+  if (!found?.context || !(found.sources || []).some((s) => s.score >= CLOSE_ENOUGH)) return null;
+  return { intro: found.context, body: [], images: found.images || [], sourceReference: null };
 }
 
 module.exports = { generateQuestion, curriculumContent };

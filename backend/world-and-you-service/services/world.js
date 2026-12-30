@@ -75,6 +75,9 @@ function parseJSONObject(raw) {
   return JSON.parse(match[0]);
 }
 
+// The page shows words only, so a puzzle about "the picture" can't be answered.
+const NEEDS_PICTURE = /\b(pictures?|images?|photos?|drawings?|diagrams?|figures?|shown|look at (this|these|the)|(see|given) (below|above|here))\b/i;
+
 const gradesOf = (band) => ALL_GRADES.filter((g) => gradeBand(g) === band);
 
 // One puzzle for each grade: { 'Grade 3': { question, answer }, ... }. A grade
@@ -85,12 +88,12 @@ async function generateChallenges(grades) {
     role: 'user',
     content: `You are Ms. Zara, a warm teacher. Write ONE thinking question with its answer for EACH of these grades:
 ${lines.join('\n')}
-Every grade gets a different question. Do not mention any age or grade in a question. Make sure each answer is correct.
+Every grade gets a different question. The children see only your words: never refer to a picture, a drawing or anything shown. Do not mention any age or grade in a question. Make sure each answer is correct.
 Respond ONLY with JSON, one entry per grade: {"challenges":[{"grade":"${grades[0]}","question":"...","answer":"..."}]}`,
   }], { temperature: 0.7, maxTokens: 400 + 250 * grades.length });
   const found = {};
   for (const c of parseJSONObject(raw).challenges || []) {
-    if (grades.includes(c?.grade) && c.question && c.answer) found[c.grade] = { question: String(c.question), answer: String(c.answer) };
+    if (grades.includes(c?.grade) && c.question && c.answer && !NEEDS_PICTURE.test(c.question)) found[c.grade] = { question: String(c.question), answer: String(c.answer) };
   }
   if (!Object.keys(found).length) throw new Error('No usable challenge in the AI reply');
   return found;

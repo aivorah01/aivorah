@@ -45,21 +45,6 @@
     "full_text": "Mannam Jayanthi. The birth anniversary of Sri Narayana Guru's disciple, Mannam, a great social reformer from Kerala. Mannam worked for the upliftment of backward communities in Kerala and promoted education and social equality. Kerala is known for its high literacy rate, and social reformers like Mannam played a big role in making education accessible to all communities."
   },
   {
-    "description": "An alternate observance to promote science awareness in India.",
-    "why_special": "Science helps us understand the world — from how plants grow to how rockets fly to space!",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India has made amazing achievements in science: we landed on the Moon (Chandrayaan), Mars (Mangalyaan), and have one of the largest scientific communities in the world."
-    ],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "January",
-    "day": 3,
-    "date": "01-03",
-    "full_text": "National Science Day (alternate). An alternate observance to promote science awareness in India. Science helps us understand the world — from how plants grow to how rockets fly to space! India has made amazing achievements in science: we landed on the Moon (Chandrayaan), Mars (Mangalyaan), and have one of the largest scientific communities in the world."
-  },
-  {
     "description": "Celebrated on the birthday of Louis Braille (1809–1852), who invented the Braille system — a way of reading and writing using raised dots that blind people can feel with their fingers.",
     "why_special": "Before Braille, blind people had very few ways to read and write. Louis Braille's invention gave them independence and access to knowledge. How does Braille work? Each letter is made of a pattern of 6 dots (2 columns of 3 dots). By feeling the pattern, blind people can read books, write letters, and even use computers!",
     "how_celebrated": "",
@@ -73,21 +58,6 @@
     "day": 4,
     "date": "01-04",
     "full_text": "World Braille Day. Celebrated on the birthday of Louis Braille (1809–1852), who invented the Braille system — a way of reading and writing using raised dots that blind people can feel with their fingers. Before Braille, blind people had very few ways to read and write. Louis Braille's invention gave them independence and access to knowledge. How does Braille work? Each letter is made of a pattern of 6 dots (2 columns of 3 dots). By feeling the pattern, blind people can read books, write letters, and even use computers! Louis Braille invented this system when he was just 15 years old! He himself became blind at age 3 after an accident in his father's workshop. His invention has helped millions of blind people worldwide."
-  },
-  {
-    "description": "The Festival of Colours — one of the most joyful festivals in India. It celebrates the victory of good over evil and the arrival of spring.",
-    "why_special": "People throw coloured powders (gulal) and water at each other, dance, sing, and eat sweet treats like gujiya and thandai.",
-    "how_celebrated": "",
-    "story": "Holi is based on the story of Prahlad and Holika. Prahlad was a devotee of Lord Vishnu. His evil aunt Holika tried to burn him, but Prahlad was saved by divine power, and Holika was burned instead. That's why we light a bonfire (Holika Dahan) the night before Holi.",
-    "facts": [
-      "Holi is also known as the \"Festival of Love\" because it brings people together regardless of age, caste, or status. Everyone plays together in the colours!"
-    ],
-    "quote": "",
-    "event_name": "Holi (sometimes)",
-    "month": "January",
-    "day": 4,
-    "date": "01-04",
-    "full_text": "Holi (sometimes). The Festival of Colours — one of the most joyful festivals in India. It celebrates the victory of good over evil and the arrival of spring. People throw coloured powders (gulal) and water at each other, dance, sing, and eat sweet treats like gujiya and thandai. Holi is based on the story of Prahlad and Holika. Prahlad was a devotee of Lord Vishnu. His evil aunt Holika tried to burn him, but Prahlad was saved by divine power, and Holika was burned instead. That's why we light a bonfire (Holika Dahan) the night before Holi. Holi is also known as the \"Festival of Love\" because it brings people together regardless of age, caste, or status. Everyone plays together in the colours!"
   },
   {
     "description": "A day to raise awareness about bird conservation in India.",
@@ -270,66 +240,6 @@
     "full_text": "Pongal. A four-day Tamil harvest festival celebrated in Tamil Nadu and by Tamils worldwide. It thanks the Sun God, nature, and cattle for a bountiful harvest. The Four Days: 1. Bhogi Pongal — Old items are discarded, and new ones are welcomed. 2. Surya Pongal — The main day; people cook the first rice of the harvest and offer it to the Sun God. 3. Mattu Pongal — Cattle (cows and bulls) are honoured for their role in farming. 4. Kaanum Pongal — Families visit each other and enjoy outings. The word \"Pongal\" means \"to overflow.\" The dish is made by boiling new rice with milk and jaggery until it overflows, symbolising prosperity and abundance."
   },
   {
-    "description": "A day to remember and support poor and vulnerable people around the world.",
-    "why_special": "It reminds us to be compassionate and help those who are less fortunate.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "According to the World Bank, over 700 million people live in extreme poverty (less than $2.15 a day). This day encourages governments and individuals to work towards reducing poverty."
-    ],
-    "quote": "",
-    "event_name": "World Day of the Poor",
-    "month": "January",
-    "day": 16,
-    "date": "01-16",
-    "full_text": "World Day of the Poor. A day to remember and support poor and vulnerable people around the world. It reminds us to be compassionate and help those who are less fortunate. According to the World Bank, over 700 million people live in extreme poverty (less than $2.15 a day). This day encourages governments and individuals to work towards reducing poverty."
-  },
-  {
-    "description": "A day to promote understanding and unity among all religions of the world.",
-    "why_special": "India is a secular country with people of many religions — Hindu, Muslim, Christian, Sikh, Buddhist, Jain, and more. This day teaches us to respect all faiths.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The Baha'i Faith started World Religion Day. It believes that all major religions come from the same divine source and teach similar values like love, peace, and kindness."
-    ],
-    "quote": "",
-    "event_name": "World Religion Day",
-    "month": "January",
-    "day": 17,
-    "date": "01-17",
-    "full_text": "World Religion Day. A day to promote understanding and unity among all religions of the world. India is a secular country with people of many religions — Hindu, Muslim, Christian, Sikh, Buddhist, Jain, and more. This day teaches us to respect all faiths. The Baha'i Faith started World Religion Day. It believes that all major religions come from the same divine source and teach similar values like love, peace, and kindness."
-  },
-  {
-    "description": "A day to recognise the work of customs officers who protect national borders.",
-    "why_special": "Customs officers check goods coming into and going out of a country, collect taxes, and prevent illegal trade.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "In India, the Central Board of Indirect Taxes and Customs (CBIC) manages customs. They play a key role in preventing smuggling of drugs, weapons, and counterfeit goods."
-    ],
-    "quote": "",
-    "event_name": "World Customs Day",
-    "month": "January",
-    "day": 18,
-    "date": "01-18",
-    "full_text": "World Customs Day. A day to recognise the work of customs officers who protect national borders. Customs officers check goods coming into and going out of a country, collect taxes, and prevent illegal trade. In India, the Central Board of Indirect Taxes and Customs (CBIC) manages customs. They play a key role in preventing smuggling of drugs, weapons, and counterfeit goods."
-  },
-  {
-    "description": "A day to honour veterans — soldiers who have served in wars and armed forces.",
-    "why_special": "Veterans sacrificed their youth, health, and sometimes even their lives to protect their countries.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "In India, we honour veterans on Armed Forces Flag Day (December 7) and Kargil Vijay Diwas (July 26). The Indian Legion fought in many wars including World War I and World War II."
-    ],
-    "quote": "",
-    "event_name": "World War Veterans Day",
-    "month": "January",
-    "day": 19,
-    "date": "01-19",
-    "full_text": "World War Veterans Day. A day to honour veterans — soldiers who have served in wars and armed forces. Veterans sacrificed their youth, health, and sometimes even their lives to protect their countries. In India, we honour veterans on Armed Forces Flag Day (December 7) and Kargil Vijay Diwas (July 26). The Indian Legion fought in many wars including World War I and World War II."
-  },
-  {
     "description": "A fun day to learn about penguins and their conservation.",
     "why_special": "Penguins are adorable, flightless birds that live in the Southern Hemisphere, especially Antarctica.",
     "how_celebrated": "",
@@ -343,36 +253,6 @@
     "day": 20,
     "date": "01-20",
     "full_text": "Penguin Awareness Day. A fun day to learn about penguins and their conservation. Penguins are adorable, flightless birds that live in the Southern Hemisphere, especially Antarctica. There are 18 species of penguins. The Emperor Penguin is the largest (up to 45 inches tall), and the Little Blue Penguin is the smallest (about 16 inches). Penguins can swim up to 22 mph but cannot fly. They huddle together in groups to stay warm in the freezing Antarctic cold!"
-  },
-  {
-    "description": "A day to encourage start-ups (new businesses) and innovation in India.",
-    "why_special": "Start-ups create jobs, bring new ideas, and boost India's economy. India is now the third-largest start-up ecosystem in the world.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Famous Indian start-ups include Flipkart, Paytm, Zomato, Ola, and Byju's. Many were founded by young entrepreneurs who started with a small idea and grew it into a big company."
-    ],
-    "quote": "",
-    "event_name": "National Start-up Day",
-    "month": "January",
-    "day": 21,
-    "date": "01-21",
-    "full_text": "National Start-up Day. A day to encourage start-ups (new businesses) and innovation in India. Start-ups create jobs, bring new ideas, and boost India's economy. India is now the third-largest start-up ecosystem in the world. Famous Indian start-ups include Flipkart, Paytm, Zomato, Ola, and Byju's. Many were founded by young entrepreneurs who started with a small idea and grew it into a big company."
-  },
-  {
-    "description": "A day to learn about protecting personal information online.",
-    "why_special": "In the digital age, our data (photos, messages, passwords, bank details) can be stolen by hackers. This day teaches us how to stay safe.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Data Privacy Day started in 2007. Simple tips: use strong passwords, don't share personal info with strangers, and log out of public computers. India's Digital Personal Data Protection Act (2023) protects citizens' data."
-    ],
-    "quote": "",
-    "event_name": "National Data Privacy Day",
-    "month": "January",
-    "day": 22,
-    "date": "01-22",
-    "full_text": "National Data Privacy Day. A day to learn about protecting personal information online. In the digital age, our data (photos, messages, passwords, bank details) can be stolen by hackers. This day teaches us how to stay safe. Data Privacy Day started in 2007. Simple tips: use strong passwords, don't share personal info with strangers, and log out of public computers. India's Digital Personal Data Protection Act (2023) protects citizens' data."
   },
   {
     "description": "The birthday of Netaji Subhas Chandra Bose (1897–1945), a brave freedom fighter.",
@@ -499,7 +379,7 @@
   },
   {
     "description": "A day to learn about protecting personal information online.",
-    "why_special": "Also observed on January 22. In the digital age, our data (photos, messages, passwords, bank details) can be stolen by hackers. This day teaches us how to stay safe.",
+    "why_special": "In the digital age, our data (photos, messages, passwords, bank details) can be stolen by hackers. This day teaches us how to stay safe.",
     "how_celebrated": "",
     "story": "",
     "facts": [
@@ -510,7 +390,7 @@
     "month": "January",
     "day": 28,
     "date": "01-28",
-    "full_text": "Data Protection Day. A day to learn about protecting personal information online. Also observed on January 22. In the digital age, our data (photos, messages, passwords, bank details) can be stolen by hackers. This day teaches us how to stay safe. India's Personal Data Protection Bill aims to give citizens control over their digital data."
+    "full_text": "Data Protection Day. A day to learn about protecting personal information online. In the digital age, our data (photos, messages, passwords, bank details) can be stolen by hackers. This day teaches us how to stay safe. India's Personal Data Protection Bill aims to give citizens control over their digital data."
   },
   {
     "description": "Marks the day Field Marshal K.M. Cariappa took over as the first Indian Commander-in-Chief of the Indian Army (1949).",
@@ -526,21 +406,6 @@
     "day": 28,
     "date": "01-28",
     "full_text": "K.M. Cariappa Day. Marks the day Field Marshal K.M. Cariappa took over as the first Indian Commander-in-Chief of the Indian Army (1949). K.M. Cariappa was one of the first two Field Marshals of India (the highest rank). He was known for his leadership during the 1947 Indo-Pak war."
-  },
-  {
-    "description": "A week-long campaign to raise awareness about wildlife conservation in India.",
-    "why_special": "India is home to many endangered species — Bengal tiger, Indian elephant, one-horned rhinoceros, snow leopard, and more.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India has Project Tiger (launched 1973) to protect tigers. Thanks to conservation, the tiger population has increased from 1,411 (2006) to 2,967 (2022). India is home to 70% of the world's wild tigers."
-    ],
-    "quote": "",
-    "event_name": "National Wildlife Week (starts)",
-    "month": "January",
-    "day": 29,
-    "date": "01-29",
-    "full_text": "National Wildlife Week (starts). A week-long campaign to raise awareness about wildlife conservation in India. India is home to many endangered species — Bengal tiger, Indian elephant, one-horned rhinoceros, snow leopard, and more. India has Project Tiger (launched 1973) to protect tigers. Thanks to conservation, the tiger population has increased from 1,411 (2006) to 2,967 (2022). India is home to 70% of the world's wild tigers."
   },
   {
     "description": "The death anniversary of Mahatma Gandhi (1869–1948), the Father of the Nation.",
@@ -578,14 +443,14 @@
     "how_celebrated": "",
     "story": "",
     "facts": [
-      "Each zebra has a unique stripe pattern — like a fingerprint! No two zebras have the same stripes. Zebras sleep standing up so they can run quickly if a predator attacks. FEBRUARY (28/29 Days) — The Month of Love and Science February is a short but special month. It brings National Science Day, Valentine's Day, and many awareness days. Let's explore each day."
+      "Each zebra has a unique stripe pattern — like a fingerprint! No two zebras have the same stripes. Zebras sleep standing up so they can run quickly if a predator attacks."
     ],
     "quote": "",
     "event_name": "International Zebra Day",
     "month": "January",
     "day": 31,
     "date": "01-31",
-    "full_text": "International Zebra Day. A day to raise awareness about zebra conservation. Zebras are beautiful striped animals native to Africa. Some species are endangered. Each zebra has a unique stripe pattern — like a fingerprint! No two zebras have the same stripes. Zebras sleep standing up so they can run quickly if a predator attacks. FEBRUARY (28/29 Days) — The Month of Love and Science February is a short but special month. It brings National Science Day, Valentine's Day, and many awareness days. Let's explore each day."
+    "full_text": "International Zebra Day. A day to raise awareness about zebra conservation. Zebras are beautiful striped animals native to Africa. Some species are endangered. Each zebra has a unique stripe pattern — like a fingerprint! No two zebras have the same stripes. Zebras sleep standing up so they can run quickly if a predator attacks."
   },
   {
     "description": "Celebrates the formation of the Indian Coast Guard in 1977.",
@@ -618,21 +483,6 @@
     "full_text": "World Wetlands Day. A day to raise awareness about wetlands (swamps, marshes, lakes) and their importance. Wetlands are home to millions of birds, fish, and plants. They also protect against floods and clean water. The Ramsar Convention (1971) is an international treaty for wetland conservation. India has over 80 Ramsar sites including Chilika Lake (Odisha) and Keoladeo National Park (Rajasthan)."
   },
   {
-    "description": "A day to give deworming medicine to children to prevent intestinal worm infections.",
-    "why_special": "Worm infections are common in children and can cause malnutrition and poor growth.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's National Deworming Day was launched in 2015. Over 270 million children are given deworming tablets twice a year in schools."
-    ],
-    "quote": "",
-    "event_name": "National Deworming Day (alternate)",
-    "month": "February",
-    "day": 3,
-    "date": "02-03",
-    "full_text": "National Deworming Day (alternate). A day to give deworming medicine to children to prevent intestinal worm infections. Worm infections are common in children and can cause malnutrition and poor growth. India's National Deworming Day was launched in 2015. Over 270 million children are given deworming tablets twice a year in schools."
-  },
-  {
     "description": "A global day to raise awareness about cancer and support those affected.",
     "why_special": "Cancer is one of the leading causes of death worldwide. Early detection and treatment can save lives.",
     "how_celebrated": "",
@@ -648,21 +498,6 @@
     "full_text": "World Cancer Day. A global day to raise awareness about cancer and support those affected. Cancer is one of the leading causes of death worldwide. Early detection and treatment can save lives. About 1 in 9 people will develop cancer in their lifetime. India sees over 1.5 million new cancer cases each year. Awareness and screening can help catch it early."
   },
   {
-    "description": "The birthday of Sant Ravidas (1377–1520), a great saint, poet, and social reformer.",
-    "why_special": "Ravidas ji taught equality, love, and devotion to God. He challenged the caste system and believed everyone is equal.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Sant Ravidas was born in a leather-worker family (considered lower caste at that time). His devotional songs (bhajans) are part of the Guru Granth Sahib (Sikh holy book). His followers celebrate with processions and prayers."
-    ],
-    "quote": "",
-    "event_name": "Sant Ravidas Jayanti",
-    "month": "February",
-    "day": 5,
-    "date": "02-05",
-    "full_text": "Sant Ravidas Jayanti. The birthday of Sant Ravidas (1377–1520), a great saint, poet, and social reformer. Ravidas ji taught equality, love, and devotion to God. He challenged the caste system and believed everyone is equal. Sant Ravidas was born in a leather-worker family (considered lower caste at that time). His devotional songs (bhajans) are part of the Guru Granth Sahib (Sikh holy book). His followers celebrate with processions and prayers."
-  },
-  {
     "description": "A day to end Female Genital Mutilation (FGM) — a harmful practice affecting girls in some cultures.",
     "why_special": "FGM is a violation of human rights and causes severe health problems.",
     "how_celebrated": "",
@@ -676,51 +511,6 @@
     "day": 6,
     "date": "02-06",
     "full_text": "Zero Tolerance to FGM Day. A day to end Female Genital Mutilation (FGM) — a harmful practice affecting girls in some cultures. FGM is a violation of human rights and causes severe health problems. Over 200 million girls and women worldwide have undergone FGM. The UN designated this day in 2015 to end the practice by 2030."
-  },
-  {
-    "description": "Celebrates radio as a powerful medium for information and entertainment.",
-    "why_special": "Radio reaches even the remotest areas where TV and internet cannot.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Radio was invented by Guglielmo Marconi in 1895. In India, All India Radio (Akashvani) started in 1927 and is one of the largest radio networks in the world."
-    ],
-    "quote": "",
-    "event_name": "World Radio Day (alternate)",
-    "month": "February",
-    "day": 7,
-    "date": "02-07",
-    "full_text": "World Radio Day (alternate). Celebrates radio as a powerful medium for information and entertainment. Radio reaches even the remotest areas where TV and internet cannot. Radio was invented by Guglielmo Marconi in 1895. In India, All India Radio (Akashvani) started in 1927 and is one of the largest radio networks in the world."
-  },
-  {
-    "description": "A day to promote safe and responsible use of the internet.",
-    "why_special": "The internet is amazing but can be dangerous — cyberbullying, scams, and inappropriate content exist.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Safer Internet Day started in 2004. Tips: don't share passwords, be careful what you post, and talk to an adult if something online makes you uncomfortable."
-    ],
-    "quote": "",
-    "event_name": "Safer Internet Day",
-    "month": "February",
-    "day": 8,
-    "date": "02-08",
-    "full_text": "Safer Internet Day. A day to promote safe and responsible use of the internet. The internet is amazing but can be dangerous — cyberbullying, scams, and inappropriate content exist. Safer Internet Day started in 2004. Tips: don't share passwords, be careful what you post, and talk to an adult if something online makes you uncomfortable."
-  },
-  {
-    "description": "A day to give deworming medicine to children to prevent intestinal worm infections.",
-    "why_special": "Also observed on February 3. Worm infections are common in children and can cause malnutrition and poor growth.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Deworming improves children's health, attendance, and academic performance."
-    ],
-    "quote": "",
-    "event_name": "National Deworming Day",
-    "month": "February",
-    "day": 9,
-    "date": "02-09",
-    "full_text": "National Deworming Day. A day to give deworming medicine to children to prevent intestinal worm infections. Also observed on February 3. Worm infections are common in children and can cause malnutrition and poor growth. Deworming improves children's health, attendance, and academic performance."
   },
   {
     "description": "A day to celebrate pulses (dal, chana, rajma, lentils) — protein-rich foods.",
@@ -811,36 +601,6 @@
     "day": 14,
     "date": "02-14",
     "full_text": "Valentine's Day. A day to express love and affection for family, friends, and partners. It's a day to show appreciation for the people you care about. Valentine's Day is named after Saint Valentine, a Roman priest who was executed on February 14, 269 AD. He secretly married couples against the emperor's orders. In India, Valentine's Week runs from Feb 7 (Rose Day) to Feb 14 (Valentine's Day), with each day having a theme: Propose Day, Chocolate Day, Teddy Day, etc."
-  },
-  {
-    "description": "A Hindu festival dedicated to Lord Shiva. \"Maha Shivaratri\" means \"The Great Night of Shiva.\"",
-    "why_special": "Devotees fast, pray, and stay awake all night (Jagaran) chanting \"Om Namah Shivaya.\"",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Maha Shivaratri falls on the 13th night/14th day of the Hindu month of Phalguna. Lord Shiva is one of the Hindu Trinity (Brahma, Vishnu, Shiva) — the destroyer of evil."
-    ],
-    "quote": "",
-    "event_name": "Maha Shivaratri (sometimes)",
-    "month": "February",
-    "day": 15,
-    "date": "02-15",
-    "full_text": "Maha Shivaratri (sometimes). A Hindu festival dedicated to Lord Shiva. \"Maha Shivaratri\" means \"The Great Night of Shiva.\" Devotees fast, pray, and stay awake all night (Jagaran) chanting \"Om Namah Shivaya.\" Maha Shivaratri falls on the 13th night/14th day of the Hindu month of Phalguna. Lord Shiva is one of the Hindu Trinity (Brahma, Vishnu, Shiva) — the destroyer of evil."
-  },
-  {
-    "description": "A week to promote harmony between all religions.",
-    "why_special": "It encourages people of different faiths to live together in peace.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "This week was proclaimed by the UN in 2010. It starts on the first Sunday of February."
-    ],
-    "quote": "",
-    "event_name": "World Interfaith Harmony Week (ends)",
-    "month": "February",
-    "day": 16,
-    "date": "02-16",
-    "full_text": "World Interfaith Harmony Week (ends). A week to promote harmony between all religions. It encourages people of different faiths to live together in peace. This week was proclaimed by the UN in 2010. It starts on the first Sunday of February."
   },
   {
     "description": "A day to make tourism strong and sustainable even during crises.",
@@ -961,36 +721,6 @@
     "day": 24,
     "date": "02-24",
     "full_text": "Central Excise Day. Marks the formation of the Central Board of Excise and Customs in 1944. The Excise Department collects taxes on goods produced in India, which funds development. Excise duty is a tax on goods manufactured within the country. It's now part of the GST (Goods and Services Tax) system."
-  },
-  {
-    "description": "A day to promote community development — improving the lives of people in local communities.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Community development includes building schools, hospitals, roads, and providing clean water and electricity."
-    ],
-    "quote": "",
-    "event_name": "World Community Development Day",
-    "month": "February",
-    "day": 25,
-    "date": "02-25",
-    "full_text": "World Community Development Day. A day to promote community development — improving the lives of people in local communities. Community development includes building schools, hospitals, roads, and providing clean water and electricity."
-  },
-  {
-    "description": "A day to promote tolerance — accepting and respecting differences.",
-    "why_special": "India is a land of diversity. Tolerance helps us live together in harmony.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The UN declared 1995 as the International Year for Tolerance. Tolerance means respecting others' opinions, religions, and cultures even if they differ from yours."
-    ],
-    "quote": "",
-    "event_name": "International Day for Tolerance",
-    "month": "February",
-    "day": 26,
-    "date": "02-26",
-    "full_text": "International Day for Tolerance. A day to promote tolerance — accepting and respecting differences. India is a land of diversity. Tolerance helps us live together in harmony. The UN declared 1995 as the International Year for Tolerance. Tolerance means respecting others' opinions, religions, and cultures even if they differ from yours."
   },
   {
     "description": "A day to appreciate Non-Governmental Organizations (NGOs) that help the poor and needy.",
@@ -1131,22 +861,6 @@
     "full_text": "National Safety Day. A day to raise awareness about safety at home, school, workplace, and on the road. Accidents are a leading cause of death. Safety awareness can save lives. The National Safety Council started this day in 1966. Safety rules include wearing helmets, seatbelts, following traffic signals, and being careful with fire and electricity."
   },
   {
-    "description": "Maha Shivaratri The \"Great Night of Shiva\" — a Hindu festival dedicated to Lord Shiva. A day to promote disarmament (reducing weapons) and prevent the spread of nuclear weapons.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Devotees observe a fast and chant prayers throughout the night. International Day for Disarmament and Non-Proliferation",
-      "There are about 12,500 nuclear warheads in the world. Reducing them is essential for global peace."
-    ],
-    "quote": "",
-    "event_name": "Maha Shivaratri / Disarmament Day",
-    "month": "March",
-    "day": 5,
-    "date": "03-05",
-    "full_text": "Maha Shivaratri / Disarmament Day. Maha Shivaratri The \"Great Night of Shiva\" — a Hindu festival dedicated to Lord Shiva. A day to promote disarmament (reducing weapons) and prevent the spread of nuclear weapons. Devotees observe a fast and chant prayers throughout the night. International Day for Disarmament and Non-Proliferation There are about 12,500 nuclear warheads in the world. Reducing them is essential for global peace."
-  },
-  {
     "description": "A global day to celebrate women's achievements and fight for gender equality.",
     "why_special": "Women have fought for their rights — to vote, to work, to be educated, and to be treated equally. This day honours their struggle and success.",
     "how_celebrated": "",
@@ -1165,21 +879,6 @@
     "full_text": "International Women's Day. A global day to celebrate women's achievements and fight for gender equality. Women have fought for their rights — to vote, to work, to be educated, and to be treated equally. This day honours their struggle and success. The day originated from labour movements in the early 1900s. In 1908, 15,000 women marched in New York demanding shorter hours, better pay, and voting rights. In 1911, the first International Women's Day was celebrated. The colour purple represents justice and dignity, green represents hope, and white represents purity (though purity is now debated). India's first woman Prime Minister was Indira Gandhi (1980). Sarojini Naidu was the first Indian woman to be the President of the Indian National Congress. Every year has a theme (e.g., \"Invest in Women,\" \"Break the Bias\")."
   },
   {
-    "description": "A day to encourage people to quit smoking.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Smoking causes cancer, heart disease, and lung problems. About 8 million people die from smoking each year worldwide."
-    ],
-    "quote": "",
-    "event_name": "No Smoking Day (2nd Wednesday)",
-    "month": "March",
-    "day": 9,
-    "date": "03-09",
-    "full_text": "No Smoking Day (2nd Wednesday). A day to encourage people to quit smoking. Smoking causes cancer, heart disease, and lung problems. About 8 million people die from smoking each year worldwide."
-  },
-  {
     "description": "Marks the raising of the Central Industrial Security Force (CISF) in 1969.",
     "why_special": "CISF guards important places like airports, metro rails, nuclear plants, and PSUs.",
     "how_celebrated": "",
@@ -1193,51 +892,6 @@
     "day": 10,
     "date": "03-10",
     "full_text": "CISF Raising Day. Marks the raising of the Central Industrial Security Force (CISF) in 1969. CISF guards important places like airports, metro rails, nuclear plants, and PSUs. CISF also provides security to the Delhi Metro and Indira Gandhi International Airport."
-  },
-  {
-    "description": "A day to raise awareness about kidney health and prevent kidney disease.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Your two kidneys filter about 180 litres of blood every day! Drink plenty of water and eat healthy to keep them working well."
-    ],
-    "quote": "",
-    "event_name": "World Kidney Day",
-    "month": "March",
-    "day": 11,
-    "date": "03-11",
-    "full_text": "World Kidney Day. A day to raise awareness about kidney health and prevent kidney disease. Your two kidneys filter about 180 litres of blood every day! Drink plenty of water and eat healthy to keep them working well."
-  },
-  {
-    "description": "Promotes vaccination to prevent diseases like polio, measles, and tetanus.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India was declared polio-free in 2014 after a massive vaccination campaign. Vaccines have saved millions of lives."
-    ],
-    "quote": "",
-    "event_name": "National Vaccination Day (alternate)",
-    "month": "March",
-    "day": 12,
-    "date": "03-12",
-    "full_text": "National Vaccination Day (alternate). Promotes vaccination to prevent diseases like polio, measles, and tetanus. India was declared polio-free in 2014 after a massive vaccination campaign. Vaccines have saved millions of lives."
-  },
-  {
-    "description": "A day to raise awareness about kidney health and prevent kidney disease.",
-    "why_special": "Also observed on March 11.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Your two kidneys filter about 180 litres of blood every day! Drink plenty of water and eat healthy to keep them working well."
-    ],
-    "quote": "",
-    "event_name": "World Kidney Day (alternate)",
-    "month": "March",
-    "day": 13,
-    "date": "03-13",
-    "full_text": "World Kidney Day (alternate). A day to raise awareness about kidney health and prevent kidney disease. Also observed on March 11. Your two kidneys filter about 180 litres of blood every day! Drink plenty of water and eat healthy to keep them working well."
   },
   {
     "description": "Celebrated on 3/14 (3.14) — the first digits of the mathematical constant π (pi).",
@@ -1285,19 +939,6 @@
     "full_text": "National Vaccination Day. Promotes immunization to protect children from diseases. India's Universal Immunization Programme (UIP) is one of the largest in the world, vaccinating over 2.7 crore children annually."
   },
   {
-    "description": "Promotes health awareness worldwide.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Health Day (alternate)",
-    "month": "March",
-    "day": 17,
-    "date": "03-17",
-    "full_text": "World Health Day (alternate). Promotes health awareness worldwide."
-  },
-  {
     "description": "Marks the establishment of the Ordnance Factories in 1775.",
     "why_special": "These factories produce weapons, ammunition, and equipment for the Indian Armed Forces.",
     "how_celebrated": "",
@@ -1311,21 +952,6 @@
     "day": 18,
     "date": "03-18",
     "full_text": "Ordnance Factories Day. Marks the establishment of the Ordnance Factories in 1775. These factories produce weapons, ammunition, and equipment for the Indian Armed Forces. India has 41 ordnance factories across the country. They were recently restructured into 7 Defence Public Sector Undertakings (DPSUs)."
-  },
-  {
-    "description": "A day to protect consumers' rights — the rights of people who buy goods and services.",
-    "why_special": "Also observed on March 15. Consumers should get fair prices, quality products, and accurate information.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India has the Consumer Protection Act (2019) which protects buyers from fraud, defective products, and unfair trade practices. You can file complaints online!"
-    ],
-    "quote": "",
-    "event_name": "World Consumer Rights Day (alternate)",
-    "month": "March",
-    "day": 19,
-    "date": "03-19",
-    "full_text": "World Consumer Rights Day (alternate). A day to protect consumers' rights — the rights of people who buy goods and services. Also observed on March 15. Consumers should get fair prices, quality products, and accurate information. India has the Consumer Protection Act (2019) which protects buyers from fraud, defective products, and unfair trade practices. You can file complaints online!"
   },
   {
     "description": "A UN day to promote happiness and well-being.",
@@ -1511,32 +1137,6 @@
     "full_text": "World Theatre Day. Celebrates theatre and performing arts. Theatre has been part of Indian culture for thousands of years — from Sanskrit drama (Kalidasa's plays) to modern theatre."
   },
   {
-    "description": "Promotes science awareness.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "March",
-    "day": 28,
-    "date": "03-28",
-    "full_text": "National Science Day (alternate). Promotes science awareness."
-  },
-  {
-    "description": "Promotes communicating science to the public.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Communication Day",
-    "month": "March",
-    "day": 29,
-    "date": "03-29",
-    "full_text": "National Science Communication Day. Promotes communicating science to the public."
-  },
-  {
     "description": "A day to promote waste reduction and recycling.",
     "why_special": "",
     "how_celebrated": "",
@@ -1550,19 +1150,6 @@
     "day": 30,
     "date": "03-30",
     "full_text": "International Day of Zero Waste. A day to promote waste reduction and recycling. India generates about 62 million tonnes of waste per year. Segregating waste (wet, dry, hazardous) and composting can help."
-  },
-  {
-    "description": "Promotes science awareness.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "March",
-    "day": 31,
-    "date": "03-31",
-    "full_text": "National Science Day (alternate). Promotes science awareness."
   },
   {
     "description": "Celebrates the formation of the state of Odisha on 1 April 1936.",
@@ -1608,19 +1195,6 @@
     "day": 2,
     "date": "04-02",
     "full_text": "World Autism Awareness Day. A UN day to raise awareness about autism — a developmental condition. People with autism may communicate and learn differently. Understanding and acceptance help them thrive. About 1 in 100 children worldwide has autism. Early intervention and support can help them develop skills."
-  },
-  {
-    "description": "Promotes health awareness.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Health Day (alternate)",
-    "month": "April",
-    "day": 3,
-    "date": "04-03",
-    "full_text": "World Health Day (alternate). Promotes health awareness."
   },
   {
     "description": "A day to raise awareness about landmines and their dangers.",
@@ -1683,32 +1257,6 @@
     "full_text": "World Health Day. A UN day to raise awareness about global health. Health is a basic human right. The day focuses on different health themes each year. The day marks the founding of the World Health Organization (WHO) in 1948. India's Ayushman Bharat scheme provides health insurance to millions."
   },
   {
-    "description": "Promotes homeopathy as an alternative medicine system.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Homeopathy Day (alternate)",
-    "month": "April",
-    "day": 8,
-    "date": "04-08",
-    "full_text": "World Homeopathy Day (alternate). Promotes homeopathy as an alternative medicine system."
-  },
-  {
-    "description": "Promotes the health of mothers during pregnancy and childbirth.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Safe Motherhood Day (alternate)",
-    "month": "April",
-    "day": 9,
-    "date": "04-09",
-    "full_text": "National Safe Motherhood Day (alternate). Promotes the health of mothers during pregnancy and childbirth."
-  },
-  {
     "description": "Celebrates homeopathy, a system of medicine that uses highly diluted substances.",
     "why_special": "",
     "how_celebrated": "",
@@ -1752,21 +1300,6 @@
     "day": 12,
     "date": "04-12",
     "full_text": "International Day of Human Space Flight. Celebrates the first human space flight by Yuri Gagarin (1961). Yuri Gagarin, a Soviet cosmonaut, was the first human in space. He orbited Earth for 108 minutes. India's ISRO has since sent missions to the Moon (Chandrayaan) and Mars (Mangalyaan)."
-  },
-  {
-    "description": "Celebrates left-handed people.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Only about 10% of people are left-handed. Famous left-handers: Albert Einstein, Leonardo da Vinci, and Barack Obama."
-    ],
-    "quote": "",
-    "event_name": "International Left-Handers Day",
-    "month": "April",
-    "day": 13,
-    "date": "04-13",
-    "full_text": "International Left-Handers Day. Celebrates left-handed people. Only about 10% of people are left-handed. Famous left-handers: Albert Einstein, Leonardo da Vinci, and Barack Obama."
   },
   {
     "description": "The birthday of Dr. Bhimrao Ramji Ambedkar (1891–1956), the Chief Architect of the Indian Constitution.",
@@ -1863,19 +1396,6 @@
     "full_text": "World Heritage Day. A day to protect monuments and historical sites. India has 42 UNESCO World Heritage Sites including the Taj Mahal, Khajuraho Temples, Ajanta and Ellora Caves, and the Sundarbans."
   },
   {
-    "description": "Honours people who help others in crises.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Humanitarian Day (alternate)",
-    "month": "April",
-    "day": 19,
-    "date": "04-19",
-    "full_text": "World Humanitarian Day (alternate). Honours people who help others in crises."
-  },
-  {
     "description": "UNESCO celebrates the Chinese language.",
     "why_special": "",
     "how_celebrated": "",
@@ -1889,21 +1409,6 @@
     "day": 20,
     "date": "04-20",
     "full_text": "Chinese Language Day. UNESCO celebrates the Chinese language. Chinese (Mandarin) is the most spoken language in the world with over 900 million native speakers."
-  },
-  {
-    "description": "Celebrates Panchayati Raj — local self-government at the village level.",
-    "why_special": "Panchayati Raj brings democracy to villages. Sarpanches (village heads) are elected by villagers.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The 73rd Constitutional Amendment (1992) gave constitutional status to Panchayati Raj. One-third of seats are reserved for women."
-    ],
-    "quote": "",
-    "event_name": "National Panchayati Raj Day",
-    "month": "April",
-    "day": 21,
-    "date": "04-21",
-    "full_text": "National Panchayati Raj Day. Celebrates Panchayati Raj — local self-government at the village level. Panchayati Raj brings democracy to villages. Sarpanches (village heads) are elected by villagers. The 73rd Constitutional Amendment (1992) gave constitutional status to Panchayati Raj. One-third of seats are reserved for women."
   },
   {
     "description": "A global day to protect our planet Earth.",
@@ -1939,18 +1444,18 @@
   },
   {
     "description": "Celebrates Panchayati Raj — local self-government at the village level.",
-    "why_special": "Also observed on April 21. Panchayati Raj brings democracy to villages. Sarpanches (village heads) are elected by villagers.",
+    "why_special": "Panchayati Raj brings democracy to villages. Sarpanches (village heads) are elected by villagers.",
     "how_celebrated": "",
     "story": "",
     "facts": [
       "The 73rd Constitutional Amendment (1992) gave constitutional status to Panchayati Raj. One-third of seats are reserved for women."
     ],
     "quote": "",
-    "event_name": "National Panchayati Raj Day (alternate)",
+    "event_name": "National Panchayati Raj Day",
     "month": "April",
     "day": 24,
     "date": "04-24",
-    "full_text": "National Panchayati Raj Day (alternate). Celebrates Panchayati Raj — local self-government at the village level. Also observed on April 21. Panchayati Raj brings democracy to villages. Sarpanches (village heads) are elected by villagers. The 73rd Constitutional Amendment (1992) gave constitutional status to Panchayati Raj. One-third of seats are reserved for women."
+    "full_text": "National Panchayati Raj Day. Celebrates Panchayati Raj — local self-government at the village level. Panchayati Raj brings democracy to villages. Sarpanches (village heads) are elected by villagers. The 73rd Constitutional Amendment (1992) gave constitutional status to Panchayati Raj. One-third of seats are reserved for women."
   },
   {
     "description": "Raises awareness about malaria — a mosquito-borne disease.",
@@ -2075,36 +1580,6 @@
     "full_text": "World Press Freedom Day. A UN day to promote freedom of the press (media). A free press is essential for democracy. Journalists should be able to report the truth without fear. India ranks 159 out of 180 countries in the World Press Freedom Index (2023). Journalists face threats, arrests, and violence in many parts of the world."
   },
   {
-    "description": "Raises awareness about asthma — a breathing condition.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Asthma affects about 300 million people worldwide. It causes wheezing, coughing, and difficulty breathing. Inhalers help manage it."
-    ],
-    "quote": "",
-    "event_name": "World Asthma Day",
-    "month": "May",
-    "day": 3,
-    "date": "05-03",
-    "full_text": "World Asthma Day. Raises awareness about asthma — a breathing condition. Asthma affects about 300 million people worldwide. It causes wheezing, coughing, and difficulty breathing. Inhalers help manage it."
-  },
-  {
-    "description": "A day to laugh and spread joy.",
-    "why_special": "Laughter reduces stress, improves mood, and strengthens relationships.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "\"Laughter yoga\" was developed by Dr. Madan Kataria in Mumbai (1995). People gather in parks to laugh together — even fake laughter turns into real laughter!"
-    ],
-    "quote": "",
-    "event_name": "World Laughter Day",
-    "month": "May",
-    "day": 4,
-    "date": "05-04",
-    "full_text": "World Laughter Day. A day to laugh and spread joy. Laughter reduces stress, improves mood, and strengthens relationships. \"Laughter yoga\" was developed by Dr. Madan Kataria in Mumbai (1995). People gather in parks to laugh together — even fake laughter turns into real laughter!"
-  },
-  {
     "description": "Promotes handwashing to prevent disease.",
     "why_special": "",
     "how_celebrated": "",
@@ -2118,21 +1593,6 @@
     "day": 5,
     "date": "05-05",
     "full_text": "World Hand Hygiene Day. Promotes handwashing to prevent disease. Washing hands with soap can reduce diarrhoea by 40% and respiratory infections by 25%. Always wash hands before eating and after using the toilet."
-  },
-  {
-    "description": "Raises awareness about asthma — a breathing condition.",
-    "why_special": "Also observed on May 3.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Asthma affects about 300 million people worldwide. It causes wheezing, coughing, and difficulty breathing. Inhalers help manage it."
-    ],
-    "quote": "",
-    "event_name": "World Asthma Day (alternate)",
-    "month": "May",
-    "day": 6,
-    "date": "05-06",
-    "full_text": "World Asthma Day (alternate). Raises awareness about asthma — a breathing condition. Also observed on May 3. Asthma affects about 300 million people worldwide. It causes wheezing, coughing, and difficulty breathing. Inhalers help manage it."
   },
   {
     "description": "Promotes track and field sports (running, jumping, throwing).",
@@ -2180,21 +1640,6 @@
     "full_text": "Victory Day (Europe). Commemorates the victory over Nazi Germany in World War II (1945). WWII lasted from 1939 to 1945 and killed an estimated 70-85 million people — the deadliest conflict in history."
   },
   {
-    "description": "A day to thank and honour mothers.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Mother's Day is celebrated on the second Sunday of May in many countries. In India, it's becoming increasingly popular."
-    ],
-    "quote": "",
-    "event_name": "Mother's Day",
-    "month": "May",
-    "day": 10,
-    "date": "05-10",
-    "full_text": "Mother's Day. A day to thank and honour mothers. Mother's Day is celebrated on the second Sunday of May in many countries. In India, it's becoming increasingly popular."
-  },
-  {
     "description": "Celebrates India's technological achievements.",
     "why_special": "It marks the Pokhran-II nuclear tests on 11 May 1998, when India successfully tested nuclear weapons, becoming a nuclear power.",
     "how_celebrated": "",
@@ -2223,36 +1668,6 @@
     "day": 12,
     "date": "05-12",
     "full_text": "International Nurses Day. Honours nurses for their caring work. Nurses are the backbone of healthcare. They care for patients 24/7. The day marks the birthday of Florence Nightingale (1820–1910), the founder of modern nursing. She cared for wounded soldiers during the Crimean War and reduced death rates dramatically."
-  },
-  {
-    "description": "Raises awareness about migratory birds that fly long distances.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The Bar-tailed Godwit flies the longest migration — about 11,000 km non- stop from Alaska to New Zealand!"
-    ],
-    "quote": "",
-    "event_name": "World Migratory Bird Day",
-    "month": "May",
-    "day": 13,
-    "date": "05-13",
-    "full_text": "World Migratory Bird Day. Raises awareness about migratory birds that fly long distances. The Bar-tailed Godwit flies the longest migration — about 11,000 km non- stop from Alaska to New Zealand!"
-  },
-  {
-    "description": "Raises awareness about migratory birds that fly long distances.",
-    "why_special": "Also observed on May 13.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The Bar-tailed Godwit flies the longest migration — about 11,000 km non- stop from Alaska to New Zealand!"
-    ],
-    "quote": "",
-    "event_name": "World Migratory Bird Day (alternate)",
-    "month": "May",
-    "day": 14,
-    "date": "05-14",
-    "full_text": "World Migratory Bird Day (alternate). Raises awareness about migratory birds that fly long distances. Also observed on May 13. The Bar-tailed Godwit flies the longest migration — about 11,000 km non- stop from Alaska to New Zealand!"
   },
   {
     "description": "A UN day to celebrate families.",
@@ -2313,21 +1728,6 @@
     "day": 18,
     "date": "05-18",
     "full_text": "World Museum Day. A day to visit and appreciate museums. India's famous museums include the Indian Museum (Kolkata) — the oldest in India (1814), and the National Museum (Delhi)."
-  },
-  {
-    "description": "Celebrates cultural diversity — the different traditions, languages, and customs around the world.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "There are about 7,000 languages spoken in the world today. Every culture has something unique to offer."
-    ],
-    "quote": "",
-    "event_name": "World Day for Cultural Diversity",
-    "month": "May",
-    "day": 19,
-    "date": "05-19",
-    "full_text": "World Day for Cultural Diversity. Celebrates cultural diversity — the different traditions, languages, and customs around the world. There are about 7,000 languages spoken in the world today. Every culture has something unique to offer."
   },
   {
     "description": "Raises awareness about bees and their importance.",
@@ -2420,51 +1820,6 @@
     "full_text": "Africa Day. Celebrates the unity of African countries. The African Union was founded on 25 May 1963 (as the OAU). It has 55 member states."
   },
   {
-    "description": "Raises awareness about missing children.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "In India, about 100,000 children go missing every year. The TrackMyKid app helps locate missing children."
-    ],
-    "quote": "",
-    "event_name": "National Missing Children's Day",
-    "month": "May",
-    "day": 26,
-    "date": "05-26",
-    "full_text": "National Missing Children's Day. Raises awareness about missing children. In India, about 100,000 children go missing every year. The TrackMyKid app helps locate missing children."
-  },
-  {
-    "description": "Protects the markhor — a wild goat found in the Himalayas.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The markhor is Pakistan's national animal. It has beautiful spiral horns."
-    ],
-    "quote": "",
-    "event_name": "International Day of the Markhor",
-    "month": "May",
-    "day": 27,
-    "date": "05-27",
-    "full_text": "International Day of the Markhor. Protects the markhor — a wild goat found in the Himalayas. The markhor is Pakistan's national animal. It has beautiful spiral horns."
-  },
-  {
-    "description": "Supports women with obstetric fistula — a childbirth injury.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Obstetric fistula affects about 2 million women worldwide, mostly in poor countries. Surgery can cure it."
-    ],
-    "quote": "",
-    "event_name": "International Day to End Obstetric Fistula",
-    "month": "May",
-    "day": 28,
-    "date": "05-28",
-    "full_text": "International Day to End Obstetric Fistula. Supports women with obstetric fistula — a childbirth injury. Obstetric fistula affects about 2 million women worldwide, mostly in poor countries. Surgery can cure it."
-  },
-  {
     "description": "Honours UN peacekeepers who maintain peace in conflict zones.",
     "why_special": "",
     "how_celebrated": "",
@@ -2478,19 +1833,6 @@
     "day": 29,
     "date": "05-29",
     "full_text": "UN Peacekeepers Day. Honours UN peacekeepers who maintain peace in conflict zones. India is the largest contributor of troops to UN peacekeeping missions. Over 250,000 Indians have served, and 179 have laid down their lives."
-  },
-  {
-    "description": "Promotes tobacco-free living.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World No Tobacco Day (alternate)",
-    "month": "May",
-    "day": 30,
-    "date": "05-30",
-    "full_text": "World No Tobacco Day (alternate). Promotes tobacco-free living."
   },
   {
     "description": "A WHO day to raise awareness about the dangers of tobacco.",
@@ -2539,22 +1881,7 @@
   },
   {
     "description": "Celebrates bicycles as a simple, green, and healthy mode of transport.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India is the largest bicycle market in the world, with over 100 million bicycles. Cycling is also great exercise!"
-    ],
-    "quote": "",
-    "event_name": "World Bicycle Day (alternate)",
-    "month": "June",
-    "day": 2,
-    "date": "06-02",
-    "full_text": "World Bicycle Day (alternate). Celebrates bicycles as a simple, green, and healthy mode of transport. India is the largest bicycle market in the world, with over 100 million bicycles. Cycling is also great exercise!"
-  },
-  {
-    "description": "Celebrates bicycles as a simple, green, and healthy mode of transport.",
-    "why_special": "Also observed on June 2. The UN designated this day in 2018.",
+    "why_special": "The UN designated this day in 2018.",
     "how_celebrated": "",
     "story": "",
     "facts": [
@@ -2565,7 +1892,7 @@
     "month": "June",
     "day": 3,
     "date": "06-03",
-    "full_text": "World Bicycle Day. Celebrates bicycles as a simple, green, and healthy mode of transport. Also observed on June 2. The UN designated this day in 2018. India is the largest bicycle market in the world, with over 100 million bicycles. Cycling is also great exercise!"
+    "full_text": "World Bicycle Day. Celebrates bicycles as a simple, green, and healthy mode of transport. The UN designated this day in 2018. India is the largest bicycle market in the world, with over 100 million bicycles. Cycling is also great exercise!"
   },
   {
     "description": "Remembers children who suffer from violence and war.",
@@ -2615,21 +1942,6 @@
     "full_text": "World Food Safety Day. Raises awareness about food safety — eating clean, healthy food. Foodborne diseases affect 600 million people every year. Wash fruits, cook properly, and store food safely."
   },
   {
-    "description": "Promotes sexual health education and awareness.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Sexual health is part of overall health. Education helps prevent diseases and unwanted pregnancies."
-    ],
-    "quote": "",
-    "event_name": "World Day of Sexual Health",
-    "month": "June",
-    "day": 7,
-    "date": "06-07",
-    "full_text": "World Day of Sexual Health. Promotes sexual health education and awareness. Sexual health is part of overall health. Education helps prevent diseases and unwanted pregnancies."
-  },
-  {
     "description": "A UN day to celebrate and protect the oceans.",
     "why_special": "Oceans cover 71% of Earth's surface, produce 50% of the world's oxygen, and are home to millions of species.",
     "how_celebrated": "",
@@ -2645,51 +1957,6 @@
     "full_text": "World Oceans Day. A UN day to celebrate and protect the oceans. Oceans cover 71% of Earth's surface, produce 50% of the world's oxygen, and are home to millions of species. The Great Barrier Reef (Australia) is the world's largest coral reef system. But coral reefs are dying due to warming oceans. India has beautiful beaches in Goa, Kerala, Andaman, and Odisha."
   },
   {
-    "description": "Celebrates acupuncture — an ancient Chinese healing technique.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Acupuncture involves inserting thin needles into specific points on the body to relieve pain and treat various conditions."
-    ],
-    "quote": "",
-    "event_name": "World Acupuncture Day",
-    "month": "June",
-    "day": 9,
-    "date": "06-09",
-    "full_text": "World Acupuncture Day. Celebrates acupuncture — an ancient Chinese healing technique. Acupuncture involves inserting thin needles into specific points on the body to relieve pain and treat various conditions."
-  },
-  {
-    "description": "Fights against desertification (land turning into desert).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 12 million hectares of land are lost to desertification every year. Planting trees and sustainable farming can help."
-    ],
-    "quote": "",
-    "event_name": "World Day Against Desertification",
-    "month": "June",
-    "day": 10,
-    "date": "06-10",
-    "full_text": "World Day Against Desertification. Fights against desertification (land turning into desert). About 12 million hectares of land are lost to desertification every year. Planting trees and sustainable farming can help."
-  },
-  {
-    "description": "Supports blind and visually impaired people.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 2.2 billion people worldwide have vision impairment. Accessible technology (screen readers, Braille) helps them."
-    ],
-    "quote": "",
-    "event_name": "World Day of the Blind",
-    "month": "June",
-    "day": 11,
-    "date": "06-11",
-    "full_text": "World Day of the Blind. Supports blind and visually impaired people. About 2.2 billion people worldwide have vision impairment. Accessible technology (screen readers, Braille) helps them."
-  },
-  {
     "description": "A day to end child labour and ensure children go to school instead of working.",
     "why_special": "Children should play, learn, and grow — not work in factories or fields.",
     "how_celebrated": "",
@@ -2703,21 +1970,6 @@
     "day": 12,
     "date": "06-12",
     "full_text": "World Day Against Child Labour. A day to end child labour and ensure children go to school instead of working. Children should play, learn, and grow — not work in factories or fields. About 160 million children (aged 5–17) are engaged in child labour worldwide. India's Child Labour Act (1986) prohibits employment of children under 14."
-  },
-  {
-    "description": "Raises awareness about sickle cell disease — a genetic blood disorder.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Sickle cell affects about 20 million people worldwide. It's more common in tropical regions including India."
-    ],
-    "quote": "",
-    "event_name": "World Sickle Cell Day (alternate)",
-    "month": "June",
-    "day": 13,
-    "date": "06-13",
-    "full_text": "World Sickle Cell Day (alternate). Raises awareness about sickle cell disease — a genetic blood disorder. Sickle cell affects about 20 million people worldwide. It's more common in tropical regions including India."
   },
   {
     "description": "Encourages people to donate blood to save lives.",
@@ -2766,7 +2018,7 @@
   },
   {
     "description": "Fights against desertification (land turning into desert).",
-    "why_special": "Also observed on June 10.",
+    "why_special": "",
     "how_celebrated": "",
     "story": "",
     "facts": [
@@ -2777,7 +2029,7 @@
     "month": "June",
     "day": 17,
     "date": "06-17",
-    "full_text": "World Day to Combat Desertification. Fights against desertification (land turning into desert). Also observed on June 10. About 12 million hectares of land are lost to desertification every year. Planting trees and sustainable farming can help."
+    "full_text": "World Day to Combat Desertification. Fights against desertification (land turning into desert). About 12 million hectares of land are lost to desertification every year. Planting trees and sustainable farming can help."
   },
   {
     "description": "Celebrates traditional and healthy food.",
@@ -2796,7 +2048,7 @@
   },
   {
     "description": "Raises awareness about sickle cell disease — a genetic blood disorder.",
-    "why_special": "Also observed on June 13.",
+    "why_special": "",
     "how_celebrated": "",
     "story": "",
     "facts": [
@@ -2807,7 +2059,7 @@
     "month": "June",
     "day": 19,
     "date": "06-19",
-    "full_text": "World Sickle Cell Day. Raises awareness about sickle cell disease — a genetic blood disorder. Also observed on June 13. Sickle cell affects about 20 million people worldwide. It's more common in tropical regions including India."
+    "full_text": "World Sickle Cell Day. Raises awareness about sickle cell disease — a genetic blood disorder. Sickle cell affects about 20 million people worldwide. It's more common in tropical regions including India."
   },
   {
     "description": "Honours refugees — people who had to flee their homes due to war or persecution.",
@@ -2842,21 +2094,6 @@
     "day": 21,
     "date": "06-21",
     "full_text": "International Yoga Day. A global day to practice yoga for physical, mental, and spiritual well-being. India proposed this day to the UN, and it was declared the most participated single-day international event in 2019 (over 36 crore people). Prime Minister Narendra Modi proposed the idea at the UN General Assembly in 2014. The UN declared 21 June (the summer solstice — longest day of the year) as International Yoga Day. Yoga originated in ancient India over 5,000 years ago. The word \"yoga\" means \"to yoke\" or \"union\" — union of body, mind, and spirit. Famous yoga practices: Surya Namaskar (Sun Salutation), Pranayama (breathing), Meditation, and Asanas (postures). Yoga reduces stress, improves flexibility, and boosts immunity. Every year, millions of people gather at Rajpath (Kartavya Path) in Delhi and across the world to practice yoga together."
-  },
-  {
-    "description": "Celebrates the summer solstice (longest day) in the Northern Hemisphere.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "On 21 June, the North Pole is tilted closest to the Sun, giving the longest daylight hours."
-    ],
-    "quote": "",
-    "event_name": "International Day of the Celebration of the Solstice",
-    "month": "June",
-    "day": 22,
-    "date": "06-22",
-    "full_text": "International Day of the Celebration of the Solstice. Celebrates the summer solstice (longest day) in the Northern Hemisphere. On 21 June, the North Pole is tilted closest to the Sun, giving the longest daylight hours."
   },
   {
     "description": "Honours public servants (government employees) who serve the nation.",
@@ -2934,36 +2171,6 @@
     "full_text": "Micro, Small & Medium Enterprises Day. Celebrates small businesses (MSMEs). MSMEs contribute about 30% of India's GDP and employ over 11 crore people. They include street vendors, small factories, and shops."
   },
   {
-    "description": "Celebrates the tropical regions of the world.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The tropics are the regions between the Tropic of Cancer and Tropic of Capricorn. They are home to rainforests and rich biodiversity."
-    ],
-    "quote": "",
-    "event_name": "International Day of the Tropics",
-    "month": "June",
-    "day": 28,
-    "date": "06-28",
-    "full_text": "International Day of the Tropics. Celebrates the tropical regions of the world. The tropics are the regions between the Tropic of Cancer and Tropic of Capricorn. They are home to rainforests and rich biodiversity."
-  },
-  {
-    "description": "Celebrates parliaments and democracy.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's Parliament (Sansad) is in New Delhi. It has two houses: Lok Sabha (House of the People) and Rajya Sabha (Council of States)."
-    ],
-    "quote": "",
-    "event_name": "International Day of Parliamentarism",
-    "month": "June",
-    "day": 29,
-    "date": "06-29",
-    "full_text": "International Day of Parliamentarism. Celebrates parliaments and democracy. India's Parliament (Sansad) is in New Delhi. It has two houses: Lok Sabha (House of the People) and Rajya Sabha (Council of States)."
-  },
-  {
     "description": "Raises awareness about asteroids and protecting Earth.",
     "why_special": "",
     "how_celebrated": "",
@@ -3009,66 +2216,6 @@
     "full_text": "GST Day. Marks the implementation of GST (Goods and Services Tax) on 1 July 2017. GST replaced multiple indirect taxes with a single tax, creating \"One Nation, One Tax.\" GST was implemented on the recommendation of the GST Council, chaired by the Finance Minister."
   },
   {
-    "description": "Promotes sports for all.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Sports improve physical health, mental well-being, and teach teamwork."
-    ],
-    "quote": "",
-    "event_name": "International Sports Development Day",
-    "month": "July",
-    "day": 2,
-    "date": "07-02",
-    "full_text": "International Sports Development Day. Promotes sports for all. Sports improve physical health, mental well-being, and teach teamwork."
-  },
-  {
-    "description": "Celebrates cooperative societies — businesses owned and run by members.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's Amul (dairy cooperative) is one of the world's largest food brands. Cooperatives empower farmers and workers."
-    ],
-    "quote": "",
-    "event_name": "International Day of Cooperatives",
-    "month": "July",
-    "day": 3,
-    "date": "07-03",
-    "full_text": "International Day of Cooperatives. Celebrates cooperative societies — businesses owned and run by members. India's Amul (dairy cooperative) is one of the world's largest food brands. Cooperatives empower farmers and workers."
-  },
-  {
-    "description": "Promotes development in rural (village) areas.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 65% of India's population lives in villages. Rural development includes roads, electricity, water, and education."
-    ],
-    "quote": "",
-    "event_name": "World Rural Development Day",
-    "month": "July",
-    "day": 4,
-    "date": "07-04",
-    "full_text": "World Rural Development Day. Promotes development in rural (village) areas. About 65% of India's population lives in villages. Rural development includes roads, electricity, water, and education."
-  },
-  {
-    "description": "Celebrates cooperative societies — businesses owned and run by members.",
-    "why_special": "Also observed on July 3.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's Amul (dairy cooperative) is one of the world's largest food brands. Cooperatives empower farmers and workers."
-    ],
-    "quote": "",
-    "event_name": "International Day of Cooperatives (alternate)",
-    "month": "July",
-    "day": 5,
-    "date": "07-05",
-    "full_text": "International Day of Cooperatives (alternate). Celebrates cooperative societies — businesses owned and run by members. Also observed on July 3. India's Amul (dairy cooperative) is one of the world's largest food brands. Cooperatives empower farmers and workers."
-  },
-  {
     "description": "Raises awareness about diseases that spread from animals to humans (like rabies, COVID-19).",
     "why_special": "",
     "how_celebrated": "",
@@ -3099,47 +2246,6 @@
     "full_text": "World Chocolate Day. A day to celebrate chocolate — everyone's favourite sweet treat! Chocolate comes from cocoa beans grown in tropical regions. The Aztecs and Mayans were the first to drink chocolate (as a bitter drink). India's Amul and Cadbury are popular chocolate brands."
   },
   {
-    "description": "Celebrates family and kinship bonds.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Family provides love, support, and a sense of belonging."
-    ],
-    "quote": "",
-    "event_name": "World Kinship Day",
-    "month": "July",
-    "day": 8,
-    "date": "07-08",
-    "full_text": "World Kinship Day. Celebrates family and kinship bonds. Family provides love, support, and a sense of belonging."
-  },
-  {
-    "description": "Celebrates the postal service.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Post Day (alternate)",
-    "month": "July",
-    "day": 9,
-    "date": "07-09",
-    "full_text": "World Post Day (alternate). Celebrates the postal service."
-  },
-  {
-    "description": "Promotes population awareness.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Population Day (alternate)",
-    "month": "July",
-    "day": 10,
-    "date": "07-10",
-    "full_text": "World Population Day (alternate). Promotes population awareness."
-  },
-  {
     "description": "A UN day to raise awareness about the world's growing population.",
     "why_special": "The world population reached 8 billion in November 2022. Overpopulation causes challenges like food shortage, pollution, and unemployment.",
     "how_celebrated": "",
@@ -3155,49 +2261,6 @@
     "day": 11,
     "date": "07-11",
     "full_text": "World Population Day. A UN day to raise awareness about the world's growing population. The world population reached 8 billion in November 2022. Overpopulation causes challenges like food shortage, pollution, and unemployment. The day was established in 1989 after the world population reached 5 billion on 11 July 1987 (called \"Five Billion Day\"). India is now the most populous country in the world (over 1.43 billion), surpassing China. Population control measures include family planning, education, and women's empowerment. Simple message: \"Small Family, Happy Family.\""
-  },
-  {
-    "description": "Promotes skill development for young people.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's Skill India Mission aims to train 40 crore people in various skills by 2022."
-    ],
-    "quote": "",
-    "event_name": "World Youth Skills Day (alternate)",
-    "month": "July",
-    "day": 12,
-    "date": "07-12",
-    "full_text": "World Youth Skills Day (alternate). Promotes skill development for young people. India's Skill India Mission aims to train 40 crore people in various skills by 2022."
-  },
-  {
-    "description": "Celebrates friendship.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "International Day of Friendship (alternate)",
-    "month": "July",
-    "day": 13,
-    "date": "07-13",
-    "full_text": "International Day of Friendship (alternate). Celebrates friendship."
-  },
-  {
-    "description": "Raises awareness about snakes and their conservation.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India has over 300 species of snakes, including the \"Big Four\" (cobra, krait, Russell's viper, and saw-scaled viper) that cause most snakebite deaths. Snakebites can be prevented by wearing boots and using flashlights at night."
-    ],
-    "quote": "",
-    "event_name": "World Snake Day",
-    "month": "July",
-    "day": 14,
-    "date": "07-14",
-    "full_text": "World Snake Day. Raises awareness about snakes and their conservation. India has over 300 species of snakes, including the \"Big Four\" (cobra, krait, Russell's viper, and saw-scaled viper) that cause most snakebite deaths. Snakebites can be prevented by wearing boots and using flashlights at night."
   },
   {
     "description": "Promotes skills training for youth.",
@@ -3216,18 +2279,18 @@
   },
   {
     "description": "Raises awareness about snakes and their conservation.",
-    "why_special": "Also observed on July 14.",
+    "why_special": "",
     "how_celebrated": "",
     "story": "",
     "facts": [
       "India has over 300 species of snakes, including the \"Big Four\" (cobra, krait, Russell's viper, and saw-scaled viper) that cause most snakebite deaths. Snakebites can be prevented by wearing boots and using flashlights at night."
     ],
     "quote": "",
-    "event_name": "World Snake Day (alternate)",
+    "event_name": "World Snake Day",
     "month": "July",
     "day": 16,
     "date": "07-16",
-    "full_text": "World Snake Day (alternate). Raises awareness about snakes and their conservation. Also observed on July 14. India has over 300 species of snakes, including the \"Big Four\" (cobra, krait, Russell's viper, and saw-scaled viper) that cause most snakebite deaths. Snakebites can be prevented by wearing boots and using flashlights at night."
+    "full_text": "World Snake Day. Raises awareness about snakes and their conservation. India has over 300 species of snakes, including the \"Big Four\" (cobra, krait, Russell's viper, and saw-scaled viper) that cause most snakebite deaths. Snakebites can be prevented by wearing boots and using flashlights at night."
   },
   {
     "description": "Celebrates emojis () — the little pictures we use in messages.",
@@ -3260,21 +2323,6 @@
     "full_text": "Nelson Mandela International Day. Honours Nelson Mandela (1918–2013), the great leader who fought against apartheid in South Africa. Mandela spent 27 years in prison for fighting racial discrimination. He became South Africa's first Black president in 1994 and won the Nobel Peace Prize in 1993. Mandela's birthday (18 July) is a day to do 67 minutes of community service (67 years he spent fighting for justice). His famous quote: \"It always seems impossible until it's done.\""
   },
   {
-    "description": "Honours humanitarians who help people in crises.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Humanitarians work in war zones, natural disasters, and famine areas, often risking their own lives."
-    ],
-    "quote": "",
-    "event_name": "World Humanitarian Day",
-    "month": "July",
-    "day": 19,
-    "date": "07-19",
-    "full_text": "World Humanitarian Day. Honours humanitarians who help people in crises. Humanitarians work in war zones, natural disasters, and famine areas, often risking their own lives."
-  },
-  {
     "description": "Celebrates the game of chess.",
     "why_special": "",
     "how_celebrated": "",
@@ -3290,21 +2338,6 @@
     "full_text": "International Chess Day. Celebrates the game of chess. Chess originated in India (as \"Chaturanga\") over 1,500 years ago. India has produced world champions like Viswanathan Anand and young stars like R. Praggnanandhaa and Gukesh D."
   },
   {
-    "description": "Celebrates the tropical regions of the world.",
-    "why_special": "Also observed on June 28.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The tropics are the regions between the Tropic of Cancer and Tropic of Capricorn. They are home to rainforests and rich biodiversity."
-    ],
-    "quote": "",
-    "event_name": "International Day of the Tropics (alternate)",
-    "month": "July",
-    "day": 21,
-    "date": "07-21",
-    "full_text": "International Day of the Tropics (alternate). Celebrates the tropical regions of the world. Also observed on June 28. The tropics are the regions between the Tropic of Cancer and Tropic of Capricorn. They are home to rainforests and rich biodiversity."
-  },
-  {
     "description": "Raises awareness about brain health.",
     "why_special": "",
     "how_celebrated": "",
@@ -3318,36 +2351,6 @@
     "day": 22,
     "date": "07-22",
     "full_text": "World Brain Day. Raises awareness about brain health. The human brain has about 86 billion neurons. It controls everything — thoughts, memories, movements, and emotions."
-  },
-  {
-    "description": "Honours women of African descent.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "This day recognises the contributions and struggles of African-descended women worldwide."
-    ],
-    "quote": "",
-    "event_name": "International Day for Women & Girls of African Descent",
-    "month": "July",
-    "day": 23,
-    "date": "07-23",
-    "full_text": "International Day for Women & Girls of African Descent. Honours women of African descent. This day recognises the contributions and struggles of African-descended women worldwide."
-  },
-  {
-    "description": "Fights against sand and dust storms.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Dust storms cause respiratory problems and damage crops. Planting trees can reduce them."
-    ],
-    "quote": "",
-    "event_name": "International Day of Combating Sand and Dust Storms",
-    "month": "July",
-    "day": 24,
-    "date": "07-24",
-    "full_text": "International Day of Combating Sand and Dust Storms. Fights against sand and dust storms. Dust storms cause respiratory problems and damage crops. Planting trees can reduce them."
   },
   {
     "description": "Prevents drowning accidents.",
@@ -3381,19 +2384,6 @@
     "day": 26,
     "date": "07-26",
     "full_text": "Kargil Vijay Diwas. Celebrates India's victory in the Kargil War (1999). Indian soldiers fought bravely at high altitudes (over 15,000 ft) against Pakistani intruders in the Kargil sector of Jammu & Kashmir. In May 1999, Pakistani troops infiltrated Indian territory. The Indian Army, Air Force, and Navy launched Operation Vijay to drive them out. The war ended on 26 July 1999 with India's victory. Over 500 soldiers laid down their lives, including Captain Vikram Batra (Param Vir Chakra recipient) who said \"Yeh Dil Maange More!\" A.P.J. Abdul Kalam (then Chief of Defence Staff) played a key role. The movie \"LOC Kargil\" (2003) depicts this war. Every year, the President pays tribute at the Amar Jawan Jyoti in New Delhi."
-  },
-  {
-    "description": "Promotes liver health awareness.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Hepatitis Day (alternate)",
-    "month": "July",
-    "day": 27,
-    "date": "07-27",
-    "full_text": "World Hepatitis Day (alternate). Promotes liver health awareness."
   },
   {
     "description": "Raises awareness about hepatitis — a liver disease caused by viruses (A, B, C, D, E).",
@@ -3475,66 +2465,6 @@
     "full_text": "World Breastfeeding Week (starts). A week to promote breastfeeding for healthy babies. Breast milk is the best food for newborns. It provides antibodies that protect babies from diseases."
   },
   {
-    "description": "Supports landlocked developing countries (countries without sea access).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "There are 44 landlocked countries in the world. They face challenges in trade and transportation."
-    ],
-    "quote": "",
-    "event_name": "International Day of Awareness of LLDC",
-    "month": "August",
-    "day": 2,
-    "date": "08-02",
-    "full_text": "International Day of Awareness of LLDC. Supports landlocked developing countries (countries without sea access). There are 44 landlocked countries in the world. They face challenges in trade and transportation."
-  },
-  {
-    "description": "Celebrates friendship (alternate date).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Friendship is one of life's greatest gifts. A good friend is like a brother you choose."
-    ],
-    "quote": "",
-    "event_name": "International Friendship Day",
-    "month": "August",
-    "day": 3,
-    "date": "08-03",
-    "full_text": "International Friendship Day. Celebrates friendship (alternate date). Friendship is one of life's greatest gifts. A good friend is like a brother you choose."
-  },
-  {
-    "description": "Raises awareness about lung cancer.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Smoking is the leading cause of lung cancer. Quitting smoking reduces the risk."
-    ],
-    "quote": "",
-    "event_name": "World Lung Cancer Day",
-    "month": "August",
-    "day": 4,
-    "date": "08-04",
-    "full_text": "World Lung Cancer Day. Raises awareness about lung cancer. Smoking is the leading cause of lung cancer. Quitting smoking reduces the risk."
-  },
-  {
-    "description": "Celebrates handwoven fabrics (handloom) and the weavers who make them.",
-    "why_special": "Handloom clothes like Kanjeevaram silk, Banarasi sarees, and Pashmina are India's cultural heritage.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The day was first celebrated in 2015. The Khadi and Village Industries Commission (KVIC) promotes handloom and khadi. Mahatma Gandhi promoted charkha (spinning wheel) as a symbol of self-reliance."
-    ],
-    "quote": "",
-    "event_name": "National Handloom Day",
-    "month": "August",
-    "day": 5,
-    "date": "08-05",
-    "full_text": "National Handloom Day. Celebrates handwoven fabrics (handloom) and the weavers who make them. Handloom clothes like Kanjeevaram silk, Banarasi sarees, and Pashmina are India's cultural heritage. The day was first celebrated in 2015. The Khadi and Village Industries Commission (KVIC) promotes handloom and khadi. Mahatma Gandhi promoted charkha (spinning wheel) as a symbol of self-reliance."
-  },
-  {
     "description": "Remembers the atomic bombing of Hiroshima (6 August 1945) during World War II.",
     "why_special": "It's a day to pray for world peace and say NO to nuclear weapons.",
     "how_celebrated": "",
@@ -3548,21 +2478,6 @@
     "day": 6,
     "date": "08-06",
     "full_text": "Hiroshima Day. Remembers the atomic bombing of Hiroshima (6 August 1945) during World War II. It's a day to pray for world peace and say NO to nuclear weapons. The bomb killed about 140,000 people in Hiroshima. Three days later, Nagasaki was also bombed. Japan surrendered on 15 August 1945, ending WWII."
-  },
-  {
-    "description": "Fights against air pollution.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Delhi often ranks among the most polluted cities in the world. Planting trees, using public transport, and reducing stubble burning can improve air quality."
-    ],
-    "quote": "",
-    "event_name": "World Air Quality Day",
-    "month": "August",
-    "day": 7,
-    "date": "08-07",
-    "full_text": "World Air Quality Day. Fights against air pollution. Delhi often ranks among the most polluted cities in the world. Planting trees, using public transport, and reducing stubble burning can improve air quality."
   },
   {
     "description": "Remembers the Quit India Movement launched by Mahatma Gandhi on 8 August 1942.",
@@ -3595,47 +2510,6 @@
     "full_text": "Nagasaki Day. Remembers the atomic bombing of Nagasaki (9 August 1945). Nagasaki was bombed 3 days after Hiroshima. About 70,000 people died immediately."
   },
   {
-    "description": "Celebrates women's achievements (alternate date).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Women's Day (alternate)",
-    "month": "August",
-    "day": 9,
-    "date": "08-09",
-    "full_text": "National Women's Day (alternate). Celebrates women's achievements (alternate date)."
-  },
-  {
-    "description": "Honours indigenous (tribal) peoples worldwide.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India has 705 Scheduled Tribes (Adivasis) with unique cultures, languages, and traditions."
-    ],
-    "quote": "",
-    "event_name": "International Day of the World's Indigenous Peoples",
-    "month": "August",
-    "day": 10,
-    "date": "08-10",
-    "full_text": "International Day of the World's Indigenous Peoples. Honours indigenous (tribal) peoples worldwide. India has 705 Scheduled Tribes (Adivasis) with unique cultures, languages, and traditions."
-  },
-  {
-    "description": "Celebrates young people.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "International Youth Day (alternate)",
-    "month": "August",
-    "day": 11,
-    "date": "08-11",
-    "full_text": "International Youth Day (alternate). Celebrates young people."
-  },
-  {
     "description": "A UN day to celebrate young people and their role in building the future.",
     "why_special": "",
     "how_celebrated": "",
@@ -3666,19 +2540,6 @@
     "full_text": "International Left-Handers Day. Celebrates left-handed people. Left-handers make up about 10% of the population. Famous left-handers: Leonardo da Vinci, Einstein, and Bill Gates."
   },
   {
-    "description": "Celebrates photography.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Photography Day (alternate)",
-    "month": "August",
-    "day": 14,
-    "date": "08-14",
-    "full_text": "World Photography Day (alternate). Celebrates photography."
-  },
-  {
     "description": "India celebrates its freedom from British rule on 15 August 1947.",
     "why_special": "After nearly 200 years of British rule, India finally became independent. This was the result of a 70-year freedom struggle led by millions of Indians.",
     "how_celebrated": "The Prime Minister hoists the tricolour at the Red Fort in Delhi. The National Anthem \"Jana Gana Mana\" is sung. Kite flying is popular (especially in Gujarat and Rajasthan). Schools and offices hold flag-hoisting ceremonies. People wave small Indian flags and wear saffron, white, and green.",
@@ -3696,34 +2557,6 @@
     "day": 15,
     "date": "08-15",
     "full_text": "INDEPENDENCE DAY (THE BIGGEST DAY!). India celebrates its freedom from British rule on 15 August 1947. After nearly 200 years of British rule, India finally became independent. This was the result of a 70-year freedom struggle led by millions of Indians. The Prime Minister hoists the tricolour at the Red Fort in Delhi. The National Anthem \"Jana Gana Mana\" is sung. Kite flying is popular (especially in Gujarat and Rajasthan). Schools and offices hold flag-hoisting ceremonies. People wave small Indian flags and wear saffron, white, and green. The British East India Company started ruling India in 1757 (Battle of Plassey). The Indian National Congress was formed in 1885. Mahatma Gandhi led movements: Non-Cooperation (1920), Salt March (1930), Quit India (1942). After WWII, Britain was weak and agreed to leave. On 15 August 1947, Lord Mountbatten (last Viceroy) transferred power. Jawaharlal Nehru became the first Prime Minister and gave the famous \"Tryst with Destiny\" speech. Lord Mountbatten said: \"The sun has set on the British Empire, and the sun of a free India has risen.\" India's national flag was designed by Pingali Venkayya. The flag has three colours: Saffron (courage), White (peace), Green (growth), and the Ashoka Chakra (24 spokes = progress). The National Anthem was written by Rabindranath Tagore and first sung in 1911. India's National Song \"Vande Mataram\" was written by Bankim Chandra Chatterjee. Pakistan also celebrates Independence Day on 14 August (one day earlier)."
-  },
-  {
-    "description": "Honours humanitarian workers.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Humanitarian Day (alternate)",
-    "month": "August",
-    "day": 16,
-    "date": "08-16",
-    "full_text": "World Humanitarian Day (alternate). Honours humanitarian workers."
-  },
-  {
-    "description": "Promotes justice for all.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Justice means everyone is equal before the law. India has an independent judiciary to uphold justice."
-    ],
-    "quote": "",
-    "event_name": "World Day for International Justice",
-    "month": "August",
-    "day": 17,
-    "date": "08-17",
-    "full_text": "World Day for International Justice. Promotes justice for all. Justice means everyone is equal before the law. India has an independent judiciary to uphold justice."
   },
   {
     "description": "Celebrates the art of capturing moments through photography.",
@@ -3771,79 +2604,6 @@
     "full_text": "Sadbhavna Diwas. Marks the birthday of former PM Rajiv Gandhi (1944–1991). \"Sadbhavna\" means \"goodwill.\" The day promotes harmony and peace. Rajiv Gandhi was India's youngest PM (age 40). He served from 1984 to 1989. He was assassinated in 1991 by a suicide bomber in Sriperumbudur, Tamil Nadu."
   },
   {
-    "description": "Remembers the transatlantic slave trade.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "An estimated 12.5 million Africans were enslaved and transported to the Americas over 400 years."
-    ],
-    "quote": "",
-    "event_name": "International Day of Remembrance of Slave Trade",
-    "month": "August",
-    "day": 21,
-    "date": "08-21",
-    "full_text": "International Day of Remembrance of Slave Trade. Remembers the transatlantic slave trade. An estimated 12.5 million Africans were enslaved and transported to the Americas over 400 years."
-  },
-  {
-    "description": "Celebrates the Sanskrit language — the mother of many Indian languages.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Sanskrit is one of the oldest languages in the world (over 3,500 years old). India's Rigveda was written in Sanskrit."
-    ],
-    "quote": "",
-    "event_name": "World Sanskrit Day",
-    "month": "August",
-    "day": 22,
-    "date": "08-22",
-    "full_text": "World Sanskrit Day. Celebrates the Sanskrit language — the mother of many Indian languages. Sanskrit is one of the oldest languages in the world (over 3,500 years old). India's Rigveda was written in Sanskrit."
-  },
-  {
-    "description": "Remembers the death of freedom fighter Bal Gangadhar Tilak (1920).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Tilak's famous slogan: \"Swaraj (Self-rule) is my birthright and I shall have it!\""
-    ],
-    "quote": "",
-    "event_name": "Black Day",
-    "month": "August",
-    "day": 23,
-    "date": "08-23",
-    "full_text": "Black Day. Remembers the death of freedom fighter Bal Gangadhar Tilak (1920). Tilak's famous slogan: \"Swaraj (Self-rule) is my birthright and I shall have it!\""
-  },
-  {
-    "description": "Remembers the transatlantic slave trade.",
-    "why_special": "Also observed on August 21.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "An estimated 12.5 million Africans were enslaved and transported to the Americas over 400 years."
-    ],
-    "quote": "",
-    "event_name": "International Day for the Remembrance of the Slave Trade",
-    "month": "August",
-    "day": 24,
-    "date": "08-24",
-    "full_text": "International Day for the Remembrance of the Slave Trade. Remembers the transatlantic slave trade. Also observed on August 21. An estimated 12.5 million Africans were enslaved and transported to the Americas over 400 years."
-  },
-  {
-    "description": "Promotes sports (alternate date).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Sports Day (alternate)",
-    "month": "August",
-    "day": 25,
-    "date": "08-25",
-    "full_text": "National Sports Day (alternate). Promotes sports (alternate date)."
-  },
-  {
     "description": "Promotes gender equality.",
     "why_special": "",
     "how_celebrated": "",
@@ -3857,34 +2617,6 @@
     "day": 26,
     "date": "08-26",
     "full_text": "Women's Equality Day. Promotes gender equality. In 1920, the 19th Amendment gave women the right to vote in the USA. India granted women voting rights at independence (1947)."
-  },
-  {
-    "description": "Promotes sports.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Sports Day (alternate)",
-    "month": "August",
-    "day": 27,
-    "date": "08-27",
-    "full_text": "National Sports Day (alternate). Promotes sports."
-  },
-  {
-    "description": "Says NO to nuclear testing.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Nuclear tests cause radiation and environmental damage. The Comprehensive Nuclear-Test-Ban Treaty (CTBT) bans all nuclear tests."
-    ],
-    "quote": "",
-    "event_name": "International Day Against Nuclear Tests",
-    "month": "August",
-    "day": 28,
-    "date": "08-28",
-    "full_text": "International Day Against Nuclear Tests. Says NO to nuclear testing. Nuclear tests cause radiation and environmental damage. The Comprehensive Nuclear-Test-Ban Treaty (CTBT) bans all nuclear tests."
   },
   {
     "description": "Celebrates the birthday of hockey legend Major Dhyan Chand (1905–1979).",
@@ -3902,34 +2634,6 @@
     "day": 29,
     "date": "08-29",
     "full_text": "National Sports Day. Celebrates the birthday of hockey legend Major Dhyan Chand (1905–1979). Dhyan Chand is considered the greatest hockey player of all time. He led India to 3 Olympic gold medals (1928, 1932, 1936). Dhyan Chand's skill was so amazing that people thought his stick was magical. Once, during a match, his stick broke, but he still scored goals with the broken stick! The Rajiv Gandhi Khel Ratna (India's highest sporting honour) was renamed the Major Dhyan Chand Khel Ratna Award in 2021. National Sports Day is celebrated with sports awards (Arjuna Award, Dronacharya Award, Dhyan Chand Award)."
-  },
-  {
-    "description": "Celebrates Sanskrit.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Sanskrit Day (alternate)",
-    "month": "August",
-    "day": 30,
-    "date": "08-30",
-    "full_text": "World Sanskrit Day (alternate). Celebrates Sanskrit."
-  },
-  {
-    "description": "Honours children for outstanding achievements.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The award recognises children who excel in fields like innovation, bravery, arts, and academics."
-    ],
-    "quote": "",
-    "event_name": "National Bal Shakti Puraskar",
-    "month": "August",
-    "day": 31,
-    "date": "08-31",
-    "full_text": "National Bal Shakti Puraskar. Honours children for outstanding achievements. The award recognises children who excel in fields like innovation, bravery, arts, and academics."
   },
   {
     "description": "A week to promote healthy eating and nutrition.",
@@ -3962,34 +2666,6 @@
     "full_text": "Vietnam Independence Day. Vietnam celebrates independence from France (1945). Ho Chi Minh led Vietnam's independence movement."
   },
   {
-    "description": "Supports families of people who have been forcibly disappeared.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Enforced disappearance is when the state arrests someone and refuses to reveal their fate."
-    ],
-    "quote": "",
-    "event_name": "International Day of the Victims of Enforced Disappearances",
-    "month": "September",
-    "day": 3,
-    "date": "09-03",
-    "full_text": "International Day of the Victims of Enforced Disappearances. Supports families of people who have been forcibly disappeared. Enforced disappearance is when the state arrests someone and refuses to reveal their fate."
-  },
-  {
-    "description": "End of the nutrition awareness week.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Nutrition Week (ends)",
-    "month": "September",
-    "day": 4,
-    "date": "09-04",
-    "full_text": "National Nutrition Week (ends). End of the nutrition awareness week."
-  },
-  {
     "description": "Celebrated on the birthday of Dr. Sarvepalli Radhakrishnan (1888–1975), India's second President.",
     "why_special": "Dr. Radhakrishnan was a great teacher, philosopher, and scholar. When he became President, his students wanted to celebrate his birthday. He said: \"Instead of celebrating my birthday, it would be my proud privilege if 5th September is observed as Teachers' Day.\"",
     "how_celebrated": "Students perform programs, give gifts, and honour their teachers. In schools, senior students sometimes act as teachers for the day!",
@@ -4007,34 +2683,6 @@
     "day": 5,
     "date": "09-05",
     "full_text": "Teachers' Day. Celebrated on the birthday of Dr. Sarvepalli Radhakrishnan (1888–1975), India's second President. Dr. Radhakrishnan was a great teacher, philosopher, and scholar. When he became President, his students wanted to celebrate his birthday. He said: \"Instead of celebrating my birthday, it would be my proud privilege if 5th September is observed as Teachers' Day.\" Students perform programs, give gifts, and honour their teachers. In schools, senior students sometimes act as teachers for the day! Dr. Radhakrishnan was the first Vice President (1952–1962) and second President (1962– 1967) of India. He received the Bharat Ratna in 1954. He was a scholar of comparative religion and philosophy. In many countries, World Teachers' Day is celebrated on 5 October. A teacher shapes the future — \"A good teacher can inspire hope, ignite the imagination, and instill a love of learning.\""
-  },
-  {
-    "description": "Honours the Indian Navy (alternate date).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "Indian Navy Day (alternate)",
-    "month": "September",
-    "day": 6,
-    "date": "09-06",
-    "full_text": "Indian Navy Day (alternate). Honours the Indian Navy (alternate date)."
-  },
-  {
-    "description": "Promotes good nutrition.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Malnutrition affects millions of Indian children. A healthy diet boosts immunity and growth."
-    ],
-    "quote": "",
-    "event_name": "National Nutrition Day",
-    "month": "September",
-    "day": 7,
-    "date": "09-07",
-    "full_text": "National Nutrition Day. Promotes good nutrition. Malnutrition affects millions of Indian children. A healthy diet boosts immunity and growth."
   },
   {
     "description": "A UN day to promote literacy — the ability to read and write.",
@@ -4055,21 +2703,6 @@
     "full_text": "International Literacy Day. A UN day to promote literacy — the ability to read and write. Literacy is the foundation of education and empowerment. About 773 million adults worldwide are illiterate (2/3 are women). India's literacy rate has increased from 18% (1951) to 77.7% (2011). The Sahitya Akademi promotes literature in Indian languages. Simple message: \"Literacy is the key to success.\""
   },
   {
-    "description": "A day to give to charity and help those in need.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The day marks the death anniversary of Mother Teresa (1997), who dedicated her life to serving the poor in Kolkata."
-    ],
-    "quote": "",
-    "event_name": "International Day of Charity",
-    "month": "September",
-    "day": 9,
-    "date": "09-09",
-    "full_text": "International Day of Charity. A day to give to charity and help those in need. The day marks the death anniversary of Mother Teresa (1997), who dedicated her life to serving the poor in Kolkata."
-  },
-  {
     "description": "Raises awareness about mental health and suicide prevention.",
     "why_special": "",
     "how_celebrated": "",
@@ -4083,51 +2716,6 @@
     "day": 10,
     "date": "09-10",
     "full_text": "World Suicide Prevention Day. Raises awareness about mental health and suicide prevention. About 800,000 people die by suicide every year. Talking to someone you trust can save a life. Never hesitate to seek help."
-  },
-  {
-    "description": "A global day to clean up public places and protect the environment.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's Swachh Bharat Mission (Clean India Mission) was launched in 2014 to make India clean and open-defecation-free."
-    ],
-    "quote": "",
-    "event_name": "World Clean-up Day",
-    "month": "September",
-    "day": 11,
-    "date": "09-11",
-    "full_text": "World Clean-up Day. A global day to clean up public places and protect the environment. India's Swachh Bharat Mission (Clean India Mission) was launched in 2014 to make India clean and open-defecation-free."
-  },
-  {
-    "description": "Promotes first aid knowledge.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "First aid can save lives before professional help arrives. Learn to treat cuts, burns, and choking."
-    ],
-    "quote": "",
-    "event_name": "World First Aid Day",
-    "month": "September",
-    "day": 12,
-    "date": "09-12",
-    "full_text": "World First Aid Day. Promotes first aid knowledge. First aid can save lives before professional help arrives. Learn to treat cuts, burns, and choking."
-  },
-  {
-    "description": "Raises awareness about mental health and suicide prevention.",
-    "why_special": "Also observed on September 10.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 800,000 people die by suicide every year. Talking to someone you trust can save a life. Never hesitate to seek help."
-    ],
-    "quote": "",
-    "event_name": "World Suicide Prevention Day (alternate)",
-    "month": "September",
-    "day": 13,
-    "date": "09-13",
-    "full_text": "World Suicide Prevention Day (alternate). Raises awareness about mental health and suicide prevention. Also observed on September 10. About 800,000 people die by suicide every year. Talking to someone you trust can save a life. Never hesitate to seek help."
   },
   {
     "description": "Celebrates the Hindi language, adopted as an official language of India on 14 September 1949.",
@@ -4192,45 +2780,6 @@
     "full_text": "World Patient Safety Day. Promotes safe healthcare for patients. Medical errors harm millions of patients each year. Clean hands, correct diagnosis, and proper medication prevent errors."
   },
   {
-    "description": "Promotes homeopathy.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Homeopathy Day (alternate)",
-    "month": "September",
-    "day": 18,
-    "date": "09-18",
-    "full_text": "World Homeopathy Day (alternate). Promotes homeopathy."
-  },
-  {
-    "description": "Promotes heart health.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Heart Day (alternate)",
-    "month": "September",
-    "day": 19,
-    "date": "09-19",
-    "full_text": "World Heart Day (alternate). Promotes heart health."
-  },
-  {
-    "description": "Celebrates tourism.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Tourism Day (alternate)",
-    "month": "September",
-    "day": 20,
-    "date": "09-20",
-    "full_text": "World Tourism Day (alternate). Celebrates tourism."
-  },
-  {
     "description": "A UN day dedicated to world peace.",
     "why_special": "Peace is the foundation of progress. Without peace, there can be no development.",
     "how_celebrated": "",
@@ -4274,36 +2823,6 @@
     "day": 23,
     "date": "09-23",
     "full_text": "World Sign Language Day. Celebrates sign language used by the deaf community. There are many sign languages (American Sign Language, Indian Sign Language). Sign language uses hand gestures, facial expressions, and body movements."
-  },
-  {
-    "description": "Celebrates sea trade and shipping.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 90% of global trade is carried by sea. India has 12 major ports and over 200 minor ports."
-    ],
-    "quote": "",
-    "event_name": "World Maritime Day",
-    "month": "September",
-    "day": 24,
-    "date": "09-24",
-    "full_text": "World Maritime Day. Celebrates sea trade and shipping. About 90% of global trade is carried by sea. India has 12 major ports and over 200 minor ports."
-  },
-  {
-    "description": "Celebrates sea trade and shipping.",
-    "why_special": "Also observed on September 24.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 90% of global trade is carried by sea. India has 12 major ports and over 200 minor ports."
-    ],
-    "quote": "",
-    "event_name": "World Maritime Day (alternate)",
-    "month": "September",
-    "day": 25,
-    "date": "09-25",
-    "full_text": "World Maritime Day (alternate). Celebrates sea trade and shipping. Also observed on September 24. About 90% of global trade is carried by sea. India has 12 major ports and over 200 minor ports."
   },
   {
     "description": "Promotes family planning.",
@@ -4432,21 +2951,6 @@
     "full_text": "International Day of Non-Violence. The UN declared Gandhi's birthday as the International Day of Non-Violence (2007). Non-violence means resolving conflicts without hurting others. It's a powerful tool for change."
   },
   {
-    "description": "The UN declared Gandhi's birthday as the International Day of Non-Violence (2007).",
-    "why_special": "Also observed on October 2.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Non-violence means resolving conflicts without hurting others. It's a powerful tool for change."
-    ],
-    "quote": "",
-    "event_name": "International Day of Non-Violence (alternate)",
-    "month": "October",
-    "day": 3,
-    "date": "10-03",
-    "full_text": "International Day of Non-Violence (alternate). The UN declared Gandhi's birthday as the International Day of Non-Violence (2007). Also observed on October 2. Non-violence means resolving conflicts without hurting others. It's a powerful tool for change."
-  },
-  {
     "description": "A day to care for and protect animals.",
     "why_special": "",
     "how_celebrated": "",
@@ -4475,36 +2979,6 @@
     "day": 5,
     "date": "10-05",
     "full_text": "World Teachers' Day. UNESCO celebrates teachers worldwide. Teachers shape the future. They impart knowledge, values, and skills. The day marks the 1966 ILO/UNESCO Recommendation on the status of teachers. India celebrates Teachers' Day on 5 September (Radhakrishnan's birthday)."
-  },
-  {
-    "description": "Promotes adequate housing for all.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's Pradhan Mantri Awas Yojana (PMAY) aims to provide \"Housing for All\" by 2022."
-    ],
-    "quote": "",
-    "event_name": "World Habitat Day",
-    "month": "October",
-    "day": 6,
-    "date": "10-06",
-    "full_text": "World Habitat Day. Promotes adequate housing for all. India's Pradhan Mantri Awas Yojana (PMAY) aims to provide \"Housing for All\" by 2022."
-  },
-  {
-    "description": "UNESCO celebrates teachers worldwide.",
-    "why_special": "Also observed on October 5. Teachers shape the future. They impart knowledge, values, and skills.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The day marks the 1966 ILO/UNESCO Recommendation on the status of teachers. India celebrates Teachers' Day on 5 September (Radhakrishnan's birthday)."
-    ],
-    "quote": "",
-    "event_name": "World Teachers' Day (alternate)",
-    "month": "October",
-    "day": 7,
-    "date": "10-07",
-    "full_text": "World Teachers' Day (alternate). UNESCO celebrates teachers worldwide. Also observed on October 5. Teachers shape the future. They impart knowledge, values, and skills. The day marks the 1966 ILO/UNESCO Recommendation on the status of teachers. India celebrates Teachers' Day on 5 September (Radhakrishnan's birthday)."
   },
   {
     "description": "Celebrates the Indian Air Force (IAF), established on 8 October 1932.",
@@ -4580,24 +3054,9 @@
     "quote": "",
     "event_name": "International Day for Disaster Reduction",
     "month": "October",
-    "day": 12,
-    "date": "10-12",
-    "full_text": "International Day for Disaster Reduction. Promotes disaster preparedness (floods, earthquakes, cyclones). India is prone to earthquakes, floods, and cyclones. The National Disaster Management Authority (NDMA) coordinates disaster response."
-  },
-  {
-    "description": "Promotes disaster preparedness (floods, earthquakes, cyclones).",
-    "why_special": "Also observed on October 12.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India is prone to earthquakes, floods, and cyclones. The National Disaster Management Authority (NDMA) coordinates disaster response."
-    ],
-    "quote": "",
-    "event_name": "International Day for Disaster Risk Reduction (alternate)",
-    "month": "October",
     "day": 13,
     "date": "10-13",
-    "full_text": "International Day for Disaster Risk Reduction (alternate). Promotes disaster preparedness (floods, earthquakes, cyclones). Also observed on October 12. India is prone to earthquakes, floods, and cyclones. The National Disaster Management Authority (NDMA) coordinates disaster response."
+    "full_text": "International Day for Disaster Reduction. Promotes disaster preparedness (floods, earthquakes, cyclones). India is prone to earthquakes, floods, and cyclones. The National Disaster Management Authority (NDMA) coordinates disaster response."
   },
   {
     "description": "Celebrates quality standards in products and services.",
@@ -4673,87 +3132,9 @@
     "quote": "",
     "event_name": "World Statistics Day",
     "month": "October",
-    "day": 18,
-    "date": "10-18",
-    "full_text": "World Statistics Day. Celebrates the importance of data and statistics. The Census of India (conducted every 10 years) collects data on population, literacy, and more. The 2011 Census recorded India's population as 1.21 billion."
-  },
-  {
-    "description": "Raises awareness about bone health.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Osteoporosis makes bones weak and brittle. Calcium and vitamin D keep bones strong."
-    ],
-    "quote": "",
-    "event_name": "World Osteoporosis Day",
-    "month": "October",
-    "day": 19,
-    "date": "10-19",
-    "full_text": "World Osteoporosis Day. Raises awareness about bone health. Osteoporosis makes bones weak and brittle. Calcium and vitamin D keep bones strong."
-  },
-  {
-    "description": "Celebrates the importance of data and statistics.",
-    "why_special": "Also observed on October 18.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The Census of India (conducted every 10 years) collects data on population, literacy, and more. The 2011 Census recorded India's population as 1.21 billion."
-    ],
-    "quote": "",
-    "event_name": "World Statistics Day (alternate)",
-    "month": "October",
     "day": 20,
     "date": "10-20",
-    "full_text": "World Statistics Day (alternate). Celebrates the importance of data and statistics. Also observed on October 18. The Census of India (conducted every 10 years) collects data on population, literacy, and more. The 2011 Census recorded India's population as 1.21 billion."
-  },
-  {
-    "description": "A UN day to fight hunger and food insecurity.",
-    "why_special": "Also observed on October 16. About 828 million people worldwide go hungry. Food waste must be reduced.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The day marks the founding of the FAO (Food and Agriculture Organization) in 1945.",
-      "India's Public Distribution System (PDS) provides subsidised food grains to the poor.",
-      "Swachh Bharat and Poshan Abhiyaan aim to improve nutrition.",
-      "Simple message: \"Save food, save life.\""
-    ],
-    "quote": "",
-    "event_name": "World Food Day (alternate)",
-    "month": "October",
-    "day": 21,
-    "date": "10-21",
-    "full_text": "World Food Day (alternate). A UN day to fight hunger and food insecurity. Also observed on October 16. About 828 million people worldwide go hungry. Food waste must be reduced. The day marks the founding of the FAO (Food and Agriculture Organization) in 1945. India's Public Distribution System (PDS) provides subsidised food grains to the poor. Swachh Bharat and Poshan Abhiyaan aim to improve nutrition. Simple message: \"Save food, save life.\""
-  },
-  {
-    "description": "Raises awareness about polio and vaccination.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India was declared polio-free in 2014 after a massive vaccination campaign. Polio paralyses children, but the vaccine prevents it."
-    ],
-    "quote": "",
-    "event_name": "World Polio Day",
-    "month": "October",
-    "day": 22,
-    "date": "10-22",
-    "full_text": "World Polio Day. Raises awareness about polio and vaccination. India was declared polio-free in 2014 after a massive vaccination campaign. Polio paralyses children, but the vaccine prevents it."
-  },
-  {
-    "description": "Promotes communicating science to the public.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Science communication helps people understand scientific developments."
-    ],
-    "quote": "",
-    "event_name": "National Science Communication Day",
-    "month": "October",
-    "day": 23,
-    "date": "10-23",
-    "full_text": "National Science Communication Day. Promotes communicating science to the public. Science communication helps people understand scientific developments."
+    "full_text": "World Statistics Day. Celebrates the importance of data and statistics. The Census of India (conducted every 10 years) collects data on population, literacy, and more. The 2011 Census recorded India's population as 1.21 billion."
   },
   {
     "description": "Celebrates the founding of the United Nations (1945).",
@@ -4775,21 +3156,6 @@
     "full_text": "United Nations Day. Celebrates the founding of the United Nations (1945). The UN works for world peace, human rights, and development. The UN was founded on 24 October 1945 after World War II. It has 193 member states. The UN Headquarters is in New York. India is a founding member and has served on the UN Security Council multiple times. The UN's goals include the Sustainable Development Goals (SDGs) to be achieved by 2030."
   },
   {
-    "description": "Celebrates the formation of Himachal Pradesh as a state (1971).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Himachal Pradesh is known as \"Dev Bhoomi\" (Land of Gods) for its temples and beautiful hills."
-    ],
-    "quote": "",
-    "event_name": "Himachal Day",
-    "month": "October",
-    "day": 25,
-    "date": "10-25",
-    "full_text": "Himachal Day. Celebrates the formation of Himachal Pradesh as a state (1971). Himachal Pradesh is known as \"Dev Bhoomi\" (Land of Gods) for its temples and beautiful hills."
-  },
-  {
     "description": "Protects old films and videos.",
     "why_special": "",
     "how_celebrated": "",
@@ -4800,24 +3166,9 @@
     "quote": "",
     "event_name": "World Audiovisual Heritage Day",
     "month": "October",
-    "day": 26,
-    "date": "10-26",
-    "full_text": "World Audiovisual Heritage Day. Protects old films and videos. India's National Film Archive preserves classic Indian films."
-  },
-  {
-    "description": "Protects old films and videos.",
-    "why_special": "Also observed on October 26.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India's National Film Archive preserves classic Indian films."
-    ],
-    "quote": "",
-    "event_name": "World Day for Audiovisual Heritage (alternate)",
-    "month": "October",
     "day": 27,
     "date": "10-27",
-    "full_text": "World Day for Audiovisual Heritage (alternate). Protects old films and videos. Also observed on October 26. India's National Film Archive preserves classic Indian films."
+    "full_text": "World Audiovisual Heritage Day. Protects old films and videos. India's National Film Archive preserves classic Indian films."
   },
   {
     "description": "Raises awareness about strokes (brain attacks).",
@@ -4830,24 +3181,9 @@
     "quote": "",
     "event_name": "World Stroke Day",
     "month": "October",
-    "day": 28,
-    "date": "10-28",
-    "full_text": "World Stroke Day. Raises awareness about strokes (brain attacks). A stroke happens when blood flow to the brain is blocked. Fast treatment can save lives. Symptoms: face drooping, arm weakness, speech difficulty."
-  },
-  {
-    "description": "Raises awareness about strokes (brain attacks).",
-    "why_special": "Also observed on October 28.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "A stroke happens when blood flow to the brain is blocked. Fast treatment can save lives. Symptoms: face drooping, arm weakness, speech difficulty."
-    ],
-    "quote": "",
-    "event_name": "World Stroke Day (alternate)",
-    "month": "October",
     "day": 29,
     "date": "10-29",
-    "full_text": "World Stroke Day (alternate). Raises awareness about strokes (brain attacks). Also observed on October 28. A stroke happens when blood flow to the brain is blocked. Fast treatment can save lives. Symptoms: face drooping, arm weakness, speech difficulty."
+    "full_text": "World Stroke Day. Raises awareness about strokes (brain attacks). A stroke happens when blood flow to the brain is blocked. Fast treatment can save lives. Symptoms: face drooping, arm weakness, speech difficulty."
   },
   {
     "description": "Encourages saving money.",
@@ -4883,21 +3219,6 @@
     "full_text": "National Unity Day (Sardar Patel Jayanti). Celebrates the birthday of Sardar Vallabhbhai Patel (1875–1950). Sardar Patel, known as the \"Iron Man of India\", united 562 princely states to form the Indian Union after independence. Patel was a lawyer before joining the freedom struggle. He worked closely with Gandhi ji in the Non-Cooperation and Quit India movements. After independence, he became the first Deputy Prime Minister and Home Minister. He persuaded princely states (like Hyderabad, Junagadh, Kashmir) to join India. The Statue of Unity (182 metres tall) in Gujarat is the world's tallest statue, built in honour of Sardar Patel. It was inaugurated in 2018 by PM Narendra Modi. Patel received the Bharat Ratna in 1991 (posthumously). His birthday (31 October) was declared Rashtriya Ekta Diwas (National Unity Day) in 2014."
   },
   {
-    "description": "Honours Dr. Verghese Kurien (1921–2012), the \"Milk Man of India.\"",
-    "why_special": "Dr. Kurien started the White Revolution (Operation Flood) which made India the world's largest milk producer.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "He founded Amul (Anand Milk Union Limited) in Gujarat. Amul is now one of the world's largest food brands. National Milk Day is celebrated on 26 November (his birthday), but some observe it on 1 November."
-    ],
-    "quote": "",
-    "event_name": "National Milk Day",
-    "month": "November",
-    "day": 1,
-    "date": "11-01",
-    "full_text": "National Milk Day. Honours Dr. Verghese Kurien (1921–2012), the \"Milk Man of India.\" Dr. Kurien started the White Revolution (Operation Flood) which made India the world's largest milk producer. He founded Amul (Anand Milk Union Limited) in Gujarat. Amul is now one of the world's largest food brands. National Milk Day is celebrated on 26 November (his birthday), but some observe it on 1 November."
-  },
-  {
     "description": "Promotes safety of journalists.",
     "why_special": "",
     "how_celebrated": "",
@@ -4923,89 +3244,9 @@
     "quote": "",
     "event_name": "World Tsunami Awareness Day",
     "month": "November",
-    "day": 3,
-    "date": "11-03",
-    "full_text": "World Tsunami Awareness Day. Raises awareness about tsunamis (giant ocean waves). The 2004 Indian Ocean tsunami killed over 230,000 people. Early warning systems can save lives."
-  },
-  {
-    "description": "Promotes education (alternate date).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Education Day (alternate)",
-    "month": "November",
-    "day": 4,
-    "date": "11-04",
-    "full_text": "National Education Day (alternate). Promotes education (alternate date)."
-  },
-  {
-    "description": "Raises awareness about tsunamis (giant ocean waves).",
-    "why_special": "Also observed on November 3.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The 2004 Indian Ocean tsunami killed over 230,000 people. Early warning systems can save lives."
-    ],
-    "quote": "",
-    "event_name": "World Tsunami Awareness Day (alternate)",
-    "month": "November",
     "day": 5,
     "date": "11-05",
-    "full_text": "World Tsunami Awareness Day (alternate). Raises awareness about tsunamis (giant ocean waves). Also observed on November 3. The 2004 Indian Ocean tsunami killed over 230,000 people. Early warning systems can save lives."
-  },
-  {
-    "description": "Promotes wildlife conservation.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Wildlife Day (alternate)",
-    "month": "November",
-    "day": 6,
-    "date": "11-06",
-    "full_text": "World Wildlife Day (alternate). Promotes wildlife conservation."
-  },
-  {
-    "description": "Promotes science.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "November",
-    "day": 7,
-    "date": "11-07",
-    "full_text": "National Science Day (alternate). Promotes science."
-  },
-  {
-    "description": "Promotes science.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "November",
-    "day": 8,
-    "date": "11-08",
-    "full_text": "National Science Day (alternate). Promotes science."
-  },
-  {
-    "description": "Promotes science for peace.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "World Science Day (alternate)",
-    "month": "November",
-    "day": 9,
-    "date": "11-09",
-    "full_text": "World Science Day (alternate). Promotes science for peace."
+    "full_text": "World Tsunami Awareness Day. Raises awareness about tsunamis (giant ocean waves). The 2004 Indian Ocean tsunami killed over 230,000 people. Early warning systems can save lives."
   },
   {
     "description": "A UNESCO day to promote science for peace and development.",
@@ -5021,34 +3262,6 @@
     "day": 10,
     "date": "11-10",
     "full_text": "World Science Day for Peace and Development. A UNESCO day to promote science for peace and development. Science helps solve global challenges like climate change, disease, and poverty."
-  },
-  {
-    "description": "Promotes science.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "November",
-    "day": 11,
-    "date": "11-11",
-    "full_text": "National Science Day (alternate). Promotes science."
-  },
-  {
-    "description": "Celebrates the birthday of Guru Nanak Dev Ji (1469–1539), the founder of Sikhism.",
-    "why_special": "Guru Nanak taught oneness of God, equality, and service to humanity.",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "He traveled over 28,000 km on foot, spreading his message of love and unity. His teachings are in the Guru Granth Sahib (Sikh holy book). Gurudwaras serve Langar (free community kitchen) for all, regardless of religion or caste."
-    ],
-    "quote": "",
-    "event_name": "Guru Nanak Jayanti",
-    "month": "November",
-    "day": 12,
-    "date": "11-12",
-    "full_text": "Guru Nanak Jayanti. Celebrates the birthday of Guru Nanak Dev Ji (1469–1539), the founder of Sikhism. Guru Nanak taught oneness of God, equality, and service to humanity. He traveled over 28,000 km on foot, spreading his message of love and unity. His teachings are in the Guru Granth Sahib (Sikh holy book). Gurudwaras serve Langar (free community kitchen) for all, regardless of religion or caste."
   },
   {
     "description": "A day to practice kindness.",
@@ -5085,36 +3298,6 @@
     "full_text": "Children's Day (Bal Diwas). Celebrated on the birthday of Jawaharlal Nehru (1889–1964), India's first Prime Minister. Nehru ji loved children and called them \"the seeds of the nation.\" He believed children are the future of India. Schools hold cultural programs, games, and fun activities. Children perform dances, songs, and skits. Teachers give gifts and treats to students. Some schools have \"children as teachers\" where senior students teach juniors. Nehru ji was known as \"Chacha Nehru\" (Uncle Nehru) because children loved him. He wrote \"The Discovery of India\" and \"Glimpses of World History\" while in prison. He established IITs, IIMs, and ISRO to build India's future. The Urdu word \"Bal\" means child, so it's called Bal Diwas. In many countries, Universal Children's Day is 20 November."
   },
   {
-    "description": "Promotes tiger conservation in India.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India has 70% of the world's wild tigers. Project Tiger (1973) has helped increase tiger numbers."
-    ],
-    "quote": "",
-    "event_name": "National Tiger Day",
-    "month": "November",
-    "day": 15,
-    "date": "11-15",
-    "full_text": "National Tiger Day. Promotes tiger conservation in India. India has 70% of the world's wild tigers. Project Tiger (1973) has helped increase tiger numbers."
-  },
-  {
-    "description": "Provides free legal aid to the poor.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The Legal Services Authorities Act (1987) provides free legal help to those who cannot afford lawyers."
-    ],
-    "quote": "",
-    "event_name": "National Legal Services Day",
-    "month": "November",
-    "day": 16,
-    "date": "11-16",
-    "full_text": "National Legal Services Day. Provides free legal aid to the poor. The Legal Services Authorities Act (1987) provides free legal help to those who cannot afford lawyers."
-  },
-  {
     "description": "Celebrates students and their role in society.",
     "why_special": "",
     "how_celebrated": "",
@@ -5128,21 +3311,6 @@
     "day": 17,
     "date": "11-17",
     "full_text": "International Students' Day. Celebrates students and their role in society. Students are the future leaders. Education empowers them to build a better world."
-  },
-  {
-    "description": "Celebrates philosophy (the love of wisdom).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Indian philosophy includes Vedanta, Yoga, and Nyaya. Famous philosophers: Adi Shankaracharya, Swami Vivekananda, and Jiddu Krishnamurti."
-    ],
-    "quote": "",
-    "event_name": "World Philosophy Day",
-    "month": "November",
-    "day": 18,
-    "date": "11-18",
-    "full_text": "World Philosophy Day. Celebrates philosophy (the love of wisdom). Indian philosophy includes Vedanta, Yoga, and Nyaya. Famous philosophers: Adi Shankaracharya, Swami Vivekananda, and Jiddu Krishnamurti."
   },
   {
     "description": "Raises awareness about sanitation and toilets.",
@@ -5190,47 +3358,6 @@
     "full_text": "World Television Day. Celebrates television as a medium of information. TV brings news, education, and entertainment to millions. India's first TV broadcast was in 1959 (Doordarshan)."
   },
   {
-    "description": "Celebrates computers and technology.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India is a global IT hub. Companies like TCS, Infosys, and Wipro are world leaders. India produces over 1.5 million engineers every year."
-    ],
-    "quote": "",
-    "event_name": "World Computer Day",
-    "month": "November",
-    "day": 22,
-    "date": "11-22",
-    "full_text": "World Computer Day. Celebrates computers and technology. India is a global IT hub. Companies like TCS, Infosys, and Wipro are world leaders. India produces over 1.5 million engineers every year."
-  },
-  {
-    "description": "Promotes science.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "November",
-    "day": 23,
-    "date": "11-23",
-    "full_text": "National Science Day (alternate). Promotes science."
-  },
-  {
-    "description": "Protects consumers' rights.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Consumer Day (alternate)",
-    "month": "November",
-    "day": 24,
-    "date": "11-24",
-    "full_text": "National Consumer Day (alternate). Protects consumers' rights."
-  },
-  {
     "description": "A day to say NO to violence against women.",
     "why_special": "",
     "how_celebrated": "",
@@ -5265,64 +3392,6 @@
     "full_text": "Constitution Day (Samvidhan Divas). Commemorates the adoption of the Indian Constitution on 26 November 1949. The Constitution is the supreme law of India. It defines the rights of citizens, the structure of government, and the duties of the state. The Constituent Assembly drafted the Constitution over 2 years, 11 months, and 18 days. Dr. B.R. Ambedkar was the Chairman of the Drafting Committee. Dr. Rajendra Prasad was the President of the Constituent Assembly. The Constitution came into effect on 26 January 1950 (Republic Day). The Indian Constitution is the longest written constitution in the world (448 articles, 12 schedules, 25 parts). It has been amended 105 times so far. The Preamble begins: \"We, the people of India...\" Original Constitution is written in Hindi and English and is kept in a special case in the Parliament. Schools and offices celebrate with readings of the Preamble."
   },
   {
-    "description": "Honours workers.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Workers are the backbone of the economy. Fair wages and safe conditions are their rights."
-    ],
-    "quote": "",
-    "event_name": "National Labour Day",
-    "month": "November",
-    "day": 27,
-    "date": "11-27",
-    "full_text": "National Labour Day. Honours workers. Workers are the backbone of the economy. Fair wages and safe conditions are their rights."
-  },
-  {
-    "description": "Protects consumers' rights.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Consumer Day (alternate)",
-    "month": "November",
-    "day": 28,
-    "date": "11-28",
-    "full_text": "National Consumer Day (alternate). Protects consumers' rights."
-  },
-  {
-    "description": "Honours civil servants (IAS, IPS, IFS officers).",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Civil servants serve the nation by implementing government policies. The Indian Administrative Service (IAS) is the premier civil service."
-    ],
-    "quote": "",
-    "event_name": "National Civil Services Day",
-    "month": "November",
-    "day": 29,
-    "date": "11-29",
-    "full_text": "National Civil Services Day. Honours civil servants (IAS, IPS, IFS officers). Civil servants serve the nation by implementing government policies. The Indian Administrative Service (IAS) is the premier civil service."
-  },
-  {
-    "description": "Promotes computer skills.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "In the digital age, computer literacy is essential. India's Digital India mission aims to make every citizen digitally literate."
-    ],
-    "quote": "",
-    "event_name": "Computer Literacy Day",
-    "month": "November",
-    "day": 30,
-    "date": "11-30",
-    "full_text": "Computer Literacy Day. Promotes computer skills. In the digital age, computer literacy is essential. India's Digital India mission aims to make every citizen digitally literate."
-  },
-  {
     "description": "A WHO day to raise awareness about AIDS/HIV.",
     "why_special": "AIDS is caused by the HIV virus. With treatment, people with HIV can live long, healthy lives.",
     "how_celebrated": "",
@@ -5339,19 +3408,6 @@
     "day": 1,
     "date": "12-01",
     "full_text": "World AIDS Day. A WHO day to raise awareness about AIDS/HIV. AIDS is caused by the HIV virus. With treatment, people with HIV can live long, healthy lives. The red ribbon is the symbol of AIDS awareness. About 38 million people worldwide live with HIV. India's NACO (National AIDS Control Organisation) works to prevent and treat HIV. HIV is transmitted through blood, sexual contact, and from mother to child. It is NOT spread by shaking hands, hugging, or sharing food."
-  },
-  {
-    "description": "Promotes science awareness.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "December",
-    "day": 2,
-    "date": "12-02",
-    "full_text": "National Science Day (alternate). Promotes science awareness."
   },
   {
     "description": "A UN day to support and empower people with disabilities.",
@@ -5397,21 +3453,6 @@
     "day": 5,
     "date": "12-05",
     "full_text": "World Soil Day. Raises awareness about soil health. Healthy soil grows healthy food. Soil erosion and pollution threaten food security. Composting and organic farming help."
-  },
-  {
-    "description": "Shows solidarity with the Palestinian people.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India supports a two-state solution for Israel and Palestine."
-    ],
-    "quote": "",
-    "event_name": "International Day of Solidarity with Palestinian People",
-    "month": "December",
-    "day": 6,
-    "date": "12-06",
-    "full_text": "International Day of Solidarity with Palestinian People. Shows solidarity with the Palestinian people. India supports a two-state solution for Israel and Palestine."
   },
   {
     "description": "A day to honour and support the armed forces and their families.",
@@ -5492,34 +3533,6 @@
     "full_text": "International Mountain Day. Celebrates and protects mountains. Mountains are home to 15% of the world's population and provide fresh water to half of humanity. India's Himalayas are the highest mountain range in the world."
   },
   {
-    "description": "Celebrates India's industries.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India is the 5th largest economy in the world. Manufacturing contributes about 17% to GDP."
-    ],
-    "quote": "",
-    "event_name": "National Udyog Diwas",
-    "month": "December",
-    "day": 12,
-    "date": "12-12",
-    "full_text": "National Udyog Diwas. Celebrates India's industries. India is the 5th largest economy in the world. Manufacturing contributes about 17% to GDP."
-  },
-  {
-    "description": "Honours indigenous peoples.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "International Day of the World's Indigenous Peoples (alternate)",
-    "month": "December",
-    "day": 13,
-    "date": "12-13",
-    "full_text": "International Day of the World's Indigenous Peoples (alternate). Honours indigenous peoples."
-  },
-  {
     "description": "Promotes energy conservation.",
     "why_special": "",
     "how_celebrated": "",
@@ -5533,19 +3546,6 @@
     "day": 14,
     "date": "12-14",
     "full_text": "National Energy Conservation Day. Promotes energy conservation. Simple ways to save energy: switch off lights when not in use, use LED bulbs, and use public transport. India aims to reduce emission intensity by 45% by 2030."
-  },
-  {
-    "description": "Celebrates mathematics.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Mathematics Day (alternate)",
-    "month": "December",
-    "day": 15,
-    "date": "12-15",
-    "full_text": "National Mathematics Day (alternate). Celebrates mathematics."
   },
   {
     "description": "Celebrates India's victory in the 1971 war that led to the creation of Bangladesh.",
@@ -5563,21 +3563,6 @@
     "full_text": "Victory Day (1971 War). Celebrates India's victory in the 1971 war that led to the creation of Bangladesh. In 1971, Pakistan's army committed genocide in East Pakistan. India supported the freedom fighters. On 16 December 1971, Pakistani forces surrendered, and Bangladesh was born. About 93,000 Pakistani soldiers surrendered — the largest surrender since World War II. Field Marshal Sam Manekshaw led the Indian forces."
   },
   {
-    "description": "Supports poor people worldwide.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 700 million people live in extreme poverty. Helping the poor creates a better world for all."
-    ],
-    "quote": "",
-    "event_name": "World Day of the Poor",
-    "month": "December",
-    "day": 17,
-    "date": "12-17",
-    "full_text": "World Day of the Poor. Supports poor people worldwide. About 700 million people live in extreme poverty. Helping the poor creates a better world for all."
-  },
-  {
     "description": "Protects the rights of religious and cultural minorities.",
     "why_special": "",
     "how_celebrated": "",
@@ -5593,21 +3578,6 @@
     "full_text": "Minorities Rights Day. Protects the rights of religious and cultural minorities. India is a secular country with people of all religions. The Constitution guarantees equality to all."
   },
   {
-    "description": "Empowers young people.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "India has the world's youngest population. Youth are the country's greatest asset."
-    ],
-    "quote": "",
-    "event_name": "National Youth Empowerment Day",
-    "month": "December",
-    "day": 19,
-    "date": "12-19",
-    "full_text": "National Youth Empowerment Day. Empowers young people. India has the world's youngest population. Youth are the country's greatest asset."
-  },
-  {
     "description": "Promotes unity and helping each other.",
     "why_special": "",
     "how_celebrated": "",
@@ -5621,23 +3591,6 @@
     "day": 20,
     "date": "12-20",
     "full_text": "International Human Solidarity Day. Promotes unity and helping each other. Solidarity means standing together. When we help each other, the world becomes better."
-  },
-  {
-    "description": "Celebrates the birthday of Srinivasa Ramanujan (1887–1920), one of the greatest mathematicians in history.",
-    "why_special": "Ramanujan made extraordinary contributions to number theory, infinite series, and continued fractions despite having no formal training.",
-    "how_celebrated": "",
-    "story": "Born in Erode, Tamil Nadu. He was a self-taught genius who filled notebooks with thousands of mathematical formulas. He went to Cambridge University (England) and worked with Professor G.H. Hardy. He became the first Indian to be elected a Fellow of the Royal Society.",
-    "facts": [
-      "The famous \"1729\" number (Hardy-Ramanujan number) is the smallest number expressible as the sum of two cubes in two different ways. Hardy visited Ramanujan in a taxi with number 1729, saying it was a \"dull number.\" Ramanujan instantly replied it was very interesting!",
-      "Ramanujan died at the young age of 32.",
-      "His work is still used in physics, cryptography, and computer science today."
-    ],
-    "quote": "",
-    "event_name": "National Mathematics Day",
-    "month": "December",
-    "day": 21,
-    "date": "12-21",
-    "full_text": "National Mathematics Day. Celebrates the birthday of Srinivasa Ramanujan (1887–1920), one of the greatest mathematicians in history. Ramanujan made extraordinary contributions to number theory, infinite series, and continued fractions despite having no formal training. Born in Erode, Tamil Nadu. He was a self-taught genius who filled notebooks with thousands of mathematical formulas. He went to Cambridge University (England) and worked with Professor G.H. Hardy. He became the first Indian to be elected a Fellow of the Royal Society. The famous \"1729\" number (Hardy-Ramanujan number) is the smallest number expressible as the sum of two cubes in two different ways. Hardy visited Ramanujan in a taxi with number 1729, saying it was a \"dull number.\" Ramanujan instantly replied it was very interesting! Ramanujan died at the young age of 32. His work is still used in physics, cryptography, and computer science today."
   },
   {
     "description": "The shortest day and longest night of the year in the Northern Hemisphere.",
@@ -5656,7 +3609,7 @@
   },
   {
     "description": "Celebrates the birthday of Srinivasa Ramanujan (1887–1920), one of the greatest mathematicians in history.",
-    "why_special": "Also observed on December 21. Ramanujan made extraordinary contributions to number theory, infinite series, and continued fractions despite having no formal training.",
+    "why_special": "Ramanujan made extraordinary contributions to number theory, infinite series, and continued fractions despite having no formal training.",
     "how_celebrated": "",
     "story": "Born in Erode, Tamil Nadu. He was a self-taught genius who filled notebooks with thousands of mathematical formulas. He went to Cambridge University (England) and worked with Professor G.H. Hardy. He became the first Indian to be elected a Fellow of the Royal Society.",
     "facts": [
@@ -5665,26 +3618,11 @@
       "His work is still used in physics, cryptography, and computer science today."
     ],
     "quote": "",
-    "event_name": "National Mathematics Day (alternate)",
+    "event_name": "National Mathematics Day",
     "month": "December",
     "day": 22,
     "date": "12-22",
-    "full_text": "National Mathematics Day (alternate). Celebrates the birthday of Srinivasa Ramanujan (1887–1920), one of the greatest mathematicians in history. Also observed on December 21. Ramanujan made extraordinary contributions to number theory, infinite series, and continued fractions despite having no formal training. Born in Erode, Tamil Nadu. He was a self-taught genius who filled notebooks with thousands of mathematical formulas. He went to Cambridge University (England) and worked with Professor G.H. Hardy. He became the first Indian to be elected a Fellow of the Royal Society. The famous \"1729\" number (Hardy-Ramanujan number) is the smallest number expressible as the sum of two cubes in two different ways. Hardy visited Ramanujan in a taxi with number 1729, saying it was a \"dull number.\" Ramanujan instantly replied it was very interesting! Ramanujan died at the young age of 32. His work is still used in physics, cryptography, and computer science today."
-  },
-  {
-    "description": "Celebrates farmers who feed the nation.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "About 50% of India's workforce depends on agriculture. Farmers face challenges like low income, debt, and climate change. Schemes like PM-KISAN provide financial support to farmers."
-    ],
-    "quote": "",
-    "event_name": "Kisan Diwas (Farmer's Day)",
-    "month": "December",
-    "day": 22,
-    "date": "12-22",
-    "full_text": "Kisan Diwas (Farmer's Day). Celebrates farmers who feed the nation. About 50% of India's workforce depends on agriculture. Farmers face challenges like low income, debt, and climate change. Schemes like PM-KISAN provide financial support to farmers."
+    "full_text": "National Mathematics Day. Celebrates the birthday of Srinivasa Ramanujan (1887–1920), one of the greatest mathematicians in history. Ramanujan made extraordinary contributions to number theory, infinite series, and continued fractions despite having no formal training. Born in Erode, Tamil Nadu. He was a self-taught genius who filled notebooks with thousands of mathematical formulas. He went to Cambridge University (England) and worked with Professor G.H. Hardy. He became the first Indian to be elected a Fellow of the Royal Society. The famous \"1729\" number (Hardy-Ramanujan number) is the smallest number expressible as the sum of two cubes in two different ways. Hardy visited Ramanujan in a taxi with number 1729, saying it was a \"dull number.\" Ramanujan instantly replied it was very interesting! Ramanujan died at the young age of 32. His work is still used in physics, cryptography, and computer science today."
   },
   {
     "description": "Birth of Chaudhary Charan Singh (1902–1987), a farmer leader and former PM.",
@@ -5766,21 +3704,6 @@
     "full_text": "Good Governance Day. Celebrates the birthday of former PM Atal Bihari Vajpayee (1924–2018). It promotes good governance — transparent, accountable, and efficient government. Vajpayee was a great poet, orator, and three-time Prime Minister. He built the Golden Quadrilateral highway network. He received the Bharat Ratna in 2015."
   },
   {
-    "description": "Honours the Indian Armed Forces.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "The Army, Navy, and Air Force protect India's sovereignty."
-    ],
-    "quote": "",
-    "event_name": "National Defence Day",
-    "month": "December",
-    "day": 26,
-    "date": "12-26",
-    "full_text": "National Defence Day. Honours the Indian Armed Forces. The Army, Navy, and Air Force protect India's sovereignty."
-  },
-  {
     "description": "A day after Christmas for sports and giving gifts (celebrated in UK, Australia, Canada).",
     "why_special": "",
     "how_celebrated": "",
@@ -5794,62 +3717,6 @@
     "day": 26,
     "date": "12-26",
     "full_text": "Boxing Day. A day after Christmas for sports and giving gifts (celebrated in UK, Australia, Canada). The name comes from giving \"Christmas boxes\" (gifts) to servants and workers."
-  },
-  {
-    "description": "Promotes sports.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Sports Day (alternate)",
-    "month": "December",
-    "day": 27,
-    "date": "12-27",
-    "full_text": "National Sports Day (alternate). Promotes sports."
-  },
-  {
-    "description": "Promotes science.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [],
-    "quote": "",
-    "event_name": "National Science Day (alternate)",
-    "month": "December",
-    "day": 28,
-    "date": "12-28",
-    "full_text": "National Science Day (alternate). Promotes science."
-  },
-  {
-    "description": "Fights against pollution.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Air, water, and soil pollution harm health. Planting trees, reducing plastic, and using clean energy help."
-    ],
-    "quote": "",
-    "event_name": "National Pollution Control Day",
-    "month": "December",
-    "day": 29,
-    "date": "12-29",
-    "full_text": "National Pollution Control Day. Fights against pollution. Air, water, and soil pollution harm health. Planting trees, reducing plastic, and using clean energy help."
-  },
-  {
-    "description": "Says NO to drugs.",
-    "why_special": "",
-    "how_celebrated": "",
-    "story": "",
-    "facts": [
-      "Drug addiction destroys lives. Rehabilitation and support can help people recover."
-    ],
-    "quote": "",
-    "event_name": "National Drug Demand Reduction Day",
-    "month": "December",
-    "day": 30,
-    "date": "12-30",
-    "full_text": "National Drug Demand Reduction Day. Says NO to drugs. Drug addiction destroys lives. Rehabilitation and support can help people recover."
   },
   {
     "description": "The last day of the year. People celebrate and welcome the New Year.",
