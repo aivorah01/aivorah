@@ -326,13 +326,17 @@ async function safe(label, fn, fallback) {
 // pictures embedded in its PDF render (reading order). Linked only when the
 // counts match, so every pairing is certain; returns Map(picture → url) and
 // gives each linked picture that url.
-function linkDocxPictures(structuredText, pictures) {
+//
+// The docx text also holds the logo and header art that `pictures` leaves out,
+// so when the counts differ all pictures of the PDF (`all`) are counted instead.
+function linkDocxPictures(structuredText, pictures, all = []) {
   const links = new Map();
   const urls = [...String(structuredText || '').matchAll(/\[IMAGE: url=(https?:\/\/[^\]\s]+)\]/g)].map(m => m[1]);
-  const embedded = pictures.filter(p => !p.vector && p.bbox)
+  const inOrder = list => list.filter(p => !p.vector && p.bbox)
     .sort((a, b) => a.page - b.page || a.bbox.y - b.bbox.y || a.bbox.x - b.bbox.x);
-  if (!urls.length || urls.length !== embedded.length) return links;
-  embedded.forEach((img, i) => { img.url = urls[i]; links.set(img, urls[i]); });
+  const embedded = [inOrder(pictures), inOrder(all)].find(list => list.length === urls.length);
+  if (!urls.length || !embedded) return links;
+  embedded.forEach((img, i) => { if (pictures.includes(img)) { img.url = urls[i]; links.set(img, urls[i]); } });
   return links;
 }
 
@@ -482,7 +486,7 @@ async function buildDocumentModel({ buffer, mime, structuredText = '', hints = [
   // docx text. Each one is the same picture this PDF render embeds, so the
   // text marker takes the picture's id (one id per picture, with its bytes
   // for splitting) and the picture keeps the hosted url.
-  const docxLinks = linkDocxPictures(structuredText, pictures);
+  const docxLinks = linkDocxPictures(structuredText, pictures, layout.pages.flatMap(p => (p.images || []).map(img => (img.page ? img : Object.assign(img, { page: p.page })))));
   let hosted = [];
   const toHost = pictures.filter(img => !img.url);
   if (toHost.length && hostImages) hosted = await safe('host pictures', () => hostImages(toHost), []);

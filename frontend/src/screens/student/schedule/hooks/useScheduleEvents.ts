@@ -42,7 +42,9 @@ export function useScheduleEvents({
       const dayFetches = weekDates.map(d =>
         fetch(`${SCHEDULE_SERVER_URL}/schedule?studentId=${studentId}&date=${d}&hideCompleted=${hideCompleted}`, { headers })
           .then(r => r.ok ? r.json() : [])
-          .then((evs: ScheduleEvent[]) => ({ date: d, events: evs }))
+          // The server also sends work that is still open on this day; the calendar shows each item on its own
+          // day only, and Upcoming Deadlines lists what is still to come.
+          .then((evs: ScheduleEvent[]) => ({ date: d, events: evs.filter(e => !e.date || e.date === d) }))
           .catch(() => ({ date: d, events: [] }))
       );
       const [dlRes, monthRes, ...dayResults] = await Promise.all([

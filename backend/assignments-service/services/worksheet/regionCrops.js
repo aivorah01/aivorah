@@ -25,23 +25,37 @@ function taskNeedsPicture(task) {
 
 const hasPicture = task => (task.questions || []).some(q => q.imageUrl);
 
-// The text row that best matches a task title (≥60% of its words).
-function findAnchor(title, anchors) {
-  const want = tokensOf(title);
-  if (!want.length) return null;
-  let best = null;
-  for (const a of anchors) {
-    const have = new Set(tokensOf(a.text));
-    const score = want.filter(t => have.has(t)).length / want.length;
-    if (score >= 0.6 && (!best || score > best.score)) best = { ...a, score };
-  }
-  return best;
+// "Task 4: ..." → 4. Only a labelled heading counts; "4) Subtract..." is a question.
+const headingNumber = text => Number((/^\W*(?:task|section|activity|exercise|part)\s*(\d+)\b/i.exec(String(text || '')) || [])[1]) || null;
+
+// Every task's heading row. Two tasks can carry nearly the same title ("Task 3:
+// Conversion of time (12 hour...)", "Task 4: Conversion of time"), so the printed
+// number decides between rows that both match, and a row belongs to one task only.
+function locateTasks(quiz, doc) {
+  const taken = new Set();
+  return (quiz.tasks || []).map((task, i) => {
+    const want = tokensOf(task.title);
+    const number = headingNumber(task.title) || headingNumber(task.label) || i + 1;
+    let best = null;
+    for (const a of (want.length ? doc.anchors || [] : [])) {
+      if (taken.has(a)) continue;
+      const have = new Set(tokensOf(a.text));
+      const score = want.filter(t => have.has(t)).length / want.length;
+      if (score < 0.6) continue;
+      const printed = headingNumber(a.text);
+      const rank = score + (printed === null ? 0 : printed === number ? 0.5 : -0.25);
+      if (!best || rank > best.rank) best = { anchor: a, rank, score };
+    }
+    if (!best) return { task, anchor: null };
+    taken.add(best.anchor);
+    return { task, anchor: { ...best.anchor, score: best.score } };
+  });
 }
 
 // Each located task's region: from below its heading to the next task heading
 // on that page (or above the footer).
 function taskRegions(quiz, doc) {
-  const located = (quiz.tasks || []).map(t => ({ task: t, anchor: findAnchor(t.title, doc.anchors || []) }));
+  const located = locateTasks(quiz, doc);
   return located.filter(l => l.anchor).map(({ task, anchor }) => {
     const size = (doc.pageSizes || []).find(s => s.page === anchor.page) || { width: 0, height: 0 };
     const nextTop = located
@@ -52,6 +66,32 @@ function taskRegions(quiz, doc) {
     const bottom = Math.min(nextTop ? nextTop - 4 : size.height * 0.95, size.height || Infinity);
     return { task, page: anchor.page, top, bottom, size };
   });
+}
+
+// A picture the model gave to the wrong task: it is printed under another task's
+// heading on the same page (Word keeps a floating picture in the paragraph above).
+// It moves to the task it is printed under, or is dropped when that one has its own.
+function movePicturesToTheirTask(quiz, doc) {
+  const regions = taskRegions(quiz, doc);
+  const find = ref => (doc.pictures || []).find(p => p.bbox && (p.id === ref || (p.url && p.url === ref)));
+  const within = (r, p) => {
+    const middle = p.bbox.y + p.bbox.h / 2;
+    return r.page === p.page && middle >= r.top && middle <= r.bottom;
+  };
+  let moved = 0;
+  for (const own of regions) {
+    for (const q of own.task.questions || []) {
+      const pic = typeof q.imageUrl === 'string' && find(q.imageUrl);
+      if (!pic || pic.page !== own.page || within(own, pic)) continue;
+      const home = regions.find(r => r !== own && within(r, pic));
+      if (!home) continue;
+      delete q.imageUrl;
+      const first = (home.task.questions || [])[0];
+      if (first && !hasPicture(home.task)) { first.imageUrl = pic.id; home.task.sharedImage = true; }
+      moved++;
+    }
+  }
+  return moved;
 }
 
 function attachRegionPictures(quiz, doc) {
@@ -232,6 +272,7 @@ const dataUri = p => `data:${p.mime || 'image/png'};base64,${p.buffer.toString('
  */
 async function attachRegionCrops(quiz, doc, hostImages) {
   if (!doc || !doc.anchors) return 0;
+  movePicturesToTheirTask(quiz, doc);
   attachRegionPictures(quiz, doc);
   attachTranscriptPictures(quiz, doc);
   const droppedIds = new Set();
@@ -278,4 +319,4 @@ function resolvePictureRefs(quiz, doc) {
   return quiz;
 }
 
-module.exports = { attachRegionCrops, attachRegionPictures, attachTranscriptPictures,dropTextOnlyPictures, attachOrphanPictures, resolvePictureRefs, findAnchor, taskNeedsPicture };
+module.exports = { attachRegionCrops, movePicturesToTheirTask, taskRegions, attachRegionPictures, attachTranscriptPictures,dropTextOnlyPictures, attachOrphanPictures, resolvePictureRefs, taskNeedsPicture };

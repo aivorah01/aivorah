@@ -131,8 +131,8 @@ export default function ParentAttendanceScreen({ navigation, route }: any) {
                   <View style={[styles.statIconBadge, { backgroundColor: '#ba905a15', width: 40, height: 40, borderRadius: 20 }]}>
                     <Feather name="award" size={18} color="#ba905a" />
                   </View>
-                  <View testID="attendance-rate">
-                    <Text style={styles.overallRateText}>{counts?.ratePct != null ? `${counts.ratePct}%` : hasRecords ? 'Excused attendance only' : 'No attendance recorded yet'}</Text>
+                  <View testID="attendance-rate" style={{ flex: 1, minWidth: 0 }}>
+                    <Text style={[styles.overallRateText, counts?.ratePct == null && { fontSize: 16, lineHeight: 22 }]}>{counts?.ratePct != null ? `${counts.ratePct}%` : hasRecords ? 'Excused attendance only' : 'No attendance recorded yet'}</Text>
                     {counts?.ratePct != null && <Text style={styles.overallRateLabel}>Overall Attendance</Text>}
                   </View>
                 </View>

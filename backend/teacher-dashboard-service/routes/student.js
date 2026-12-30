@@ -484,7 +484,7 @@ router.get('/by-teacher/:teacherId', async (req, res) => {
         completedTopics: mergedTopics,
         completedTopicsDetailed, // [{ topic, subject }] — which subject each completed topic belongs to
         progressPct,
-        assignmentsDone: s.assignments_done ?? 0,
+        assignmentsDone: Math.max(s.assignments_done ?? 0, submittedCount),
         lastActive:     s.last_active_date,
         status,
         needsAttention,

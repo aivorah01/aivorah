@@ -1,6 +1,7 @@
 // Splits an AI reply into display blocks (lines, bullets, tables, dividers) and
 // builds what each block should sound like when read aloud.
 import { preprocessForTTS } from '../screens/student/ai-coach/utils/ttsText';
+import { chatMath } from './chatMath';
 
 export type ReplyBlock =
   | { kind: 'line' | 'heading' | 'bullet' | 'numbered'; text: string; marker?: string }
@@ -19,13 +20,15 @@ export function stripInline(s: string): string {
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/__(.+?)__/g, '$1')
     .replace(/(^|\s)\*(\S.*?)\*(?=\s|[.,!?]|$)/g, '$1$2')
+    // A bold mark whose other half is missing.
+    .replace(/\*\*/g, '')
     .replace(/`+/g, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 }
 
 export function parseAIReply(text: string): ReplyBlock[] {
-  const lines = String(text || '').replace(/\r/g, '').split('\n');
+  const lines = chatMath(String(text || '').replace(/\r/g, '')).split('\n');
   const blocks: ReplyBlock[] = [];
   for (let i = 0; i < lines.length; i += 1) {
     const raw = lines[i];
@@ -48,7 +51,8 @@ export function parseAIReply(text: string): ReplyBlock[] {
     }
     const heading = t.match(/^#{1,6}\s+(.*)$/);
     if (heading) { blocks.push({ kind: 'heading', text: heading[1] }); continue; }
-    const bullet = t.match(/^[-•*]\s+(.*)$/);
+    // "- * text" and "* - text" are one bullet.
+    const bullet = t.match(/^(?:[-–•*]\s+)+(.*)$/);
     if (bullet) { blocks.push({ kind: 'bullet', text: bullet[1] }); continue; }
     const numbered = t.match(/^(\d+[.)])\s+(.*)$/);
     if (numbered) { blocks.push({ kind: 'numbered', text: numbered[2], marker: numbered[1] }); continue; }

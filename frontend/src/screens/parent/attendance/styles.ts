@@ -76,7 +76,7 @@ export function makeStyles(colors: AppColors) {
       width: '100%',
     },
     rightColumnWide: {
-      width: '70%',
+      width: 'auto', flex: 1, minWidth: 0,
     },
     overallRateCard: {
       flexDirection: 'row',

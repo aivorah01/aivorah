@@ -1,6 +1,7 @@
 const express  = require('express');
 const router   = express.Router();
 const { appOrigin } = require('../../shared/appOrigin');
+const { assignmentsDone: countAssignmentsDone } = require('../../shared/assignmentsDone');
 const { shownStreak } = require('../services/streak');
 const supabase = require('../services/supabase');
 const Groq     = require('groq-sdk');
@@ -125,10 +126,10 @@ router.get('/:parentEmail/children', async (req, res) => {
 
     const childIds = links.map(l => l.child_id);
 
-    const { data: stats } = await supabase
-      .from('student_stats')
-      .select('*')
-      .in('student_id', childIds);
+    const [{ data: stats }, done] = await Promise.all([
+      supabase.from('student_stats').select('*').in('student_id', childIds),
+      countAssignmentsDone(supabase, childIds),
+    ]);
 
     const statsMap = {};
     (stats ?? []).forEach(s => { statsMap[s.student_id] = s; });
@@ -158,7 +159,7 @@ router.get('/:parentEmail/children', async (req, res) => {
         todayStudyMinutes: s.today_study_minutes ?? 0,
         topicsExplored:   s.topics_explored   ?? 0,
         completedTopics:  s.completed_topics  ?? [],
-        assignmentsDone:  s.assignments_done  ?? 0,
+        assignmentsDone:  Math.max(s.assignments_done ?? 0, done[link.child_id] ?? 0),
         lastLesson:       s.last_lesson       || '',
         lastActive:       s.last_active_date  || null,
         addedAt:          link.added_at,
@@ -271,7 +272,7 @@ router.get('/:parentEmail/children/:childId/ai-report', async (req, res) => {
       .maybeSingle();
     if (!student) return res.status(404).json({ error: 'Student not found.' });
 
-    const [statsRes, dailyLogsRes, submissionsRes, challengesRes, eventsRes, attemptsRes] = await Promise.all([
+    const [statsRes, dailyLogsRes, submissionsRes, challengesRes, eventsRes, attemptsRes, done] = await Promise.all([
       supabase.from('student_stats').select('*').eq('student_id', childId).maybeSingle(),
       supabase.from('student_daily_log')
         .select('log_date, study_minutes, xp_earned, topics_completed')
@@ -300,6 +301,7 @@ router.get('/:parentEmail/children/:childId/ai-report', async (req, res) => {
         .eq('student_id', childId)
         .order('created_at', { ascending: false })
         .limit(500),
+      countAssignmentsDone(supabase, [childId]),
     ]);
 
     const stats       = statsRes.data;
@@ -321,7 +323,7 @@ router.get('/:parentEmail/children/:childId/ai-report', async (req, res) => {
     const streak               = shownStreak(stats);
     const studyMinutes         = stats?.study_time_minutes ?? 0;
     const completedTopics      = stats?.completed_topics   ?? [];
-    const assignmentsDone      = stats?.assignments_done   ?? 0;
+    const assignmentsDone      = Math.max(stats?.assignments_done ?? 0, done[childId] ?? 0);
     const challengesCompleted  = stats?.challenges_completed ?? 0;
     const level                = stats?.level ?? 1;
 

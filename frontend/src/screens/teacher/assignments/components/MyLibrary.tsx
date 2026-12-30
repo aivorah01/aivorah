@@ -10,6 +10,8 @@ import ActivityIndicator from '../../../../components/common/AivorahLoader';
 import { Feather } from '@expo/vector-icons';
 import { WebView } from 'react-native-webview';
 import { fonts, type AppColors } from '../../../../theme';
+import { useTheme } from '../../../../context/ThemeContext';
+import { themeWorksheetHtml } from '../utils/worksheetTheme';
 import DatePicker from '../../../../components/common/DatePicker';
 import { SUBJECT_COLORS } from '../constants';
 import type { StudentItem } from '../types';
@@ -45,6 +47,7 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
   styles: any;
   onAssigned: (row: any) => void;
 }) {
+  const { isDark } = useTheme();
   const [items, setItems] = useState<LibraryItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -202,8 +205,8 @@ export function MyLibrary({ active, teacherEmail, students, scope, subject, grad
             {!!detail.error && <Text accessibilityRole="alert" style={{ color: colors.accentRed }}>{detail.error}</Text>}
             {!detail.item && !detail.error && <ActivityIndicator color={gold} />}
             {!!detail.html && (Platform.OS === 'web'
-              ? <iframe title="Quiz preview" srcDoc={detail.html} sandbox="allow-scripts" style={{ flex: 1, minHeight: 0, width: '100%', border: 'none', borderRadius: 10 }} />
-              : <WebView source={{ html: detail.html }} originWhitelist={['*']} style={{ flex: 1 }} />)}
+              ? <iframe title="Quiz preview" srcDoc={themeWorksheetHtml(detail.html, isDark ? 'dark' : 'light')} sandbox="allow-scripts" style={{ flex: 1, minHeight: 0, width: '100%', border: 'none', borderRadius: 10 }} />
+              : <WebView source={{ html: themeWorksheetHtml(detail.html, isDark ? 'dark' : 'light') }} originWhitelist={['*']} style={{ flex: 1 }} />)}
             {!!detail.item && !detail.html && <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 10 }}>
               {detail.mode === 'edit' ? <>
                 <Text style={{ color: colors.textMain, fontWeight: '700' }}>Title</Text>

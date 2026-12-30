@@ -7,6 +7,7 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Animated, Platform, Image } from 'react-native';
 import ActivityIndicator from './AivorahLoader';
+import AIReplyText from './AIReplyText';
 import { Feather } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -284,23 +285,6 @@ export default function TeacherAIPanel() {
     }
   };
 
-  const renderAIText = (text: string) =>
-    text.split('\n').filter(l => l.trim()).map((line, i) => {
-      const isBullet = /^[-•*\d+\.]\s/.test(line.trim());
-      const isHeader = /^\*\*(.+)\*\*/.test(line.trim()) || /^#+\s/.test(line.trim());
-      const clean = line.replace(/^[-•*\d+\.]\s*/, '').replace(/\*\*/g, '').replace(/^#+\s/, '');
-      if (isHeader) return (
-        <Text key={i} style={{ fontSize: 12, fontWeight: '800', color: colors.textMain, marginTop: i > 0 ? 6 : 0 }}>{clean}</Text>
-      );
-      if (isBullet) return (
-        <View key={i} style={{ flexDirection: 'row', gap: 6, alignItems: 'flex-start' }}>
-          <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: P.slate, marginTop: 8, flexShrink: 0 }} />
-          <Text style={{ fontSize: 12, color: colors.textMuted, lineHeight: 20, flex: 1 }}>{clean}</Text>
-        </View>
-      );
-      return <Text key={i} style={{ fontSize: 12, color: colors.textMuted, lineHeight: 19 }}>{clean}</Text>;
-    });
-
   if (Platform.OS !== 'web') return null;
 
   const panelWidth = slideAnim.interpolate({ inputRange: [0, 1], outputRange: [0, PANEL_WIDTH] });
@@ -385,7 +369,7 @@ export default function TeacherAIPanel() {
                         <Text style={{ fontSize: 9, color: P.slate, fontWeight: '700', letterSpacing: 0.5 }}>AI ASSISTANT</Text>
                       </View>
                     )}
-                    {msg.role === 'ai' ? renderAIText(msg.text) : (
+                    {msg.role === 'ai' ? <AIReplyText text={msg.text} colors={colors} fontSize={12} lineHeight={19} /> : (
                       <Text style={{ fontSize: 12, color: colors.textMain }}>{msg.text}</Text>
                     )}
                   </View>
