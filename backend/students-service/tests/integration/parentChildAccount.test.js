@@ -100,12 +100,12 @@ describe('POST /parent/:parentEmail/children/:childId/reset-password', () => {
 
     const res = await request(app)
       .post('/parent/parent@a.com/children/kid-1/reset-password').set('Authorization', 'Bearer parent@a.com')
-      .send({ frontendOrigin: 'https://app.example.com' });
+      .send({ frontendOrigin: 'https://www.aivorah.ai' });
 
     expect(res.status).toBe(200);
     expect(mailer.sendPasswordResetEmail).toHaveBeenCalledWith(expect.objectContaining({
       to: 'parent@a.com',
-      resetLink: 'https://app.example.com/reset-password?oobCode=xyz123',
+      resetLink: 'https://www.aivorah.ai/reset-password?oobCode=xyz123',
       childName: 'Kid',
     }));
   });

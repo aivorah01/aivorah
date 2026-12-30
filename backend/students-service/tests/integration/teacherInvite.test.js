@@ -43,7 +43,7 @@ beforeEach(() => {
 });
 
 describe('POST /teacher/:teacherEmail/students/invite', () => {
-  const body = { name: 'aanya kapoor', email: 'Aanya@Real.com', grade: 'Grade 11', curriculum: 'IB PYP', frontendOrigin: 'https://app.aivorah.ai' };
+  const body = { name: 'aanya kapoor', email: 'Aanya@Real.com', grade: 'Grade 11', curriculum: 'IB PYP', frontendOrigin: 'https://www.aivorah.ai' };
 
   test('creates an unverified account in the teacher school, sends set-password invite + verification', async () => {
     mockSb.setTable('users', [TEACHER, { data: null, error: null }, { data: null, error: null }]);
@@ -62,11 +62,11 @@ describe('POST /teacher/:teacherEmail/students/invite', () => {
     expect(prefs.data.accountStatus).toBe('pending_verification');
     expect(prefs.data.initialPassword).toBeUndefined();
 
-    expect(mockAuth.generatePasswordResetLink).toHaveBeenCalledWith('aanya@real.com', { url: 'https://app.aivorah.ai/' });
+    expect(mockAuth.generatePasswordResetLink).toHaveBeenCalledWith('aanya@real.com', { url: 'https://www.aivorah.ai/' });
     expect(mockInviteEmail).toHaveBeenCalledWith({ to: 'aanya@real.com', name: 'Aanya Kapoor', link: 'https://reset.link' });
     const [url, opts] = global.fetch.mock.calls[0];
     expect(url).toMatch(/\/user\/send-verification$/);
-    expect(JSON.parse(opts.body)).toEqual({ email: 'aanya@real.com', name: 'Aanya Kapoor', frontendOrigin: 'https://app.aivorah.ai' });
+    expect(JSON.parse(opts.body)).toEqual({ email: 'aanya@real.com', name: 'Aanya Kapoor', frontendOrigin: 'https://www.aivorah.ai' });
   });
 
   test('rejects an auto-generated @aivorah.student login (those keep the credentials flow)', async () => {

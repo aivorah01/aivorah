@@ -244,7 +244,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'https://aivorah-auth-service-g27s.onrender.com';
 const APP_URL = process.env.APP_URL || 'https://aivorah.ai';
-const ORIGIN_RE = /^https?:\/\/[a-z0-9.-]+(:\d+)?$/i;
+const { isAppOrigin } = require('../../shared/appOrigin');
 
 function inviteHtml({ name, roleLabel, link }) {
   return `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#0B0B0B">
@@ -315,7 +315,7 @@ async function createUser({ name, email, role, school, curriculum, grade, sectio
   await audit(adminEmail, 'user.create', { id, email: cleanEmail }, { role, school: row.school || null });
 
   // Account is kept if the invite fails; the admin can resend via "Send password reset".
-  const appBase = ORIGIN_RE.test(String(frontendOrigin || '')) ? frontendOrigin : APP_URL;
+  const appBase = isAppOrigin(frontendOrigin) ? frontendOrigin : APP_URL;
   let inviteSent = false; let inviteError = null;
   try {
     const link = await firebaseAdmin.auth().generatePasswordResetLink(cleanEmail, { url: `${appBase}/` });

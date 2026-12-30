@@ -7,8 +7,15 @@ let certCache = { certs: null, expires: 0 };
 
 async function getCerts() {
   if (certCache.certs && Date.now() < certCache.expires) return certCache.certs;
-  const res = await fetch(CERTS_URL);
-  if (!res.ok) throw new Error(`cert fetch ${res.status}`);
+  let res;
+  try {
+    res = await fetch(CERTS_URL);
+    if (!res.ok) throw new Error(String(res.status));
+  } catch (err) {
+    // Google changes these keys slowly, so the last ones are better than turning everyone away.
+    if (certCache.certs && Date.now() < certCache.expires + 6 * 3600 * 1000) return certCache.certs;
+    throw new Error(`cert fetch ${err.message}`);
+  }
   const maxAge = Number((/max-age=(\d+)/.exec(res.headers.get('cache-control') || '') || [])[1] || 3600);
   certCache = { certs: await res.json(), expires: Date.now() + maxAge * 1000 };
   return certCache.certs;

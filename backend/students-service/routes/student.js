@@ -73,7 +73,7 @@ router.get('/available-to-link', async (req, res) => {
     // format disagree, even though every other field matches.
     let query = supabase
       .from('users')
-      .select('id, name, email, grade, section, status, curriculum, photo_url, role')
+      .select('id, name, email, grade, section, status, curriculum, photo_url, role, school_id')
       .eq('role', 'student'); // whitelist, not a "not teacher" blacklist — a
       // non-teacher, non-student account (e.g. role: 'parent') must never be
       // offered as a linkable "student" (confirmed live: happened for a
@@ -82,6 +82,8 @@ router.get('/available-to-link', async (req, res) => {
     if (teacher?.curriculum) query = query.in('curriculum', curriculumAliases(teacher.curriculum));
     // School scoping: a teacher can only link students from their OWN school —
     // same curriculum + grade but a different school must not appear here.
+    // A teacher who only typed a school's name is not in that school, so they are
+    // offered students without a school of their own, never the school's list.
     if (teacher?.school) query = query.eq('school', teacher.school);
 
     const { data: candidates } = await query;
@@ -91,7 +93,7 @@ router.get('/available-to-link', async (req, res) => {
       // role: 'student' checked again here, not just in the query above — a
       // whitelist at both the DB and JS layer, so nothing slips through if the
       // Supabase query's own filter is ever bypassed or a caller mocks/stubs it.
-      .filter(s => !linkedIds.includes(s.id) && !rosterClasses.has(classKey(s.grade, s.section)) && s.status !== 'archived' && s.name && s.role === 'student' && normalizedTargetGrades.has(normalizeGrade(s.grade)))
+      .filter(s => (teacher?.school_id || !s.school_id) && !linkedIds.includes(s.id) && !rosterClasses.has(classKey(s.grade, s.section)) && s.status !== 'archived' && s.name && s.role === 'student' && normalizedTargetGrades.has(normalizeGrade(s.grade)))
       .map(s => ({ id: s.id, name: s.name, email: s.email, grade: s.grade, curriculum: normalizeCurriculum(s.curriculum), photoUrl: s.photo_url }));
 
     res.json(available);

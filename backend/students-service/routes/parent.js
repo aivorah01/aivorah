@@ -1,5 +1,6 @@
 const express  = require('express');
 const router   = express.Router();
+const { appOrigin } = require('../../shared/appOrigin');
 const { shownStreak } = require('../services/streak');
 const supabase = require('../services/supabase');
 const Groq     = require('groq-sdk');
@@ -852,7 +853,7 @@ router.post('/:parentEmail/children/:childId/reset-password', async (req, res) =
   try {
     const { parentEmail, childId } = req.params;
     const { frontendOrigin } = req.body || {};
-    const appBase = frontendOrigin || 'https://aivorah.ai';
+    const appBase = appOrigin(frontendOrigin);
 
     const { data: link } = await supabase
       .from('parent_children')

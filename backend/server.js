@@ -15,6 +15,8 @@ const PORT = process.env.PORT || 4000;
 
 // Services call each other through this same server.
 const SELF = `http://127.0.0.1:${PORT}`;
+const { createAccess, withInternalKey } = require('./shared/access');
+globalThis.fetch = withInternalKey(globalThis.fetch, SELF);
 process.env.AUTH_SERVICE_URL = `${SELF}/auth`;
 process.env.AI_COACH_SERVICE_URL = `${SELF}/ai-coach`;
 process.env.LEARNING_PATHS_SERVICE_URL = `${SELF}/learning-paths`;
@@ -38,6 +40,13 @@ const SERVICES = [
 ];
 const apps = new Map(SERVICES.map((name) => [name, require(`./${name}-service`)]));
 
+// Who may call what is decided here, before a service sees the request.
+const checkAccess = createAccess({
+  supabase: require('./students-service/services/supabase'),
+  verifyIdToken: (token) => require('./profile-service/services/firebaseToken').verifyIdToken(token),
+  adminEmails: require('./platform-admin-service/middleware/auth').getAllowedAdminEmails,
+});
+
 /** '/auth/user/sync?x=1' → { name: 'auth', url: '/user/sync?x=1' }; null when no service matches. */
 function matchService(url) {
   const m = /^\/([a-z-]+)(?=[/?]|$)(.*)$/.exec(url);
@@ -50,9 +59,11 @@ function sendJson(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const match = matchService(req.url);
   if (match) {
+    const refused = await checkAccess(req, res, match.name, match.url);
+    if (refused) return sendJson(res, refused.status, { error: refused.error });
     req.url = match.url;
     req.servicePrefix = `/${match.name}`; // for services that build links to themselves
     return apps.get(match.name)(req, res);

@@ -1500,10 +1500,9 @@ router.get('/', async (req, res) => {
       .from('assignments')
       .select('*')
       .order('due_date', { ascending: true });
-    // If we have a creatorId, filter by it; otherwise return all (fallback for unregistered teachers)
-    const { data, error } = creatorId
-      ? await query.eq('created_by_id', creatorId)
-      : await query;
+    // An unknown teacher has no assignments (this used to answer with everyone's).
+    if (!creatorId) return res.json([]);
+    const { data, error } = await query.eq('created_by_id', creatorId);
     if (error) return res.status(500).json({ error: error.message });
     return res.json((data || []).map(normalise));
   }

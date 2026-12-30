@@ -39,6 +39,26 @@ function isoToDdmmyyyy(str) {
 // enrollment sync as a side effect (see enrollment-service.js).
 const { curriculumGradeError } = require('../utils/curriculumGrades');
 
+// The role decides what an account can open, so a person can choose it only while
+// signing up, and only student, teacher or parent. Admin roles are given by the
+// admin services. A teacher who adds a parent profile stays a teacher; the second
+// role is kept in user_preferences (PATCH /user/add-role).
+const SELF_ROLES = new Set(['student', 'teacher', 'parent']);
+function roleMayBecome(existing, role) {
+  if (!role || !SELF_ROLES.has(role)) return false;
+  if (!existing?.role || existing.role === role) return true;
+  return SELF_ROLES.has(existing.role) && !existing.onboarding_complete && !existing.school_id;
+}
+
+/** Second roles somebody may have: what they have already, and parent for a teacher. */
+async function allowedRoles(email, asked) {
+  const { data: user } = await supabase.from('users').select('role').eq('email', String(email).toLowerCase().trim()).maybeSingle();
+  const saved = await getPreferences(email);
+  const has = new Set([user?.role, ...(Array.isArray(saved?.roles) ? saved.roles : [])].filter(Boolean));
+  if (user?.role === 'teacher') has.add('parent');
+  return asked.filter((r) => has.has(r));
+}
+
 async function updateProfile({ email, name, role: bodyRole, curriculum, grade, school, location,
                                 dob, gender, state, country, teaches, children, phone,
                                 onboardingStep, complete, avatarStyle, learningStyle }) {
@@ -53,14 +73,14 @@ async function updateProfile({ email, name, role: bodyRole, curriculum, grade, s
 
   let currentRole = bodyRole || null;
   let existingRow = null;
-  if (!currentRole || ((grade || curriculum) && !(grade && curriculum))) {
-    try {
-      const { data: existing } = await supabase
-        .from('users').select('role, grade, curriculum').eq('email', email.toLowerCase().trim()).maybeSingle();
-      existingRow = existing || null;
-      currentRole = currentRole || existing?.role || null;
-    } catch (_) {}
+  if (bodyRole || grade || curriculum || complete === true) {
+    const { data: existing, error: readError } = await supabase
+      .from('users').select('role, grade, curriculum, school_id, onboarding_complete').eq('email', email.toLowerCase().trim()).maybeSingle();
+    if (readError && bodyRole) throw Object.assign(new Error('Could not read this account. Please try again.'), { status: 500 });
+    existingRow = existing || null;
+    currentRole = currentRole || existing?.role || null;
   }
+  const saveRole = roleMayBecome(existingRow, bodyRole);
 
   // A student's curriculum and grade must fit together (IB DP is Grade 11–12 only, …).
   if ((grade || curriculum) && currentRole !== 'teacher' && currentRole !== 'parent') {
@@ -74,7 +94,7 @@ async function updateProfile({ email, name, role: bodyRole, curriculum, grade, s
 
   const patch = {};
   if (name)       patch.name       = name.trim();
-  if (bodyRole)   patch.role       = bodyRole;
+  if (saveRole)   patch.role       = bodyRole;
   if (curriculum) patch.curriculum = curriculum;
   if (grade)      patch.grade      = grade.trim();
 
@@ -270,7 +290,10 @@ async function updatePreferences(body) {
   const phoneVal = phone ?? mobile;
   if (phoneVal != null) patch.phone = encrypt(String(phoneVal));
   if (mobileVerified != null) patch.mobileVerified = Boolean(mobileVerified);
-  if (Array.isArray(roles) && roles.length > 0) patch.roles = roles;
+  if (Array.isArray(roles) && roles.length > 0) {
+    const kept = await allowedRoles(email, roles);
+    if (kept.length) patch.roles = kept;
+  }
   if (activeRole != null) patch.activeRole = String(activeRole);
   // Ported so SetPasswordScreen.tsx can clear this flag via THIS service
   // instead of the monolith's now-unreachable-in-practice

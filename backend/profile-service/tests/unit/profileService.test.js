@@ -108,7 +108,9 @@ describe('updateProfile — patch building', () => {
 describe('updateProfile — NCERT is stored as CBSE', () => {
   test('curriculum and teaches[] NCERT are written as CBSE; legacy row reads back CBSE', async () => {
     const updateSpy = jest.fn(() => ({ eq: jest.fn(() => ({ select: jest.fn(() => ({ single: jest.fn(() => Promise.resolve({ data: usersRow({ curriculum: 'NCERT' }), error: null })) })) })) }));
-    mockSb.supabase.from = jest.fn((table) => (table === 'users' ? { update: updateSpy } : originalFrom(table)));
+    mockSb.supabase.from = jest.fn((table) => (table === 'users'
+      ? { update: updateSpy, select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { role: 'student', grade: 'Grade 8' }, error: null }) }) }) }
+      : originalFrom(table)));
 
     const out = await updateProfile({ email: 'a@a.com', curriculum: 'ncert', teaches: [{ grade: 'Grade 8', curriculum: 'NCERT' }] });
 
@@ -128,7 +130,7 @@ describe('updateProfile — dob/gender/state/country write through to users', ()
   test('a real dob/gender/state/country are written straight into the users row', async () => {
     const updateSpy = jest.fn(() => ({ eq: jest.fn(() => ({ select: jest.fn(() => ({ single: jest.fn(() => Promise.resolve({ data: usersRow({ dob: '15/06/2012', gender: 'Female', state: 'Karnataka', country: 'India' }), error: null })) })) })) }));
     mockSb.supabase.from = jest.fn((table) => {
-      if (table === 'users') return { update: updateSpy };
+      if (table === 'users') return { update: updateSpy, select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { role: 'student', grade: 'Grade 8' }, error: null }) }) }) };
       return originalFrom(table);
     });
 
@@ -382,5 +384,25 @@ describe('updateProfile — IB curriculum/grade ranges', () => {
     const updateSpy = withExisting({ role: 'teacher', grade: 'Grade 3', curriculum: 'IB DP' });
     await updateProfile({ email: 'a@a.com', grade: 'Grade 3' });
     expect(updateSpy).toHaveBeenCalled();
+  });
+});
+
+describe('updateProfile — a person cannot give themselves an admin role', () => {
+  async function savedPatch(existing, body) {
+    const update = jest.fn(() => ({ eq: () => ({ select: () => ({ single: () => Promise.resolve({ data: usersRow(existing || {}), error: null }) }) }) }));
+    mockSb.supabase.from = jest.fn((table) => (table === 'users'
+      ? { update, select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: existing, error: null }) }) }) }
+      : originalFrom(table)));
+    await updateProfile({ email: 'a@a.com', name: 'X', ...body });
+    return update.mock.calls[0][0];
+  }
+  test.each([['super_admin'], ['school_admin'], ['admin']])('%s is never saved', async (role) => {
+    expect(await savedPatch({ role: 'student', onboarding_complete: false }, { role })).toEqual({ name: 'X' });
+    expect(await savedPatch(null, { role })).toEqual({ name: 'X' });
+  });
+  test('a role can be chosen while signing up, not after', async () => {
+    expect((await savedPatch({ role: 'student', onboarding_complete: false }, { role: 'teacher' })).role).toBe('teacher');
+    expect((await savedPatch({ role: 'student', onboarding_complete: true }, { role: 'teacher' })).role).toBeUndefined();
+    expect((await savedPatch({ role: 'student', onboarding_complete: false, school_id: 's1' }, { role: 'teacher' })).role).toBeUndefined();
   });
 });

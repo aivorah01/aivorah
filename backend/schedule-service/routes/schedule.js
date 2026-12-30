@@ -41,7 +41,8 @@ router.get('/teacher', async (req, res) => {
     // ('teacher'/'parent'/'student'), not an id — comparing that to teacherId
     // was always false and silently fell through to "any teacher-created event",
     // leaking every teacher's schedule onto every other teacher's calendar.
-    if (email && teacherId) {
+    if (!teacherId) return res.json([]); // unknown teacher: never everyone's events
+    {
       // Teachers only see events they (or school admin) created — a parent's
       // events for their child, deadline or personal, are never shown here,
       // even for a student linked to this teacher.

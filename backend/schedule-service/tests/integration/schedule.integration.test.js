@@ -106,13 +106,13 @@ describe('GET /schedule/teacher', () => {
     expect(res.status).toBe(400);
   });
 
-  test('no email given -> returns all schedule_events for the date, unscoped', async () => {
+  test('no email given -> nothing, never the events of everybody', async () => {
     supabase._chain.eq.mockResolvedValueOnce({ data: [{ id: '1', event_date: '2026-04-15' }], error: null });
 
     const res = await request(app).get('/schedule/teacher').query({ date: '2026-04-15' });
 
     expect(res.status).toBe(200);
-    expect(res.body).toHaveLength(1);
+    expect(res.body).toEqual([]);
   });
 
   test('with a teacher email, only that teacher\'s own events are kept', async () => {
@@ -144,21 +144,33 @@ describe('GET /schedule/teacher', () => {
   test('resolves and attaches the real student name for non-"all" events', async () => {
     supabase.from.mockImplementation((table) => {
       if (table === 'schedule_events') {
-        return { ...supabase._chain, eq: jest.fn().mockResolvedValue({ data: [{ id: '1', event_date: '2026-04-15', student_id: 's1', created_by: 'student' }], error: null }) };
+        return { ...supabase._chain, eq: jest.fn().mockResolvedValue({ data: [{ id: '1', event_date: '2026-04-15', student_id: 's1', created_by: 'teacher', created_by_id: 'teacher-1' }], error: null }) };
       }
-      if (table === 'users') return { ...supabase._chain, in: jest.fn().mockResolvedValue({ data: [{ id: 's1', name: 'Aanya' }] }) };
+      if (table === 'users') {
+        return {
+          ...supabase._chain,
+          in: jest.fn().mockResolvedValue({ data: [{ id: 's1', name: 'Aanya' }] }),
+          maybeSingle: jest.fn().mockResolvedValue({ data: { id: 'teacher-1' } }),
+        };
+      }
       return supabase._chain;
     });
 
-    const res = await request(app).get('/schedule/teacher').query({ date: '2026-04-15' });
+    const res = await request(app).get('/schedule/teacher').query({ date: '2026-04-15', email: 'teacher1@a.com' });
 
     expect(res.body[0].studentName).toBe('Aanya');
   });
 
   test('an "all"-student event never gets a studentName attached', async () => {
-    supabase._chain.eq.mockResolvedValueOnce({ data: [{ id: '1', event_date: '2026-04-15', student_id: 'all', created_by: 'teacher' }], error: null });
+    supabase.from.mockImplementation((table) => {
+      if (table === 'schedule_events') {
+        return { ...supabase._chain, eq: jest.fn().mockResolvedValue({ data: [{ id: '1', event_date: '2026-04-15', student_id: 'all', created_by: 'teacher', created_by_id: 'teacher-1' }], error: null }) };
+      }
+      if (table === 'users') return { ...supabase._chain, maybeSingle: jest.fn().mockResolvedValue({ data: { id: 'teacher-1' } }) };
+      return supabase._chain;
+    });
 
-    const res = await request(app).get('/schedule/teacher').query({ date: '2026-04-15' });
+    const res = await request(app).get('/schedule/teacher').query({ date: '2026-04-15', email: 'teacher1@a.com' });
 
     expect(res.body[0].studentName).toBeUndefined();
   });

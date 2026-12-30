@@ -13,6 +13,7 @@ const supabase = require('./supabase');
 const firebaseAdmin = require('./firebaseAdmin');
 const { decrypt } = require('../utils/encryption');
 const { getPreferences } = require('./preferences');
+const { appOrigin, appRedirect: safeRedirect } = require('../../shared/appOrigin');
 const { normalizeCurriculum } = require('../utils/curriculum');
 const { sendVerificationEmail, sendPasswordResetEmail } = require('./mailer');
 
@@ -52,8 +53,10 @@ async function syncUserProfile(req, res) {
     if (patch.school) {
       try {
         const { data: existing } = await supabase
-          .from('users').select('school_id').eq('email', patch.email).maybeSingle();
-        if (!existing?.school_id) {
+          .from('users').select('school_id, role').eq('email', patch.email).maybeSingle();
+        // Typing a school's name must not give a teacher that school's students:
+        // the school admin or the Aivorah admin adds teachers.
+        if (!existing?.school_id && (existing?.role || role) !== 'teacher') {
           const { data: schoolRow } = await supabase
             .from('schools').select('id')
             .ilike('name', patch.school)
@@ -234,7 +237,7 @@ async function sendVerification(req, res) {
     }, { onConflict: 'user_email' });
 
     const serverBase = `${req.protocol}://${req.get('host')}${req.servicePrefix || ''}`;
-    const appBase = frontendOrigin || 'https://aivorah.ai';
+    const appBase = appOrigin(frontendOrigin);
     const redirect = encodeURIComponent(appBase + '/verify-success');
     const encodedEmail = encodeURIComponent(email.toLowerCase());
     const fullVerifyUrl = `${serverBase}/user/verify/${token}?email=${encodedEmail}&redirect=${redirect}`;
@@ -258,7 +261,7 @@ async function sendVerification(req, res) {
 async function verifyEmailToken(req, res) {
   const { token } = req.params;
   const email = (req.query.email || '').toLowerCase();
-  const appRedirect = req.query.redirect || 'https://aivorah.ai/verify-success';
+  const appRedirect = safeRedirect(req.query.redirect);
 
   // Always redirect back to the app — pass ?verified=1 or ?error=1 so app can react
   const successUrl = appRedirect.includes('?') ? `${appRedirect}&verified=1` : `${appRedirect}?verified=1`;
@@ -324,7 +327,7 @@ async function sendPasswordReset(req, res) {
     const emailLc = email.trim().toLowerCase();
 
     const { frontendOrigin } = req.body;
-    const appBase = frontendOrigin || 'https://aivorah.ai';
+    const appBase = appOrigin(frontendOrigin);
     let resetLink = null;
 
     // Synthetic student logins (@aivorah.student) have no real inbox — the

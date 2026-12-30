@@ -139,6 +139,13 @@ router.post('/:teacherEmail/students/link-created', async (req, res) => {
 
     // 1. Upsert student in users table
     const { data: existingUser } = await supabase.from('users').select('id').eq('email', cleanEmail).maybeSingle();
+    if (existingUser) {
+      // This route is for a new account: it would overwrite the name, role and school of
+      // someone else's. Only this teacher's own student may pass again, after a lost reply.
+      const { data: own } = await supabase.from('teacher_student').select('student_id')
+        .eq('teacher_id', teacher.id).eq('student_id', existingUser.id).limit(1);
+      if (!own?.length) return res.status(409).json({ error: 'An account with this email already exists. Use "Link Existing" instead.' });
+    }
     const userId = existingUser?.id || newId;
     const section = existingUser ? null : await homeSectionFor(schoolId, cleanTeacherEmail, grade);
 
@@ -399,7 +406,9 @@ router.post('/:teacherEmail/students/link-existing', async (req, res) => {
     const { school, school_id, status, ...student } = found;
     // The roster never shows these, so say why instead of saving a link nobody sees.
     if (status === 'archived') return res.status(409).json({ error: `${student.name || 'This student'} is archived. Ask your school admin to restore them first.` });
-    if (teacher.school_id && !sameSchool(teacher, { school, school_id })) {
+    // A school's student can only be linked by a teacher of that school. (Before, a teacher
+    // account without a school could link any student whose email it knew.)
+    if ((teacher.school_id || school_id) && !sameSchool(teacher, { school, school_id })) {
       return res.status(403).json({ error: 'This student belongs to a different school.' });
     }
 

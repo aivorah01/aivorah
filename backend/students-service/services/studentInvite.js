@@ -9,7 +9,7 @@ const { sendStudentInviteEmail } = require('./mailer');
 
 const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'https://aivorah-auth-service-g27s.onrender.com';
 const APP_URL = process.env.APP_URL || 'https://aivorah.ai';
-const ORIGIN_RE = /^https?:\/\/[a-z0-9.-]+(:\d+)?$/i;
+const { isAppOrigin } = require('../../shared/appOrigin');
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function isRealEmail(email) {
@@ -18,7 +18,7 @@ function isRealEmail(email) {
 }
 
 function appBaseFor(frontendOrigin) {
-  return ORIGIN_RE.test(String(frontendOrigin || '')) ? frontendOrigin : APP_URL;
+  return isAppOrigin(frontendOrigin) ? frontendOrigin : APP_URL;
 }
 
 async function createInvitedFirebaseUser(email, name) {

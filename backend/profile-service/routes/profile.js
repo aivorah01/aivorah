@@ -79,6 +79,11 @@ router.patch('/add-role', async (req, res) => {
 
   const existingPrefs = await getPreferences(emailLc);
   const primaryRole = user.role;
+  // The second role opens that role's pages and data: only a teacher can add "parent".
+  const alreadyHas = primaryRole === role || (existingPrefs?.roles || []).includes(role);
+  if (!alreadyHas && !(primaryRole === 'teacher' && role === 'parent')) {
+    return res.status(403).json({ error: 'This role cannot be added to this account.' });
+  }
   const prefsRoles = Array.isArray(existingPrefs?.roles) ? existingPrefs.roles : [];
   const merged = Array.from(new Set([primaryRole, ...prefsRoles, role]));
 
