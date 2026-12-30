@@ -66,14 +66,26 @@ async function loadSkill(f, generated) {
 }
 
 // Lesson text to ground explanations and questions: what the student sees
-// (sent by the app), else the stored topic resources, else the catalogue text.
+// (sent by the app), the stored topic resources or the built lesson, else the
+// catalogue text. The app often sends only the lesson's first line. One line is
+// not a lesson: questions cannot be checked against it, so the fullest text is
+// used, and a lone line counts as no lesson text at all.
+const FULL_LESSON = 600;
+const TOO_SHORT = 150;
 async function lessonTextFor(f, given) {
-  const sent = typeof given === 'string' ? given.trim().slice(0, topicSkill.MAX_LESSON_CHARS) : '';
-  if (sent) return sent;
-  const stored = await store.getTopicLessonText(f.topic_id).catch(() => '');
-  if (stored) return stored;
-  const built = await lessonByTitle(f.grade, f.subject, f.topic).catch(() => null);
-  if (built) return built.text.slice(0, topicSkill.MAX_LESSON_CHARS);
+  const cut = (t) => (typeof t === 'string' ? t.trim().slice(0, topicSkill.MAX_LESSON_CHARS) : '');
+  let best = cut(given);
+  if (best.length >= FULL_LESSON) return best;
+  const sources = [
+    () => store.getTopicLessonText(f.topic_id),
+    async () => (await lessonByTitle(f.grade, f.subject, f.topic))?.text,
+  ];
+  for (const load of sources) {
+    const text = cut(await load().catch(() => ''));
+    if (text.length > best.length) best = text;
+    if (best.length >= FULL_LESSON) return best;
+  }
+  if (best.length >= TOO_SHORT) return best;
   const cat = catalog.getSkill(f.skill_id);
   if (cat) return [cat.teaching?.refresher?.body, ...(cat.teaching?.methods || []).map((m) => m.body)].filter(Boolean).join('\n');
   return '';

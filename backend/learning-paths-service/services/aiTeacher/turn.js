@@ -77,6 +77,8 @@ function pageTopic(context, scope) {
   }
   return { key: null, page: true, title, subject: subjectRaw || 'General', grade: scope.grade, chapterTitle, curriculum: scope.curriculum || null };
 }
+// The page writes the section number in the title ("4.2 Does a Wire Get Hot?"), the syllabus keeps it apart.
+const bareTitle = (v) => clean(v, 200).toLowerCase().replace(/^\d+(\.\d+)*[.)]?\s+/, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 const pageSource = (t) => [t.subject, t.chapterTitle, t.title].filter(Boolean).join(' · ');
 const sourceOf = (t) => (t?.key ? curriculum.sourceLabel(t) : t?.page ? pageSource(t) : null);
 
@@ -189,7 +191,11 @@ async function handleTurn({ student, transcript, state = {}, context = null }, d
         r = { topic: null, options: [] }; // one shared word is not enough to leave the page's topic
       }
     }
-    if (r.topic) { topic = r.topic; grounded = true; } else if (page && active === page) {
+    if (r.topic) {
+      // The syllabus topic that is this very page: its lesson is stored under the page's own title.
+      topic = page && bareTitle(r.topic.title) === bareTitle(page.title) ? { ...r.topic, lessonTitle: page.title } : r.topic;
+      grounded = true;
+    } else if (page && active === page) {
       // Nothing else in the syllabus is named: the question is about this page's topic.
       topic = page;
     } else if (r.options.length) {

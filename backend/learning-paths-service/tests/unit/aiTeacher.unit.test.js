@@ -151,4 +151,11 @@ describe('curriculumContent: finding the lesson in the book', () => {
     const fail = async () => { throw new Error('down'); };
     expect(await curriculumContent(topic, { qdrant: { resolveTopicContent: fail }, rag: { retrieveCurriculumContext: fail } })).toBeNull();
   });
+  test('a numbered section is found under the title the page shows', async () => {
+    const lesson = { lessonByTitle: jest.fn(async (g, s, titles) => (titles.includes('4.2 Does a Wire Get Hot?') ? { text: 'Nichrome resists more', images: [] } : null)) };
+    const none = { qdrant: { resolveTopicContent: async () => null }, rag: ragWith(0) };
+    const syllabus = { key: 'k', title: 'Does a Wire Get Hot', section: '4.2', subject: 'Science', grade: 8 };
+    expect((await curriculumContent(syllabus, { ...none, lesson })).text).toBe('Nichrome resists more');
+    expect((await curriculumContent({ ...syllabus, section: null, lessonTitle: '4.2 Does a Wire Get Hot?' }, { ...none, lesson })).text).toBe('Nichrome resists more');
+  });
 });

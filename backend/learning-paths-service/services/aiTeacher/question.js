@@ -47,9 +47,12 @@ async function curriculumContent(topic, deps = {}) {
   };
   // Both names are looked up together, so a slow first answer leaves time for the second.
   const names = [...new Set([topic.title, topic.chapterTitle].filter(Boolean))];
-  // The lesson the page itself shows comes first: it is stored under the page's own title.
+  // The lesson the page itself shows comes first: it is stored under the page's own title,
+  // which for most books starts with the section number.
+  const numbered = topic.section ? `${topic.section} ${topic.title}` : null;
+  const lessonTitles = [topic.lessonTitle, numbered, numbered && `${numbered}?`, topic.title].filter(Boolean);
   const [lesson, ...found] = await Promise.all([
-    limited(Promise.resolve().then(() => (deps.lesson || require('../curriculum/lessonText')).lessonByTitle(gradeLabel, topic.subject, [topic.title]))),
+    limited(Promise.resolve().then(() => (deps.lesson || require('../curriculum/lessonText')).lessonByTitle(gradeLabel, topic.subject, lessonTitles))),
     ...names.map((name) => limited(resolveTopicContent(board, gradeLabel, topic.subject, name))),
   ]);
   if (lesson) return { text: lesson.text, images: lesson.images.slice(0, 6).map((im) => ({ url: im.url, caption: clip(im.caption, 140) })), source: null };

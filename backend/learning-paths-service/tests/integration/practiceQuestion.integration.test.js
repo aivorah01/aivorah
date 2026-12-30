@@ -53,7 +53,7 @@ function model(prompt) {
       { type: 'mcq', question: 'What is the value of 1/4 + 1/6?', options: ['5/12', '2/10', '1/24'], answer: 0, hint: 'h', solution: 's' },
     ] });
   }
-  if (/Answer each question using only the lesson text/.test(prompt)) {
+  if (/Answer each question using/.test(prompt)) {
     const count = (prompt.match(/^\d+\. /gm) || []).length;
     const answers = [];
     const lines = prompt.split('\n');
@@ -213,7 +213,7 @@ describe('Practise This Skill', () => {
     let batch = 0;
     mockModel.mockImplementation(async (p) => {
       if (/NEW practice questions that test the SAME idea/.test(p)) { batch += 1; return model(p); }
-      if (/Answer each question using only the lesson text/.test(p) && batch === 1) return JSON.stringify({ answers: [null, null, null] });
+      if (/Answer each question using/.test(p) && batch === 1) return JSON.stringify({ answers: [null, null, null] });
       return model(p);
     });
     const r = await practise(0);
