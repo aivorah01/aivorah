@@ -115,7 +115,8 @@ async function contactsFor(me, role, verified) {
   const list = BY_ROLE[role] ? await BY_ROLE[role](me, verified) : [];
   const seen = new Set();
   const hideTests = !isTestAccount(me);
-  return list.filter((c) => c.email && !(hideTests && isTestAccount(c)) && !seen.has(c.email) && seen.add(c.email));
+  const self = String(me.email || '').trim().toLowerCase();
+  return list.filter((c) => c.email && String(c.email).trim().toLowerCase() !== self && !(hideTests && isTestAccount(c)) && !seen.has(c.email) && seen.add(c.email));
 }
 
 module.exports = { contactsFor };

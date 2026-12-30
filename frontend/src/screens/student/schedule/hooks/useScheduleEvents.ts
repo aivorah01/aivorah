@@ -102,9 +102,32 @@ export function useScheduleEvents({
     return null;
   }
 
+  async function updateEvent(event: ScheduleEvent, payload: {
+    title: string; date: string; startTime: string; endTime: string;
+    type: string; tag: string; note: string;
+  }) {
+    try {
+      const res = await fetch(`${SCHEDULE_SERVER_URL}/schedule/${event.id}`, {
+        method: 'PATCH',
+        headers: { ...(await authHeader()), 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) return null;
+      const ev: ScheduleEvent = await res.json();
+      setEventsMap(prev => {
+        const next = { ...prev, [event.date]: (prev[event.date] ?? []).filter(e => e.id !== event.id) };
+        next[payload.date] = [...(next[payload.date] ?? []), ev];
+        return next;
+      });
+      setEventDates(prev => new Set([...prev, payload.date]));
+      return ev;
+    } catch { return null; }
+  }
+
   async function removeEvent(id: string, dateStr: string) {
     try {
-      await fetch(`${SCHEDULE_SERVER_URL}/schedule/${id}`, { method: 'DELETE', headers: await authHeader() });
+      const res = await fetch(`${SCHEDULE_SERVER_URL}/schedule/${id}`, { method: 'DELETE', headers: await authHeader() });
+      if (!res.ok) return;
       setEventsMap(prev => ({
         ...prev,
         [dateStr]: (prev[dateStr] ?? []).filter(e => e.id !== id),
@@ -114,6 +137,6 @@ export function useScheduleEvents({
 
   return {
     eventsMap, deadlines, eventDates, loading,
-    fetchEvents, addEvent, removeEvent,
+    fetchEvents, addEvent, updateEvent, removeEvent,
   };
 }

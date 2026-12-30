@@ -1,6 +1,7 @@
 const express  = require('express');
 const router   = express.Router();
 const supabase = require('../services/supabase');
+const { isTestAccount } = require('../../shared/testAccounts');
 const {
   getChallenges,
   getChallengeById,
@@ -249,11 +250,14 @@ router.post('/assign', async (req, res) => {
   if (error && error.code === '23505') return respondAlreadyAssigned(res, challengeId, studentId);
   if (error) return res.status(500).json({ error: error.message });
 
-  await createNotificationEvent(challengeAssignedEvent({
-    challenge: challengeCheck, assignment: data, actorEmail: assignedById, actorRole: assignedByRole,
-  }));
-  // Legacy push + parent system message keep running until V2 delivery ships.
-  notifyChallengeAssigned({ challenge: challengeCheck, studentId, assignmentId: data.id, dueDate }).catch(() => {});
+  // A student who starts a challenge themselves was not given it by anyone: nobody needs a message.
+  if (assignedByRole !== 'student') {
+    await createNotificationEvent(challengeAssignedEvent({
+      challenge: challengeCheck, assignment: data, actorEmail: assignedById, actorRole: assignedByRole,
+    }));
+    // Legacy push + parent system message keep running until V2 delivery ships.
+    notifyChallengeAssigned({ challenge: challengeCheck, studentId, assignmentId: data.id, dueDate }).catch(() => {});
+  }
 
   // Auto-add to schedule if dueDate provided
   if (dueDate) {
@@ -380,13 +384,15 @@ router.get('/leaderboard', async (req, res) => {
     });
 
     const studentIds = Object.keys(xpMap);
-    let query = supabase.from('users').select('id, name, grade').in('id', studentIds);
+    let query = supabase.from('users').select('id, name, email, grade').in('id', studentIds);
     if (grade) query = query.eq('grade', grade);
     const { data: users } = await query;
     const userMap = {};
     (users ?? []).forEach(u => { userMap[u.id] = u; });
 
+    // Only real students of the asked grade (others used to appear as "Student").
     const allRanked = studentIds
+      .filter(id => userMap[id] && !isTestAccount(userMap[id]))
       .map(id => ({
         id,
         name:     userMap[id]?.name  || 'Student',

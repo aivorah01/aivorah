@@ -1,3 +1,4 @@
+import { hintText } from '../hintText';
 import { CSS_LOOPS, cssLoop } from '../../../../../utils/cssLoop';
 import React, { useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Animated, Easing } from 'react-native';
@@ -262,7 +263,7 @@ export default function QuizResult({
                       </View>
                       {!!helpUsed(r) && (
                         <Text testID="right-how" style={{ fontSize: 13, lineHeight: 19, color: colors.textMuted, marginTop: 8 }}>
-                          {helpUsed(r)}{r.hintShown && r.hint ? ` Hint: ${r.hint}` : ''}
+                          {helpUsed(r)}{r.hintShown && r.hint ? ` Hint: ${hintText(r.hint)}` : ''}
                         </Text>
                       )}
                     </View>

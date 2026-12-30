@@ -3,6 +3,8 @@ import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import ActivityIndicator from '../../../../components/common/AivorahLoader';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
+import type { Question } from '../types';
+import AnswerReview from './AnswerReview';
 
 interface Props {
   quizResult: { score: number; xpAwarded: number };
@@ -10,6 +12,8 @@ interface Props {
   leaderLoading: boolean;
   studentId: string | undefined;
   grade: string;
+  questions?: Question[];
+  answers?: (string | null)[];
   onDone: () => void;
   styles: any;
   colors: AppColors;
@@ -17,10 +21,10 @@ interface Props {
 
 function scoreBand(s: number) {
   if (s === 100)    return { label: 'Perfect!',  emoji: '🌟', bg: '#bbf7d0', border: '#4ade80', labelColor: '#14532d', sub: 'Incredible! A flawless perfect score!' };
-  if (s >= 80)      return { label: 'Top 1%',   emoji: '🥇', bg: '#bbf7d0', border: '#4ade80', labelColor: '#14532d', sub: 'Exceptional! You are among the best!' };
-  if (s >= 60)      return { label: 'Top 5%',   emoji: '🥈', bg: '#E6DEBC', border: '#C8551C', labelColor: '#0F4C45', sub: 'Outstanding result! Keep it up!' };
-  if (s >= 40)      return { label: 'Top 10%',  emoji: '🥉', bg: '#E0D8B8', border: '#C8551C', labelColor: '#0F4C45', sub: 'Great performance! Well done!' };
-  if (s >= 20)      return { label: 'Top 25%',  emoji: '⭐', bg: '#D8E4DC', border: '#9FB2A4', labelColor: '#2A3530', sub: 'Good effort! Keep practising!' };
+  if (s >= 80)      return { label: 'Excellent', emoji: '🥇', bg: '#bbf7d0', border: '#4ade80', labelColor: '#14532d', sub: 'You know this topic well.' };
+  if (s >= 60)      return { label: 'Very good', emoji: '🥈', bg: '#E6DEBC', border: '#C8551C', labelColor: '#0F4C45', sub: 'Outstanding result! Keep it up!' };
+  if (s >= 40)      return { label: 'Good work',  emoji: '🥉', bg: '#E0D8B8', border: '#C8551C', labelColor: '#0F4C45', sub: 'Great performance! Well done!' };
+  if (s >= 20)      return { label: 'Keep going',  emoji: '⭐', bg: '#D8E4DC', border: '#9FB2A4', labelColor: '#2A3530', sub: 'Good effort! Keep practising!' };
   return null;
 }
 
@@ -34,7 +38,7 @@ function rankBand(myRank: number, totalStudents: number) {
   return null;
 }
 
-export default function QuizResult({ quizResult, leaderboard, leaderLoading, studentId, grade, onDone, styles, colors }: Props) {
+export default function QuizResult({ quizResult, leaderboard, leaderLoading, studentId, grade, questions = [], answers = [], onDone, styles, colors }: Props) {
   const s = quizResult.score;
   const circleColor = s === 100 ? '#4ade80' : s >= 70 ? colors.accentGreen : colors.accentYellow;
   const band = scoreBand(s);
@@ -42,8 +46,8 @@ export default function QuizResult({ quizResult, leaderboard, leaderLoading, stu
   const myEntry = leaderboard.find(e => e.id === studentId);
   const myRank = myEntry?.rank ?? null;
   const totalStudents = myEntry?.totalStudents ?? leaderboard.length;
-  const top3 = leaderboard.slice(0, 3);
-  const MEDAL = ['#3FB8A8', '#94a3b8', '#cd7c2c'];
+  const topRows = leaderboard.slice(0, 5);
+  const MEDAL = ['#3FB8A8', '#94a3b8', '#cd7c2c', '#94a3b8', '#94a3b8'];
   const rb = rankBand(myRank, totalStudents);
 
   return (
@@ -62,7 +66,7 @@ export default function QuizResult({ quizResult, leaderboard, leaderLoading, stu
         <View style={[styles.scoreBandBanner, { backgroundColor: band.bg, borderColor: band.border }]}>
           <Text style={{ fontSize: 24 }}>{band.emoji}</Text>
           <View>
-            <Text style={[styles.scoreBandLabel, { color: band.labelColor }]}>{band.label} Performer</Text>
+            <Text style={[styles.scoreBandLabel, { color: band.labelColor }]}>{band.label}</Text>
             <Text style={[styles.scoreBandSub, { color: band.labelColor, opacity: 0.75 }]}>{band.sub}</Text>
           </View>
         </View>
@@ -107,8 +111,8 @@ export default function QuizResult({ quizResult, leaderboard, leaderLoading, stu
               </View>
             )}
 
-            {/* Top 3 leaderboard rows */}
-            {top3.map((entry, i) => {
+            {/* Top leaderboard rows */}
+            {topRows.map((entry, i) => {
               const isMe = entry.id === studentId;
               return (
                 <View key={entry.id} style={[styles.lbRow, isMe && { backgroundColor: colors.accentYellow + '0C' }]}>
@@ -137,6 +141,8 @@ export default function QuizResult({ quizResult, leaderboard, leaderLoading, stu
           </>
         )}
       </View>
+
+      <AnswerReview questions={questions} answers={answers} styles={styles} colors={colors} />
 
       <TouchableOpacity style={styles.doneBtn} onPress={onDone} activeOpacity={0.85}>
         <Text style={styles.doneBtnText}>Done</Text>

@@ -6,6 +6,7 @@
  * Also includes an OPTIONAL reasoning box ("Why did you choose this?") with
  * voice-to-text support for students who prefer speaking over typing.
  */
+import { hintText } from '../hintText';
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import ActivityIndicator from '../../../../../components/common/AivorahLoader';
@@ -68,7 +69,7 @@ export default function QuestionCard({
       <Feather name="zap" size={12} color={accent} />
       <View style={{ flex: 1 }}>
         <Text style={styles.hintBannerLabel}>Aivorah&apos;s Hint</Text>
-        <Text style={styles.hintBannerText}>{q.hint}</Text>
+        <Text style={styles.hintBannerText}>{hintText(q.hint)}</Text>
       </View>
       {triedMcq && (
         <View style={[styles.retryChip, { backgroundColor: accent + '20', borderColor: accent + '40' }]}>
@@ -111,7 +112,7 @@ export default function QuestionCard({
       ) : (
         <View style={styles.fillArea}>
           <SpokenQuestion
-            hint={q.hint}
+            hint={q.hint && hintText(q.hint)}
             text={spokenText}
             setText={setSpokenText}
             status={spokenStatus}

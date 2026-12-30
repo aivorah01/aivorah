@@ -1,16 +1,24 @@
 import { useState } from 'react';
 import { deriveTypeFromTag } from '../utils/dateHelpers';
+import type { ScheduleEvent } from '../types';
 
 export function useAddEventModal({
   todayISO,
   addEvent,
+  updateEvent,
 }: {
   todayISO: string;
   addEvent: (payload: {
     title: string; date: string; startTime: string; endTime: string;
     type: string; tag: string; note: string;
   }) => Promise<any>;
+  updateEvent?: (event: ScheduleEvent, payload: {
+    title: string; date: string; startTime: string; endTime: string;
+    type: string; tag: string; note: string;
+  }) => Promise<any>;
 }) {
+  const [editing, setEditing] = useState<ScheduleEvent | null>(null);
+  const [saveError, setSaveError] = useState('');
   const [modalVisible, setModalVisible] = useState(false);
   const [modalDate, setModalDate] = useState(todayISO);
   const [newTitle, setNewTitle] = useState('');
@@ -21,7 +29,28 @@ export function useAddEventModal({
   const [newNote, setNewNote] = useState('');
   const [saving, setSaving] = useState(false);
 
+  // Leaves nothing of an event that was being edited in the empty form.
+  function startNew() {
+    setSaveError('');
+    if (!editing) return;
+    setEditing(null);
+    setNewTitle(''); setNewNote(''); setNewTag('Study Session'); setIsAllDay(false);
+  }
+
+  function openEditModal(ev: ScheduleEvent) {
+    const allDay = ev.startTime === '23:59';
+    setSaveError('');
+    setEditing(ev);
+    setModalDate(ev.date);
+    setNewTitle(ev.title); setNewNote(ev.note || ''); setNewTag(ev.tag || 'Study Session');
+    setIsAllDay(allDay);
+    setNewStartTime(ev.startTime || '09:00');
+    setNewEndTime(ev.endTime || ev.startTime || '10:00');
+    setModalVisible(true);
+  }
+
   function openSlotModal(dateISO: string, timeLabel?: string, presetAllDay?: boolean, presetTag?: string) {
+    startNew();
     setModalDate(dateISO);
     setIsAllDay(!!presetAllDay);
     if (presetTag) setNewTag(presetTag);
@@ -42,6 +71,7 @@ export function useAddEventModal({
   }
 
   function openDragModal(dayIso: string, startT: string, endT: string) {
+    startNew();
     setModalDate(dayIso);
     setNewStartTime(startT);
     setNewEndTime(endT);
@@ -49,6 +79,7 @@ export function useAddEventModal({
   }
 
   function openNewEventModal() {
+    startNew();
     setModalDate(todayISO);
     setNewStartTime('09:00');
     setNewEndTime('10:00');
@@ -79,8 +110,8 @@ export function useAddEventModal({
 
   async function confirmAddEvent() {
     if (!newTitle.trim()) return;
-    setSaving(true);
-    await addEvent({
+    setSaving(true); setSaveError('');
+    const payload = {
       title: newTitle,
       date: modalDate,
       startTime: isAllDay ? '23:59' : newStartTime,
@@ -88,12 +119,19 @@ export function useAddEventModal({
       type: deriveTypeFromTag(newTag),
       tag: newTag || 'Study Session',
       note: newNote,
-    });
+    };
+    const saved = editing && updateEvent ? await updateEvent(editing, payload) : await addEvent(payload);
+    if (saved === null) {
+      setSaving(false);
+      setSaveError('The event could not be saved. Please check your connection and try again.');
+      return;
+    }
+    setEditing(null);
     setNewTitle(''); setNewNote(''); setNewTag('Study Session'); setIsAllDay(false); setSaving(false); setModalVisible(false);
   }
 
   return {
-    modalVisible, setModalVisible, modalDate,
+    modalVisible, setModalVisible, modalDate, setModalDate, editing: !!editing, saveError, openEditModal,
     newTitle, setNewTitle, newStartTime, newEndTime, isAllDay,
     newTag, setNewTag, newNote, setNewNote, saving,
     openSlotModal, openDragModal, openNewEventModal,

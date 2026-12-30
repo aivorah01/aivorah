@@ -80,8 +80,8 @@ export default function EventFormModal(props: Props) {
               value={newNote}
               onChangeText={setNewNote}
             />
-            <Text style={styles.modalLabel}>Category / Tagline * (Links directly to Tag Filters):</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow} contentContainerStyle={styles.chipRowContent}>
+            <Text style={styles.modalLabel}>Category</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {ASSIGNMENT_TAGS.concat(EVENT_TAGS).map(t => (
                 <TouchableOpacity
                   key={t.key}
@@ -97,7 +97,7 @@ export default function EventFormModal(props: Props) {
                   <Text style={[styles.timeChipText, newTag === t.key && { color: colors.textMain, fontWeight: '700' }]}>{t.key}</Text>
                 </TouchableOpacity>
               ))}
-            </ScrollView>
+            </View>
             <TouchableOpacity
               testID="teacher-schedule-modal-allday-checkbox"
               style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6, marginTop: 4 }}
@@ -149,7 +149,7 @@ export default function EventFormModal(props: Props) {
                 style={[styles.timeChip, targetStudents === 'all' && styles.timeChipActive]}
                 onPress={() => { setTargetStudents('all'); setSelectedStudent(null); }}
               >
-                <Text style={[styles.timeChipText, targetStudents === 'all' && { color: gold }]}>All students</Text>
+                <Text style={[styles.timeChipText, targetStudents === 'all' && { color: gold }]}>All my students (every class)</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 testID="teacher-schedule-modal-target-specific"

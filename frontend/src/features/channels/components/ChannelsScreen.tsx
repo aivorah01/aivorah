@@ -146,7 +146,7 @@ export default function ChannelsScreen({ navigation }: any) {
                 </View>
                 <View style={styles.rowBottom}>
                   <Text style={styles.rowSub} numberOfLines={1}>
-                    {c.memberCount} members{c.posting === 'staff_only' ? '  ·  broadcast' : ''}
+                    {c.memberCount} {c.memberCount === 1 ? 'member' : 'members'}{c.posting === 'staff_only' ? '  ·  broadcast' : ''}
                     {c.lastMessage ? `  ·  ${c.lastMessage.body}` : ''}
                   </Text>
                   {c.unread > 0 && <View style={styles.unreadDot}><Text style={styles.unreadText}>{c.unread}</Text></View>}

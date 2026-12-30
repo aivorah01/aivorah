@@ -20,7 +20,7 @@ export function isDueToday(v: string) {
 export function formatDeadline(v: string) {
   if (isDueToday(v)) return 'Due Today';
   const d = parseDateOnly(v);
-  return d ? `Due ${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : v;
+  return d ? `Due ${d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}` : v;
 }
 
 export function normalizeSearchText(v: string) {

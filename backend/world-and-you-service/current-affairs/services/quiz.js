@@ -38,6 +38,19 @@ function pickForStudent(rows, seed, answeredIds = []) {
   return chosen.sort(byRank).map((x) => x.q);
 }
 
+// The AI puts the right answer first or third far too often, so from this quiz week on the options are shown in
+// a mixed order. The order depends on the question id only, so showing, checking and grading always agree. Earlier
+// weeks keep their order: students already have saved answers there (an answer is saved as the option's number).
+const MIX_FROM = '2027-01-03';
+const FIXED_ORDER = /\b(all|none|both|any|neither) of (the|these|them)\b|\b(both|neither|only) \(?[a-d]\)?\b/i;
+function mixOptions(row) {
+  const options = Array.isArray(row?.options) ? row.options : [];
+  if (String(row?.week_start || '') < MIX_FROM || row.question_type === 'true_false') return row;
+  if (options.length < 3 || options.some((o) => FIXED_ORDER.test(String(o)))) return row;
+  const order = options.map((_, i) => i).sort((a, b) => (rank(`options|${row.id}`, a) < rank(`options|${row.id}`, b) ? -1 : 1));
+  return { ...row, options: order.map((i) => options[i]), correct_index: order.indexOf(row.correct_index) };
+}
+
 // What the student sees before answering — no correct answer, no explanation.
 function publicQuestion(row) {
   return {
@@ -85,4 +98,4 @@ function gradeQuiz(questions, answers) {
   return { score, total, percentage: total ? Math.round((score / total) * 100) : 0, results };
 }
 
-module.exports = { QUIZ_SIZE, pickForStudent, studentSeed, publicQuestion, reveal, gradeQuiz };
+module.exports = { QUIZ_SIZE, pickForStudent, studentSeed, publicQuestion, reveal, gradeQuiz, mixOptions };

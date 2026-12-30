@@ -41,8 +41,8 @@ const SUBJECTS_BY_STAGE: Record<Board, Array<{ upTo: number; subjects: string[] 
   CBSE: [
     { upTo: 2,  subjects: ['English', LANG, 'Mathematics', 'Visual Arts', 'Physical Education'] },
     { upTo: 5,  subjects: ['English', LANG, 'Mathematics', 'Environmental Studies', 'Visual Arts', 'Physical Education'] },
-    { upTo: 8,  subjects: ['English', LANG, 'Mathematics', 'Science', 'Social Studies', 'ICT', 'Visual Arts', 'Physical Education'] },
-    { upTo: 10, subjects: ['English', LANG, 'Mathematics', 'Science', 'Social Studies', 'ICT', 'Physical Education'] },
+    { upTo: 8,  subjects: ['English', LANG, 'Mathematics', 'Science', 'Social Studies', 'ICT', 'Visual Arts', 'Vocational Education', 'Physical Education'] },
+    { upTo: 10, subjects: ['English', LANG, 'Mathematics', 'Science', 'Social Studies', 'ICT', 'Visual Arts', 'Vocational Education', 'Physical Education'] },
     { upTo: 12, subjects: ['English', LANG, 'Physics', 'Chemistry', 'Biology', 'Mathematics', 'Computer Science', 'Accountancy', 'Business Studies', 'Economics', 'History', 'Geography', 'Political Science', 'Physical Education'] },
   ],
   ICSE: [
@@ -63,7 +63,7 @@ const SUBJECTS_BY_STAGE: Record<Board, Array<{ upTo: number; subjects: string[] 
 
 // Board-specific names for the canonical subjects (stage-aware where boards differ)
 const SUBJECT_LABELS: Record<Board, (s: string, g: number) => string | undefined> = {
-  CBSE: (s, g) => ({ [LANG]: 'Second Language', 'Social Studies': 'Social Science', ICT: g >= 9 ? 'Information Technology' : 'Computer Science', 'Visual Arts': 'Art Education', 'Environmental Studies': g >= 3 ? 'The World Around Us (EVS)' : undefined } as Record<string, string | undefined>)[s],
+  CBSE: (s, g) => ({ [LANG]: 'Hindi, Sanskrit and other languages', 'Social Studies': 'Social Science', ICT: g >= 9 ? 'Information Technology' : 'Computer Science', 'Visual Arts': 'Art Education', 'Environmental Studies': g >= 3 ? 'The World Around Us (EVS)' : undefined } as Record<string, string | undefined>)[s],
   ICSE: (s, g) => ({ [LANG]: 'Second Language', ICT: g >= 9 ? 'Computer Applications' : 'Computer Studies', 'Visual Arts': 'Art', 'Environmental Studies': 'EVS' } as Record<string, string | undefined>)[s],
   IB: (s, g) => (g <= 5 ? undefined : ({ English: 'Language and Literature', 'Social Studies': 'Individuals and Societies', Science: 'Sciences', 'Visual Arts': 'Arts', 'Physical Education': 'Physical and Health Education' } as Record<string, string>)[s]),
   Cambridge: (s, g) => ({ [LANG]: 'Foreign Language', ICT: 'Computing', 'Visual Arts': 'Art & Design', ...(g >= 10 ? { ICT: 'Computer Science' } : {}) } as Record<string, string>)[s],

@@ -182,7 +182,7 @@ function ClassOverview({ scope, email, data, error, model, styles, colors, navig
           onPress={() => item.type === 'assignment'
             ? go('TeacherAssignments', { assignmentId: item.id })
             : go('TeacherSchedule', { tab: 'calendar', highlightId: item.id, date: item.date })}>
-          <Text style={styles.dateBadge}>{new Date(`${item.date}T12:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</Text>
+          <Text style={styles.dateBadge}>{new Date(`${item.date}T12:00:00`).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}</Text>
           <View style={{ flex: 1 }}><Text style={styles.label}>{item.title}</Text>{!!item.time && <Text style={styles.muted}>{item.time}</Text>}</View>
         </TouchableOpacity>)}
       </View>
@@ -216,7 +216,7 @@ function RecentPost({ post, onPress, styles, colors }: { post: PortfolioPost; on
     <Feather name={post.kind === 'announcement' ? 'volume-2' : 'file-text'} size={17} color={colors.accentBlue} />
     <View style={{ flex: 1, minWidth: 0 }}>
       <Text style={styles.label} numberOfLines={1}>{post.title || post.caption || 'Class post'}</Text>
-      <Text style={styles.muted}>{new Date(post.createdAt).toLocaleDateString()}{post.createdByName ? ` · ${post.createdByName}` : ''}</Text>
+      <Text style={styles.muted}>{new Date(post.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}{post.createdByName ? ` · ${post.createdByName}` : ''}</Text>
     </View>
     <Feather name="chevron-right" size={16} color={colors.textMuted} />
   </TouchableOpacity>;

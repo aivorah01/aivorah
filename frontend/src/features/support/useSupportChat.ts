@@ -16,7 +16,7 @@ interface Options {
 }
 
 const KEEP = 50;
-const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const nowTime = () => new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
 /** The Aivorah 24/7 support chat used by every role's Help Center. */
 export function useSupportChat({ firstName, greeting, email, role, facts }: Options) {

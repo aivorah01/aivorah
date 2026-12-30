@@ -9,7 +9,7 @@ import Header from '../../components/common/Header';
 import ScreenLayout from '../../components/common/ScreenLayout';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
-import SERVER_URL from '../../config/serverUrl';
+import STUDENTS_SERVER_URL from '../../config/studentsServerUrl';
 import LEADERBOARD_SERVICE_URL from '../../config/leaderboardServiceUrl';
 
 interface LeaderboardEntry {
@@ -52,12 +52,14 @@ export default function ParentLeaderboardScreen({ navigation }: any) {
   const [children, setChildren] = useState<Child[]>([]);
   const [selectedChildIdx, setSelectedChildIdx] = useState(0);
   const [tab, setTab] = useState<Scope>('school');
+  const [childrenLoaded, setChildrenLoaded] = useState(false);
 
   const childIds = useMemo(() => new Set(children.map(c => c.id)), [children]);
   const selectedChild = children[selectedChildIdx];
   const gold = colors.accentYellow;
 
   const fetchLeaderboard = useCallback(async (isRefresh = false) => {
+    if (!childrenLoaded) return; // the board depends on the child's school and class
     if (isRefresh) setRefreshing(true); else setLoading(true);
     try {
       const child = children[selectedChildIdx];
@@ -66,6 +68,7 @@ export default function ParentLeaderboardScreen({ navigation }: any) {
       if (child) {
         if (tab === 'school') {
           if (child.school) params += `&school=${enc(child.school)}`;
+          else if (child.grade) params += `&grade=${enc(child.grade)}`;
         } else if (tab === 'grade') {
           if (child.grade)  params += `&grade=${enc(child.grade)}`;
           if (child.school) params += `&school=${enc(child.school)}`;
@@ -82,14 +85,15 @@ export default function ParentLeaderboardScreen({ navigation }: any) {
     } catch {}
     setLoading(false);
     setRefreshing(false);
-  }, [children, selectedChildIdx, tab]);
+  }, [children, childrenLoaded, selectedChildIdx, tab]);
 
   useEffect(() => {
     if (!user?.email) return;
-    fetch(`${SERVER_URL}/parent/${encodeURIComponent(user.email)}/children`)
+    fetch(`${STUDENTS_SERVER_URL}/parent/${encodeURIComponent(user.email)}/children`)
       .then(r => r.ok ? r.json() : [])
       .then((data: Child[]) => { if (Array.isArray(data)) setChildren(data); })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setChildrenLoaded(true));
   }, [user?.email]);
 
   useEffect(() => { fetchLeaderboard(); }, [fetchLeaderboard]);

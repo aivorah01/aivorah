@@ -10,7 +10,7 @@ import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 import LEARNING_PATHS_SERVER_URL from '../../../../config/learningPathsServerUrl';
 import { makeModalStyles } from '../styles';
 import { SUBJECT_COLOR } from '../constants';
-import { getStamp, assignmentLanguageText } from '../utils';
+import { getStamp, isRevealedAnswer, assignmentLanguageText } from '../utils';
 import TransliterationInput, { resolveTypingLang } from '../../../../components/common/TransliterationInput';
 import type { Assignment, QuizQuestion, PerQ, GradeResult } from '../types';
 import { AssignmentErrorBoundary } from './AssignmentErrorBoundary';
@@ -395,7 +395,7 @@ export function QuizModal({ assignment, colors, onClose, onSubmitted }: {
                             <Text style={styles.qText}>{q.question}</Text>
                             {q.studentAnswer ? (
                               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, padding: 8, borderRadius: 8, backgroundColor: colors.bgDark }}>
-                                <Text style={{ fontSize: 11, fontWeight: '800', color: '#C8551C', width: 100, letterSpacing: 0.3 }}>Your answer</Text>
+                                <Text style={{ fontSize: 11, fontWeight: '800', color: '#C8551C', width: 100, letterSpacing: 0.3 }}>{isRevealedAnswer(q) ? 'You saw the answer' : 'Your answer'}</Text>
                                 <Text style={{ flex: 1, fontSize: 14, fontWeight: '600', color: '#C8551C' }}>{q.studentAnswer}</Text>
                               </View>
                             ) : null}

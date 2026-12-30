@@ -541,7 +541,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const freshSignupInFlight = _authActionInProgress || pendingVerify === email;
             if (!freshSignupInFlight) {
               // Confirmed missing & no signup in flight — genuine deletion. Sign out cleanly to Landing.
-              console.log('[Auth] Account confirmed missing in DB — signing out to Landing:', email);
+              console.log('[Auth] Account confirmed missing in DB — signing out to Landing');
               await AsyncStorage.removeItem(PROFILE_KEY).catch(() => {});
               await AsyncStorage.removeItem(PENDING_VERIFY_KEY).catch(() => {});
               await signOut(auth).catch(() => {});
@@ -549,7 +549,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               setLoading(false);
               return;
             }
-            console.log('[Auth] DB row not landed yet but signup in flight — keeping session for verification:', email);
+            console.log('[Auth] DB row not landed yet but signup in flight — keeping session for verification');
           }
           // Account exists now (the signup row landed) — adopt the fresh data.
           if (recheck._syncOk === true && recheck._accountExists !== false) supaProfile = recheck;

@@ -14,6 +14,13 @@ export function isInactiveStudent(s: Student): boolean {
   return days >= INACTIVE_DAYS;
 }
 
+// The leaders of the list: the first quarter (at most 5) by XP earned. A fixed "half the year's
+// topics" was reached by nobody until late in the year, so this list stayed empty.
+export function topPerformerIds(students: Student[]): Set<string> {
+  const ranked = students.filter(s => (s.xpPoints || 0) > 0).sort((a, b) => (b.xpPoints || 0) - (a.xpPoints || 0));
+  return new Set(ranked.slice(0, Math.min(5, Math.ceil(students.length / 4))).map(s => s.id));
+}
+
 export function filterStudents(
   students: Student[],
   search: string,
@@ -21,6 +28,7 @@ export function filterStudents(
   todayISO: string,
 ): Student[] {
   const query = search.trim().toLowerCase();
+  const top = activeTab === 'Top Performers' ? topPerformerIds(students) : null;
   return students.filter(s => {
     const matchSearch = !query || [s.name, s.email].some(value => value?.toLowerCase().includes(query));
     const matchTab =
@@ -29,7 +37,7 @@ export function filterStudents(
       activeTab === 'Active Today'    ? s.lastActive?.startsWith(todayISO) :
       activeTab === 'Inactive'        ? isInactiveStudent(s) :
       activeTab === 'Streak Risk'     ? (s.currentStreak || 0) === 1 :
-      activeTab === 'Top Performers'  ? (s.progressPct || 0) >= 50 :
+      activeTab === 'Top Performers'  ? !!top?.has(s.id) :
       s.grade === activeTab;
     return matchSearch && matchTab;
   });
@@ -48,7 +56,7 @@ export function computeStats(students: Student[], todayISO: string): StudentStat
     activeToday: students.filter(s => s.lastActive?.startsWith(todayISO)).length,
     inactive: students.filter(isInactiveStudent).length,
     streakRisk: students.filter(s => (s.currentStreak || 0) === 1).length,
-    topPerformers: students.filter(s => (s.progressPct || 0) >= 50).length,
+    topPerformers: topPerformerIds(students).size,
     avgProgress: progress.length ? Math.round(progress.reduce((a, pct) => a + pct, 0) / progress.length) : null,
     bestStreak: streaks.length ? Math.max(...streaks) : null,
   };

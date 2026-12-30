@@ -40,14 +40,14 @@ describe('QuizResult — score circle and title', () => {
 });
 
 describe('QuizResult — score band banner', () => {
-  test('a score of exactly 100 shows the real "Perfect! Performer" band', async () => {
+  test('a score of exactly 100 shows the real "Perfect!" band', async () => {
     await render(<QuizResult quizResult={{ score: 100, xpAwarded: 100 }} leaderboard={[]} leaderLoading={false} studentId="s1" grade="Grade 4" onDone={jest.fn()} styles={styles} colors={colors} />);
-    expect(screen.getByText('Perfect! Performer')).toBeTruthy();
+    expect(screen.getByText('Perfect!')).toBeTruthy();
   });
 
   test('a score below 20 shows no band at all', async () => {
     await render(<QuizResult quizResult={{ score: 10, xpAwarded: 10 }} leaderboard={[]} leaderLoading={false} studentId="s1" grade="Grade 4" onDone={jest.fn()} styles={styles} colors={colors} />);
-    expect(screen.queryByText(/Performer/)).toBeNull();
+    expect(screen.queryByText(/Perfect!|Excellent|Very good|Good work|Keep going/)).toBeNull();
   });
 });
 

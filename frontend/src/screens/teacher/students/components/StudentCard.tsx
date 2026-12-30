@@ -56,7 +56,7 @@ function formatLastSeen(value?: string | null) {
   const options: Intl.DateTimeFormatOptions = { dateStyle: 'medium' };
   if (value.includes('T')) options.timeStyle = 'short';
   else options.timeZone = 'UTC';
-  return date.toLocaleString(undefined, options);
+  return date.toLocaleString('en-IN', options);
 }
 
 export default function StudentCard({
@@ -69,11 +69,13 @@ export default function StudentCard({
   const completion = Math.max(0, Math.min(progress ?? 0, 100));
   const ringColor = status === 'needs_attention' ? colors.accentOrange : colors.accentGreen;
   const completed = Array.isArray(s.completedTopics) ? s.completedTopics.length : null;
+  // The server counts only the subjects this teacher teaches the student.
+  const scoped: string[] = Array.isArray((s as any).scopedSubjects) ? (s as any).scopedSubjects : [];
   const [focused, setFocused] = useState(false);
   const metrics = [
     { label: 'XP', value: formatNumber(s.xpPoints), icon: 'award', color: colors.accentOrange },
     { label: 'Streak', value: Number.isFinite(s.currentStreak) ? `${s.currentStreak} ${s.currentStreak === 1 ? 'day' : 'days'}` : '—', icon: 'zap', color: colors.accentOrange },
-    { label: 'Topics', value: `${formatNumber(completed)} / ${formatNumber(s.totalTopics)}`, icon: 'book-open', color: colors.textMuted },
+    { label: scoped.length === 1 ? `${scoped[0]} topics` : scoped.length ? 'Topics in your subjects' : 'Topics', value: `${formatNumber(completed)} / ${formatNumber(s.totalTopics)}`, icon: 'book-open', color: colors.textMuted },
   ] as const;
   const actions = [
     { key: 'message', title: 'Message', icon: 'message-square', onPress: onMessage },

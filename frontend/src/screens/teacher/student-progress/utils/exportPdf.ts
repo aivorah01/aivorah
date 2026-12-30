@@ -79,7 +79,7 @@ export async function exportStudentProgressPdf(params: ExportParams): Promise<vo
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(245, 236, 214);
-  doc.text(`Generated on ${generatedAt.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}`, W - MR, 25, { align: 'right' });
+  doc.text(`Generated on ${generatedAt.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}`, W - MR, 25, { align: 'right' });
 
   y = 48;
 

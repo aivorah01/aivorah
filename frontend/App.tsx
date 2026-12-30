@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer, createNavigationContainerRef, getStateFromPath } from '@react-navigation/native';
+import { NavigationContainer, createNavigationContainerRef, getStateFromPath, getPathFromState } from '@react-navigation/native';
 
 // Shared ref so the web Back-guard can read the current route name.
 const navigationRef = createNavigationContainerRef<any>();
@@ -12,6 +12,16 @@ const HOME_ROUTES = new Set(['Dashboard', 'TeacherDashboard', 'ParentDashboard']
 // URL <-> screen-name map, shared by the NavigationContainer `linking` prop
 // AND by the pre-computed `initialState` below (regression fix, 2026-07-21 —
 // see note near ThemedRoot). Kept as one object so the two never drift apart.
+// Some screens are opened with an object in their params (where to go back to). An address cannot hold one
+// (it became "[object Object]"), so only plain values are written to the address.
+const plainParams = (params: any) => params && Object.fromEntries(Object.entries(params)
+  .filter(([, v]) => v === undefined || v === null || typeof v !== 'object'));
+const withPlainParams = (state: any): any => state && {
+  ...state,
+  routes: state.routes.map((r: any) => ({ ...r, params: plainParams(r.params), ...(r.state && { state: withPlainParams(r.state) }) })),
+};
+const pathWithoutObjects = (state: any, options: any) => getPathFromState(withPlainParams(state), options);
+
 const LINKING_SCREENS = {
   // Student screens
   Dashboard: 'dashboard',
@@ -39,6 +49,7 @@ const LINKING_SCREENS = {
   // lesson-reader screens — see SubjectSyllabusScreen.tsx / LessonScreen.tsx).
   SubjectSyllabus: 'subject-syllabus',
   LessonScreen: 'lesson',
+  ChapterExercises: 'chapter-exercises',
   PracticeSkill: 'practice-skill',
   ReadAloud: 'read-aloud',
   SkillCheck: 'skill-check',
@@ -988,14 +999,6 @@ function RootNavigator() {
     !isDemoOrTest &&
     user?.emailVerified === false;
 
-  console.log('[Auth] User State:', { 
-    email: user?.email, 
-    role: user?.role, 
-    emailVerified: user?.emailVerified, 
-    onboardingComplete: user?.onboardingComplete,
-    isDemoOrTest 
-  });
-
   // Demo mode — access via ?demo=onboarding in URL
   if (Platform.OS === 'web' && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === 'onboarding') {
     return <OnboardingDemo />;
@@ -1077,7 +1080,7 @@ function ThemedRoot() {
             <NavigationContainer
               ref={navigationRef}
               documentTitle={{ formatter: () => 'Aivorah' }}
-              linking={{ prefixes: [], config: { screens: LINKING_SCREENS } }}
+              linking={{ prefixes: [], config: { screens: LINKING_SCREENS }, getPathFromState: pathWithoutObjects }}
             >
               <StatusBar style={isDark ? 'light' : 'dark'} backgroundColor={c.bgDark} />
               <IdleTimeoutGuard>

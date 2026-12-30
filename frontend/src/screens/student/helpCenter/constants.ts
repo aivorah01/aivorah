@@ -6,7 +6,7 @@ export const FAQS = [
   { q: 'How are XP points and levels calculated?', a: 'XP is earned by completing lessons (+50 XP), assignments (+75 XP), and challenges (+100 XP). Your level increases as you accumulate XP.' },
   { q: 'Can I change my study schedule?', a: 'Yes! Go to Schedule and tap the "+" button to add a new study session. You can set the title, time, duration, and color.' },
   { q: 'How does the AI Coach work?', a: 'The AI Coach uses your progress data to suggest topics, answer questions, and provide personalised learning help. Just type your question in the chat.' },
-  { q: 'What happens if I miss an assignment deadline?', a: 'Overdue assignments move to the "Overdue" tab. You can still complete them — XP earned for late submissions is reduced by 50%.' },
+  { q: 'What happens if I miss an assignment deadline?', a: 'Late assignments stay in your list as "Ready to submit". You can still complete them — XP earned for late submissions is reduced by 50%.' },
   { q: 'How do I maintain my daily streak?', a: 'Log in and complete at least one lesson or challenge every day. Your streak counter resets to 0 if you miss a day.' },
   { q: 'Can I use Aivorah on multiple devices?', a: 'Yes! Sign in with the same account on any device — web browser, tablet, or phone. Your progress syncs automatically.' },
   { q: 'How do I change my avatar or profile photo?', a: 'Go to Profile in the sidebar. In the "Choose Avatar Style" section, pick any style and tap "Save Avatar".' },

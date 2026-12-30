@@ -166,7 +166,7 @@ export default function SettingsScreen({ navigation, route }: any) {
                 </TouchableOpacity>
               </View>
 
-              <BrandLockup height={18} style={{ alignSelf: 'center', marginTop: spacing.xl }}><BrandWordmark style={styles.versionText}>Aivorah v1.0.0 · Build 2024</BrandWordmark></BrandLockup>
+              <BrandLockup height={18} style={{ alignSelf: 'center', marginTop: spacing.xl }}><BrandWordmark style={styles.versionText}>Aivorah v1.0.0</BrandWordmark></BrandLockup>
             </ScrollView>
           )}
         />

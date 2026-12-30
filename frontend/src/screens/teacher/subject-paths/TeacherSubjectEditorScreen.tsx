@@ -15,7 +15,7 @@ import Toast, { type ToastMessage } from './components/Toast';
 
 function when(iso: string | null | undefined) {
   if (!iso) return '';
-  return new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  return new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 }
 
 // The teacher's own version of a subject's Learning Path: same chapters and lessons students see, every part editable.

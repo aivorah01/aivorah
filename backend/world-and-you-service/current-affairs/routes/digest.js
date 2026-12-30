@@ -3,6 +3,7 @@ const supabase = require('../../services/supabase');
 const { AGE_GROUPS, localDate, isDateString, toStory } = require('../services/content');
 const { requireSelf } = require('../middleware/auth');
 const { check } = require('../services/db');
+const { isSensitive } = require('../pipeline/select');
 const { readStudent, handle } = require('./helpers');
 
 const router = express.Router();
@@ -29,10 +30,12 @@ router.get('/today', requireSelf((req) => req.query.studentEmail), handle(async 
 
   const target = AGE_GROUPS[ageGroup].storiesPerDay;
   const rows = date
-    ? check(await supabase.from('ca_stories').select('*')
+    ? (check(await supabase.from('ca_stories').select('*')
       .eq('status', 'published').eq('publish_date', date)
       .order('priority', { ascending: false }).order('created_at', { ascending: true })
-      .limit(target))
+      .limit(target * 2)) || [])
+      // Stories that came in before this rule, or from the older news job, are checked again here.
+      .filter((r) => !isSensitive(`${r.title_kid} ${r.title_teen}`)).slice(0, target)
     : [];
 
   let readIds = new Set();

@@ -4,6 +4,7 @@
  * Features: text chat, image/PDF upload, mic voice input, Enter to send.
  * No student guardrails — professional educator context.
  */
+import { plainText } from '../../utils/plainText';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Animated, Platform, Image } from 'react-native';
 import ActivityIndicator from './AivorahLoader';
@@ -166,6 +167,7 @@ export default function TeacherAIPanel() {
     `${students.filter(s => !s.lastActive).length} have never been active.\n`;
   const classSummary = (students.length ? totals : '') + students.map(s =>
     `${s.name} (${s.grade}, ${normalizeCurriculum(s.curriculum)}): ${s.progressPct || 0}% progress, ` +
+    `counted in ${(s.scopedSubjects || []).join(' and ') || 'all subjects'} only, ` +
     `${(s.completedTopics || []).length} topics done [${(s.completedTopics || []).join(', ') || 'none'}], ` +
     `${s.currentStreak || 0}-day streak, ${s.assignmentsDone || 0} assignments, ` +
     `last active: ${s.lastActive ? new Date(s.lastActive).toDateString() : 'never'}, ` +
@@ -270,7 +272,7 @@ export default function TeacherAIPanel() {
         body: JSON.stringify(body),
       });
       const data = await res.json();
-      setMessages(prev => [...prev, { role: 'ai', text: data.answer || 'No response.' }]);
+      setMessages(prev => [...prev, { role: 'ai', text: data.answer ? plainText(data.answer) : 'No response.' }]);
     } catch {
       setMessages(prev => [...prev, { role: 'ai', text: 'Could not reach AI server.' }]);
     } finally {

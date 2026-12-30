@@ -16,11 +16,16 @@ const capKey = (category) => (['sports', 'environment', 'society'].includes(cate
 // Clearly unsuitable before the AI sees it (the AI is told the same rules).
 const UNSUITABLE = /\b(murder\w*|killed|killing|rape\w*|sexual\w*|stabb\w*|shot dead|lynch\w*|molest\w*|assault\w*|abduct\w*|kidnap\w*|suicide|beheaded|massacre\w*|betting|gambling|casino|tender\w*|auction\w*|monetary penalty|penalty on|imposes penalty|fined|editorial|op-ed|opinion|gossip|horoscope)\b/i;
 
+// Party politics and religious disputes: not for a children's page either.
+const DIVISIVE = /\b(anti[- ]?conversion|religious conversion\w*|love jihad|blasphem\w*|communal|riots?|sectarian|hate speech|beef ban|temple[- ]mosque|mosque[- ]temple|hijab (ban|row)|BJP|AIMIM|TMC|Trinamool|Shiv Sena|DMK|AIADMK|RJD|JD\(?[US]\)?|Samajwadi|BSP|Aam Aadmi Party|Congress (party|leader|president|MP|MLA|chief)|party (chief|president|leaders?|workers?|spokes\w+)|opposition (leaders?|part(y|ies))|defections?|no[- ]confidence|poll campaign|terror\w*|militants?|air ?strikes?|bomb\w*|death toll|arrest\w*|bribery|scams?)\b/i;
+
+const isSensitive = (text) => UNSUITABLE.test(text) || DIVISIVE.test(text);
+
 function isSuitable(item) {
-  return !UNSUITABLE.test(`${item.title} ${item.summary}`);
+  return !isSensitive(`${item.title} ${item.summary}`);
 }
 
-const PROMPT_A = 'You are the editor of a daily news digest for school children aged 7-15 in India. From the numbered items, choose the best stories. Score each 1-5 on significance, learning value, child relevance, and source strength (5 for PIB, RBI, UN; 3 for newspaper reports). Reject items with crime details, violence, sexual content, gossip, betting, partisan attacks, opinion pieces, tenders, auctions or individual bank penalties. Prefer constructive and educational stories when scores are close, but do not hide important serious news. Return only JSON: {"selected":[{"index":number,"category":"india|world|economy|science|environment|sports|society","score":number,"why":"one short sentence","key_facts":["3 to 5 short facts taken only from the given title and summary"]}]}. Choose up to 8 items, best first (6 are published, the rest are reserves): India 2-3, World 2, Science 1, Economy at most 1, and 1 from sports, environment or society. Choose fewer if there are not enough good items. Use only the given text; never add facts.';
+const PROMPT_A = 'You are the editor of a daily news digest for school children aged 7-15 in India. From the numbered items, choose the best stories. Score each 1-5 on significance, learning value, child relevance, and source strength (5 for PIB, RBI, UN; 3 for newspaper reports). Reject items with crime details, violence, sexual content, gossip, betting, party politics, party leaders, partisan attacks, religious disputes or laws about religion, opinion pieces, tenders, auctions or individual bank penalties. Prefer constructive and educational stories when scores are close, but do not hide important serious news. Return only JSON: {"selected":[{"index":number,"category":"india|world|economy|science|environment|sports|society","score":number,"why":"one short sentence","key_facts":["3 to 5 short facts taken only from the given title and summary"]}]}. Choose up to 8 items, best first (6 are published, the rest are reserves): India 2-3, World 2, Science 1, Economy at most 1, and 1 from sports, environment or society. Choose fewer if there are not enough good items. Category "world" is only for news from other countries or world bodies; news about India or its states is never "world". Use only the given text; never add facts.';
 
 function itemList(items) {
   return items.map((it, i) => `${i}. [${it.source}; feed: ${it.feedCategory}] ${it.title}\n   ${it.summary.slice(0, 400)}`).join('\n');
@@ -71,4 +76,4 @@ async function select(items, llm) {
   return { picks, report };
 }
 
-module.exports = { select, applyPicks, isSuitable, PROMPT_A, CAPS, MAX_STORIES, STORIES_PER_DAY, MAX_ITEMS_TO_AI };
+module.exports = { isSensitive, select, applyPicks, isSuitable, PROMPT_A, CAPS, MAX_STORIES, STORIES_PER_DAY, MAX_ITEMS_TO_AI };

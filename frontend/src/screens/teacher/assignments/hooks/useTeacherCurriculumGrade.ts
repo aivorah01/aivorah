@@ -4,13 +4,33 @@ import { GRADES_TEACHER } from '../../../onboarding/OnboardingScreen';
 import { ALL_GRADES, IB_GRADES } from '../constants';
 import PROFILE_SERVER_URL from '../../../../config/profileServerUrl';
 import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
+import LEARNING_PATHS_SERVER_URL from '../../../../config/learningPathsServerUrl';
+
+// The names a book list may use for the form's subject.
+const BOOK_NAMES: Record<string, string[]> = {
+  'Social Studies': ['Social Science'], ICT: ['Computer Science', 'Informatics Practices'],
+  'Visual Arts': ['Arts', 'Fine Art'], 'Environmental Studies': ['The World Around Us'],
+  'Physical Education': ['Physical Education and Well Being', 'Health and Physical Education'],
+};
+
+// The topics of the students' own Learning Paths, in the order of the book's chapters.
+async function bookTopics(curriculum: string, grade: string, subject: string, language: string): Promise<string[]> {
+  const r = await fetch(`${LEARNING_PATHS_SERVER_URL}/curriculum/syllabus-topics?grade=${encodeURIComponent(grade)}&curriculum=${encodeURIComponent(curriculum)}`);
+  const data = r.ok ? await r.json() : null;
+  const names = subject === 'Language Acquisition' ? [language] : [subject, ...(BOOK_NAMES[subject] || [])];
+  const wanted = names.filter(Boolean).map((n) => n.toLowerCase());
+  return (Array.isArray(data?.topics) ? data.topics : [])
+    .filter((t: any) => wanted.includes(String(t.subject || '').toLowerCase()))
+    .map((t: any) => String(t.topic || '').trim())
+    .filter(Boolean);
+}
 
 // Owns the teacher's curriculum/grade/subject-topic derivation for the
 // Generate/Upload/Bulk forms — extracted verbatim (no behavior change) from
 // TeacherAssignmentsScreen.tsx as the first step of its hooks/components
 // decomposition (2026-08-25), following the same pattern already used by
 // src/screens/student/assignments/hooks/useAssignments.ts.
-export function useTeacherCurriculumGrade(user: any, subject: string) {
+export function useTeacherCurriculumGrade(user: any, subject: string, language = '') {
   const teacherCurriculum = user?.teaches?.[0]?.curriculum || user?.curriculum || '';
   const defaultGrade = user?.teaches?.[0]?.grade || 'Grade 3';
   const [grade, setGrade] = useState(defaultGrade);
@@ -123,20 +143,20 @@ export function useTeacherCurriculumGrade(user: any, subject: string) {
       return;
     }
     setTopicsLoading(true);
-    fetch(`${ASSIGNMENTS_SERVER_URL}/curriculum/subjects?grade=${encodeURIComponent(effectiveGrade)}&curriculum=${encodeURIComponent(effectiveCurriculum)}`)
+    const topicsFromChunks = () => fetch(`${ASSIGNMENTS_SERVER_URL}/curriculum/subjects?grade=${encodeURIComponent(effectiveGrade)}&curriculum=${encodeURIComponent(effectiveCurriculum)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (cancelled) return;
         const match = (data?.subjects || []).find((s: any) => s.subject === subject);
-        const topics = (match?.topics || [])
-          .map((t: any) => String(t.topic || '').trim())
-          .filter(Boolean);
-        setAvailableTopics(Array.from(new Set(topics)) as string[]);
-      })
+        return (match?.topics || []).map((t: any) => String(t.topic || '').trim()).filter(Boolean) as string[];
+      });
+    bookTopics(effectiveCurriculum, effectiveGrade, subject, language)
+      .catch(() => [] as string[])
+      .then((topics) => (topics.length ? topics : topicsFromChunks()))
+      .then((topics) => { if (!cancelled) setAvailableTopics(Array.from(new Set(topics))); })
       .catch(() => { if (!cancelled) setAvailableTopics([]); })
       .finally(() => { if (!cancelled) setTopicsLoading(false); });
     return () => { cancelled = true; };
-  }, [subject, effectiveGrade, effectiveCurriculum]);
+  }, [subject, language, effectiveGrade, effectiveCurriculum]);
 
   return {
     teacherCurriculum, defaultGrade,

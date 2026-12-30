@@ -331,13 +331,13 @@ export default function StudentReportScreen({ navigation, route, embedded = fals
                             <Text style={styles.studentNameText}>{s.name}</Text>
                             <Text style={styles.roleNote}>{[s.admissionNumber, s.curriculum].filter(Boolean).join(' · ')}</Text>
                             {!wide && !!s.reportStatus && <Text style={styles.roleNote}>
-                              {reportStatuses[s.reportStatus]}{s.lastUpdated ? ` · Updated ${new Date(s.lastUpdated).toLocaleDateString()}` : ''}
+                              {reportStatuses[s.reportStatus]}{s.lastUpdated ? ` · Updated ${new Date(s.lastUpdated).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}
                             </Text>}
                           </View>
                         </View>
                         {wide && <View style={styles.tableStatus}>
                           <Text style={styles.roleNote}>{s.reportStatus ? reportStatuses[s.reportStatus] : 'Unavailable'}</Text>
-                          {!!s.lastUpdated && <Text style={styles.roleNote}>{new Date(s.lastUpdated).toLocaleDateString()}</Text>}
+                          {!!s.lastUpdated && <Text style={styles.roleNote}>{new Date(s.lastUpdated).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</Text>}
                         </View>}
                         <View style={[styles.rowActions, compact && styles.compactReportActions]}>
                           {info.mySubjects.length > 0 && (

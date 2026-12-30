@@ -3,11 +3,15 @@ import { View, Text, Modal, ScrollView, TouchableOpacity, TextInput, Animated, E
 import Icon from '../../../../components/common/Icon';
 import type { AppColors } from '../../../../theme';
 import TimePicker from '../../../../components/common/TimePicker';
+import DatePicker from '../../../../components/common/DatePicker';
 import { STUDENT_EVENT_TAGS } from '../constants';
 
 interface Props {
   visible: boolean;
   modalDate: string;
+  setModalDate: (v: string) => void;
+  editing?: boolean;
+  saveError?: string;
   newTitle: string;
   setNewTitle: (v: string) => void;
   newNote: string;
@@ -28,7 +32,7 @@ interface Props {
 }
 
 export default function AddEventModal({
-  visible, modalDate, newTitle, setNewTitle, newNote, setNewNote, newTag, setNewTag,
+  visible, modalDate, setModalDate, editing, saveError, newTitle, setNewTitle, newNote, setNewNote, newTag, setNewTag,
   isAllDay, newStartTime, newEndTime, setNewEndTime, saving,
   onToggleAllDay, onStartTimeChange, onClose, onConfirm, styles, colors,
 }: Props) {
@@ -58,7 +62,7 @@ export default function AddEventModal({
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: colors.borderColor, paddingBottom: 12, marginBottom: 12, gap: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 }}>
               <Icon name="calendar-plus" size={20} color={colors.primary} />
-              <Text style={[styles.modalTitle, { marginBottom: 0, flexShrink: 1 }]}>Add Event — {modalDate}</Text>
+              <Text style={[styles.modalTitle, { marginBottom: 0, flexShrink: 1 }]}>{editing ? 'Edit Event' : 'Add Event'}</Text>
             </View>
             <TouchableOpacity onPress={onClose} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Close">
               <Icon name="x" size={20} color={colors.textMuted} />
@@ -85,8 +89,10 @@ export default function AddEventModal({
               accessibilityLabel="Event note"
               testID="schedule-modal-note-input"
             />
-            <Text style={styles.modalLabel}>Category / Tagline * (Links directly to Tag Filters):</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow} contentContainerStyle={styles.chipRowContent}>
+            <Text style={styles.modalLabel}>Date</Text>
+            <DatePicker value={modalDate} onChange={setModalDate} />
+            <Text style={styles.modalLabel}>Category</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {STUDENT_EVENT_TAGS.map(t => (
                 <TouchableOpacity
                   key={t.key}
@@ -106,7 +112,7 @@ export default function AddEventModal({
                   <Text style={[styles.timeChipText, newTag === t.key && { color: colors.textMain, fontWeight: '700' }]}>{t.key}</Text>
                 </TouchableOpacity>
               ))}
-            </ScrollView>
+            </View>
             <TouchableOpacity
               style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6, marginTop: 4 }}
               onPress={onToggleAllDay}
@@ -137,6 +143,7 @@ export default function AddEventModal({
             )}
           </ScrollView>
 
+          {!!saveError && <Text style={{ color: colors.accentRed, fontSize: 13, marginTop: 8 }} accessibilityLiveRegion="polite">{saveError}</Text>}
           {/* Bottom Fixed Footer (Always visible without scrolling) */}
           <View style={[styles.modalBtns, { paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.borderColor, marginTop: 12 }]}>
             <TouchableOpacity
@@ -158,7 +165,7 @@ export default function AddEventModal({
               accessibilityLabel="Confirm Add Event"
               testID="schedule-modal-confirm-button"
             >
-              <Text style={styles.modalConfirmText}>{saving ? 'Saving…' : 'Add Event'}</Text>
+              <Text style={styles.modalConfirmText}>{saving ? 'Saving…' : editing ? 'Save Changes' : 'Add Event'}</Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>

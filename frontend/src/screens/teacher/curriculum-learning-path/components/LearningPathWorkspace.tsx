@@ -41,7 +41,7 @@ export default function LearningPathWorkspace({
   const busy = draft.saving || draft.publishing;
   const canPublish = !busy && (!isPublished || draft.hasUnpublishedChanges);
   const canSave = !busy && draft.dirty;
-  const savedAt = lp.updated_at ? new Date(lp.updated_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : null;
+  const savedAt = lp.updated_at ? new Date(lp.updated_at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : null;
   const saveNote = draft.dirty ? 'You have unsaved changes' : savedAt ? `All changes saved · ${savedAt}` : undefined;
   const publishLabel = draft.publishing ? 'Publishing…'
     : isPublished ? (draft.hasUnpublishedChanges ? 'Publish updates' : 'Published') : 'Publish to students';

@@ -331,7 +331,7 @@ function createAmbientTrackNative(url: string) {
 export function createAmbient(storyId: string, page?: { sceneIcon?: string; sceneLabel?: string; sceneEmoji?: string; text?: string } | null) {
   const moodProfile = getPageMoodProfile(page, storyId);
   const mood = STORY_MOOD[storyId];
-  const path = mood ? MOOD_TRACK[mood] : null;
+  const path = mood ? MOOD_TRACK[mood] ?? null : null;
 
   if (Platform.OS === 'web') {
     let inner: any = null;

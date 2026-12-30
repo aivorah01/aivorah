@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, Text, Modal } from 'react-native';
+import { View, Text, Modal, ScrollView } from 'react-native';
 import ActivityIndicator from '../../../../components/common/AivorahLoader';
 import type { AppColors } from '../../../../theme';
 import type { Challenge, Question } from '../types';
 import QuizHeader from './QuizHeader';
 import QuizQuestions from './QuizQuestions';
 import QuizResult from './QuizResult';
+import AnswerReview from './AnswerReview';
 
 interface Props {
   visible: boolean;
@@ -22,6 +23,8 @@ interface Props {
   leaderLoading: boolean;
   studentId: string | undefined;
   grade: string;
+  /** A finished challenge opened again to read its answers. */
+  reviewing?: boolean;
   onSubmit: () => void;
   onClose: () => void;
   styles: any;
@@ -31,7 +34,7 @@ interface Props {
 export default function QuizModal({
   visible, activeChallenge, questions, answers, setAnswers,
   quizLoading, quizSubmitting, quizResult, timeLeft, allAnswered,
-  leaderboard, leaderLoading, studentId, grade,
+  leaderboard, leaderLoading, studentId, grade, reviewing,
   onSubmit, onClose, styles, colors,
 }: Props) {
   return (
@@ -42,7 +45,7 @@ export default function QuizModal({
             activeChallenge={activeChallenge}
             questionCount={questions.length}
             timeLeft={timeLeft}
-            hasResult={!!quizResult}
+            hasResult={!!quizResult || !!reviewing}
             onClose={onClose}
             colors={colors}
           />
@@ -52,6 +55,12 @@ export default function QuizModal({
               <ActivityIndicator size="large" color={colors.accentYellow} />
               <Text style={styles.quizLoadingText}>Loading questions...</Text>
             </View>
+          ) : reviewing ? (
+            <ScrollView contentContainerStyle={{ padding: 16 }}>
+              {questions.length
+                ? <AnswerReview questions={questions} answers={[]} styles={styles} colors={colors} />
+                : <Text style={{ color: colors.textMuted, fontSize: 14, textAlign: 'center' }}>The questions of this challenge were made for you on that day and are not kept.</Text>}
+            </ScrollView>
           ) : quizResult ? (
             <QuizResult
               quizResult={quizResult}
@@ -59,6 +68,8 @@ export default function QuizModal({
               leaderLoading={leaderLoading}
               studentId={studentId}
               grade={grade}
+              questions={questions}
+              answers={answers}
               onDone={onClose}
               styles={styles}
               colors={colors}

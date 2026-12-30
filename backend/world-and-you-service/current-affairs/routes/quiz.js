@@ -1,7 +1,7 @@
 const express = require('express');
 const supabase = require('../../services/supabase');
 const { localDate, isDateString, addDays, quizWeekStart, quizDueDate, isUuid } = require('../services/content');
-const { pickForStudent, studentSeed, publicQuestion, reveal, gradeQuiz } = require('../services/quiz');
+const { pickForStudent, studentSeed, publicQuestion, reveal, gradeQuiz, mixOptions } = require('../services/quiz');
 const { EXCELLENCE_PERCENT } = require('../services/rewards');
 const { check } = require('../services/db');
 const { requireSelf } = require('../middleware/auth');
@@ -23,7 +23,7 @@ async function studentQuestions(email, ageGroup, weekStart, attempt) {
     .eq('age_group', ageGroup).eq('week_start', weekStart)
     .order('position', { ascending: true })) || [];
   const pool = rows.filter((q) => q.status === 'published' || held.has(String(q.id)));
-  return pickForStudent(pool, studentSeed(email, ageGroup, weekStart), [...held]);
+  return pickForStudent(pool, studentSeed(email, ageGroup, weekStart), [...held]).map(mixOptions);
 }
 
 async function findAttempt(email, ageGroup, weekStart) {
@@ -151,8 +151,9 @@ router.post('/check', requireSelf((req) => req.body?.studentEmail), handle(async
   if (!student) return;
   const { ageGroup, email } = student;
 
-  const row = check(await supabase.from('ca_quiz_questions').select('*')
+  const saved = check(await supabase.from('ca_quiz_questions').select('*')
     .eq('id', questionId).eq('status', 'published').eq('age_group', ageGroup).maybeSingle());
+  const row = saved && mixOptions(saved);
   // Only this week's or last week's quiz can be played (same rule as /submit).
   if (!row || !resolveWeek(row.week_start, localDate())) return res.status(404).json({ error: 'Question not found' });
   // Only one of this student's own 10 questions: another student's questions stay hidden.

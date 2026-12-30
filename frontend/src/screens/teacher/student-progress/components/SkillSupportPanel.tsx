@@ -53,7 +53,7 @@ export default function SkillSupportPanel({ studentId, skillId, studentName, col
           {data.recentAttempts.map((a) => (
             <View key={a.attemptId} style={[styles.attempt, { borderColor: colors.borderColor }]}>
               <Text style={[styles.body, { color: colors.textMain, fontWeight: '700' }]}>
-                {a.topic}{a.score != null ? ` · Topic test ${Math.round(a.score)}%` : ''} · {new Date(a.takenAt).toLocaleDateString()}
+                {a.topic}{a.score != null ? ` · Topic test ${Math.round(a.score)}%` : ''} · {new Date(a.takenAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
               </Text>
               {a.questions.map((q, i) => (
                 <Text key={i} style={[styles.small, { color: colors.textMuted }]}>• {q.question} — {KIND[q.kind] || q.kind}</Text>

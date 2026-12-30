@@ -2,6 +2,9 @@ const { makeSupabaseMock } = require('../helpers/supabaseMock');
 const mockSb = makeSupabaseMock();
 jest.mock('../../services/supabase', () => mockSb.supabase);
 
+const mockRecipients = jest.fn(async () => []);
+jest.mock('../../services/assignmentRecipients', () => ({ ...jest.requireActual('../../services/assignmentRecipients'), resolveClassRecipients: (...a) => mockRecipients(...a) }));
+
 const request = require('supertest');
 const app = require('../../index');
 
@@ -47,24 +50,19 @@ describe('GET /assignments/:id/submissions', () => {
     expect(res.body.totalLinked).toBe(1);
   });
 
-  test('a class-wide assignment (student_id null) counts totalLinked from the real linked-student count', async () => {
-    mockSb.setTable('assignments', { data: { id: 'a1', student_id: null, questions: [] }, error: null });
+  test('a class-wide assignment (student_id null) counts the students it was given to, not every student on the platform', async () => {
+    mockSb.setTable('assignments', { data: { id: 'a1', student_id: null, questions: [], grade: 'Grade 5', created_by_id: 't1', created_by_role: 'teacher' }, error: null });
     mockSb.setTable('assignment_submissions', {
       data: [{ student_id: STUDENT_UUID, status: 'completed', score: 90, ai_feedback: null, completed_at: '2026-08-20T00:00:00Z', submission_text: null }],
       error: null,
     });
     mockSb.setTable('users', { data: [{ id: STUDENT_UUID, name: 'Asha', grade: 'Grade 5' }], error: null });
-    const origFrom = mockSb.supabase.from;
-    mockSb.supabase.from = jest.fn((table) => {
-      if (table === 'teacher_student') return { select: () => Promise.resolve({ count: 12 }) };
-      return origFrom(table);
-    });
+    mockRecipients.mockResolvedValueOnce([STUDENT_UUID, 's2', 's3']);
 
     const res = await request(app).get('/assignments/a1/submissions');
-    mockSb.supabase.from = origFrom;
 
     expect(res.status).toBe(200);
-    expect(res.body.totalLinked).toBe(12);
+    expect(res.body.totalLinked).toBe(3);
   });
 });
 

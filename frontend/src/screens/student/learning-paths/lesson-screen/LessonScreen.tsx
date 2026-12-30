@@ -138,6 +138,10 @@ export default function LessonScreen({ navigation, route, embedded = false, prac
     navigation.navigate('Quiz', { ...(back?.params || {}), openAttemptId: attemptId, openNonce: Date.now() });
   };
   const [fullBookView, setFullBookView] = useState(false);
+  // Opening the coach from a test report, another tab or another topic closes the book, which would cover it.
+  const bookKey = `${mode}|${topicId}|${topicIndex}|${chapterIndex}|${coachRequest?.nonce ?? ''}`;
+  const [seenBookKey, setSeenBookKey] = useState(bookKey);
+  if (seenBookKey !== bookKey) { setSeenBookKey(bookKey); setFullBookView(false); }
   const [fontLarge, setFontLarge] = useState(false);
   const [pauseAnswer, setPauseAnswer] = useState<number | null>(null);
   const [vocabIndex, setVocabIndex] = useState(0);

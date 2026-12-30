@@ -133,7 +133,7 @@ export default function PostLightbox({ post, initialIndex = 0, onClose, onLikeCh
   const renderReference = (reference: PortfolioReference) => (
     <TouchableOpacity disabled={!onReference} accessibilityRole="button" onPress={() => onReference?.(reference)} style={{ padding: 10, borderLeftWidth: 3, borderLeftColor: colors.primary, backgroundColor: colors.cardDark }}>
       <Text style={styles.commentAuthor} numberOfLines={2}>Referenced post · {reference.caption}</Text>
-      <Text style={styles.postDate}>{new Date(reference.createdAt).toLocaleDateString()}</Text>
+      <Text style={styles.postDate}>{new Date(reference.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</Text>
     </TouchableOpacity>
   );
 
@@ -190,7 +190,7 @@ export default function PostLightbox({ post, initialIndex = 0, onClose, onLikeCh
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.creatorName}>{post.createdByName || post.createdBy}</Text>
-                <Text style={styles.postDate}>{new Date(post.createdAt).toLocaleDateString()}</Text>
+                <Text style={styles.postDate}>{new Date(post.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</Text>
               </View>
               <TouchableOpacity style={{ padding: 8 }} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close">
                 <Feather name="x" size={18} color={colors.textMain} />

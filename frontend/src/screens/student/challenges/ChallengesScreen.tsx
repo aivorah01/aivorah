@@ -40,7 +40,7 @@ export default function ChallengesScreen({ navigation, route }: any) {
     quizVisible, activeChallenge, questions, answers, setAnswers,
     quizLoading, quizSubmitting, quizResult, timeLeft,
     leaderboard, leaderLoading, allAnswered,
-    startChallenge, submitQuiz, closeQuiz,
+    startChallenge, reviewChallenge, reviewing, submitQuiz, closeQuiz,
   } = useQuizSession({
     studentId,
     grade,
@@ -91,6 +91,7 @@ export default function ChallengesScreen({ navigation, route }: any) {
                 filtered={filtered}
                 activeTab={activeTab}
                 onStart={startChallenge}
+                onReview={reviewChallenge}
                 styles={styles}
                 colors={colors}
               />
@@ -113,6 +114,7 @@ export default function ChallengesScreen({ navigation, route }: any) {
           leaderLoading={leaderLoading}
           studentId={studentId}
           grade={grade}
+          reviewing={reviewing}
           onSubmit={submitQuiz}
           onClose={closeQuiz}
           styles={styles}

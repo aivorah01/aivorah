@@ -47,7 +47,7 @@ export function monthRange(day: string, delta = 0) {
 }
 
 export function dateLabel(day: string, options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) {
-  return asDate(day).toLocaleDateString(undefined, { ...options, timeZone: 'UTC' });
+  return asDate(day).toLocaleDateString('en-IN', { ...options, timeZone: 'UTC' });
 }
 
 export function calendarDays(month: string): (string | null)[] {

@@ -57,7 +57,7 @@ function formatJoined(iso: string): string {
     const diffDays = Math.floor((Date.now() - d.getTime()) / 86400000);
     if (diffDays < 1) return 'Today';
     if (diffDays < 30) return `${diffDays}d ago`;
-    return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   } catch { return '—'; }
 }
 

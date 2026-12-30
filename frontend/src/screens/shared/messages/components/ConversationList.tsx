@@ -155,7 +155,7 @@ export default function ConversationList({
                   <Text style={styles.chTime}>{item.data.lastMessage ? fmtChannelTime(item.data.lastMessage.at) : ''}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2 }}>
-                  <Text style={styles.chSub} numberOfLines={1}>{item.data.memberCount} members{item.data.posting === 'staff_only' ? ' · broadcast' : ''}{item.data.lastMessage ? ` · ${item.data.lastMessage.body}` : ''}</Text>
+                  <Text style={styles.chSub} numberOfLines={1}>{item.data.memberCount} {item.data.memberCount === 1 ? 'member' : 'members'}{item.data.posting === 'staff_only' ? ' · broadcast' : ''}{item.data.lastMessage ? ` · ${item.data.lastMessage.body}` : ''}</Text>
                   {item.data.unread > 0 && <View style={styles.chUnread}><Text style={styles.chUnreadText}>{item.data.unread}</Text></View>}
                 </View>
               </View>

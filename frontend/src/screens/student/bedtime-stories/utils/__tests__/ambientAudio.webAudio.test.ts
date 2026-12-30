@@ -156,7 +156,13 @@ describe('playPageFlip', () => {
   });
 });
 
+// No recordings are shipped yet, so these tests map one themselves.
+const withTrack = () => {
+  beforeEach(() => { require('../../constants').MOOD_TRACK.devotional = '/sounds/music/devotional.mp3'; });
+};
+
 describe('createAmbient — real mood-track path (e.g. ambarisha -> devotional.mp3)', () => {
+  withTrack();
   test('constructs an <audio> element for the mapped track, loops it, and ramps volume up from 0', () => {
     ambientAudio.createAmbient('ambarisha', null);
     expect(MockAudioElement.instances).toHaveLength(1);
@@ -277,6 +283,7 @@ describe('createAmbient — synth fallback (storyId with no mapped mood track)',
 });
 
 describe('silenceAllAmbient', () => {
+  withTrack();
   test('pauses every registered ambient <audio> track, regardless of which ambient instance created it', () => {
     ambientAudio.createAmbient('ambarisha', null); // track-backed
     const track = MockAudioElement.instances.find(a => a.src.includes('devotional'))!;

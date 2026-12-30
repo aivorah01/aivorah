@@ -66,6 +66,7 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
   // Form state
   const [title, setTitle] = useState('');
   const [subject, setSubject] = useState('Mathematics');
+  const [selectedLanguage, setSelectedLanguage] = useState('');
   const {
     teacherCurriculum, defaultGrade,
     grade, setGrade, curriculum, setCurriculum,
@@ -73,7 +74,7 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
     gradeOptions, effectiveGrade,
     curriculumOptions, effectiveCurriculum, teacherCurricula,
     availableTopics, topicsLoading,
-  } = useTeacherCurriculumGrade(user, subject);
+  } = useTeacherCurriculumGrade(user, subject, selectedLanguage);
   const [chapter, setChapter] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [type, setType] = useState<'assignment' | 'quiz'>('assignment');
@@ -128,7 +129,6 @@ export default function TeacherAssignmentsScreen({ navigation, route }: any) {
   // No hardcoded default — an arbitrary starting language (e.g. always "Telugu")
   // looked auto-filled to the teacher even when the worksheet was actually
   // English and extraction correctly declined to guess a language for it.
-  const [selectedLanguage, setSelectedLanguage] = useState('');
   const [unitOfInquiry, setUnitOfInquiry] = useState('');
   const [ibPurpose, setIbPurpose] = useState('');
   const [ibLearningOutcomes, setIbLearningOutcomes] = useState<string[]>(['']);

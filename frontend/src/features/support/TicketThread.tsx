@@ -9,7 +9,7 @@ import type { Ticket, TicketStatus } from './supportApi';
 const STATUS_FOR_USER: Record<TicketStatus, string> = { open: 'Waiting for reply', answered: 'Answered', closed: 'Closed' };
 const STATUS_FOR_TEAM: Record<TicketStatus, string> = { open: 'Open', answered: 'Answered', closed: 'Closed' };
 
-const when = (iso: string) => new Date(iso).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (iso: string) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 /** One ticket: a row that opens into its messages, a reply box and close / reopen. */
 export default function TicketThread({ ticket, colors, team = false, onReply, onStatus, onSeen }: {

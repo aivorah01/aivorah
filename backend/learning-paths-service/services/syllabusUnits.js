@@ -6,6 +6,24 @@
  */
 const supabase = require('./supabase');
 
+// Reading a book's topics means reading all of its text chunks, which takes seconds. Books change only when a new one
+// is loaded, so a list is kept for 30 minutes and shared by requests that arrive together. Empty lists and errors are not kept.
+const TTL_MS = 30 * 60 * 1000;
+const bookTopics = new Map();
+function bookTopicsByFile(curriculum, grade, subject) {
+  const { topicsByPdfFile } = require('./qdrant');
+  if (process.env.NODE_ENV === 'test') return topicsByPdfFile(curriculum, grade, subject);
+  const key = `${curriculum}|${grade}|${subject}`;
+  const hit = bookTopics.get(key);
+  if (hit && hit.until > Date.now()) return hit.promise;
+  const promise = topicsByPdfFile(curriculum, grade, subject);
+  const entry = { promise, until: Date.now() + TTL_MS };
+  bookTopics.set(key, entry);
+  const drop = () => { if (bookTopics.get(key) === entry) bookTopics.delete(key); };
+  promise.then((m) => { if (!m.size) drop(); }, drop);
+  return promise;
+}
+
 async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
   const { data: chapters } = await supabase
     .from('syllabus_chapters').select('id, unit_no, title')
@@ -44,8 +62,7 @@ async function currentUnits({ grade, subject, curriculum = 'CBSE', schoolId }) {
   // syllabus-map.js's chapter records already carry.
   let qdrantTopicsByPdfFile = new Map();
   try {
-    const { topicsByPdfFile } = require('./qdrant');
-    qdrantTopicsByPdfFile = await topicsByPdfFile(curriculum, grade, subject);
+    qdrantTopicsByPdfFile = await bookTopicsByFile(curriculum, grade, subject);
   } catch (e) {
     console.error('[syllabus/current] Qdrant content check unavailable:', e.message);
     // Degrade to the old (DB-only) pending logic below — never breaks the screen.

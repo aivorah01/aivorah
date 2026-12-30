@@ -9,19 +9,20 @@ import { DIFF_COLORS } from '../constants';
 interface Props {
   ch: Challenge;
   onStart: (ch: Challenge) => void;
+  onReview?: (ch: Challenge) => void;
   styles: any;
   colors: AppColors;
 }
 
 function rankBadgeConfig(score: number) {
-  if (score >= 80)      return { label: 'Top 1%',  emoji: '🥇', bg: '#3FB8A8', border: '#3FB8A8', text: '#0F4C45' };
-  if (score >= 60)      return { label: 'Top 5%',  emoji: '🥈', bg: '#DCEFEB', border: '#C8551C', text: '#0F4C45' };
-  if (score >= 40)      return { label: 'Top 10%', emoji: '🥉', bg: '#C8551C', border: '#C8551C', text: '#0F4C45' };
-  if (score >= 20)      return { label: 'Top 25%', emoji: '⭐', bg: '#C8DCCC', border: '#9FB2A4', text: '#2A3530' };
+  if (score >= 80)      return { label: 'Excellent', emoji: '🥇', bg: '#3FB8A8', border: '#3FB8A8', text: '#0F4C45' };
+  if (score >= 60)      return { label: 'Very good', emoji: '🥈', bg: '#DCEFEB', border: '#C8551C', text: '#0F4C45' };
+  if (score >= 40)      return { label: 'Good work', emoji: '🥉', bg: '#C8551C', border: '#C8551C', text: '#0F4C45' };
+  if (score >= 20)      return { label: 'Keep going', emoji: '⭐', bg: '#C8DCCC', border: '#9FB2A4', text: '#2A3530' };
   return null;
 }
 
-export default function ChallengeCard({ ch, onStart, styles, colors }: Props) {
+export default function ChallengeCard({ ch, onStart, onReview, styles, colors }: Props) {
   const diffColor = DIFF_COLORS[ch.difficulty] ?? colors.accentYellow;
   const rawImg = (ch as any).thumbnailUrl ?? ch.imageUrl ?? null;
   const imgUrl = rawImg ? (rawImg.startsWith('http') ? rawImg : `${SERVER_URL}${rawImg}`) : null;
@@ -59,7 +60,6 @@ export default function ChallengeCard({ ch, onStart, styles, colors }: Props) {
             <Text style={styles.rankBadgeEmoji}>{rankCfg.emoji}</Text>
             <View>
               <Text style={[styles.rankBadgeLabel, { color: isGold ? '#0F4C45' : '#fff' }]}>{rankCfg.label}</Text>
-              <Text style={[styles.rankBadgeSub, { color: isGold ? '#0F4C45' : 'rgba(255,255,255,0.8)' }]}>Performer</Text>
             </View>
           </View>
         )}
@@ -81,6 +81,11 @@ export default function ChallengeCard({ ch, onStart, styles, colors }: Props) {
         <View style={styles.completedRow}>
           <Feather name="check-circle" size={13} color={colors.accentGreen} />
           <Text style={[styles.completedText, { color: colors.accentGreen }]}>{ch.score}% · +{ch.xpAwarded} XP</Text>
+          {!!onReview && (
+            <TouchableOpacity onPress={() => onReview(ch)} accessibilityRole="button" testID={`challenge-review-${ch.id}`} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+              <Text style={[styles.completedText, { color: colors.primary, textDecorationLine: 'underline' }]}>See answers</Text>
+            </TouchableOpacity>
+          )}
         </View>
       ) : (ch as any).closed ? (
         <View style={[styles.completedRow, { opacity: 0.7 }]}>

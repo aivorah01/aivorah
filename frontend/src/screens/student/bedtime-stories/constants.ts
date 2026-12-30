@@ -84,20 +84,10 @@ export const MOOD_KEYWORDS: { mood: string; words: RegExp }[] = [
   { mood: 'peaceful',   words: /\b(pray|calm|gentle|quiet|peaceful|breathe|still)\b/i },
 ];
 
-// ── Real royalty-free background tracks (preferred over the synth when present) ──
-// A small library of mood tracks shared across stories. Drop the mp3 files into
-// server/public/sounds/music/ — they are served at /sounds/music/<file>.mp3.
-// If a file is missing/unsupported, playback falls back to the synth automatically.
-export const MOOD_TRACK: Record<string, string> = {
-  devotional: '/sounds/music/devotional.mp3', // calm sitar/tanpura — Bhagavatam devotion
-  gentle:     '/sounds/music/gentle.mp3',     // soft flute — peaceful tales
-  rhythmic:   '/sounds/music/rhythmic.mp3',   // light tabla — energetic / effort
-  wisdom:     '/sounds/music/wisdom.mp3',     // meditative veena — Gita / reflection
-  water:      '/sounds/music/water.mp3',      // flowing, oceanic — Matsya
-  night:      '/sounds/music/night.mp3',      // soft bedtime lullaby
-};
+// Recorded background music per mood, as addresses. There are no recordings yet, so the built-in soft music plays.
+export const MOOD_TRACK: Record<string, string> = {};
 
-export const STORY_MOOD: Record<string, keyof typeof MOOD_TRACK> = {
+export const STORY_MOOD: Record<string, string> = {
   ramayana_rama_sita: 'gentle',     hanuman: 'rhythmic',        bhagavad_gita_arjuna: 'wisdom',
   ambarisha: 'devotional',          dhruva: 'devotional',       prahlada: 'devotional',
   bharat: 'gentle',                 churning_of_ocean: 'rhythmic', dashavatara: 'devotional',

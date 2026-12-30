@@ -96,21 +96,21 @@ describe('ChallengeCard — completed state', () => {
     expect(screen.getByText('90% · +90 XP')).toBeTruthy();
   });
 
-  test('a completed score of 80+ shows a real "Top 1%" rank badge', async () => {
+  test('a completed score of 80+ shows a clear "Excellent" badge', async () => {
     const ch = makeChallenge({ status: 'completed', score: 85, xpAwarded: 85 });
     await render(<ChallengeCard ch={ch} onStart={jest.fn()} styles={styles} colors={colors} />);
-    expect(screen.getByText('Top 1%')).toBeTruthy();
+    expect(screen.getByText('Excellent')).toBeTruthy();
   });
 
   test('a completed score below 20 shows no rank badge at all', async () => {
     const ch = makeChallenge({ status: 'completed', score: 10, xpAwarded: 10 });
     await render(<ChallengeCard ch={ch} onStart={jest.fn()} styles={styles} colors={colors} />);
-    expect(screen.queryByText('Performer')).toBeNull();
+    expect(screen.queryByText('Excellent')).toBeNull();
   });
 
-  test('boundary: a score of exactly 20 gets the "Top 25%" band, not no-badge', async () => {
+  test('boundary: a score of exactly 20 gets the "Keep going" band, not no-badge', async () => {
     const ch = makeChallenge({ status: 'completed', score: 20, xpAwarded: 20 });
     await render(<ChallengeCard ch={ch} onStart={jest.fn()} styles={styles} colors={colors} />);
-    expect(screen.getByText('Top 25%')).toBeTruthy();
+    expect(screen.getByText('Keep going')).toBeTruthy();
   });
 });

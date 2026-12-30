@@ -18,7 +18,7 @@ import type { Announcement } from './types';
 
 const FILTERS = ['All', 'Unread', 'Important', 'Sent', 'Scheduled', 'Drafts', 'Archived'] as const;
 type Filter = typeof FILTERS[number];
-const when = (date: string) => new Date(date).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+const when = (date: string) => new Date(date).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 const inboxFilters: Filter[] = ['All', 'Unread', 'Important'];
 const accent = '#B84312';
 

@@ -187,19 +187,28 @@ router.get('/teachers', handle('GET /manage/teachers', async (req, res) => {
 router.get('/classes', handle('GET /manage/classes', async (req, res) => {
   const schoolId = req.user.school_id;
   const ctx = await ops.loadContext(schoolId);
-  const state = await stateByTarget(schoolId, 'class');
+  const [state, live, boards] = await Promise.all([
+    stateByTarget(schoolId, 'class'), store.liveVersions(schoolId, 'class'), store.studentBoards(schoolId),
+  ]);
+  // The list rows leave out the lessons themselves, so they are counted from the live timetables.
+  const lessonCount = new Map(live.map((v) => [v.targetKey, teachingCount(v)]));
+  // PYP, MYP and DP are IB names: not for a class whose students all follow another board.
+  const programme = (c) => {
+    const b = boards.get(lower(c.grade));
+    return b && ![...b].some((x) => /\bIB\b|^ib/i.test(x)) ? null : c.programme;
+  };
   const teacherName = new Map(ctx.teachers.map((t) => [t.email, t.name]));
   res.json({
     curriculum: ctx.curriculum,
-    programmes: PROGRAMMES.filter((p) => ctx.classes.some((c) => c.programme === p)),
+    programmes: PROGRAMMES.filter((p) => ctx.classes.some((c) => programme(c) === p)),
     classes: ctx.classes.map((c) => {
       const s = state.get(classTarget(c.grade, c.section));
       const last = lastTouched(s);
       return {
-        grade: c.grade, section: c.section, label: c.label, programme: c.programme, students: c.students,
+        grade: c.grade, section: c.section, label: c.label, programme: programme(c), students: c.students,
         classTeacher: c.classTeacherEmail ? (teacherName.get(lower(c.classTeacherEmail)) || c.classTeacherEmail) : null,
         status: statusOf(s, false),
-        lessons: s?.live ? teachingCount(s.live) : 0,
+        lessons: lessonCount.get(classTarget(c.grade, c.section)) || 0,
         live: summary(s?.live), draft: summary(s?.draft), scheduled: (s?.scheduled || []).map(summary),
         lastUpdated: last ? { at: last.updatedAt, by: last.updatedBy } : null,
       };

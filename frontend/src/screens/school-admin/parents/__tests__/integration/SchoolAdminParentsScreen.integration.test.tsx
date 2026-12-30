@@ -67,7 +67,7 @@ describe('SchoolAdminParentsScreen — integration', () => {
 
     await user.press(screen.getByLabelText('View Alice Adams'));
     expect(await screen.findByText('Joined')).toBeTruthy();
-    expect(screen.getByText('2026-01-01')).toBeTruthy();
+    expect(screen.getByText('1 Jan 2026')).toBeTruthy();
 
     await user.press(screen.getByText('Close'));
     await waitFor(() => expect(screen.queryByText('Joined')).toBeNull());

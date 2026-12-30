@@ -62,7 +62,7 @@ export default function AttemptDrawer({ colors, studentId, studentName, topic, o
                 <Text style={{ flex: 1, fontSize: 11, color: colors.textMain }}>{a.correctAnswers != null && a.totalQuestions != null ? `${a.correctAnswers}/${a.totalQuestions}` : '—'}</Text>
                 <Text style={{ flex: 1, fontSize: 11, color: colors.textMain }}>{a.mistakes ?? '—'}</Text>
                 <Text style={{ flex: 1, fontSize: 11, color: colors.textMain }}>{secondsLabel(a.timeSpentSeconds)}</Text>
-                <Text style={{ flex: 1, fontSize: 11, color: colors.textMain }}>{a.date ? new Date(a.date).toLocaleDateString() : '—'}</Text>
+                <Text style={{ flex: 1, fontSize: 11, color: colors.textMain }}>{a.date ? new Date(a.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}</Text>
               </View>
             ))}
           </View>

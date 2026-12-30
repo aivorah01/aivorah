@@ -24,9 +24,12 @@ function baseProps(overrides: Partial<React.ComponentProps<typeof AddEventModal>
 }
 
 describe('AddEventModal', () => {
-  test('renders the real modal date in the header', async () => {
+  test('shows the chosen date in its own field, and is titled Edit Event for an own event', async () => {
     await render(<AddEventModal {...baseProps({ modalDate: '2026-04-22' })} />);
-    expect(screen.getByText('Add Event — 2026-04-22')).toBeTruthy();
+    expect(screen.getByText(/22 Apr 2026/)).toBeTruthy();
+    await screen.rerender(<AddEventModal {...baseProps({ modalDate: '2026-04-22', editing: true })} />);
+    expect(screen.getByText('Edit Event')).toBeTruthy();
+    expect(screen.getByText('Save Changes')).toBeTruthy();
   });
 
   test('typing a title calls setNewTitle', async () => {

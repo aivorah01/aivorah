@@ -4,6 +4,7 @@ import ActivityIndicator from '../../../../components/common/AivorahLoader';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
 import type { Question } from '../types';
+import { showMath } from './AnswerReview';
 
 interface Props {
   questions: Question[];
@@ -22,7 +23,7 @@ export default function QuizQuestions({ questions, answers, setAnswers, allAnswe
       {questions.map((q, qi) => (
         <View key={qi} style={styles.questionBlock}>
           <Text style={styles.questionNum}>Q{qi + 1} of {questions.length}</Text>
-          <Text style={styles.questionText}>{q.question}</Text>
+          <Text style={styles.questionText}>{showMath(q.question)}</Text>
           {q.type === 'fill_blank' || q.type === 'open_ended' ? (
             <TextInput
               style={[styles.textAnswerInput, { color: colors.textMain, borderColor: colors.borderColor, backgroundColor: colors.bgDark }]}

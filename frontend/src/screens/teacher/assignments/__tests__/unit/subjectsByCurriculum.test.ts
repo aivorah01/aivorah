@@ -7,7 +7,8 @@ describe('subjects by curriculum and grade', () => {
     expect(subjectsFor('CBSE', 'Grade 7')).toEqual(expect.arrayContaining(['Science', 'Social Studies']));
     expect(subjectsFor('CBSE', 'Grade 11')).toEqual(expect.arrayContaining(['Physics', 'Chemistry', 'Biology', 'Accountancy']));
     expect(subjectLabel('Social Studies', 'CBSE', 'Grade 7')).toBe('Social Science');
-    expect(subjectLabel('Language Acquisition', 'CBSE', 'Grade 7')).toBe('Second Language');
+    expect(subjectLabel('Language Acquisition', 'CBSE', 'Grade 7')).toBe('Hindi, Sanskrit and other languages');
+    expect(subjectsFor('CBSE', 'Grade 7')).toContain('Vocational Education');
   });
 
   test('ICSE middle school teaches Physics/Chemistry/Biology and History & Civics', () => {

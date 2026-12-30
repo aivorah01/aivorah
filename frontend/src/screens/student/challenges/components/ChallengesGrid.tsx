@@ -12,11 +12,12 @@ interface Props {
   filtered: Challenge[];
   activeTab: string;
   onStart: (ch: Challenge) => void;
+  onReview?: (ch: Challenge) => void;
   styles: any;
   colors: AppColors;
 }
 
-export default function ChallengesGrid({ loading, filtered, activeTab, onStart, styles, colors }: Props) {
+export default function ChallengesGrid({ loading, filtered, activeTab, onStart, onReview, styles, colors }: Props) {
   const slowLoad = useSlowLoadMessage(loading);
 
   if (loading) {
@@ -51,7 +52,7 @@ export default function ChallengesGrid({ loading, filtered, activeTab, onStart, 
   return (
     <View style={styles.grid}>
       {filtered.map(ch => (
-        <ChallengeCard key={ch.id} ch={ch} onStart={onStart} styles={styles} colors={colors} />
+        <ChallengeCard key={ch.id} ch={ch} onStart={onStart} onReview={onReview} styles={styles} colors={colors} />
       ))}
     </View>
   );

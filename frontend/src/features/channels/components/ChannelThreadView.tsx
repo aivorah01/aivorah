@@ -128,8 +128,8 @@ export default function ChannelThreadView({ channel, onBack, compact }: {
         ) : messages.length === 0 ? (
           <View style={styles.welcome}><Text style={styles.welcomeText}>This is the beginning of</Text><Text style={styles.welcomeName}>{channel.name}</Text></View>
         ) : messages.map((m, index) => {
-          const date = new Date(m.at).toLocaleDateString();
-          const prior = index ? new Date(messages[index - 1].at).toLocaleDateString() : null;
+          const date = new Date(m.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+          const prior = index ? new Date(messages[index - 1].at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
           return <React.Fragment key={m.id}>
           {teacherWeb && date !== prior && <Text style={[styles.msgTime, { alignSelf: 'center', marginVertical: 8 }]}>{date}</Text>}
           <View style={[styles.msgRow, m.mine && { alignSelf: 'flex-end', alignItems: 'flex-end' }]}>

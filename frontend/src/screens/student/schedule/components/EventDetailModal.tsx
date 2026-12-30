@@ -10,11 +10,14 @@ interface Props {
   selectedEvent: SelectedEventDetail | null;
   onClose: () => void;
   onNavigate: (screen: 'Challenges' | 'Assignments', params?: any) => void;
+  /** Given for the student's own events only. */
+  onEdit?: () => void;
+  onDelete?: () => void;
   styles: any;
   colors: AppColors;
 }
 
-export default function EventDetailModal({ selectedEvent, onClose, onNavigate, styles, colors }: Props) {
+export default function EventDetailModal({ selectedEvent, onClose, onNavigate, onEdit, onDelete, styles, colors }: Props) {
   return (
     <Modal visible={!!selectedEvent} transparent animationType="fade" onRequestClose={onClose}>
       <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={onClose}>
@@ -76,6 +79,16 @@ export default function EventDetailModal({ selectedEvent, onClose, onNavigate, s
             </TouchableOpacity>
           )}
           <View style={[styles.modalBtns, { justifyContent: 'center', marginTop: 4 }]}>
+            {!!onDelete && (
+              <TouchableOpacity style={styles.modalCancel} onPress={onDelete} accessibilityRole="button" testID="schedule-detail-delete">
+                <Text style={[styles.modalCancelText, { color: colors.accentRed }]}>Delete</Text>
+              </TouchableOpacity>
+            )}
+            {!!onEdit && (
+              <TouchableOpacity style={styles.modalCancel} onPress={onEdit} accessibilityRole="button" testID="schedule-detail-edit">
+                <Text style={styles.modalCancelText}>Edit</Text>
+              </TouchableOpacity>
+            )}
             <TouchableOpacity style={[styles.modalConfirm, { flex: 0, paddingHorizontal: 32 }]} onPress={onClose}>
               <Text style={styles.modalConfirmText}>Close</Text>
             </TouchableOpacity>

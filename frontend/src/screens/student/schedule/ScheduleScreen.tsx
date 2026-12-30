@@ -44,6 +44,8 @@ export default function ScheduleScreen({ navigation, route }: any) {
   const [tab, setTab] = useScheduleTab(route);
   const { width } = useWindowDimensions();
   const mobile = width < 768;
+  // Beside the button the page title has too little room below this width and breaks into several lines.
+  const buttonBelow = width < 1280;
   const [contentWidth, setContentWidth] = useState(0);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const deadlineWidth = 268;
@@ -68,7 +70,7 @@ export default function ScheduleScreen({ navigation, route }: any) {
 
   const {
     eventsMap, deadlines, eventDates, loading,
-    addEvent, removeEvent,
+    addEvent, updateEvent, removeEvent,
   } = useScheduleEvents({ studentId, week, calYear, calMonth, hideCompleted, clearUnreadEvents });
   const deadlineCard = <UpcomingDeadlines deadlines={deadlines} styles={styles} colors={colors} />;
 
@@ -78,13 +80,13 @@ export default function ScheduleScreen({ navigation, route }: any) {
   const [selectedEvent, setSelectedEvent] = useState<SelectedEventDetail | null>(null);
 
   const {
-    modalVisible, setModalVisible, modalDate,
+    modalVisible, setModalVisible, modalDate, setModalDate, editing, saveError, openEditModal,
     newTitle, setNewTitle, newStartTime, newEndTime, isAllDay,
     newTag, setNewTag, newNote, setNewNote, saving,
     openSlotModal, openDragModal, openNewEventModal,
     toggleAllDay, onStartTimeChange, setNewEndTime,
     confirmAddEvent,
-  } = useAddEventModal({ todayISO, addEvent });
+  } = useAddEventModal({ todayISO, addEvent, updateEvent });
 
   const { dragPreview, handleColMouseDown } = useDragToCreate({
     onQuickCreate: (dayIso, startT) => openSlotModal(dayIso, startT),
@@ -136,6 +138,10 @@ export default function ScheduleScreen({ navigation, route }: any) {
     return () => { cancelled = true; };
   }, [highlightId]);
 
+  // Only what the student added: homework, challenges, classes and the teacher's events cannot be changed here.
+  const ownEvent = selectedEvent && studentId && selectedEvent.createdBy === studentId && !selectedEvent.assignmentId && !selectedEvent.isTimetableClass
+    ? selectedEvent : null;
+
   const newEventButton = (
     <TouchableOpacity
       testID="schedule-add-event-button"
@@ -161,7 +167,7 @@ export default function ScheduleScreen({ navigation, route }: any) {
   return (
     <ScreenLayout>
       <View style={styles.screen}>
-        {mobile ? pageHeader : (
+        {buttonBelow ? pageHeader : (
           <View style={styles.headerRow}>
             <View style={{ flex: 1, minWidth: 0 }}>{pageHeader}</View>
             {newEventButton}
@@ -186,7 +192,7 @@ export default function ScheduleScreen({ navigation, route }: any) {
             colors={colors}
           />
 
-          {mobile && <View style={styles.mobileEventActions}>{newEventButton}</View>}
+          {buttonBelow && <View style={styles.mobileEventActions}>{newEventButton}</View>}
           <WeekNavBar
             week={week}
             onPrevWeek={prevWeek}
@@ -267,6 +273,9 @@ export default function ScheduleScreen({ navigation, route }: any) {
         <AddEventModal
           visible={modalVisible}
           modalDate={modalDate}
+          setModalDate={setModalDate}
+          editing={editing}
+          saveError={saveError}
           newTitle={newTitle}
           setNewTitle={setNewTitle}
           newNote={newNote}
@@ -289,6 +298,8 @@ export default function ScheduleScreen({ navigation, route }: any) {
         <EventDetailModal
           selectedEvent={selectedEvent}
           onClose={() => setSelectedEvent(null)}
+          onEdit={ownEvent ? () => { const ev = ownEvent; setSelectedEvent(null); openEditModal(ev); } : undefined}
+          onDelete={ownEvent ? () => { const ev = ownEvent; setSelectedEvent(null); removeEvent(ev.id, ev.date); } : undefined}
           onNavigate={(screen, params) => { setSelectedEvent(null); navigation.navigate(screen, params); }}
           styles={styles}
           colors={colors}

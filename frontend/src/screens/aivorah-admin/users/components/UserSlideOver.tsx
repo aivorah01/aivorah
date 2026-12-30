@@ -353,7 +353,7 @@ function ViewBody({ user, s, colors, onClose, onEdit, onBlock }: { user: AdminUs
     ['Role', roleLabel(String(user.role))],
     ['School', user.school || 'Direct (B2C)'],
     ['Status', blocked ? 'Blocked' : 'Active'],
-    ['Joined', user.created_at ? new Date(user.created_at).toLocaleDateString() : '—'],
+    ['Joined', user.created_at ? new Date(user.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'],
     ['Last active', user.last_active_at ? new Date(user.last_active_at).toLocaleString() : '—'],
   ];
   if (user.curriculum) rows.push(['Curriculum', user.curriculum]);

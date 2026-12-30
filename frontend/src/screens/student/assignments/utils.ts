@@ -1,5 +1,8 @@
 import { STAMPS } from './constants';
 
+// The student asked to see the answer of a fill-in question, so it has no marks (older results say it in the comment).
+export const isRevealedAnswer = (q: any) => q?.revealed === true || /^Answer was revealed/i.test(String(q?.comment || ''));
+
 export function formatDueDate(iso: string) {
   const today = new Date(); today.setHours(0,0,0,0);
   const due = new Date(iso); due.setHours(0,0,0,0);

@@ -6,6 +6,19 @@ import CHALLENGES_SERVER_URL from '../../../../config/challengesServerUrl';
 import type { Challenge, Question } from '../types';
 import { isQuestionCorrect } from '../utils/quizScoring';
 
+// The stored questions of a curated challenge; [] when it has none.
+async function savedQuestions(challengeId: string): Promise<Question[]> {
+  const res = await fetch(`${CHALLENGES_SERVER_URL}/challenges/${challengeId}/questions`);
+  const rows = res.ok ? await res.json() : [];
+  return (Array.isArray(rows) ? rows : []).map((q: any) => ({
+    ...q,
+    options: q.options ?? [],
+    answer: q.options?.[q.correct] ?? '',
+    type: q.questionType || 'mcq',
+    acceptAnswers: q.acceptAnswers ?? null,
+  }));
+}
+
 export function useQuizSession({
   studentId,
   grade,
@@ -28,6 +41,7 @@ export function useQuizSession({
   const [quizLoading, setQuizLoading] = useState(false);
   const [quizSubmitting, setQuizSubmitting] = useState(false);
   const [quizResult, setQuizResult] = useState<{ score: number; xpAwarded: number } | null>(null);
+  const [reviewing, setReviewing] = useState(false);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [leaderboard, setLeaderboard] = useState<any[]>([]);
   const [leaderLoading, setLeaderLoading] = useState(false);
@@ -96,22 +110,7 @@ export function useQuizSession({
       // check there first so these serve instantly with zero AI-generation
       // latency. Only challenges without predefined questions (legacy /
       // AI-generated ones) fall through to live generation below.
-      let qs: Question[] = [];
-      try {
-        const predefRes = await fetch(`${CHALLENGES_SERVER_URL}/challenges/${ch.id}/questions`);
-        if (predefRes.ok) {
-          const predefQuestions = await predefRes.json();
-          if (Array.isArray(predefQuestions) && predefQuestions.length > 0) {
-            qs = predefQuestions.map((q: any) => ({
-              ...q,
-              options: q.options ?? [],
-              answer: q.options?.[q.correct] ?? '',
-              type: q.questionType || 'mcq',
-              acceptAnswers: q.acceptAnswers ?? null,
-            }));
-          }
-        }
-      } catch { /* fall through to live generation below */ }
+      let qs: Question[] = await savedQuestions(ch.id).catch(() => []); // none: live generation below
 
       if (qs.length === 0) {
         // Fetch quiz questions
@@ -169,6 +168,14 @@ export function useQuizSession({
     }
     setQuizLoading(false);
   }, [studentId, grade, userEmail]);
+
+  // Opens a finished challenge to read its questions and right answers. Nothing is timed or saved.
+  const reviewChallenge = useCallback(async (ch: Challenge) => {
+    setActiveChallenge(ch); setQuizResult(null); setAnswers([]); setQuestions([]);
+    setReviewing(true); setQuizLoading(true); setQuizVisible(true);
+    setQuestions(await savedQuestions(ch.id).catch(() => []));
+    setQuizLoading(false);
+  }, []);
 
   const submitQuiz = useCallback(async () => {
     if (!activeChallenge?.assignmentId) {
@@ -230,6 +237,7 @@ export function useQuizSession({
     if (timerRef.current) { clearInterval(timerRef.current); timerRef.current = null; }
     setTimeLeft(null);
     setQuizVisible(false);
+    setReviewing(false);
     setActiveChallenge(null);
     setQuestions([]);
     setAnswers([]);
@@ -252,6 +260,6 @@ export function useQuizSession({
     quizVisible, activeChallenge, questions, answers, setAnswers,
     quizLoading, quizSubmitting, quizResult, timeLeft,
     leaderboard, leaderLoading, allAnswered,
-    startChallenge, submitQuiz, closeQuiz,
+    startChallenge, reviewChallenge, reviewing, submitQuiz, closeQuiz,
   };
 }

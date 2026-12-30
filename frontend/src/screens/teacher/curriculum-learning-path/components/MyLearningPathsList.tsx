@@ -9,7 +9,7 @@ import { MyLearningPathSummary } from '../types';
 function when(iso: string | null) {
   if (!iso) return '';
   const d = new Date(iso);
-  return `${d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}, ${d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`;
+  return `${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}, ${d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`;
 }
 
 const groupOf = (p: MyLearningPathSummary) =>

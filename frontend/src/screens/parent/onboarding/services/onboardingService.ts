@@ -110,7 +110,7 @@ export async function createChildFirebaseAccount(name: string, email: string, pa
     await updateProfile(childCred.user, { displayName: `${name}|student` }).catch(() => {});
     return childCred.user.uid;
   } catch (fbErr: any) {
-    console.log('[DEBUG child-create error]', JSON.stringify({ code: fbErr?.code, message: fbErr?.message, email }, null, 2));
+    console.log('[DEBUG child-create error]', JSON.stringify({ code: fbErr?.code, message: fbErr?.message }, null, 2));
     if (fbErr?.code === 'auth/email-already-in-use') {
       throw new Error(`${name}'s email already exists. Use another email or leave it blank for auto-generated login.`);
     }

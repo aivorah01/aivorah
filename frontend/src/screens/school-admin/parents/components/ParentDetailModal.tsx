@@ -44,7 +44,7 @@ export default function ParentDetailModal({ parent, onClose }: Props) {
               {!!parent.joinedAt && (
                 <View style={styles.modalRow}>
                   <Text style={styles.modalLabel}>Joined</Text>
-                  <Text style={styles.modalValue}>{parent.joinedAt}</Text>
+                  <Text style={styles.modalValue}>{new Date(parent.joinedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</Text>
                 </View>
               )}
 

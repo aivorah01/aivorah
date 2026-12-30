@@ -197,7 +197,7 @@ async function getLeaderboard({
     // Class leaderboard = every student in the teacher's school + curriculum
     let uq = supabase
       .from('users')
-      .select('id, name, grade')
+      .select('id, name, email, grade')
       .eq('role', 'student');
 
     if (scopeGrades)          uq = uq.in('grade', scopeGrades);
@@ -206,7 +206,8 @@ async function getLeaderboard({
 
     const { data: us } = await uq;
     allowedUsers = {};
-    (us || []).forEach(u => { allowedUsers[u.id] = u; });
+    const forTests = isTestAccount({ email: teacherEmail }); // our own checks still see their pretend class
+    (us || []).filter(u => forTests || !isTestAccount(u)).forEach(u => { allowedUsers[u.id] = u; });
   }
 
   if (allowedUsers && Object.keys(allowedUsers).length === 0) return [];

@@ -8,7 +8,7 @@ import type { AppColors } from '../../../../theme';
 import { getAnsweredQuizHtml } from '../../../../utils/answeredQuizHtml';
 import ASSIGNMENTS_SERVER_URL from '../../../../config/assignmentsServerUrl';
 import { SUBJECT_ICON, SUBJECT_COLOR } from '../constants';
-import { getStamp } from '../utils';
+import { getStamp, isRevealedAnswer } from '../utils';
 import type { Assignment } from '../types';
 import { ReasoningDisplay } from '../../../../components/common/ReasoningBox';
 
@@ -218,7 +218,7 @@ export function CompletedResultModal({
                     <View style={{ gap: 6, marginLeft: 32 }}>
                       {q.studentAnswer ? (
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 8, backgroundColor: colors.bgDark }}>
-                          <Text style={{ fontSize: 11, fontWeight: '800', color: '#C8551C', width: 100 }}>Your answer</Text>
+                          <Text style={{ fontSize: 11, fontWeight: '800', color: '#C8551C', width: 100 }}>{isRevealedAnswer(q) ? 'You saw the answer' : 'Your answer'}</Text>
                           <Text style={{ flex: 1, fontSize: 13, fontWeight: '600', color: '#C8551C' }}>{q.studentAnswer}</Text>
                         </View>
                       ) : null}

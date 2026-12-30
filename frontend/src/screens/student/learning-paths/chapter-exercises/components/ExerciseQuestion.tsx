@@ -20,6 +20,9 @@ export const VERDICT_LABEL: Record<Verdict, string> = {
   correct: 'Well done!', partly: 'Almost there', not_yet: 'Not yet', unchecked: 'Saved',
 };
 const CHOICE_TYPES = new Set(['mcq', 'true_false']);
+// "Are these statements true or false? (i) … (ii) …": every statement gets its own True / False.
+const eachTrueFalse = (q: Q) => q.type === 'true_false' && !!q.parts?.length
+  && (q.options || []).every((o) => /^(true|false|t|f)$/i.test(o.text.trim()));
 
 type Shared = {
   subject: string;
@@ -35,8 +38,8 @@ function AnswerBox({ qKey, q, part, subject, colors, isDark, styles, answers, ch
   const saved = answers[qKey];
   const state = checks[qKey];
   const [text, setText] = useState(saved?.answer ?? '');
-  const isChoice = CHOICE_TYPES.has(q.type) && !part && (q.options?.length || q.type === 'true_false');
-  const choices: Labelled[] = q.options?.length ? q.options : q.type === 'true_false' ? [{ label: '', text: 'True' }, { label: '', text: 'False' }] : [];
+  const isChoice = part ? eachTrueFalse(q) : CHOICE_TYPES.has(q.type) && (q.options?.length || q.type === 'true_false');
+  const choices: Labelled[] = !part && q.options?.length ? q.options : q.type === 'true_false' ? [{ label: '', text: 'True' }, { label: '', text: 'False' }] : [];
   const activity = q.type === 'activity';
   const disabled = !text.trim() || !!state?.checking;
 
@@ -99,7 +102,7 @@ function AnswerBox({ qKey, q, part, subject, colors, isDark, styles, answers, ch
 export default function ExerciseQuestion(props: Shared & { sectionIndex: number; q: Q }) {
   const { sectionIndex, q, colors, styles } = props;
   const parts = q.parts || [];
-  const choiceWithParts = CHOICE_TYPES.has(q.type) && parts.length > 0; // e.g. statements (a)-(d), answer from options (i)-(iv)
+  const choiceWithParts = CHOICE_TYPES.has(q.type) && parts.length > 0 && !eachTrueFalse(q); // e.g. statements (a)-(d), answer from options (i)-(iv)
   const answerPerPart = parts.length > 0 && !choiceWithParts;
 
   return (

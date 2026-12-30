@@ -31,7 +31,7 @@ describe('formatJoined', () => {
   it('returns a full date for a timestamp 30+ days old', () => {
     const old = new Date(Date.now() - 40 * 86400000);
     const result = formatJoined(old.toISOString());
-    expect(result).toBe(old.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }));
+    expect(result).toBe(old.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
   });
   // new Date('not-a-date') doesn't throw — it silently produces an Invalid
   // Date, so the try/catch fallback never fires for malformed-but-parseable
@@ -62,7 +62,7 @@ describe('formatLastActive', () => {
   it('returns a full date for a timestamp 30+ days old', () => {
     const old = new Date(Date.now() - 40 * 86400000);
     const result = formatLastActive(old.toISOString());
-    expect(result).toBe(old.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }));
+    expect(result).toBe(old.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
   });
   // Same non-throwing-Date-constructor caveat as formatJoined above.
   it('renders "Invalid Date" for a malformed date string (catch block does not fire)', () => {

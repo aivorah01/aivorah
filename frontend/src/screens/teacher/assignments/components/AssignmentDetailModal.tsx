@@ -626,7 +626,8 @@ export function AssignmentDetailModal({
                         </View>
                         {Array.isArray(q.options) && q.options.map((opt: string, oi: number) => {
                           const letter = ['A','B','C','D'][oi];
-                          const isAnswer = opt === q.answer || letter === q.answer;
+                          const right = String(q.correct ?? q.answer ?? '').trim();
+                          const isAnswer = !!right && (String(opt).trim() === right || letter === right.toUpperCase());
                           return (
                             <View key={oi} style={{ flexDirection: 'row', gap: 8, marginLeft: 24, alignItems: 'center' }}>
                               <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center', borderColor: isAnswer ? sc : colors.borderColor, backgroundColor: isAnswer ? sc + '25' : 'transparent' }}>
@@ -637,6 +638,10 @@ export function AssignmentDetailModal({
                             </View>
                           );
                         })}
+                        {!(Array.isArray(q.options) && q.options.length) && !!(q.correct ?? q.answer) && (
+                          <Text style={{ fontSize: 12, color: sc, fontWeight: '700', marginLeft: 24 }}>Right answer: {String(q.correct ?? q.answer)}</Text>
+                        )}
+                        {!!q.explanation && <Text style={{ fontSize: 12, color: colors.textMuted, marginLeft: 24, lineHeight: 17 }}>{q.explanation}</Text>}
                       </View>
                     ))}
                   </View>

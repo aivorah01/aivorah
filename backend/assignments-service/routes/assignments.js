@@ -1442,7 +1442,7 @@ router.post('/', async (req, res) => {
         const assignType = type === 'quiz' ? 'Quiz' : 'Assignment';
         const dueDateStr = dueDate ? new Date(dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'TBD';
         let creatorEmail = '';
-        if (createdByRole === 'parent') {
+        {
           const raw = String(createdById || '').trim();
           if (raw.includes('@')) {
             creatorEmail = raw.toLowerCase();
@@ -1460,6 +1460,7 @@ router.post('/', async (req, res) => {
           if (!parents || parents.length === 0) return;
           const msgContent = 'New ' + assignType + ' assigned: "' + title + '" (' + (subject || 'General') + ') has been assigned to ' + (childName || 'your child') + '. Due: ' + dueDateStr + '.';
           for (const { parent_email } of parents) {
+            // Not to the person who made it: a parent's own homework, or a teacher whose child is in the class.
             if (creatorEmail && String(parent_email || '').toLowerCase().trim() === creatorEmail) continue;
             await supabase.from('messages').insert({
               sender_email:    'system@aivorah.com',
@@ -2258,11 +2259,15 @@ router.post('/:id/submit', clearNotificationsOnSuccess, async (req, res) => {
           return reasoning ? { ...q, reasoning } : q;
         });
         perQuestion = gradedWithReasoning;
+        // Praise only what was right: the AI must see which questions those are.
+        const named = (list) => list.slice(0, 6).map((q) => `"${String(q.question || '').slice(0, 160)}"`).join('; ') || 'none';
+        const rightQs = gradedWithReasoning.filter((q) => q.correct);
+        const missedQs = gradedWithReasoning.filter((q) => !q.correct);
         score = gradedWithReasoning.length > 0 ? Math.round(gradedWithReasoning.reduce((s, q) => s + q.score, 0) / gradedWithReasoning.length) : 50;
         try {
           const summaryComp = await groq.chat.completions.create({
             model: 'openai/gpt-oss-120b',
-            messages: [{ role: 'user', content: `IB PYP ${assignment.grade||'Grade 3'} student scored ${score}% on "${assignment.title}" (${assignment.subject}). Write 2 warm encouraging sentences for a young learner. JSON: {"text":"...","stamp":"Amazing Work! or Good Effort! or Keep Trying!","wellDone":"...","improve":"..."}` }],
+            messages: [{ role: 'user', content: `IB PYP ${assignment.grade||'Grade 3'} student scored ${score}% on "${assignment.title}" (${assignment.subject}). Questions answered right: ${named(rightQs)}. Questions wrong, skipped or with the answer shown: ${named(missedQs)}. Write 2 warm encouraging sentences for a learner of this grade. "wellDone" may praise only questions answered right (if none, praise the effort). "improve" is about the other questions only (if none, one next step). JSON: {"text":"...","stamp":"Amazing Work! or Good Effort! or Keep Trying!","wellDone":"...","improve":"..."}` }],
             response_format: { type: 'json_object' },
           });
           const sum = JSON.parse(summaryComp.choices[0].message.content);
@@ -2331,7 +2336,7 @@ router.post('/:id/submit', clearNotificationsOnSuccess, async (req, res) => {
           // Scoring: attempt 1 = 100, attempt 2 = 60, attempt 3+ or revealed = 0
           const score = wasRevealed ? 0 : !isCorrect ? 0 : attemptNum === 1 ? 100 : 60;
           const comment = wasRevealed
-            ? `Answer was revealed: ${q.correct}`
+            ? `You asked to see the answer, so this one gets no marks. The answer is: ${q.correct}`
             : !isCorrect ? `The correct answer is: ${q.correct}`
             : attemptNum === 1 ? 'Correct on first attempt! Full marks.'
             : 'Correct after hint. Partial marks awarded.';
@@ -2342,6 +2347,7 @@ router.post('/:id/submit', clearNotificationsOnSuccess, async (req, res) => {
             studentAnswer: cleanAns,
             correctAnswer: q.correct,
             attemptNum: wasRevealed ? null : attemptNum,
+            revealed: wasRevealed,
             comment,
             explanation: q.explanation || '',
           };
@@ -3131,7 +3137,7 @@ router.get('/:id/submissions', async (req, res) => {
     // Get the assignment itself (for questions)
     const { data: assignment } = await supabase
       .from('assignments')
-      .select('id, title, type, questions, quiz_questions, interactive_quiz, grade, curriculum, student_id')
+      .select('id, title, type, questions, quiz_questions, interactive_quiz, grade, curriculum, student_id, created_by_id, created_by_role')
       .eq('id', id)
       .single();
 
@@ -3163,10 +3169,11 @@ router.get('/:id/submissions', async (req, res) => {
     // Count total linked students (for class-wide assignments)
     let totalLinked = subs.length;
     if (!assignment.student_id) {
-      const { count } = await supabase
-        .from('teacher_student')
-        .select('student_id', { count: 'exact', head: true });
-      totalLinked = count || subs.length;
+      // Only the students this assignment was given to, not every student on the platform.
+      const { data: creator } = assignment.created_by_id
+        ? await supabase.from('users').select('school').eq('id', assignment.created_by_id).maybeSingle() : { data: null };
+      const got = await resolveClassRecipients(assignment, creator?.school || null).catch(() => []);
+      totalLinked = new Set([...got, ...studentIds]).size;
     }
 
     // Best-effort question-text backfill for OLDER submissions captured before the
