@@ -53,7 +53,8 @@ export function buildDashboardStats(students: any[], insights: any, activityFeed
     const days = Math.floor((Date.now() - new Date(s.lastActive).getTime()) / 86400000);
     return days >= 3;
   });
-  const topStudent = [...students].sort((a, b) => (b.progressPct || 0) - (a.progressPct || 0))[0];
+  // Nobody leads while no one has finished a topic.
+  const topStudent = students.filter((s) => (s.progressPct || 0) > 0 || (s.completedTopics?.length || 0) > 0).sort((a, b) => (b.progressPct || 0) - (a.progressPct || 0))[0];
 
   // Avg study time per student (for insight tile) — Learning Path only
   const totalStudyMins = students.reduce((sum, s) => sum + (s.learningPathTime || 0), 0);

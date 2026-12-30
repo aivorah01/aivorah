@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Modal, TouchableOpacity, TextInput, ScrollView } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import type { AppColors } from '../../../../theme';
+import { dateTimeLabel } from '../../../../utils/dateLabels';
 import TimePicker from '../../../../components/common/TimePicker';
 import { ASSIGNMENT_TAGS, EVENT_TAGS } from '../constants';
 import type { StudentItem, TargetStudents } from '../types';
@@ -56,7 +57,7 @@ export default function EventFormModal(props: Props) {
         <TouchableOpacity activeOpacity={1} onPress={() => {}} style={[styles.modal, { display: 'flex', flexDirection: 'column' }]}>
           {/* Top Fixed Header */}
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: colors.borderColor, paddingBottom: 12, marginBottom: 12 }}>
-            <Text style={[styles.modalTitle, { marginBottom: 0 }]}>{editingEventId ? 'Edit Event' : 'Create Event'} — {modalDate}</Text>
+            <Text style={[styles.modalTitle, { marginBottom: 0 }]}>{editingEventId ? 'Edit Event' : 'Create Event'} — {dateTimeLabel(modalDate, modalDate)}</Text>
             <TouchableOpacity onPress={closeModal} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
               <Feather name="x" size={20} color={colors.textMuted} />
             </TouchableOpacity>

@@ -1,3 +1,4 @@
+import { plainText } from '../../../../utils/plainText';
 import { AIVORAH_EMAIL } from '../constants';
 
 export function formatTime(iso: string) {
@@ -79,5 +80,5 @@ export function formatPreview(content: string): string {
   if (/New Assignment assigned:/i.test(content)) return content.replace(/^.*New Assignment assigned:/i, 'New assignment:').trim();
   const { text, attachment } = parseContent(content);
   if (attachment) return `📎 ${attachment.name}`;
-  return text;
+  return plainText(text).replace(/\s*\n\s*/g, ' ').trim();
 }

@@ -1,3 +1,4 @@
+import { dateTimeLabel } from '../../../utils/dateLabels';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Platform, ScrollView, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
@@ -272,7 +273,7 @@ export default function TeacherAttendanceScreen({ navigation, route }: any) {
         {tab === 'mark' && selected && !!day && (!!students.length || !!message) && <View style={styles.footer}>
           <View style={styles.footerRow}>
             {dirty && <Text testID="attendance-unsaved" style={styles.label}>You have unsaved changes.</Text>}
-            {!dirty && !message && day.updatedAt && <Text style={styles.muted}>{`Last saved ${new Date(day.updatedAt).toLocaleString()}`}</Text>}
+            {!dirty && !message && day.updatedAt && <Text style={styles.muted}>{`Last saved ${dateTimeLabel(day.updatedAt)}`}</Text>}
             {!!message && <Text testID="attendance-save-message" accessibilityLiveRegion="polite"
               style={[styles.muted, { color: message.kind === 'success' ? colors.accentGreen : colors.accentRed }]}>{message.text}</Text>}
           </View>

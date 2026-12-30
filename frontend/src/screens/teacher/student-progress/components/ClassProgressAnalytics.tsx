@@ -1,3 +1,4 @@
+import { dateTimeLabel } from '../../../../utils/dateLabels';
 import React, { useMemo, useState } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
@@ -21,7 +22,7 @@ const statusGroups: { label: string; states: TopicMasteryStatus[]; color: string
 ];
 const percent = (value: number | null | undefined) => value == null || !Number.isFinite(value) ? '—' : `${value}%`;
 const safeWidth = (value: number) => `${Math.max(0, Math.min(100, value))}%` as const;
-const dateLabel = (value?: string | null) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString() : 'Unavailable';
+const dateLabel = (value?: string | null) => dateTimeLabel(value, 'Unavailable');
 const minutes = (value: number) => Number.isFinite(value) ? `${Math.floor(value / 60) ? `${Math.floor(value / 60)}h ` : ''}${value % 60}m` : 'Unavailable';
 const attention = (student: RosterStudent) => student.needsAttention || resolveStudentStatus(student) === 'needs_attention';
 
@@ -164,11 +165,13 @@ export function StudentProgressDetail({ student, mastery, topics, email, onAssig
       </TouchableOpacity>)}
     {label === 'Topics' && rows.length > 8 && <Action label={expanded ? 'Show fewer topics' : 'Show all topics'} onPress={() => setExpanded(value => !value)} styles={styles} />}
   </View>;
+  // The server counts only the subjects this teacher teaches the student.
+  const scoped = student.scopedSubjects || [];
   const summary = [
     ['Overall progress', student.totalTopics > 0 ? percent(student.progressPct) : '—'],
     ['XP', student.xpPoints?.toLocaleString() ?? '—'],
-    ['Streak', student.currentStreak == null ? '—' : `${student.currentStreak} days`],
-    ['Topics completed', student.totalTopics > 0 ? `${student.completedTopics.length} / ${student.totalTopics}` : '—'],
+    ['Streak', student.currentStreak == null ? '—' : `${student.currentStreak} day${student.currentStreak === 1 ? '' : 's'}`],
+    [scoped.length === 1 ? `${scoped[0]} topics completed` : scoped.length ? 'Topics completed in your subjects' : 'Topics completed', student.totalTopics > 0 ? `${student.completedTopics.length} / ${student.totalTopics}` : '—'],
   ];
   const learningTime = [['Learning Path', student.learningPathTime], ['Assignments', student.assignmentTime], ['Challenges', student.challengeTime]] as const;
   const total = learningTime.reduce((sum, [, value]) => sum + (Number.isFinite(value) ? value : 0), 0);

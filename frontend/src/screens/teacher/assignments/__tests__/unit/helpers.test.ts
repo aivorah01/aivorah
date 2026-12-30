@@ -24,8 +24,8 @@ describe('daysUntil', () => {
 });
 
 describe('formatDate', () => {
-  test('formats as "Mon D, YYYY"', () => {
-    expect(formatDate('2026-03-15T00:00:00.000Z')).toMatch(/Mar \d{1,2}, 2026/);
+  test('formats as "D Mon YYYY"', () => {
+    expect(formatDate('2026-03-15T00:00:00.000Z')).toMatch(/^\d{1,2} Mar 2026$/);
   });
 });
 

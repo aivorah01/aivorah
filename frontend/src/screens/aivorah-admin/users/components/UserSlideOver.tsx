@@ -1,3 +1,4 @@
+import { dateTimeLabel } from '../../../../utils/dateLabels';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Modal, ScrollView, StyleSheet, Animated, Easing, Platform } from 'react-native';
 import ActivityIndicator from '../../../../components/common/AivorahLoader';
@@ -354,7 +355,7 @@ function ViewBody({ user, s, colors, onClose, onEdit, onBlock }: { user: AdminUs
     ['School', user.school || 'Direct (B2C)'],
     ['Status', blocked ? 'Blocked' : 'Active'],
     ['Joined', user.created_at ? new Date(user.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'],
-    ['Last active', user.last_active_at ? new Date(user.last_active_at).toLocaleString() : '—'],
+    ['Last active', dateTimeLabel(user.last_active_at)],
   ];
   if (user.curriculum) rows.push(['Curriculum', user.curriculum]);
   if (user.grade) rows.push(['Grade', user.grade]);

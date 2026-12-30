@@ -1,3 +1,4 @@
+import { dateTimeLabel } from '../../../utils/dateLabels';
 import React, { useMemo, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, TextInput, Platform } from 'react-native';
 import ActivityIndicator from '../../../components/common/AivorahLoader';
@@ -205,7 +206,7 @@ export default function PlatformOverviewScreen({ navigation }: any) {
                   <View key={s.id} style={styles.tableRow} testID={`overview-lastseen-row-${s.id}`}>
                     <Text style={[styles.tableCell, styles.tableCellSchool, { flex: 2 }]}>{s.name || s.email}</Text>
                     <Text style={styles.tableCell}>{normalizeGrade(s.grade) || '—'}</Text>
-                    <Text style={[styles.tableCell, { flex: 2 }]}>{new Date(s.lastSeen as string).toLocaleString()}</Text>
+                    <Text style={[styles.tableCell, { flex: 2 }]}>{dateTimeLabel(s.lastSeen as string)}</Text>
                   </View>
                 ))
               )}

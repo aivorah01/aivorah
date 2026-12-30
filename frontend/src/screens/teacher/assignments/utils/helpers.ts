@@ -7,7 +7,7 @@ export function daysUntil(dateStr: string) {
 }
 
 export function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return new Date(dateStr).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 // The extraction AI is instructed not to use a program/series banner (e.g. a

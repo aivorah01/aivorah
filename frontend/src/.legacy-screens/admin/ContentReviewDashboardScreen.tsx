@@ -7,6 +7,7 @@
  * are both written so a future curriculum just needs its own review run +
  * metadata file, not a new screen.
  */
+import { dateTimeLabel } from '../../utils/dateLabels';
 import React, { useEffect, useState, useMemo } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import ActivityIndicator from '../../components/common/AivorahLoader';
@@ -170,7 +171,7 @@ export default function ContentReviewDashboardScreen({ navigation }: any) {
                           </View>
                         )}
                         <Text style={[styles.reviewedAt, { color: colors.textDim }]}>
-                          Last reviewed: {new Date(ch.reviewedAt).toLocaleString()}
+                          Last reviewed: {dateTimeLabel(ch.reviewedAt)}
                         </Text>
                       </View>
                     )}

@@ -164,7 +164,7 @@ export function AssignmentCommonFields({
       ) : availableTopics.length > 0 ? (
         <View style={{ marginTop: 6, gap: 6 }}>
           <Text style={{ fontSize: 11, color: colors.textMuted }}>
-            Topics in {effectiveGrade} · {subject} — tap to use, or type your own above
+            Topics in {effectiveGrade} · {subjectLabel(subject, boardCurriculum, effectiveGrade)} — tap to use, or type your own above
           </Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {availableTopics.map(t => {
