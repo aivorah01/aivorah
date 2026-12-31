@@ -1,0 +1,157 @@
+= ICT
+== 1 Using a Computer
+# Parts of a computer
+O A computer is a machine that takes in information, works on it, shows the result and can store it.
+C Parts of a computer | Monitor or screen: shows words and pictures. | Keyboard: for typing. | Mouse or touchpad: points and clicks. | Speaker: plays sound. | CPU: the "brain" that does the work.
+P Input, process, output | You type 7 + 5. This is the input. | The computer adds. This is the process. | The screen shows 12. This is the output.
+A Look at a tablet, a phone and a laptop. Find the screen, the way to type and the speaker on each.
+K Input goes in and output comes out. | Shut down in the right way. | Keep food and water away.
+Q Which part do you use to type? | keyboard | screen | speaker | printer | It has keys with letters.
+Q Which one is an output? | a picture on the screen | pressing a key | clicking the mouse | speaking into a microphone | It comes out of the computer.
+Q What does the CPU do? | does the work inside | shows pictures | prints pages | plays music | It follows the instructions.
+S Sort into input and output: mouse, printer, microphone, speaker. | Input: mouse, microphone. Output: printer, speaker.
+S Why should you not pull out the plug to turn a computer off? | You could lose your work or harm the computer.
+# Apps and saving work
+O Hardware is the part you can touch. Software is the set of instructions that tells it what to do. An app is software.
+C Kinds of apps | Word processor: write stories. | Paint app: draw. | Browser: open websites. | Calculator: do sums. | Slides: make a presentation.
+P Save your work | Click Save. | Choose a folder. | Type a clear name, such as "My rain poem". | Click Save again. Do it often.
+A Open a writing app. Type your name in three sizes and two colours. Save it.
+K Choose the app that fits the job. | A folder keeps files together. | Ask before you download anything.
+Q Which is software? | a drawing app | a mouse | a cable | a screen | You cannot touch it.
+Q Which app do you use to write a letter? | word processor | calculator | camera | music player | It is made for text.
+Q Why is "My rain poem" a better file name than "aaa"? | you can find it again | it is shorter | it is louder | it uses no space | It says what is inside.
+S Name an app you use and what it is for. | Your own answer.
+S What happens if you do not save before you turn off? | Your new work may be lost.
+# Staying safe online
+O The internet joins computers all over the world. We can learn and talk there, but we must stay safe.
+C Keep private | Never share: full name, address, school, phone number, password, photos. | You can share: your favourite colour or animal.
+P If something feels wrong | Stop. | Do not answer or click. | Turn the screen away. | Tell a grown-up you trust.
+X Some people online are not who they say they are. A "nine-year-old girl" could be an adult. Never meet anyone from the internet on your own.
+A Make a poster with three rules for the computer at home. Hang it next to the screen.
+K Passwords are like a toothbrush: do not share them. | A pop-up that says "You won!" is a trick. | Telling is always right.
+Q Which is private? | your home address | your favourite colour | your favourite animal | the weather | A stranger could find you.
+Q A pop-up says "You won a phone! Click here!" What do you do? | do not click and tell an adult | click fast | type your address | send it to friends | It is a trick.
+Q Who may know your password? | your parents or carers | your best friend | a player in a game | everybody | They help to keep you safe.
+S Someone in a game asks which school you go to. What do you do? | Do not tell. Stop and tell a grown-up.
+S Make a strong password idea without using your name. | For example: three odd words together, such as "purple-spoon-cloud", plus a number.
+# Being kind online
+O A digital citizen is kind, honest and careful online, just as in real life.
+C Be a good digital citizen | Kind: write only what you would say to a face. | Honest: say who made a picture. | Careful: think before you post. | Balanced: also play outside.
+X What you post can be copied and stay for a very long time. This is your digital footprint. It is like a footprint in wet cement.
+A THINK before you post: is it True, Helpful, Inspiring, Necessary, Kind? Test it on three messages.
+K People have feelings behind the screen. | Ask before you share a photo of someone. | A mean message: do not answer, tell an adult.
+Q What should you do before you post a photo of a friend? | ask them | nothing | make it funny | tell everyone | They may not want it.
+Q What is a digital footprint? | the traces you leave online | a shoe | a game | a dirty screen | It can stay for a long time.
+Q You see a mean message about a classmate. What is best? | do not share it and tell an adult | share it | laugh | write another | Sharing hurts more.
+S Write a kind comment for a friend's drawing that was posted online. | For example: I love the colours of your fish!
+S Is it honest to copy a story from a website and write your name on it? Why? | No. Someone else wrote it.
+# Choosing a tool
+O Technology tools help us find, make and share things. Choose the right one for your task.
+C Tools and tasks | Find: a search engine for children, a library site. | Make: camera, drawing app, slides. | Share: printer, class page. | Measure: timer, thermometer, step counter.
+P Search well | Think of the exact question. | Type two or three key words, such as "penguin food". | Look at the titles first. | Open one and check: does it answer my question?
+A Search for the same thing with one word and then with three. Which list is more useful?
+K Sometimes paper is the better tool. | Not everything online is true. | Look in two places.
+Q Which key words are best for "What do penguins eat?" | penguin food | what | bird | eat things please | They are short and exact.
+Q Which tool measures how long you read? | a timer | a camera | a printer | a drawing app | It counts minutes.
+Q You need a picture of a plant every day for a week. Which tool do you use? | camera | calculator | speaker | keyboard | Then you can compare the pictures.
+S Which tools do you need to make a report about birds? | For example: search, camera, writing app and printer.
+S How can you check if a fact online is true? | Look in a book or on another trusted site, or ask a teacher.
+F How long may I use a screen? | Follow the rules at home. Take a break every 20 to 30 minutes, and no screens before bed.
+F Can a computer think? | No. It follows instructions very fast. People write them.
+== 2 Design and Make
+# Steps of making something
+O Designers follow steps to make something that solves a problem for someone.
+P The design process | Ask: What is the problem? Who has it? | Imagine: many ideas. | Plan: draw one and list materials. | Create: build it. | Test and improve: does it work? How can it be better?
+E Problem: the class plants die at the weekend. Idea: a bottle with a string that brings water slowly to the pot. Test: is the soil still wet on Monday?
+A Design a stand that holds a book open. Use only card and tape.
+K The steps go round and round. | Draw before you build. | Think about the person who will use it.
+Q What comes first? | ask about the problem | paint it | sell it | build it | You must know what is needed.
+Q Why do designers test? | to see if it works | to finish fast | to break it only | to hide it | Then they can improve it.
+Q What do you do with an idea that fails? | change it and try again | give up | hide it | blame the glue | Each try teaches something.
+S Name a problem in your classroom that a design could solve. | For example: pencils fall off the desk.
+S Which two questions would you ask the person who needs your design? | For example: What is hard for you? Where will you use it?
+# Breaking a problem into steps
+O A big problem gets easier when we cut it into small parts and put the steps in order.
+V Algorithm: exact steps to do a task | Bug: a mistake in the steps | Debug: to find the mistake and fix it
+P Algorithm for a jam sandwich | Take two slices of bread. | Put jam on one side of one slice. | Lay the other slice on top. | Cut it in half.
+E Your robot should go to the door: forward 3, turn left, forward 2. It hits the wall. You find that it should turn right. You have found a bug and fixed it.
+A Guide a friend like a robot through the room. Use only: forward, turn left, turn right, stop.
+K Order matters. | Be exact: a computer does only what you say. | Repeating steps is called a loop.
+Q What is an algorithm? | steps in order for a task | a kind of computer | a song | a mistake | A recipe is one too.
+Q What does debug mean? | find and fix a mistake | catch insects | turn off | draw | In a program a mistake is a bug.
+Q "Clap, clap, clap, clap" is shorter as ... | repeat clap 4 times | clap | stop | clap once | It is a loop.
+S Write the steps to brush your teeth for a robot. | For example: take the brush, put on paste, open mouth, brush for two minutes, spit, rinse.
+S What is wrong here: put on shoes, put on socks, go out? | The order. Socks come before shoes.
+# Getting many ideas
+O Creativity means having new ideas or joining old ideas in a new way.
+P Get many ideas | Set a timer for five minutes. | Write or draw every idea, even funny ones. | Do not judge yet. | Join two ideas. | Choose the best.
+E The burrs of a plant stuck to a dog's fur. An engineer looked closely and invented a fastener with hooks and loops. You may have it on your shoes.
+A Find ten uses for a paper cup. Which one is the most unusual?
+K Everyone can be creative. | Many ideas first, the best one later. | Nature is a good teacher.
+Q What do you do first when you look for ideas? | collect many and do not judge | choose at once | say no | copy one | A funny idea can lead to a good one.
+Q What gave the idea for the hook and loop fastener? | plant burrs | a fish | the Moon | a book | They hold on to fur.
+Q Which one joins two old ideas? | an umbrella with a light | an umbrella | a light | rain | It is a new mix.
+S Join a chair and a school bag. What new thing can it be? | For example: a bag that folds out into a seat.
+S What can you do when you have no ideas? | For example: go for a walk, look at nature, ask a friend.
+# Testing a paper boat
+O A prototype is a first model that we make to test an idea. It is quick and cheap.
+C Kinds | Drawing: shows how it looks. | Paper or card model: shows the size and shape. | Working model: shows if it does the job.
+P Test a paper boat | Build it. | Put in one coin after another. | Count until it sinks. | Change one thing. | Test again.
+A Build a bridge of paper between two books. How many coins does it hold? Fold the paper and test again.
+K It need not be pretty. | Test one change at a time. | Listen to people who try it.
+Q Why build a model from card first? | it is quick and cheap to change | it lasts for ever | it is heavy | it is for sale | Mistakes cost little.
+Q A flat paper bridge holds 3 coins, a folded one holds 20. What do you learn? | folding makes paper stronger | coins are light | paper is wet | books move | The shape matters.
+Q How many things do you change between two tests? | one | all | five | ten | Then you know what helped.
+S What would you use for a prototype of a phone? | For example: a small box with paper buttons.
+S Your friend cannot open your box. What do you do? | Watch where the problem is and change the lid.
+# Then and now
+O Innovation means making something new or better that people really use.
+C Then and now | Light: oil lamp, light bulb, LED. | Message: letter, telephone, video call. | Cooking: wood fire, gas, induction.
+X In India the Jaipur Foot is a low-cost artificial leg. It lets people walk without shoes, sit on the floor and work in the field. It was designed for how people really live.
+A Choose a thing in your pencil case. Make it better in one way. Draw and explain it.
+K It begins with a need. | A small change can help many. | Ask: is it good for people and for the Earth?
+Q What is innovation? | making something new or better that people use | an old thing | a kind of shop | a mistake | It solves a need.
+Q Why is an LED better than an old bulb? | it uses less electricity | it is hotter | it breaks at once | it is an oil lamp | It gives the same light for less.
+Q Which question is important for a new invention? | Whom does it help? | Is it Monday? | Does it rhyme? | Is it round? | It should meet a need.
+S Name something that made life easier for your grandparents. | For example: a gas stove, a mobile phone or a water tap at home.
+S Invent something for a person with one hand. What does it do? | For example: a plate with an edge, so that food does not slip off.
+F Do I need a computer for design? | No. Paper, scissors and good questions are enough to begin.
+F What if someone has already had my idea? | You can make it better or for other people. Say whose idea helped you.
+== 3 Technology around Us
+# Technology at home and school
+O Technology is everything people make to solve problems and make life easier. A pencil is technology too.
+C Technology around us | At home: fridge, tap, clock. | At school: board, projector, scissors. | On the road: bus, traffic light, map app. | For health: glasses, thermometer.
+X Technology helps us, but it can also cause problems. Cars bring us quickly to places but make smoke. Phones join people, yet a family can sit together and each looks at a screen.
+A Spend one hour without anything electric. What do you use instead?
+K Not all technology needs power. | It changes over time. | We decide how to use it.
+Q Which is technology without electricity? | scissors | television | fridge | tablet | People made them to cut things.
+Q What does a traffic light help with? | safe crossing | cooking | reading | sleeping | It tells who may go.
+Q What is a problem with many cars? | smoke and noise | too much quiet | clean air | fewer roads | They burn fuel.
+S Name three pieces of technology you used this morning. | For example: tap, toothbrush, gas stove.
+S What did people use before fridges? | For example: clay pots, salt, drying and ice.
+# The right tool for the job
+O A tool helps us do a job. We need the right tool and the right material.
+C Tool and job | Scissors: cut paper. | Ruler: measure and draw straight lines. | Hammer: put in nails. | Glue or tape: join. | Hole punch: make holes.
+C Material and use | Card: light and easy to cut. | Wood: strong. | Plastic: keeps water out. | Cloth: soft and bends.
+P Use scissors safely | Sit down. | Hold them with the thumb up. | Turn the paper, not the scissors. | Pass them with the handles first.
+A Build a small house for a toy. Write which material you chose for walls, roof and window, and why.
+K Measure two times, cut once. | Put tools away. | Ask an adult to help with sharp or hot tools.
+Q Which tool makes a straight line? | ruler | hammer | sponge | glue | It has a straight edge.
+Q Which material suits a roof in the rain? | plastic | paper | cotton | card | It keeps water out.
+Q How do you pass scissors? | handles first | blades first | throw them | open | So nobody gets hurt.
+S Which tools and materials do you need for a kite? | For example: thin paper, two light sticks, string, glue, scissors.
+S How can you make weak card stronger? | For example: fold it, roll it or glue two pieces together.
+# Sending a message
+O Communication tools help us send messages near and far.
+C Tools | Letter: takes days. You can keep it. | Phone: you hear the voice at once. | E-mail: text and pictures in seconds. | Video call: you hear and see each other. | Loudspeaker: many people at once.
+P Write an e-mail | Type the address. An adult helps. | Write a short subject, such as "Thank you for the book". | Begin with "Dear ...". | Write your message. | End with your name and read it again.
+X How does a message travel? The phone changes your voice into signals. They go through cables, by radio or through satellites. At the other end they become a voice again.
+A Send the same message in three ways: a note, a voice message and a drawing. Which one is clearest?
+K Choose the tool that fits. | Be polite. | Use these tools with an adult.
+Q Your grandmother lives far away, and you want to see her face. What do you use? | video call | letter | e-mail | loudspeaker | You see and hear each other.
+Q What goes into the subject of an e-mail? | what it is about | your whole message | your password | a drawing only | It is short.
+Q There is a fire. What is the fastest way to get help? | a phone call | a letter | an e-mail | a poster | Someone answers at once.
+S Write a subject and first line for an e-mail to a teacher because you are ill. | For example: Subject: Absent today. "Dear Ms Rao, I am ill and cannot come today."
+S How did people send messages before there were phones? Name two ways. | For example: letters, drums, smoke, pigeons or runners.
+F Is a book technology? | Yes. Paper, print and binding were great inventions.
+F Why do we need to be careful with e-waste? | Old phones and batteries have poisonous parts. They go to a special collection point.

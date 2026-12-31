@@ -67,7 +67,7 @@ export function IntroBoard({ examples, onOpen, colors }: {
 }) {
   return (
     <View testID="intro-board" style={{ gap: 12 }}>
-      <Text style={{ fontSize: 13, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.6 }}>WE WILL SOLVE THESE FROM YOUR BOOK</Text>
+      <Text style={{ fontSize: 13, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.6 }}>{examples.some((ex) => ex.page) ? 'WE WILL SOLVE THESE FROM YOUR BOOK' : 'WE WILL SOLVE THESE'}</Text>
       {examples.map((ex, n) => (
         <TouchableOpacity
           key={ex.index}

@@ -103,7 +103,7 @@ describe('GET /curriculum/topic-count', () => {
       { subject: 'Mathematics', topics: [{ topic: 'Fractions' }, { topic: 'Shapes' }] },
       { subject: 'Arts', topics: ['Colour'] },
     ]);
-    const query = { curriculum: 'IB PYP', grade: 'Grade 3' };
+    const query = { curriculum: 'IB PYP', grade: 'Grade 2' };
 
     const count = await request(app).get('/curriculum/topic-count').query(query);
     const names = await request(app).get('/curriculum/syllabus-topics').query(query);

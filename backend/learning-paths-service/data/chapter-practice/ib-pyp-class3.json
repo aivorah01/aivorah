@@ -1,0 +1,5228 @@
+{
+ "ibp3ui01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Units of Inquiry",
+  "chapterNo": 1,
+  "chapterTitle": "Who We Are: Food and My Health",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "What nutrition means",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name one food for energy, one for growth and one for protection.",
+      "type": "short",
+      "answer": "For example: roti, egg and spinach."
+     },
+     {
+      "number": "2",
+      "text": "Why do we drink more water on a hot day?",
+      "type": "short",
+      "answer": "We sweat and lose water, so we must put it back."
+     }
+    ]
+   },
+   {
+    "heading": "How food choices change my health",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Change this lunch to make it healthier: chips, cola and a cake.",
+      "type": "short",
+      "answer": "For example: roti with vegetables, water and a fruit."
+     },
+     {
+      "number": "2",
+      "text": "Why is it wrong to say, \"Never eat a sweet\"?",
+      "type": "short",
+      "answer": "A sweet now and then is fine. The problem is eating too many, too often."
+     }
+    ]
+   },
+   {
+    "heading": "Taking care of my well-being",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write one thing you will change this week for your health.",
+      "type": "short",
+      "answer": "Your own answer, for example: I will drink water in place of cola."
+     },
+     {
+      "number": "2",
+      "text": "A friend feels sad every day. What can you do?",
+      "type": "short",
+      "answer": "Listen, be kind and tell an adult we trust."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is a balanced diet?",
+    "answer": "Food that has the right mix of energy, growth and protecting foods."
+   },
+   {
+    "question": "Is fat always bad?",
+    "answer": "No. The body needs a little fat, for example from nuts and oil."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Who We Are: Food and My Health”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ui02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Units of Inquiry",
+  "chapterNo": 2,
+  "chapterTitle": "Where We Are in Place and Time: Digging Up the Past",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "How archaeologists find clues",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A coin is found below a broken pot. Which is probably older?",
+      "type": "short",
+      "answer": "The coin, because it lies deeper."
+     },
+     {
+      "number": "2",
+      "text": "What could people learn from your school bag in 500 years?",
+      "type": "short",
+      "answer": "For example: that we wrote on paper, what we ate and how we studied."
+     }
+    ]
+   },
+   {
+    "heading": "How the first cities began",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two jobs that people could do when there was extra food.",
+      "type": "short",
+      "answer": "For example: potter and builder."
+     },
+     {
+      "number": "2",
+      "text": "Why was a covered drain a good idea?",
+      "type": "short",
+      "answer": "It took dirty water away and kept the street clean."
+     }
+    ]
+   },
+   {
+    "heading": "Gifts from long ago",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How would your day be different without the wheel?",
+      "type": "short",
+      "answer": "For example: no bus, no bicycle and no trolley."
+     },
+     {
+      "number": "2",
+      "text": "Give one rule for visiting an old building.",
+      "type": "short",
+      "answer": "For example: do not write on the walls."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is a civilization?",
+    "answer": "A large group of people with cities, jobs, rules and often writing."
+   },
+   {
+    "question": "Are the Indus writings read today?",
+    "answer": "No. Nobody has been able to read them for sure yet."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Where We Are in Place and Time: Digging Up the Past”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ui03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Units of Inquiry",
+  "chapterNo": 3,
+  "chapterTitle": "How We Express Ourselves: Stories of the World",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Why people tell stories",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name a story you know and its lesson.",
+      "type": "short",
+      "answer": "For example: The Hare and the Tortoise. Slow and steady work can win."
+     },
+     {
+      "number": "2",
+      "text": "Why do families tell stories about their past?",
+      "type": "short",
+      "answer": "To remember people and to know where they come from."
+     }
+    ]
+   },
+   {
+    "heading": "Many ways to tell a story",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How can a dancer show rain without words?",
+      "type": "short",
+      "answer": "For example: by moving the fingers down like drops."
+     },
+     {
+      "number": "2",
+      "text": "Which way would you choose for a scary story and why?",
+      "type": "short",
+      "answer": "For example: shadow puppets, because the dark adds mystery."
+     }
+    ]
+   },
+   {
+    "heading": "How stories touch us",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name a story that made you feel sad or happy. What did it make you think?",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "What might the hare say about the race?",
+      "type": "short",
+      "answer": "For example: \"I was too sure of myself, and I fell asleep.\""
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is a moral?",
+    "answer": "The lesson that a story teaches."
+   },
+   {
+    "question": "Are folk tales written by one person?",
+    "answer": "Usually not. Many people told them and changed them a little."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “How We Express Ourselves: Stories of the World”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ui04.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Units of Inquiry",
+  "chapterNo": 4,
+  "chapterTitle": "How the World Works: When the Earth Shakes and Storms",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Why the Earth moves",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How are an earthquake and a volcano alike?",
+      "type": "short",
+      "answer": "Both begin below the ground and often happen where plates meet."
+     },
+     {
+      "number": "2",
+      "text": "Why do we not feel the plates moving each day?",
+      "type": "short",
+      "answer": "They move only a few centimetres in a year."
+     }
+    ]
+   },
+   {
+    "heading": "What disasters do to people",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name three people who help after a disaster.",
+      "type": "short",
+      "answer": "For example: rescue teams, doctors and neighbours."
+     },
+     {
+      "number": "2",
+      "text": "What would a family need most on the first day?",
+      "type": "short",
+      "answer": "Clean water, food, a safe place and medicine."
+     }
+    ]
+   },
+   {
+    "heading": "How we can be ready",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why must we stay away from windows in an earthquake?",
+      "type": "short",
+      "answer": "The glass can break and cut us."
+     },
+     {
+      "number": "2",
+      "text": "Where would your family meet if you could not get home?",
+      "type": "short",
+      "answer": "Your own answer. Agree on one safe place."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can people tell when an earthquake will come?",
+    "answer": "No, not the exact day. Storms can be seen some days before."
+   },
+   {
+    "question": "Is every volcano dangerous now?",
+    "answer": "No. Some have been quiet for thousands of years."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “How the World Works: When the Earth Shakes and Storms”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ui05.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Units of Inquiry",
+  "chapterNo": 5,
+  "chapterTitle": "How We Organise Ourselves: The Marketplace",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Kinds of markets",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Give one good and one weak point of an online shop.",
+      "type": "short",
+      "answer": "Good: it comes home. Weak: you cannot touch it before you buy."
+     },
+     {
+      "number": "2",
+      "text": "You have mangoes and want rice, but the rice seller does not want mangoes. What is the problem with barter?",
+      "type": "short",
+      "answer": "Both people must want what the other has. Money solves this."
+     }
+    ]
+   },
+   {
+    "heading": "From barter to digital money",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why were coins easier than cows as money?",
+      "type": "short",
+      "answer": "Coins are small, do not die and can be counted."
+     },
+     {
+      "number": "2",
+      "text": "Name two ways to pay in a shop today.",
+      "type": "short",
+      "answer": "For example: cash and phone."
+     }
+    ]
+   },
+   {
+    "heading": "Who decides the price?",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why does a handmade toy often cost more than a factory toy?",
+      "type": "short",
+      "answer": "One person works on it for a long time."
+     },
+     {
+      "number": "2",
+      "text": "How can a seller be fair?",
+      "type": "short",
+      "answer": "For example: give the right weight and tell the truth about the goods."
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "From barter to digital money",
+    "page": 5,
+    "problem": "A notebook costs ₹35 and a pen ₹12. Aman pays with a ₹50 note. What change does he get?",
+    "steps": [
+     "Add the prices: 35 + 12 = 47",
+     "Take it away from 50: 50 - 47 = 3"
+    ],
+    "answer": "₹3"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "What is profit?",
+    "answer": "The money left after the seller takes away the costs."
+   },
+   {
+    "question": "Why do markets have rules?",
+    "answer": "So that goods are safe and nobody is cheated."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “How We Organise Ourselves: The Marketplace”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ui06.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Units of Inquiry",
+  "chapterNo": 6,
+  "chapterTitle": "Sharing the Planet: Waste and Limited Resources",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "What can run out and what cannot",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two things that work with sunlight.",
+      "type": "short",
+      "answer": "For example: a solar lamp and a solar water heater."
+     },
+     {
+      "number": "2",
+      "text": "Why is it a problem if one country uses most of a resource?",
+      "type": "short",
+      "answer": "Others may not have enough."
+     }
+    ]
+   },
+   {
+    "heading": "Where our waste goes",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why is \"away\" a wrong word in \"throw away\"?",
+      "type": "short",
+      "answer": "The waste still goes to a real place."
+     },
+     {
+      "number": "2",
+      "text": "Which waste from your lunch could go in the soil?",
+      "type": "short",
+      "answer": "For example: peels and leftover food."
+     }
+    ]
+   },
+   {
+    "heading": "What I can do",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How can your class use less paper?",
+      "type": "short",
+      "answer": "For example: write on both sides."
+     },
+     {
+      "number": "2",
+      "text": "Write a promise for the planet that you can keep for a month.",
+      "type": "short",
+      "answer": "Your own answer, for example: I will carry my own bottle."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is recycling enough?",
+    "answer": "No. It uses energy too, so it is better to use less first."
+   },
+   {
+    "question": "What does sustainable mean?",
+    "answer": "Using things in a way that leaves enough for people in the future."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Sharing the Planet: Waste and Limited Resources”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3en01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "Listening and Speaking",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "How to be a good listener",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Your friend says something you did not understand. What can you say?",
+      "type": "short",
+      "answer": "For example: \"Could you please say that again?\""
+     },
+     {
+      "number": "2",
+      "text": "Listen to a short story from an adult. Say what happened first, in the middle and at the end.",
+      "type": "short",
+      "answer": "Your own answer, with the events in the right order."
+     }
+    ]
+   },
+   {
+    "heading": "Speaking clearly",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Change this into a polite sentence: \"Give me water.\"",
+      "type": "short",
+      "answer": "\"May I have some water, please?\""
+     },
+     {
+      "number": "2",
+      "text": "Say three full sentences about your favourite game.",
+      "type": "short",
+      "answer": "For example: My favourite game is kho-kho. We play it in teams. I like it because we run a lot."
+     }
+    ]
+   },
+   {
+    "heading": "Taking turns to talk",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a question to ask a new child in your class.",
+      "type": "short",
+      "answer": "For example: \"What games do you like to play?\""
+     },
+     {
+      "number": "2",
+      "text": "How can you join a talk politely?",
+      "type": "short",
+      "answer": "Wait for a pause and say, \"May I add something?\""
+     }
+    ]
+   },
+   {
+    "heading": "Giving a short talk",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a first sentence for a talk about rain.",
+      "type": "short",
+      "answer": "For example: \"Good morning! Today I will tell you where rain comes from.\""
+     },
+     {
+      "number": "2",
+      "text": "Give a friend one praise and one tip after a talk.",
+      "type": "short",
+      "answer": "For example: \"I liked your clear voice. You could look up more.\""
+     }
+    ]
+   },
+   {
+    "heading": "Sharing ideas in a group",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Finish the sentence: \"I agree with you because ...\" about reading every day.",
+      "type": "short",
+      "answer": "For example: \"... reading teaches us new words.\""
+     },
+     {
+      "number": "2",
+      "text": "Why is it good to have different ideas in a group?",
+      "type": "short",
+      "answer": "We can see more ways and choose the best one."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What if I feel shy when I speak?",
+    "answer": "That is normal. Practise with one person, breathe slowly and start with a short sentence."
+   },
+   {
+    "question": "Do I have to speak perfect English?",
+    "answer": "No. Clear and kind words matter most. You learn by trying."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Listening and Speaking”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3en02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Reading Pictures and Signs",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Reading a picture",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Find a picture with people. How do they feel? Which clue tells you?",
+      "type": "short",
+      "answer": "Your own answer, with a clue such as a smile, tears or open arms."
+     },
+     {
+      "number": "2",
+      "text": "What might happen next in a picture of a cat looking at a fish bowl?",
+      "type": "short",
+      "answer": "For example: the cat may try to touch the fish."
+     }
+    ]
+   },
+   {
+    "heading": "Making a poster",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a short title for a poster about planting trees.",
+      "type": "short",
+      "answer": "For example: \"Plant a Tree Today!\""
+     },
+     {
+      "number": "2",
+      "text": "Which picture would you draw for \"Walk, do not run\"? Why?",
+      "type": "short",
+      "answer": "For example: feet walking in a corridor, because it shows the rule at once."
+     }
+    ]
+   },
+   {
+    "heading": "Who made this message?",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name one thing on TV that entertains and one that informs.",
+      "type": "short",
+      "answer": "For example: a cartoon entertains and the news informs."
+     },
+     {
+      "number": "2",
+      "text": "What would you ask before you believe a photo on the internet?",
+      "type": "short",
+      "answer": "For example: Who put it there? Is it real? Do other places show it?"
+     }
+    ]
+   },
+   {
+    "heading": "Signs that speak without words",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Design a sign for \"Quiet please\". What will you draw?",
+      "type": "short",
+      "answer": "For example: a face with a finger on the lips."
+     },
+     {
+      "number": "2",
+      "text": "How can your body show that you are listening?",
+      "type": "short",
+      "answer": "Look at the speaker, sit up and nod."
+     }
+    ]
+   },
+   {
+    "heading": "Maps, labels and charts",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What graphic would you use to show the life of a butterfly?",
+      "type": "short",
+      "answer": "A cycle diagram, because it goes round and round."
+     },
+     {
+      "number": "2",
+      "text": "Read a cereal box. Find one fact from a picture or a chart on it.",
+      "type": "short",
+      "answer": "Your own answer, for example the weight or how much sugar it has."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Are comics real reading?",
+    "answer": "Yes. You read both words and pictures and join them together."
+   },
+   {
+    "question": "Why do adverts use bright colours?",
+    "answer": "To catch your eye before you look at something else."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Reading Pictures and Signs”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3en03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Learning to Read Well",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Sounding out new words",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Break into beats: elephant, rabbit, umbrella.",
+      "type": "short",
+      "answer": "el-e-phant, rab-bit, um-brel-la"
+     },
+     {
+      "number": "2",
+      "text": "Add a magic e to \"kit\" and \"hop\". What are the new words?",
+      "type": "short",
+      "answer": "kite and hope"
+     }
+    ]
+   },
+   {
+    "heading": "Reading aloud smoothly",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Mark where you pause: \"After tea Nani told us a story and we all fell asleep\"",
+      "type": "short",
+      "answer": "For example: After tea, / Nani told us a story, / and we all fell asleep."
+     },
+     {
+      "number": "2",
+      "text": "Why does reading a page again help?",
+      "type": "short",
+      "answer": "You know the words, so you can think about the feeling and the meaning."
+     }
+    ]
+   },
+   {
+    "heading": "Who, what, where, when and why",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "\"Because the bridge was broken, the bus took a longer road.\" Why did the bus take a longer road?",
+      "type": "short",
+      "answer": "Because the bridge was broken."
+     },
+     {
+      "number": "2",
+      "text": "Tell a story you know in three sentences: beginning, middle and end.",
+      "type": "short",
+      "answer": "Your own answer in the right order."
+     }
+    ]
+   },
+   {
+    "heading": "Finding what a word means",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a synonym for each: happy, fast, begin.",
+      "type": "short",
+      "answer": "For example: glad, quick, start"
+     },
+     {
+      "number": "2",
+      "text": "Join to make compound words: sun, tooth, rain; bow, light, brush.",
+      "type": "short",
+      "answer": "sunlight, toothbrush, rainbow"
+     }
+    ]
+   },
+   {
+    "heading": "What good readers do",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What do you do when you skim?",
+      "type": "short",
+      "answer": "Read quickly to get the main idea."
+     },
+     {
+      "number": "2",
+      "text": "Write one question you can ask yourself in the middle of a story.",
+      "type": "short",
+      "answer": "For example: Why did the fox help the crow?"
+     }
+    ]
+   },
+   {
+    "heading": "Enjoying stories, poems and plays",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Who is your favourite story character? Give a reason.",
+      "type": "short",
+      "answer": "Your own answer with \"because\"."
+     },
+     {
+      "number": "2",
+      "text": "What lesson does \"The Hare and the Tortoise\" teach?",
+      "type": "short",
+      "answer": "Slow and steady work can win. Do not be too proud."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Which books should I read?",
+    "answer": "Books you enjoy. If more than five words on a page are too hard, try an easier one or read it with someone."
+   },
+   {
+    "question": "Is it fine to read the same book again?",
+    "answer": "Yes. You will find new things each time and read more smoothly."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Learning to Read Well”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3en04.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "Learning to Write",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "The steps of writing",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write three ideas for a story about a lost kite.",
+      "type": "short",
+      "answer": "For example: it lands on a roof; a crow takes it; a new friend finds it."
+     },
+     {
+      "number": "2",
+      "text": "Why should you read your draft aloud?",
+      "type": "short",
+      "answer": "You can hear words that are missing or do not sound right."
+     }
+    ]
+   },
+   {
+    "heading": "Kinds of writing",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write an OREO opinion about having a class pet.",
+      "type": "short",
+      "answer": "Your own answer with an opinion, a reason, an example and the opinion again."
+     },
+     {
+      "number": "2",
+      "text": "Fact or opinion: \"Dogs have four legs.\" \"Dogs are the best pets.\"",
+      "type": "short",
+      "answer": "The first is a fact. The second is an opinion."
+     }
+    ]
+   },
+   {
+    "heading": "Nouns, verbs and tenses",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Put in the punctuation: where is my book asked mina",
+      "type": "short",
+      "answer": "\"Where is my book?\" asked Mina."
+     },
+     {
+      "number": "2",
+      "text": "Fill in: a ___ of birds, a ___ of flowers.",
+      "type": "short",
+      "answer": "a flock of birds, a bunch of flowers"
+     },
+     {
+      "number": "3",
+      "text": "Change to the past: \"I buy apples and go home.\"",
+      "type": "short",
+      "answer": "I bought apples and went home."
+     }
+    ]
+   },
+   {
+    "heading": "Making up a story",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Finish it: The wind was like a ...",
+      "type": "short",
+      "answer": "For example: ... an angry lion."
+     },
+     {
+      "number": "2",
+      "text": "Write two sentences that describe a market, using a sound and a smell.",
+      "type": "short",
+      "answer": "For example: Sellers shouted, \"Fresh fish!\" The air smelled of hot spices."
+     }
+    ]
+   },
+   {
+    "heading": "Writing a good paragraph",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a topic sentence for a paragraph about your school library.",
+      "type": "short",
+      "answer": "For example: Our school library is a quiet place full of adventures."
+     },
+     {
+      "number": "2",
+      "text": "Write three steps to brush your teeth. Use first, next and last.",
+      "type": "short",
+      "answer": "For example: First put paste on the brush. Next brush all your teeth for two minutes. Last rinse your mouth."
+     }
+    ]
+   },
+   {
+    "heading": "Checking and sharing my work",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Fix it: \"the dog runned fast\"",
+      "type": "short",
+      "answer": "The dog ran fast."
+     },
+     {
+      "number": "2",
+      "text": "Name two ways to publish a story.",
+      "type": "short",
+      "answer": "For example: make a small book, read it to the class or put it on the wall."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How long should my story be?",
+    "answer": "Long enough to have a beginning, a middle and an end. Good ideas matter more than length."
+   },
+   {
+    "question": "What if I cannot think of anything to write?",
+    "answer": "Look at a picture, remember a funny day, or ask \"What if ...?\""
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Learning to Write”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3en05.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "Showing My Ideas",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "What a comic or advert tells us",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Look at a book cover. What does it tell you about the story?",
+      "type": "short",
+      "answer": "Your own answer with clues such as colours, faces and letters."
+     },
+     {
+      "number": "2",
+      "text": "Two people feel different things about one picture. Can both be right?",
+      "type": "short",
+      "answer": "Yes, if each can point to clues in the picture."
+     }
+    ]
+   },
+   {
+    "heading": "Planning my slides",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the words for one slide about healthy food.",
+      "type": "short",
+      "answer": "For example: \"Eat a rainbow! Fruit and vegetables every day.\""
+     },
+     {
+      "number": "2",
+      "text": "Why do we practise a presentation?",
+      "type": "short",
+      "answer": "To know the order, keep the time and feel sure."
+     }
+    ]
+   },
+   {
+    "heading": "Tools that help me share",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How is writing on a computer different from writing on paper? Give one good point for each.",
+      "type": "short",
+      "answer": "For example: a computer is easy to correct; paper needs no power."
+     },
+     {
+      "number": "2",
+      "text": "Name one rule for using a tablet safely.",
+      "type": "short",
+      "answer": "For example: ask an adult first; do not share your name or address."
+     }
+    ]
+   },
+   {
+    "heading": "Who is my audience?",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write one sentence to invite your class to a play.",
+      "type": "short",
+      "answer": "For example: \"Dear classmates, please come to our play on Friday at 10.\""
+     },
+     {
+      "number": "2",
+      "text": "What would you change if your audience does not know your language well?",
+      "type": "short",
+      "answer": "Speak slowly, use easy words, pictures and hands."
+     }
+    ]
+   },
+   {
+    "heading": "Making a one minute video",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the message of a radio show for your school in one sentence.",
+      "type": "short",
+      "answer": "For example: \"Bring your own bottle and save plastic.\""
+     },
+     {
+      "number": "2",
+      "text": "Name two jobs in a video team.",
+      "type": "short",
+      "answer": "For example: the person with the camera and the actor."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What if I make a mistake while presenting?",
+    "answer": "Smile, say it again and go on. Most people will not mind."
+   },
+   {
+    "question": "Can a presentation be without a computer?",
+    "answer": "Yes. A poster, a puppet or a real object works very well."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Showing My Ideas”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ma01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Numbers up to 10,000",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Counting to 10,000",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the four numbers that come after 3,997.",
+      "type": "short",
+      "answer": "3,998, 3,999, 4,000, 4,001"
+     },
+     {
+      "number": "2",
+      "text": "A jar has 8 packets with 100 buttons in each. Skip count to find the total.",
+      "type": "short",
+      "answer": "100, 200, 300, 400, 500, 600, 700, 800. There are 800 buttons."
+     }
+    ]
+   },
+   {
+    "heading": "Comparing and ordering numbers",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Use the digits 7, 0, 3 and 5 once each. Make the biggest 4-digit number and the smallest one.",
+      "type": "short",
+      "answer": "Biggest: 7,530. Smallest: 3,057, because a 4-digit number cannot start with 0."
+     },
+     {
+      "number": "2",
+      "text": "Is 3,870 nearer to 3,000 or to 4,000? How do you know?",
+      "type": "short",
+      "answer": "Nearer to 4,000. It is 130 away from 4,000 but 870 away from 3,000."
+     }
+    ]
+   },
+   {
+    "heading": "Place value to thousands",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write 7,205 in expanded form.",
+      "type": "short",
+      "answer": "7,000 + 200 + 5"
+     },
+     {
+      "number": "2",
+      "text": "In 4,444, how many times bigger is the first 4 than the second 4?",
+      "type": "short",
+      "answer": "10 times. 4,000 is 10 times 400."
+     }
+    ]
+   },
+   {
+    "heading": "Add, subtract, multiply and divide",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A library has 3,240 books. It buys 685 more. How many books are there now?",
+      "type": "short",
+      "answer": "3,240 + 685 = 3,925 books."
+     },
+     {
+      "number": "2",
+      "text": "Work out 13 × 12 by breaking 12 into 10 and 2.",
+      "type": "short",
+      "answer": "13 × 10 = 130 and 13 × 2 = 26. 130 + 26 = 156."
+     },
+     {
+      "number": "3",
+      "text": "A bus has 45 people. 18 get off. How many are left?",
+      "type": "short",
+      "answer": "45 - 18 = 27 people."
+     }
+    ]
+   },
+   {
+    "heading": "Fact families, even and odd",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the fact family for 3, 9 and 27.",
+      "type": "short",
+      "answer": "3 × 9 = 27, 9 × 3 = 27, 27 ÷ 3 = 9, 27 ÷ 9 = 3"
+     },
+     {
+      "number": "2",
+      "text": "Is the sum of 451 and 238 odd or even? Find out without adding.",
+      "type": "short",
+      "answer": "Odd, because odd + even is odd."
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Counting to 10,000",
+    "page": 3,
+    "problem": "What are the next three numbers? 2,970, 2,980, 2,990, ...",
+    "steps": [
+     "Find the jump: 2,980 - 2,970 = 10",
+     "Add 10 to 2,990. The tens are full, so we make a new hundred: 2,990 + 10 = 3,000",
+     "Keep adding 10: 3,010, 3,020"
+    ],
+    "answer": "3,000, 3,010, 3,020"
+   },
+   {
+    "title": "Comparing and ordering numbers",
+    "page": 5,
+    "problem": "Put these in order from smallest to biggest: 4,512, 4,152, 987, 4,521",
+    "steps": [
+     "Count the digits. The number with 3 digits is smallest: 987",
+     "All the others have 4 thousands, so compare hundreds: 4,152 comes next",
+     "Compare the tens of the last two: 4,512 has 1 ten, 4,521 has 2 tens"
+    ],
+    "answer": "987, 4,152, 4,512, 4,521"
+   },
+   {
+    "title": "Place value to thousands",
+    "page": 7,
+    "problem": "Write 4,736 in expanded form.",
+    "steps": [
+     "4 is in the thousands place: 4,000",
+     "7 is in the hundreds place: 700",
+     "3 is in the tens place: 30",
+     "6 is in the ones place: 6"
+    ],
+    "answer": "4,000 + 700 + 30 + 6"
+   },
+   {
+    "title": "Place value to thousands",
+    "page": 7,
+    "problem": "What number is 5,000 + 40 + 2?",
+    "steps": [
+     "There are 5 thousands and no hundreds: 5,0__",
+     "There are 4 tens and 2 ones: 5,042"
+    ],
+    "answer": "5,042"
+   },
+   {
+    "title": "Add, subtract, multiply and divide",
+    "page": 9,
+    "problem": "Work out 2,468 + 1,375.",
+    "steps": [
+     "Add the ones and carry 1 ten: 8 + 5 = 13",
+     "Add the tens with the carried ten, and carry 1 hundred: 6 + 7 + 1 = 14",
+     "Add the hundreds with the carried hundred: 4 + 3 + 1 = 8",
+     "Add the thousands: 2 + 1 = 3"
+    ],
+    "answer": "3,843"
+   },
+   {
+    "title": "Add, subtract, multiply and divide",
+    "page": 10,
+    "problem": "Work out 24 × 3.",
+    "steps": [
+     "Break 24 into tens and ones: 24 = 20 + 4",
+     "Multiply the tens: 20 × 3 = 60",
+     "Multiply the ones: 4 × 3 = 12",
+     "Add the two parts: 60 + 12 = 72"
+    ],
+    "answer": "72"
+   },
+   {
+    "title": "Fact families, even and odd",
+    "page": 13,
+    "problem": "Use 6 × 10 = 60 to find 6 × 9.",
+    "steps": [
+     "6 × 9 is one group of 6 less: 60 - 6",
+     "Take away: 60 - 6 = 54"
+    ],
+    "answer": "54"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Why do we put a comma in 4,500?",
+    "answer": "It separates the thousands from the hundreds, so big numbers are easier to read."
+   },
+   {
+    "question": "What should I do if I forget a multiplication fact?",
+    "answer": "Start from one you know. For 7 × 8, think 7 × 4 = 28, then double it: 56."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Numbers up to 10,000”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ma02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Measuring Every Day",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Length, weight and capacity",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which holds more: a 750 ml bottle or a 1 l bottle? By how much?",
+      "type": "short",
+      "answer": "The 1 l bottle, by 250 ml, because 1 l is 1,000 ml."
+     },
+     {
+      "number": "2",
+      "text": "A ribbon is 1 m long. You cut off 35 cm. How much is left?",
+      "type": "short",
+      "answer": "100 cm - 35 cm = 65 cm"
+     }
+    ]
+   },
+   {
+    "heading": "Reading the clock",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A cake goes into the oven at 4:25. It bakes for 40 minutes. When is it ready?",
+      "type": "short",
+      "answer": "5:05. 4:25 to 5:00 is 35 minutes, and 5 more minutes makes 40."
+     },
+     {
+      "number": "2",
+      "text": "Which is longer: 100 minutes or 1 hour 30 minutes?",
+      "type": "short",
+      "answer": "100 minutes. 1 hour 30 minutes is 90 minutes."
+     }
+    ]
+   },
+   {
+    "heading": "Adding prices and getting change",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You save ₹25 every week. How much do you have after 6 weeks?",
+      "type": "short",
+      "answer": "25 × 6 = ₹150"
+     },
+     {
+      "number": "2",
+      "text": "Show two ways to pay ₹120 with notes.",
+      "type": "short",
+      "answer": "For example ₹100 + ₹20, or ₹50 + ₹50 + ₹20."
+     }
+    ]
+   },
+   {
+    "heading": "Metres and centimetres, kilograms and grams",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Change 2 l 350 ml into millilitres.",
+      "type": "short",
+      "answer": "2,000 + 350 = 2,350 ml"
+     },
+     {
+      "number": "2",
+      "text": "How many minutes are in 3 hours?",
+      "type": "short",
+      "answer": "3 × 60 = 180 minutes"
+     }
+    ]
+   },
+   {
+    "heading": "Making a sensible guess",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Estimate 612 - 298 by rounding to hundreds. Then find the exact answer.",
+      "type": "short",
+      "answer": "About 600 - 300 = 300. Exact: 314."
+     },
+     {
+      "number": "2",
+      "text": "You think a pencil is 15 cm. It measures 17 cm. How far off was your guess?",
+      "type": "short",
+      "answer": "2 cm"
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Length, weight and capacity",
+    "page": 3,
+    "problem": "A bag of rice weighs 5 kg. A bag of dal weighs 2 kg 500 g. How much do they weigh together?",
+    "steps": [
+     "Add the kilograms: 5 + 2 = 7 kg",
+     "Put the grams with them: 7 kg 500 g"
+    ],
+    "answer": "7 kg 500 g"
+   },
+   {
+    "title": "Reading the clock",
+    "page": 5,
+    "problem": "A film starts at 3:40 and ends at 5:10. How long is it?",
+    "steps": [
+     "Go to the next full hour: 3:40 to 4:00 is 20 minutes",
+     "Go to 5:00: 1 hour",
+     "Go to the end: 5:00 to 5:10 is 10 minutes",
+     "Add them all: 1 hour + 20 minutes + 10 minutes"
+    ],
+    "answer": "1 hour 30 minutes"
+   },
+   {
+    "title": "Adding prices and getting change",
+    "page": 6,
+    "problem": "A book costs ₹85 and a pen costs ₹20. You give ₹200. How much change do you get?",
+    "steps": [
+     "Add the prices: 85 + 20 = 105",
+     "Take it away from what you gave: 200 - 105 = 95"
+    ],
+    "answer": "₹95"
+   },
+   {
+    "title": "Metres and centimetres, kilograms and grams",
+    "page": 9,
+    "problem": "Change 3 kg 200 g into grams.",
+    "steps": [
+     "Change the kilograms: 3 × 1,000 = 3,000 g",
+     "Add the other grams: 3,000 + 200 = 3,200"
+    ],
+    "answer": "3,200 g"
+   },
+   {
+    "title": "Metres and centimetres, kilograms and grams",
+    "page": 9,
+    "problem": "Change 450 cm into metres and centimetres.",
+    "steps": [
+     "Find the full hundreds: 400 cm = 4 m",
+     "See what is left: 450 - 400 = 50 cm"
+    ],
+    "answer": "4 m 50 cm"
+   },
+   {
+    "title": "Making a sensible guess",
+    "page": 10,
+    "problem": "About how much is 398 + 203?",
+    "steps": [
+     "Round 398 to the nearest hundred: 400",
+     "Round 203 to the nearest hundred: 200",
+     "Add the round numbers: 400 + 200 = 600"
+    ],
+    "answer": "About 600. The exact answer is 601."
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Are weight and mass the same thing?",
+    "answer": "In daily life we use both words. In science, mass is how much matter there is, and we measure it in grams and kilograms."
+   },
+   {
+    "question": "Why do we need the same units everywhere?",
+    "answer": "If each person used their own hand to measure, the answers would all be different."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Measuring Every Day”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ma03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Shapes Around Us",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Flat shapes and solid shapes",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which solid shapes can roll? Name two.",
+      "type": "short",
+      "answer": "Sphere, cylinder or cone (any two)."
+     },
+     {
+      "number": "2",
+      "text": "What flat shapes do you see on a cuboid box?",
+      "type": "short",
+      "answer": "Rectangles (some may be squares)."
+     }
+    ]
+   },
+   {
+    "heading": "Sides, corners and perimeter",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How are a square and a rectangle the same?",
+      "type": "short",
+      "answer": "Both have 4 sides, 4 corners and 4 right angles."
+     },
+     {
+      "number": "2",
+      "text": "The perimeter of a triangle is 15 cm. Two sides are 5 cm and 4 cm. Find the third side.",
+      "type": "short",
+      "answer": "15 - 5 - 4 = 6 cm"
+     }
+    ]
+   },
+   {
+    "heading": "Building with cubes",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What shape is a cylinder when you look at it from the side?",
+      "type": "short",
+      "answer": "A rectangle"
+     },
+     {
+      "number": "2",
+      "text": "How can you make a square from two triangles?",
+      "type": "short",
+      "answer": "Put two equal triangles with a right angle together along their longest side."
+     }
+    ]
+   },
+   {
+    "heading": "Slide, flip and turn",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "An arrow points up. It makes a half turn. Where does it point now?",
+      "type": "short",
+      "answer": "Down"
+     },
+     {
+      "number": "2",
+      "text": "Which capital letters look the same after a left to right flip: A, B, M, R, T?",
+      "type": "short",
+      "answer": "A, M and T"
+     }
+    ]
+   },
+   {
+    "heading": "Grids and directions",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You walk 5 steps east and then 5 steps west. Where are you?",
+      "type": "short",
+      "answer": "Back where you started"
+     },
+     {
+      "number": "2",
+      "text": "You face south and make a half turn. Which way do you face?",
+      "type": "short",
+      "answer": "North"
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Sides, corners and perimeter",
+    "page": 5,
+    "problem": "Find the perimeter of a rectangle that is 8 cm long and 5 cm wide.",
+    "steps": [
+     "Perimeter is the distance all around. Write all four sides: 8 + 5 + 8 + 5",
+     "Add them: 8 + 5 + 8 + 5 = 26"
+    ],
+    "answer": "26 cm"
+   },
+   {
+    "title": "Building with cubes",
+    "page": 7,
+    "problem": "A tower has 3 layers. Each layer is 2 cubes long and 2 cubes wide. How many cubes are used?",
+    "steps": [
+     "Find the cubes in one layer: 2 × 2 = 4",
+     "There are 3 layers: 4 × 3 = 12"
+    ],
+    "answer": "12 cubes"
+   },
+   {
+    "title": "Grids and directions",
+    "page": 11,
+    "problem": "A shop is at (2, 1). The park is 3 steps right and 2 steps up from it. Where is the park?",
+    "steps": [
+     "Add the steps to the right: 2 + 3 = 5",
+     "Add the steps up: 1 + 2 = 3"
+    ],
+    "answer": "(5, 3)"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Is a circle a shape with one side?",
+    "answer": "A circle has one curved line and no straight sides or corners."
+   },
+   {
+    "question": "How can I find east without a compass?",
+    "answer": "Look where the Sun comes up in the morning. That is the east side. Never look straight at the Sun."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Shapes Around Us”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ma04.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Collecting and Showing Data",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Tally marks",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a question to find out how children come to school.",
+      "type": "short",
+      "answer": "For example: How do you come to school: walk, bus, car or cycle?"
+     },
+     {
+      "number": "2",
+      "text": "You want to know which bird visits the garden most. Would you ask or watch? Why?",
+      "type": "short",
+      "answer": "Watch and count, because the birds come at different times and we can see the real number."
+     }
+    ]
+   },
+   {
+    "heading": "Sorting into groups",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Sort these by number of legs: spider, cow, hen, ant, dog.",
+      "type": "short",
+      "answer": "2 legs: hen. 4 legs: cow, dog. 6 legs: ant. 8 legs: spider."
+     },
+     {
+      "number": "2",
+      "text": "Name something that goes in both circles: \"can fly\" and \"is an animal\".",
+      "type": "short",
+      "answer": "For example a sparrow, a bat or a butterfly."
+     }
+    ]
+   },
+   {
+    "heading": "Bar graphs and pictographs",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A bar graph goes up in tens. The bar ends halfway between 20 and 30. What number is it?",
+      "type": "short",
+      "answer": "25"
+     },
+     {
+      "number": "2",
+      "text": "18 children like mango. One picture means 3 children. How many pictures do you draw?",
+      "type": "short",
+      "answer": "18 ÷ 3 = 6 pictures"
+     }
+    ]
+   },
+   {
+    "heading": "Reading a table and a graph",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A class read 20 books in week 1, 25 in week 2 and 30 in week 3. What do you notice?",
+      "type": "short",
+      "answer": "The number goes up by 5 every week."
+     },
+     {
+      "number": "2",
+      "text": "If this goes on, how many books might they read in week 4?",
+      "type": "short",
+      "answer": "35 books, but it is only a good guess."
+     }
+    ]
+   },
+   {
+    "heading": "Likely or not likely",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name something that is certain and something that is impossible.",
+      "type": "short",
+      "answer": "For example: night will come after day; a cat will turn into a car."
+     },
+     {
+      "number": "2",
+      "text": "How would you make a fair bag game for two players with red and blue balls?",
+      "type": "short",
+      "answer": "Put in the same number of red and blue balls."
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Tally marks",
+    "page": 2,
+    "problem": "A tally shows 3 full groups of five and 2 extra marks. How many is it?",
+    "steps": [
+     "Count the groups: 3 × 5 = 15",
+     "Add the extra marks: 15 + 2 = 17"
+    ],
+    "answer": "17"
+   },
+   {
+    "title": "Sorting into groups",
+    "page": 4,
+    "problem": "Of 20 children, 12 like cricket, 9 like football and 5 like both. How many like only cricket?",
+    "steps": [
+     "Take away the ones who like both: 12 - 5 = 7"
+    ],
+    "answer": "7 children"
+   },
+   {
+    "title": "Bar graphs and pictographs",
+    "page": 7,
+    "problem": "In a pictograph one star means 4 books. Riya has 3 and a half stars. How many books is that?",
+    "steps": [
+     "Find the full stars: 3 × 4 = 12",
+     "Half a star is half of 4: 2",
+     "Add them: 12 + 2 = 14"
+    ],
+    "answer": "14 books"
+   },
+   {
+    "title": "Reading a table and a graph",
+    "page": 8,
+    "problem": "A table shows: red 9, blue 14, green 6. How many more children chose blue than green?",
+    "steps": [
+     "\"How many more\" means subtract: 14 - 6 = 8"
+    ],
+    "answer": "8 children"
+   },
+   {
+    "title": "Likely or not likely",
+    "page": 11,
+    "problem": "A coin is thrown. How many results can there be, and is it fair?",
+    "steps": [
+     "List the results: heads or tails, so 2",
+     "Each has the same chance: fair"
+    ],
+    "answer": "2 results, with the same chance for each"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "What is the difference between a pictograph and a bar graph?",
+    "answer": "A pictograph uses pictures with a key. A bar graph uses bars and a number scale."
+   },
+   {
+    "question": "Does \"unlikely\" mean it will never happen?",
+    "answer": "No. It can happen, but not often. \"Impossible\" means never."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Collecting and Showing Data”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ma05.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Finding the Rule",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "What number comes next?",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the first five numbers of a pattern that starts at 10 and adds 15.",
+      "type": "short",
+      "answer": "10, 25, 40, 55, 70"
+     },
+     {
+      "number": "2",
+      "text": "Find the missing number: 105, __, 125, 135",
+      "type": "short",
+      "answer": "115"
+     }
+    ]
+   },
+   {
+    "heading": "Patterns that repeat",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "One triangle needs 3 matchsticks. How many do 5 separate triangles need?",
+      "type": "short",
+      "answer": "5 × 3 = 15 matchsticks"
+     },
+     {
+      "number": "2",
+      "text": "Draw or describe a repeating pattern that uses size.",
+      "type": "short",
+      "answer": "For example: big circle, small circle, small circle, big circle, small circle, small circle."
+     }
+    ]
+   },
+   {
+    "heading": "One-step number machines",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "One bicycle has 2 wheels. Make a table for 1 to 5 bicycles.",
+      "type": "short",
+      "answer": "1: 2, 2: 4, 3: 6, 4: 8, 5: 10. The rule is times 2."
+     },
+     {
+      "number": "2",
+      "text": "The rule is \"double, then add 1\". What comes out for 6?",
+      "type": "short",
+      "answer": "6 × 2 = 12, then 12 + 1 = 13"
+     }
+    ]
+   },
+   {
+    "heading": "Finding the hidden number",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Find □: □ ÷ 4 = 5",
+      "type": "short",
+      "answer": "20, because 5 × 4 = 20"
+     },
+     {
+      "number": "2",
+      "text": "Write a number sentence for: \"Some birds sat on a wire. 6 flew away. 8 were left.\"",
+      "type": "short",
+      "answer": "□ - 6 = 8, so □ is 14"
+     }
+    ]
+   },
+   {
+    "heading": "In and out tables",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A tap fills 3 buckets in 1 minute. How many in 7 minutes?",
+      "type": "short",
+      "answer": "3 × 7 = 21 buckets"
+     },
+     {
+      "number": "2",
+      "text": "A child reads 4 pages a day. How many days does it take to read 36 pages?",
+      "type": "short",
+      "answer": "36 ÷ 4 = 9 days"
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "What number comes next?",
+    "page": 2,
+    "problem": "Find the next number: 7, 12, 17, 22, ...",
+    "steps": [
+     "Find the jump: 12 - 7 = 5",
+     "Check it: 22 - 17 = 5",
+     "Add 5 again: 22 + 5 = 27"
+    ],
+    "answer": "27"
+   },
+   {
+    "title": "What number comes next?",
+    "page": 3,
+    "problem": "Find the missing number: 90, 81, __, 63",
+    "steps": [
+     "It goes down. Find the jump: 90 - 81 = 9",
+     "Take away 9: 81 - 9 = 72",
+     "Check: 72 - 9 = 63"
+    ],
+    "answer": "72"
+   },
+   {
+    "title": "Patterns that repeat",
+    "page": 4,
+    "problem": "A pattern repeats: star, moon, sun. What is the 10th shape?",
+    "steps": [
+     "The part that repeats has 3 shapes: 3",
+     "Three full rounds use 9 shapes: 3 × 3 = 9",
+     "The 10th shape starts a new round: star"
+    ],
+    "answer": "star"
+   },
+   {
+    "title": "One-step number machines",
+    "page": 6,
+    "problem": "A machine changes 3 to 12, 5 to 20 and 6 to 24. What is the rule?",
+    "steps": [
+     "Try adding: 3 + 9 = 12, but 5 + 9 = 14, so it is not adding",
+     "Try multiplying: 3 × 4 = 12 and 5 × 4 = 20",
+     "Check the last one: 6 × 4 = 24"
+    ],
+    "answer": "Multiply by 4"
+   },
+   {
+    "title": "Finding the hidden number",
+    "page": 8,
+    "problem": "Find the hidden number: □ × 6 = 42",
+    "steps": [
+     "Use the opposite of multiplying: 42 ÷ 6 = 7",
+     "Check it: 7 × 6 = 42"
+    ],
+    "answer": "7"
+   },
+   {
+    "title": "Finding the hidden number",
+    "page": 8,
+    "problem": "Find the hidden number: 9 + 5 = □ + 4",
+    "steps": [
+     "Work out the left side: 9 + 5 = 14",
+     "Find what goes with 4 to make 14: 14 - 4 = 10"
+    ],
+    "answer": "10"
+   },
+   {
+    "title": "In and out tables",
+    "page": 10,
+    "problem": "One ticket costs ₹30. How much do 4 tickets cost, and how many can you buy for ₹150?",
+    "steps": [
+     "The rule is times 30: 4 × 30 = 120",
+     "Go backwards for ₹150: 150 ÷ 30 = 5"
+    ],
+    "answer": "₹120 for 4 tickets, and 5 tickets for ₹150"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Can a pattern have two rules?",
+    "answer": "Yes. For example 1, 3, 7, 15 uses \"double, then add 1\"."
+   },
+   {
+    "question": "Why do we learn patterns?",
+    "answer": "They help us learn tables faster, find mistakes and say what may come next."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Finding the Rule”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ma06.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Fractions, Symmetry and Turns",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Parts of a whole",
+    "page": 10,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A cake has 8 pieces. 5 are eaten. Write the fraction that is left.",
+      "type": "short",
+      "answer": "3/8"
+     },
+     {
+      "number": "2",
+      "text": "What is 1/3 of 18?",
+      "type": "short",
+      "answer": "6"
+     }
+    ]
+   },
+   {
+    "heading": "Equal fractions",
+    "page": 10,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write two fractions that are equal to 1/4.",
+      "type": "short",
+      "answer": "For example: 2/8 and 3/12"
+     },
+     {
+      "number": "2",
+      "text": "Which is more, 3/5 or 3/10?",
+      "type": "short",
+      "answer": "3/5, because fifths are bigger than tenths."
+     }
+    ]
+   },
+   {
+    "heading": "Tenths, hundredths and money",
+    "page": 10,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write 3 and 5 hundredths as a decimal.",
+      "type": "short",
+      "answer": "3.05"
+     },
+     {
+      "number": "2",
+      "text": "A book costs ₹45.50. You pay ₹50. How much change do you get?",
+      "type": "short",
+      "answer": "₹4.50"
+     }
+    ]
+   },
+   {
+    "heading": "Symmetry and turns",
+    "page": 10,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two things in class with a right angle.",
+      "type": "short",
+      "answer": "For example: a book and the door."
+     },
+     {
+      "number": "2",
+      "text": "The minute hand goes from 12 to 6. What turn is it?",
+      "type": "short",
+      "answer": "A half turn, 180 degrees."
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Parts of a whole",
+    "page": 2,
+    "problem": "A roti is cut into 4 equal parts. Sam eats 3. What fraction is eaten and what is left?",
+    "steps": [
+     "Count all the parts: 4 parts, so the bottom number is 4",
+     "Count the parts eaten: 3/4",
+     "Take it from the whole: 4/4 - 3/4 = 1/4"
+    ],
+    "answer": "3/4 is eaten and 1/4 is left"
+   },
+   {
+    "title": "Equal fractions",
+    "page": 4,
+    "problem": "Is 2/4 the same as 1/2?",
+    "steps": [
+     "Draw a bar with 2 parts and colour 1: 1/2",
+     "Draw a bar of the same size with 4 parts and colour 2: 2/4",
+     "The coloured parts have the same length: 1/2 = 2/4"
+    ],
+    "answer": "Yes, they are equal"
+   },
+   {
+    "title": "Tenths, hundredths and money",
+    "page": 6,
+    "problem": "A pen costs ₹7.50 and an eraser ₹3.25. What is the cost of both?",
+    "steps": [
+     "Add the paise: 50 + 25 = 75 paise",
+     "Add the rupees: 7 + 3 = 10 rupees"
+    ],
+    "answer": "₹10.75"
+   },
+   {
+    "title": "Symmetry and turns",
+    "page": 8,
+    "problem": "You face north and make a quarter turn to the right. Then you make a half turn. Where do you look?",
+    "steps": [
+     "Quarter turn right from north: east",
+     "Half turn from east: west"
+    ],
+    "answer": "You look west"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Can a fraction be more than 1?",
+    "answer": "Yes. 5/4 is one whole and one quarter."
+   },
+   {
+    "question": "Do we use decimals outside money?",
+    "answer": "Yes, for length, mass, time in races and much more."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Fractions, Symmetry and Turns”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3sc01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "Plants, Animals and Me",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Living and non-living things",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A river moves. Why is it not a living thing?",
+      "type": "short",
+      "answer": "It does not eat, breathe, feel or have young ones. It moves because water flows downhill."
+     },
+     {
+      "number": "2",
+      "text": "Write three things that you and a puppy both do.",
+      "type": "short",
+      "answer": "For example: grow, breathe, eat, sleep and feel."
+     }
+    ]
+   },
+   {
+    "heading": "Parts of a plant",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which part of the plant do we eat: carrot, spinach, mango?",
+      "type": "short",
+      "answer": "Carrot: root. Spinach: leaf. Mango: fruit."
+     },
+     {
+      "number": "2",
+      "text": "Why are many flowers bright and sweet smelling?",
+      "type": "short",
+      "answer": "To bring bees and butterflies, which help the plant make seeds."
+     }
+    ]
+   },
+   {
+    "heading": "Groups of animals",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why does a duck have webbed feet?",
+      "type": "short",
+      "answer": "They push the water like paddles, so it swims well."
+     },
+     {
+      "number": "2",
+      "text": "Is a spider an insect? How do you know?",
+      "type": "short",
+      "answer": "No. It has eight legs, and insects have six."
+     }
+    ]
+   },
+   {
+    "heading": "My body and its organs",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why does your heart beat faster when you run?",
+      "type": "short",
+      "answer": "Your muscles need more oxygen and food, so the heart sends blood faster."
+     },
+     {
+      "number": "2",
+      "text": "Which two senses help you know that popcorn is ready before you see it?",
+      "type": "short",
+      "answer": "Hearing and smell"
+     }
+    ]
+   },
+   {
+    "heading": "Food chains",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What may happen if all the frogs leave a pond?",
+      "type": "short",
+      "answer": "There will be more insects, and the snakes will have less food."
+     },
+     {
+      "number": "2",
+      "text": "Write a food chain with three links from a garden.",
+      "type": "short",
+      "answer": "For example: leaf, caterpillar, bird"
+     }
+    ]
+   },
+   {
+    "heading": "Life of a butterfly and a bean plant",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How is a chick's start in life different from a puppy's?",
+      "type": "short",
+      "answer": "A chick hatches from an egg. A puppy is born from its mother."
+     },
+     {
+      "number": "2",
+      "text": "Why does a caterpillar eat so much?",
+      "type": "short",
+      "answer": "It needs to grow and store food before it becomes a pupa."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Do plants breathe?",
+    "answer": "Yes. Plants take in and give out gases through tiny holes in their leaves."
+   },
+   {
+    "question": "Are mushrooms plants?",
+    "answer": "No. They cannot make their own food. They belong to a group called fungi."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Plants, Animals and Me”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3sc02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Science",
+  "chapterNo": 2,
+  "chapterTitle": "Materials around Us",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Solids, liquids and gases",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Sort: ice, juice, steam, stone, oil.",
+      "type": "short",
+      "answer": "Solid: ice, stone. Liquid: juice, oil. Gas: steam."
+     },
+     {
+      "number": "2",
+      "text": "How can you show that air takes up space?",
+      "type": "short",
+      "answer": "For example, blow into a balloon or a bag. It gets bigger."
+     }
+    ]
+   },
+   {
+    "heading": "What materials are good for",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why are cooking pot handles made of plastic or wood?",
+      "type": "short",
+      "answer": "Heat does not pass through them quickly, so our hands stay safe."
+     },
+     {
+      "number": "2",
+      "text": "What would go wrong with an umbrella made of paper?",
+      "type": "short",
+      "answer": "It would soak up the rain and tear."
+     }
+    ]
+   },
+   {
+    "heading": "Melting, freezing and boiling",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Drops form on the outside of a cold glass. Where do they come from?",
+      "type": "short",
+      "answer": "From water gas in the air, which cools and becomes liquid."
+     },
+     {
+      "number": "2",
+      "text": "Can a fried egg become raw again? What kind of change is it?",
+      "type": "short",
+      "answer": "No. It is a change that cannot be turned back."
+     }
+    ]
+   },
+   {
+    "heading": "Mixing and separating",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Is a fruit salad a mixture? Why?",
+      "type": "short",
+      "answer": "Yes. The fruits are together, and you can still see them and pick them out."
+     },
+     {
+      "number": "2",
+      "text": "How would you clean muddy water?",
+      "type": "short",
+      "answer": "Let the mud settle, then pour the water through a filter. It is still not safe to drink until it is boiled or treated."
+     }
+    ]
+   },
+   {
+    "heading": "Reduce, reuse, recycle",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Give two uses for an old newspaper.",
+      "type": "short",
+      "answer": "For example: wrap a gift, cover books or make a paper bag."
+     },
+     {
+      "number": "2",
+      "text": "Why should we not throw plastic in a river?",
+      "type": "short",
+      "answer": "Fish and other animals may eat it or get stuck, and it does not rot."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can water be all three states?",
+    "answer": "Yes. Ice is solid, water is liquid and water vapour is a gas."
+   },
+   {
+    "question": "Why does a metal spoon feel colder than a wooden one?",
+    "answer": "Metal takes heat away from your hand faster, so it feels cold."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Materials around Us”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3sc03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Science",
+  "chapterNo": 3,
+  "chapterTitle": "Pushes, Pulls and Energy",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Pushes and pulls",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Is kicking a football a push or a pull?",
+      "type": "short",
+      "answer": "A push"
+     },
+     {
+      "number": "2",
+      "text": "Why do we slip on a wet floor?",
+      "type": "short",
+      "answer": "Water makes friction less, so our feet cannot grip."
+     }
+    ]
+   },
+   {
+    "heading": "Fast and slow",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two things that move round and round.",
+      "type": "short",
+      "answer": "For example a wheel, a fan or the hands of a clock."
+     },
+     {
+      "number": "2",
+      "text": "What makes a rolling ball stop in the end?",
+      "type": "short",
+      "answer": "Friction with the ground and the air"
+     }
+    ]
+   },
+   {
+    "heading": "Light, heat, sound and more",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name three things at home that use electricity.",
+      "type": "short",
+      "answer": "For example a fan, a fridge and a light."
+     },
+     {
+      "number": "2",
+      "text": "How is a shadow made?",
+      "type": "short",
+      "answer": "Something blocks the light, so a dark shape falls behind it."
+     }
+    ]
+   },
+   {
+    "heading": "How energy moves",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why does ice in your hand melt?",
+      "type": "short",
+      "answer": "Heat from your warm hand moves into the ice."
+     },
+     {
+      "number": "2",
+      "text": "What energy changes happen when you switch on a TV?",
+      "type": "short",
+      "answer": "Electrical energy becomes light, sound and some heat."
+     }
+    ]
+   },
+   {
+    "heading": "Ramps, wheels and levers",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Why do hospitals have ramps?",
+      "type": "short",
+      "answer": "It is easier to push wheelchairs and beds up a slope than to lift them up steps."
+     },
+     {
+      "number": "2",
+      "text": "Which simple machine is a jar lid?",
+      "type": "short",
+      "answer": "A screw"
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Fast and slow",
+    "page": 5,
+    "problem": "Asha walks 60 metres in 1 minute. Bina walks 45 metres in 1 minute. Who is faster, and by how much?",
+    "steps": [
+     "The time is the same, so compare the distance: 60 and 45",
+     "Find the difference: 60 - 45 = 15"
+    ],
+    "answer": "Asha, by 15 metres each minute"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Does the Moon make its own light?",
+    "answer": "No. We see it because sunlight bounces off it."
+   },
+   {
+    "question": "What is a battery?",
+    "answer": "A small store of energy. It gives electricity to toys, torches and clocks."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Pushes, Pulls and Energy”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3sc04.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Science",
+  "chapterNo": 4,
+  "chapterTitle": "Our Earth and Sky",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Land, water and layers",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "It is noon in India. What is it like on the other side of the Earth?",
+      "type": "short",
+      "answer": "It is night there."
+     },
+     {
+      "number": "2",
+      "text": "What is soil made of?",
+      "type": "short",
+      "answer": "Tiny bits of rock, rotted plants and animals, water and air"
+     }
+    ]
+   },
+   {
+    "heading": "The Sun and eight planets",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which two planets are next to the Earth?",
+      "type": "short",
+      "answer": "Venus and Mars"
+     },
+     {
+      "number": "2",
+      "text": "Why does the Moon seem to change its shape?",
+      "type": "short",
+      "answer": "We see different parts of its bright side as it goes around the Earth."
+     }
+    ]
+   },
+   {
+    "heading": "Weather tools and the water cycle",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What happens to a puddle on a sunny day?",
+      "type": "short",
+      "answer": "The water evaporates and goes into the air."
+     },
+     {
+      "number": "2",
+      "text": "What clothes suit a cold climate? Why?",
+      "type": "short",
+      "answer": "Thick woollen clothes, because they keep our body heat in."
+     }
+    ]
+   },
+   {
+    "heading": "Gifts of nature",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name one thing made from each: tree, clay, iron.",
+      "type": "short",
+      "answer": "For example paper, a pot and a nail."
+     },
+     {
+      "number": "2",
+      "text": "Why is electricity from wind better for the air than electricity from coal?",
+      "type": "short",
+      "answer": "Wind makes no smoke, but burning coal does."
+     }
+    ]
+   },
+   {
+    "heading": "How places change",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What can happen to birds when a forest is cut?",
+      "type": "short",
+      "answer": "They lose their homes and food and must move away or die."
+     },
+     {
+      "number": "2",
+      "text": "Write two things your class can do for the environment.",
+      "type": "short",
+      "answer": "For example: plant trees, make less waste, switch off lights and fans."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is there air on the Moon?",
+    "answer": "No air that we could breathe. Astronauts must carry their own."
+   },
+   {
+    "question": "Why is the sea salty?",
+    "answer": "Rivers carry tiny bits of salt from rocks into the sea. Over a very long time it became salty."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Our Earth and Sky”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3sc05.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Science",
+  "chapterNo": 5,
+  "chapterTitle": "Be a Scientist",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Looking closely",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write two observations about a burning candle seen from far.",
+      "type": "short",
+      "answer": "For example: the flame is yellow; the wax is melting."
+     },
+     {
+      "number": "2",
+      "text": "You see small footprints in the mud. What is the observation and what is your guess?",
+      "type": "short",
+      "answer": "Observation: there are small prints in the mud. Guess: a cat walked here."
+     }
+    ]
+   },
+   {
+    "heading": "A smart guess",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Finish it: If I add sugar to warm water and to cold water, then ... because ...",
+      "type": "short",
+      "answer": "For example: it will dissolve faster in the warm water, because heat helps it to dissolve."
+     },
+     {
+      "number": "2",
+      "text": "Turn this into a question you can test: \"Paper planes fly.\"",
+      "type": "short",
+      "answer": "For example: Does a plane with wider wings fly farther?"
+     }
+    ]
+   },
+   {
+    "heading": "Doing an experiment",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You roll two cars down two different ramps to see which car is faster. Is it fair?",
+      "type": "short",
+      "answer": "No. The ramps are different, so use the same ramp for both."
+     },
+     {
+      "number": "2",
+      "text": "List three safety rules for an experiment.",
+      "type": "short",
+      "answer": "For example: work with an adult, do not taste things, wash your hands."
+     }
+    ]
+   },
+   {
+    "heading": "Writing results in a table",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make headings for a table about how far three paper planes fly.",
+      "type": "short",
+      "answer": "For example: Plane, First throw (m), Second throw (m), Third throw (m)"
+     },
+     {
+      "number": "2",
+      "text": "One result is very different from the rest. What should you do?",
+      "type": "short",
+      "answer": "Check it and do the test again. Do not just rub it out."
+     }
+    ]
+   },
+   {
+    "heading": "What did I find out?",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "The towel from shop A soaked up 20 ml and the one from shop B 35 ml. Write a conclusion.",
+      "type": "short",
+      "answer": "Towel B soaks up more water. It held 15 ml more than towel A."
+     },
+     {
+      "number": "2",
+      "text": "Why do scientists share their results?",
+      "type": "short",
+      "answer": "So that others can learn, check and test them again."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Do scientists always get it right?",
+    "answer": "No. They test, find mistakes and try again. That is how science gets better."
+   },
+   {
+    "question": "What is the difference between an observation and a conclusion?",
+    "answer": "An observation is what you notice. A conclusion is what you say after thinking about all your data."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Be a Scientist”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ss01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Social Studies",
+  "chapterNo": 1,
+  "chapterTitle": "Making, Selling and Buying",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "From wheat to bread",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two goods and two services in your area.",
+      "type": "short",
+      "answer": "For example: goods: vegetables, books. Services: doctor, bus driver."
+     },
+     {
+      "number": "2",
+      "text": "What may happen to bread if there is no rain for the wheat?",
+      "type": "short",
+      "answer": "There will be less wheat, so there is less bread and it may cost more."
+     }
+    ]
+   },
+   {
+    "heading": "Moving goods to shops",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What happens in shops when a flood closes the roads?",
+      "type": "short",
+      "answer": "Trucks cannot come, so some things run out."
+     },
+     {
+      "number": "2",
+      "text": "Put in order: shop, farm, market, your home (for a tomato).",
+      "type": "short",
+      "answer": "Farm, market, shop, home"
+     }
+    ]
+   },
+   {
+    "heading": "Needs and wants",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Are you a consumer when you ride on a bus? Why?",
+      "type": "short",
+      "answer": "Yes, because you use a service."
+     },
+     {
+      "number": "2",
+      "text": "Give two ways to use fewer things.",
+      "type": "short",
+      "answer": "For example: share books, repair a toy, carry your own bag."
+     }
+    ]
+   },
+   {
+    "heading": "Buying from near and far",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You have three pencils and want an eraser. How can you barter fairly?",
+      "type": "short",
+      "answer": "For example: give one or two pencils for an eraser if the other person agrees."
+     },
+     {
+      "number": "2",
+      "text": "Why was barter hard?",
+      "type": "short",
+      "answer": "You had to find someone who had what you want and who wanted what you had."
+     }
+    ]
+   },
+   {
+    "heading": "Earning, saving and spending",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name three jobs and say how each helps people.",
+      "type": "short",
+      "answer": "For example: a nurse cares for the sick, a farmer grows food, a cleaner keeps places healthy."
+     },
+     {
+      "number": "2",
+      "text": "Why is it good to save a part of your money?",
+      "type": "short",
+      "answer": "You can use it for something bigger or when you suddenly need it."
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Earning, saving and spending",
+    "page": 11,
+    "problem": "Meena saves ₹20 every week for a ₹160 ball. How many weeks must she save?",
+    "steps": [
+     "Divide the price by the saving: 160 ÷ 20 = 8"
+    ],
+    "answer": "8 weeks"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Is a teacher a producer?",
+    "answer": "A teacher does not make goods but gives a service, which is also important work."
+   },
+   {
+    "question": "Can children be consumers?",
+    "answer": "Yes. You use food, books, clothes and services such as schools."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Making, Selling and Buying”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ss02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Social Studies",
+  "chapterNo": 2,
+  "chapterTitle": "Family and Community",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Families are different",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write two things that your family does together.",
+      "type": "short",
+      "answer": "For example: we eat dinner and visit the temple, church, mosque or park."
+     },
+     {
+      "number": "2",
+      "text": "Why are grandparents important for learning about the past?",
+      "type": "short",
+      "answer": "They remember how life was and can tell us."
+     }
+    ]
+   },
+   {
+    "heading": "People who help us",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name three communities that you belong to.",
+      "type": "short",
+      "answer": "For example: my class, my street and my dance group."
+     },
+     {
+      "number": "2",
+      "text": "What would happen if waste workers did not come for two weeks?",
+      "type": "short",
+      "answer": "Rubbish would pile up, smell bad and make people ill."
+     }
+    ]
+   },
+   {
+    "heading": "Food, clothes and festivals",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write \"hello\" in three languages.",
+      "type": "short",
+      "answer": "For example: Namaste (Hindi), Hola (Spanish), Bonjour (French)"
+     },
+     {
+      "number": "2",
+      "text": "Describe a festival you know: when, what food, what people do.",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Groups I belong to",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is your role in one group?",
+      "type": "short",
+      "answer": "Your own answer, for example: I keep the score in our team."
+     },
+     {
+      "number": "2",
+      "text": "Why do clubs have rules?",
+      "type": "short",
+      "answer": "So that it is fair and everyone knows what to do."
+     }
+    ]
+   },
+   {
+    "heading": "Leaders and rules",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What would you change in your school if you were a leader? Give a reason.",
+      "type": "short",
+      "answer": "Your own answer with a reason."
+     },
+     {
+      "number": "2",
+      "text": "At what age can people vote in India?",
+      "type": "short",
+      "answer": "At 18 years"
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can a person belong to more than one culture?",
+    "answer": "Yes. Many children speak two languages and keep customs from both sides of the family."
+   },
+   {
+    "question": "Who makes the rules at home?",
+    "answer": "Usually the grown-ups, but families can talk about them together."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Family and Community”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ss03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Social Studies",
+  "chapterNo": 3,
+  "chapterTitle": "Then and Now",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "What changed and what stayed",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Put in order from old to new: television, painting on cave walls, printed book.",
+      "type": "short",
+      "answer": "Cave painting, printed book, television"
+     },
+     {
+      "number": "2",
+      "text": "Name one change in your life since you were four and one thing that is the same.",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Why people move",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You must move and can take only five things. Which do you take, and why?",
+      "type": "short",
+      "answer": "Your own answer with reasons."
+     },
+     {
+      "number": "2",
+      "text": "Write one push reason and one pull reason.",
+      "type": "short",
+      "answer": "For example: push: the well is dry; pull: a hospital is near."
+     }
+    ]
+   },
+   {
+    "heading": "Villages, towns and cities",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name a city in India that stands on a river, and the river.",
+      "type": "short",
+      "answer": "For example: Delhi on the Yamuna, Kolkata on the Hooghly, Varanasi on the Ganga."
+     },
+     {
+      "number": "2",
+      "text": "Give one good and one hard thing about living in a big city.",
+      "type": "short",
+      "answer": "For example: good: many hospitals; hard: much traffic."
+     }
+    ]
+   },
+   {
+    "heading": "Making life better",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How does electricity change life in a village?",
+      "type": "short",
+      "answer": "For example: children can read at night and pumps can bring water."
+     },
+     {
+      "number": "2",
+      "text": "Name one good and one bad effect of a new factory.",
+      "type": "short",
+      "answer": "For example: good: jobs; bad: smoke or dirty water."
+     }
+    ]
+   },
+   {
+    "heading": "Clues from the past",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What could people in 500 years learn from your lunch box?",
+      "type": "short",
+      "answer": "For example: what we ate and what materials we used."
+     },
+     {
+      "number": "2",
+      "text": "Name one invention and the problem it solved.",
+      "type": "short",
+      "answer": "For example: the umbrella keeps us dry."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How do we know what happened before there was writing?",
+    "answer": "We study bones, tools, paintings and old buildings."
+   },
+   {
+    "question": "Do people still migrate today?",
+    "answer": "Yes. Millions of people move each year for work, study, family or safety."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Then and Now”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ss04.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Social Studies",
+  "chapterNo": 4,
+  "chapterTitle": "Caring for the Earth",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Things we use from the Earth",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Where does the glass in a window come from?",
+      "type": "short",
+      "answer": "From sand that is melted at a very high heat"
+     },
+     {
+      "number": "2",
+      "text": "List three resources used to make your breakfast.",
+      "type": "short",
+      "answer": "For example: soil and water for wheat, gas for heat, metal for the pan."
+     }
+    ]
+   },
+   {
+    "heading": "The world around me",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How is life on a coast different from life in a desert?",
+      "type": "short",
+      "answer": "For example: on the coast people fish and have wet air; in the desert water is rare and days are very hot."
+     },
+     {
+      "number": "2",
+      "text": "Name one way your school changed the natural land.",
+      "type": "short",
+      "answer": "For example: trees were cut or planted, or ground was covered with cement."
+     }
+    ]
+   },
+   {
+    "heading": "Saving for tomorrow",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a promise for this week that helps the Earth.",
+      "type": "short",
+      "answer": "For example: I will turn off the fan when I leave the room."
+     },
+     {
+      "number": "2",
+      "text": "Why is it not enough if only one person saves water?",
+      "type": "short",
+      "answer": "One person helps a little. When many people do it, a lot is saved."
+     }
+    ]
+   },
+   {
+    "heading": "How land is used",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Your town has one empty field. Give two ideas for it and choose one with a reason.",
+      "type": "short",
+      "answer": "Your own answer, for example a park, because children have no place to play."
+     },
+     {
+      "number": "2",
+      "text": "Why are cities greener and cooler when they have trees?",
+      "type": "short",
+      "answer": "Trees give shade and water vapour that cools the air."
+     }
+    ]
+   },
+   {
+    "heading": "Protecting nature and old places",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name a national park in India and an animal that lives there.",
+      "type": "short",
+      "answer": "For example: Kaziranga, the one-horned rhino; Gir, the lion."
+     },
+     {
+      "number": "2",
+      "text": "Why should we protect an old fort?",
+      "type": "short",
+      "answer": "It tells us about the past and cannot be built again as it was."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is all building bad for the Earth?",
+    "answer": "No. People need homes and hospitals. We must choose good places and careful ways to build."
+   },
+   {
+    "question": "What can children do for conservation?",
+    "answer": "Save water and paper, plant trees, keep parks clean and tell others."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Caring for the Earth”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ss05.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Social Studies",
+  "chapterNo": 5,
+  "chapterTitle": "Fair and Kind",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Rights of every child",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "A child must work all day in a shop and cannot go to school. Which rights are not given?",
+      "type": "short",
+      "answer": "The rights to learn, to play and to be safe from hard work"
+     },
+     {
+      "number": "2",
+      "text": "Write one right and the responsibility that goes with it.",
+      "type": "short",
+      "answer": "For example: right to clean water; responsibility not to waste it."
+     }
+    ]
+   },
+   {
+    "heading": "Being a good citizen",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What are the three colours of India's flag from top to bottom?",
+      "type": "short",
+      "answer": "Saffron, white and green, with a blue wheel in the white part"
+     },
+     {
+      "number": "2",
+      "text": "How can you be a good citizen of the world?",
+      "type": "short",
+      "answer": "For example: learn about other countries, use less plastic and help people in need."
+     }
+    ]
+   },
+   {
+    "heading": "Rules that keep us safe",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What could happen on roads without any laws?",
+      "type": "short",
+      "answer": "Cars would crash, and people would not be safe."
+     },
+     {
+      "number": "2",
+      "text": "Write one rule for your class and the reason for it.",
+      "type": "short",
+      "answer": "For example: walk in the corridor, so that nobody falls."
+     }
+    ]
+   },
+   {
+    "heading": "Being fair",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You broke a friend's ruler by mistake. What is a just thing to do?",
+      "type": "short",
+      "answer": "Say sorry and fix it or give another one."
+     },
+     {
+      "number": "2",
+      "text": "Tell about a time when something was not fair. How could it be made fair?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Choosing our leaders",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "24 children vote. Game A gets 9 votes, game B 11 and game C 4. Which wins?",
+      "type": "short",
+      "answer": "Game B. 9 + 11 + 4 = 24."
+     },
+     {
+      "number": "2",
+      "text": "Your game did not win. What do you do?",
+      "type": "short",
+      "answer": "Accept it, play along and try again next time."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What is the difference between a right and a rule?",
+    "answer": "A right is something you should have. A rule tells you what to do."
+   },
+   {
+    "question": "Can children take part in a democracy?",
+    "answer": "Yes. They can vote in class, join a school council and tell leaders their ideas."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Fair and Kind”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ar01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Arts",
+  "chapterNo": 1,
+  "chapterTitle": "Draw, Paint and Make",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Lines and shapes",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which shapes would you use to draw a bus?",
+      "type": "short",
+      "answer": "For example: a rectangle for the body, small rectangles for windows and circles for wheels."
+     },
+     {
+      "number": "2",
+      "text": "Draw your shoe. Which kinds of lines did you use?",
+      "type": "short",
+      "answer": "Your own drawing, for example curved lines for the sole and zigzag lines for the laces."
+     }
+    ]
+   },
+   {
+    "heading": "Mixing colours",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which colours would you choose for a stormy sea? Why?",
+      "type": "short",
+      "answer": "For example: dark blue, grey and white, because they feel cold and wild."
+     },
+     {
+      "number": "2",
+      "text": "Name one kind of folk painting from India.",
+      "type": "short",
+      "answer": "For example: Warli from Maharashtra, Madhubani from Bihar or Gond from Madhya Pradesh."
+     }
+    ]
+   },
+   {
+    "heading": "Making a clay elephant",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two materials for a sculpture.",
+      "type": "short",
+      "answer": "For example: clay, wood, stone, wire or paper."
+     },
+     {
+      "number": "2",
+      "text": "Why must a tall sculpture have a wide bottom?",
+      "type": "short",
+      "answer": "So that it does not fall over."
+     }
+    ]
+   },
+   {
+    "heading": "Leaf and potato prints",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which side of a leaf gives a better print? Why?",
+      "type": "short",
+      "answer": "The back, because the veins stick out more."
+     },
+     {
+      "number": "2",
+      "text": "Which printed things do you see today? Name two.",
+      "type": "short",
+      "answer": "For example: books, T-shirts, stamps."
+     }
+    ]
+   },
+   {
+    "heading": "Looking at art",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Say one thing you like about a friend's picture and why.",
+      "type": "short",
+      "answer": "For example: I like the big waves, because they look as if they move."
+     },
+     {
+      "number": "2",
+      "text": "Give a new title to a picture you know.",
+      "type": "short",
+      "answer": "Your own answer with a reason."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "I cannot draw well. What can I do?",
+    "answer": "Draw a little each day and look closely. Artists make many tries."
+   },
+   {
+    "question": "Can art be made without paint?",
+    "answer": "Yes. Paper, leaves, cloth, light and even sand can be used."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Draw, Paint and Make”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ar02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Arts",
+  "chapterNo": 2,
+  "chapterTitle": "Sing, Clap and Play",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Using my voice",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is a round?",
+      "type": "short",
+      "answer": "A song where groups begin one after the other and sing the same tune."
+     },
+     {
+      "number": "2",
+      "text": "Name a song for a happy time and one for a calm time.",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Families of instruments",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which family does a guitar belong to?",
+      "type": "short",
+      "answer": "The string family. You pluck it."
+     },
+     {
+      "number": "2",
+      "text": "Make a shaker. What will you put in, and how does the sound change with less inside?",
+      "type": "short",
+      "answer": "For example: rice in a bottle. Less rice gives a lighter sound."
+     }
+    ]
+   },
+   {
+    "heading": "Beat and rhythm",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Clap your full name. How many beats does it have?",
+      "type": "short",
+      "answer": "Your own answer. Count one clap for each part of the name."
+     },
+     {
+      "number": "2",
+      "text": "Find the beat of a song you like. Is it fast or slow?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "High and low notes",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Make a tune with only three notes: Sa, Re, Ga. Write the order.",
+      "type": "short",
+      "answer": "For example: Sa Re Ga Ga Re Sa Re Sa"
+     },
+     {
+      "number": "2",
+      "text": "How would you make a sad tune sound happy?",
+      "type": "short",
+      "answer": "For example: sing it faster and lighter."
+     }
+    ]
+   },
+   {
+    "heading": "Listening to music",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which music would you choose for rain? Say why.",
+      "type": "short",
+      "answer": "For example: soft, quick taps, because they sound like drops."
+     },
+     {
+      "number": "2",
+      "text": "Name two Indian instruments and the sound they make.",
+      "type": "short",
+      "answer": "For example: tabla: short, deep beats; bansuri: soft, breathy notes."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Do I need to read notes to make music?",
+    "answer": "No. Many great musicians learn by listening. Reading notes helps you play new pieces."
+   },
+   {
+    "question": "Why do I sound different in a recording?",
+    "answer": "You usually hear your voice also through the bones of your head."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Sing, Clap and Play”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ar03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Arts",
+  "chapterNo": 3,
+  "chapterTitle": "Moving to Music",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Ways to move",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Show how these move: a snake, popcorn, a falling leaf. Which is the fastest?",
+      "type": "short",
+      "answer": "Popcorn, because it jumps up suddenly."
+     },
+     {
+      "number": "2",
+      "text": "Name two movements that travel and two that stay on the spot.",
+      "type": "short",
+      "answer": "For example: skip, slide; twist, stretch."
+     }
+    ]
+   },
+   {
+    "heading": "Making a short dance",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write three moves for a dance about rain.",
+      "type": "short",
+      "answer": "For example: tap fingers in the air, spin with open arms, jump in a puddle."
+     },
+     {
+      "number": "2",
+      "text": "How can you change one move to make it new?",
+      "type": "short",
+      "answer": "For example: do it slower, bigger or in another direction."
+     }
+    ]
+   },
+   {
+    "heading": "Dances of festivals",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name a dance from your state or country. When do people do it?",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "Why should we ask about the meaning of a dance?",
+      "type": "short",
+      "answer": "To show respect and understand it."
+     }
+    ]
+   },
+   {
+    "heading": "Feelings in dance",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How would you dance \"I have lost my ball\" and \"I found it\"?",
+      "type": "short",
+      "answer": "For example: slow, looking down; then a jump and a spin."
+     },
+     {
+      "number": "2",
+      "text": "Use your two hands to show a bird that flies away. Describe it.",
+      "type": "short",
+      "answer": "For example: thumbs crossed, fingers moving like wings, going up."
+     }
+    ]
+   },
+   {
+    "heading": "Watching a dance",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Give a star and a wish to a dance you saw.",
+      "type": "short",
+      "answer": "For example: Star: you were all together. Wish: look up more."
+     },
+     {
+      "number": "2",
+      "text": "How are Bhangra and ballet different? Name one thing.",
+      "type": "short",
+      "answer": "For example: Bhangra has strong jumps to a drum; ballet has light steps on the toes."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What if I forget a step?",
+    "answer": "Keep moving with the beat and join in again. Most people will not notice."
+   },
+   {
+    "question": "Do boys dance too?",
+    "answer": "Yes. Dance is for everyone."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Moving to Music”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ar04.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Arts",
+  "chapterNo": 4,
+  "chapterTitle": "Pretend and Perform",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Becoming someone else",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You play a doctor. What are your first words to a scared child?",
+      "type": "short",
+      "answer": "For example: \"Hello! I am Dr Rao. Shall we listen to your teddy first?\""
+     },
+     {
+      "number": "2",
+      "text": "Which role would you find hard? Why?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Telling a story well",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which sounds can you make for a story about a storm?",
+      "type": "short",
+      "answer": "For example: rub your hands for rain, clap for thunder, blow for wind."
+     },
+     {
+      "number": "2",
+      "text": "Tell the story of the thirsty crow in four sentences.",
+      "type": "short",
+      "answer": "A crow was thirsty and found a pot with a little water. It could not reach it. It dropped in stones. The water came up and it drank."
+     }
+    ]
+   },
+   {
+    "heading": "On the stage",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write three props for a play about a market.",
+      "type": "short",
+      "answer": "For example: a basket, coins and vegetables."
+     },
+     {
+      "number": "2",
+      "text": "Why do actors practise so many times?",
+      "type": "short",
+      "answer": "So that they know their lines and moves and feel safe."
+     }
+    ]
+   },
+   {
+    "heading": "People of the theatre",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which job in the theatre would you like? Why?",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "How can you show night on the stage without lights?",
+      "type": "short",
+      "answer": "For example: yawn, use a blanket, hang up a paper moon, make cricket sounds."
+     }
+    ]
+   },
+   {
+    "heading": "Talking about a play",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What would you change in a play or film you saw? Why?",
+      "type": "short",
+      "answer": "Your own answer with a reason."
+     },
+     {
+      "number": "2",
+      "text": "Which character would you like as a friend?",
+      "type": "short",
+      "answer": "Your own answer with a reason."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "I am afraid to act in front of others. What helps?",
+    "answer": "Start with a small group or a puppet. Breathe slowly. It gets easier each time."
+   },
+   {
+    "question": "Is drama the same as lying?",
+    "answer": "No. Everyone knows that it is a game of \"as if\"."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Pretend and Perform”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3pe01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Physical Education",
+  "chapterNo": 1,
+  "chapterTitle": "A Healthy Me",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "What my body needs",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name three ways to move without a sports ground.",
+      "type": "short",
+      "answer": "For example: dance, climb stairs, skip with a rope."
+     },
+     {
+      "number": "2",
+      "text": "What happens to your work at school when you sleep too little?",
+      "type": "short",
+      "answer": "You feel tired and find it hard to think."
+     }
+    ]
+   },
+   {
+    "heading": "A happy mind",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name two people you can talk to when you feel bad.",
+      "type": "short",
+      "answer": "Your own answer, for example my aunt and my teacher."
+     },
+     {
+      "number": "2",
+      "text": "What makes you feel calm?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Naming my feelings",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Finish the sentence: \"I feel proud when ...\"",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "How can you tell that a friend is sad when they do not say it?",
+      "type": "short",
+      "answer": "For example: they look down, are very quiet or do not want to play."
+     }
+    ]
+   },
+   {
+    "heading": "Good habits every day",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Put the steps in order: rinse, rub with soap, dry, wet your hands.",
+      "type": "short",
+      "answer": "Wet, rub with soap, rinse, dry"
+     },
+     {
+      "number": "2",
+      "text": "Which new habit will you start? When will you do it each day?",
+      "type": "short",
+      "answer": "Your own answer with a time."
+     }
+    ]
+   },
+   {
+    "heading": "Taking care of myself",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What do you need in your bag for a sports day?",
+      "type": "short",
+      "answer": "For example: a water bottle, a hat, sports shoes and a snack."
+     },
+     {
+      "number": "2",
+      "text": "Name something you do by yourself now that you could not do two years ago.",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Can I play when I have a fever?",
+    "answer": "No. Rest, drink and wait until you are well."
+   },
+   {
+    "question": "Are sweets always bad?",
+    "answer": "A sweet now and then is fine. Every day is too much."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “A Healthy Me”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3pe02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Physical Education",
+  "chapterNo": 2,
+  "chapterTitle": "Games and Movement",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Throwing and catching",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name the skills that you need for cricket.",
+      "type": "short",
+      "answer": "For example: throwing, catching, running and hitting."
+     },
+     {
+      "number": "2",
+      "text": "How can you make catching easier for a beginner?",
+      "type": "short",
+      "answer": "Use a bigger, softer ball and stand closer."
+     }
+    ]
+   },
+   {
+    "heading": "Playing by the rules",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How do you win and lose well?",
+      "type": "short",
+      "answer": "Winning: do not show off. Losing: say \"well played\" and try again."
+     },
+     {
+      "number": "2",
+      "text": "Name a sport from India and one rule of it.",
+      "type": "short",
+      "answer": "For example: kabaddi: the raider must say \"kabaddi\" without taking a new breath."
+     }
+    ]
+   },
+   {
+    "heading": "Getting fit",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name one activity for each: stamina, strength, flexibility.",
+      "type": "short",
+      "answer": "For example: running, climbing, stretching"
+     },
+     {
+      "number": "2",
+      "text": "Your friend can do only five squats. What do you say?",
+      "type": "short",
+      "answer": "For example: \"Good start! Let's try six next week.\""
+     }
+    ]
+   },
+   {
+    "heading": "Good team play",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Invent a game where all win or lose together.",
+      "type": "short",
+      "answer": "For example: get the whole team across a \"river\" on three mats."
+     },
+     {
+      "number": "2",
+      "text": "What is your best skill for a team?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "A healthy plate",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Plan a healthy snack with two food groups.",
+      "type": "short",
+      "answer": "For example: curd with banana, or roasted chana with carrot."
+     },
+     {
+      "number": "2",
+      "text": "What can you do for one hour without a screen?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Getting fit",
+    "page": 7,
+    "problem": "You do 12 jumps on Monday and 3 more each day. How many do you do on Thursday?",
+    "steps": [
+     "Count the days after Monday: Tuesday, Wednesday, Thursday = 3",
+     "Find the extra jumps: 3 × 3 = 9",
+     "Add: 12 + 9 = 21"
+    ],
+    "answer": "21 jumps"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Do I have to be good at sport to be healthy?",
+    "answer": "No. Walking, dancing and playing also count."
+   },
+   {
+    "question": "Why do we drink water before we feel very thirsty?",
+    "answer": "When you move a lot or it is hot, the body loses water through sweat."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Games and Movement”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3pe03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Physical Education",
+  "chapterNo": 3,
+  "chapterTitle": "Getting Along with Others",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Sharing a message",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Change it into a kind message: \"Move! You are in my way!\"",
+      "type": "short",
+      "answer": "For example: \"Excuse me, may I pass, please?\""
+     },
+     {
+      "number": "2",
+      "text": "How can you talk with a friend who does not hear well?",
+      "type": "short",
+      "answer": "For example: face them, speak clearly, use signs or write."
+     }
+    ]
+   },
+   {
+    "heading": "Working together",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name a job at home that is easier with two people.",
+      "type": "short",
+      "answer": "For example: folding a big sheet."
+     },
+     {
+      "number": "2",
+      "text": "What can you say to a child who does not join in?",
+      "type": "short",
+      "answer": "For example: \"Would you like to choose the colours?\""
+     }
+    ]
+   },
+   {
+    "heading": "Solving a quarrel",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Two friends want to play different games. Give two ideas.",
+      "type": "short",
+      "answer": "For example: play each for ten minutes, or join the two games."
+     },
+     {
+      "number": "2",
+      "text": "When should you get a grown-up?",
+      "type": "short",
+      "answer": "When someone is hurt, in danger or the quarrel does not stop."
+     }
+    ]
+   },
+   {
+    "heading": "How do they feel?",
+    "page": 11,
+    "questions": [
+     {
+      "number": "1",
+      "text": "How might the last child to be picked for a team feel? What could you do?",
+      "type": "short",
+      "answer": "Sad or left out. For example: choose teams by drawing names."
+     },
+     {
+      "number": "2",
+      "text": "Tell about a time when someone understood you.",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Being a good friend",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What makes you a good friend? Give two things.",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "How can you stay friends with someone who moves away?",
+      "type": "short",
+      "answer": "For example: write letters or call with help from a grown-up."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "What if someone says sorry, but does it again?",
+    "answer": "Tell them how you feel. If it goes on, get help from a grown-up."
+   },
+   {
+    "question": "Must I be friends with everyone?",
+    "answer": "No. But you should be polite and fair to everyone."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Getting Along with Others”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3pe04.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "Physical Education",
+  "chapterNo": 4,
+  "chapterTitle": "Knowing Myself and Staying Safe",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "What makes me, me",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write three words that describe you and an example for one.",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "What is something you cannot do yet? What is your first step?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Calming down",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Breathe like this: smell a flower, blow out a candle. How do you feel after five times?",
+      "type": "short",
+      "answer": "Your own answer. Many people feel calmer."
+     },
+     {
+      "number": "2",
+      "text": "What helps you in the blue zone?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Moving every day",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Plan 60 minutes of moving for a rainy day.",
+      "type": "short",
+      "answer": "For example: 20 minutes dancing, 20 minutes indoor games, 20 minutes helping at home."
+     },
+     {
+      "number": "2",
+      "text": "Which activity makes you happiest? Why?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   },
+   {
+    "heading": "Kind friends and bullying",
+    "page": 14,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What is the difference between telling tales and telling to get help?",
+      "type": "short",
+      "answer": "Telling tales is to get someone in trouble. Telling to get help is to keep someone safe."
+     },
+     {
+      "number": "2",
+      "text": "Say no in a strong and polite way to a game you do not like.",
+      "type": "short",
+      "answer": "For example: \"No, thank you. I don't want to play that.\""
+     }
+    ]
+   },
+   {
+    "heading": "Safe habits and safe touch",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name three adults you can trust.",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "Your ball rolls onto the road. What do you do?",
+      "type": "short",
+      "answer": "Stop, do not run after it, and ask a grown-up to help."
+     }
+    ]
+   },
+   {
+    "heading": "Making a good choice",
+    "page": 15,
+    "questions": [
+     {
+      "number": "1",
+      "text": "You are hungry after school. Name a better and a worse choice.",
+      "type": "short",
+      "answer": "For example: better: fruit or roti; worse: a big packet of chips."
+     },
+     {
+      "number": "2",
+      "text": "Which choice was hard for you this week?",
+      "type": "short",
+      "answer": "Your own answer."
+     }
+    ]
+   }
+  ],
+  "illustrations": [
+   {
+    "title": "Moving every day",
+    "page": 6,
+    "problem": "A child is active for 15 minutes in the morning, 25 minutes at school and 20 minutes in the evening. How long is that?",
+    "steps": [
+     "Add the parts: 15 + 25 + 20 = 60"
+    ],
+    "answer": "60 minutes, which is the goal for a day"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Is it selfish to take care of myself?",
+    "answer": "No. When you are well, you can also help others."
+   },
+   {
+    "question": "Can I say no to a grown-up?",
+    "answer": "Yes, if it makes you feel unsafe or it is wrong. Then tell another adult you trust."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Knowing Myself and Staying Safe”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ic01.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "ICT",
+  "chapterNo": 1,
+  "chapterTitle": "Using a Computer",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Parts of a computer",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Sort into input and output: mouse, printer, microphone, speaker.",
+      "type": "short",
+      "answer": "Input: mouse, microphone. Output: printer, speaker."
+     },
+     {
+      "number": "2",
+      "text": "Why should you not pull out the plug to turn a computer off?",
+      "type": "short",
+      "answer": "You could lose your work or harm the computer."
+     }
+    ]
+   },
+   {
+    "heading": "Apps and saving work",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name an app you use and what it is for.",
+      "type": "short",
+      "answer": "Your own answer."
+     },
+     {
+      "number": "2",
+      "text": "What happens if you do not save before you turn off?",
+      "type": "short",
+      "answer": "Your new work may be lost."
+     }
+    ]
+   },
+   {
+    "heading": "Staying safe online",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Someone in a game asks which school you go to. What do you do?",
+      "type": "short",
+      "answer": "Do not tell. Stop and tell a grown-up."
+     },
+     {
+      "number": "2",
+      "text": "Make a strong password idea without using your name.",
+      "type": "short",
+      "answer": "For example: three odd words together, such as \"purple-spoon-cloud\", plus a number."
+     }
+    ]
+   },
+   {
+    "heading": "Being kind online",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a kind comment for a friend's drawing that was posted online.",
+      "type": "short",
+      "answer": "For example: I love the colours of your fish!"
+     },
+     {
+      "number": "2",
+      "text": "Is it honest to copy a story from a website and write your name on it? Why?",
+      "type": "short",
+      "answer": "No. Someone else wrote it."
+     }
+    ]
+   },
+   {
+    "heading": "Choosing a tool",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which tools do you need to make a report about birds?",
+      "type": "short",
+      "answer": "For example: search, camera, writing app and printer."
+     },
+     {
+      "number": "2",
+      "text": "How can you check if a fact online is true?",
+      "type": "short",
+      "answer": "Look in a book or on another trusted site, or ask a teacher."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "How long may I use a screen?",
+    "answer": "Follow the rules at home. Take a break every 20 to 30 minutes, and no screens before bed."
+   },
+   {
+    "question": "Can a computer think?",
+    "answer": "No. It follows instructions very fast. People write them."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Using a Computer”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ic02.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "ICT",
+  "chapterNo": 2,
+  "chapterTitle": "Design and Make",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Steps of making something",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name a problem in your classroom that a design could solve.",
+      "type": "short",
+      "answer": "For example: pencils fall off the desk."
+     },
+     {
+      "number": "2",
+      "text": "Which two questions would you ask the person who needs your design?",
+      "type": "short",
+      "answer": "For example: What is hard for you? Where will you use it?"
+     }
+    ]
+   },
+   {
+    "heading": "Breaking a problem into steps",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write the steps to brush your teeth for a robot.",
+      "type": "short",
+      "answer": "For example: take the brush, put on paste, open mouth, brush for two minutes, spit, rinse."
+     },
+     {
+      "number": "2",
+      "text": "What is wrong here: put on shoes, put on socks, go out?",
+      "type": "short",
+      "answer": "The order. Socks come before shoes."
+     }
+    ]
+   },
+   {
+    "heading": "Getting many ideas",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Join a chair and a school bag. What new thing can it be?",
+      "type": "short",
+      "answer": "For example: a bag that folds out into a seat."
+     },
+     {
+      "number": "2",
+      "text": "What can you do when you have no ideas?",
+      "type": "short",
+      "answer": "For example: go for a walk, look at nature, ask a friend."
+     }
+    ]
+   },
+   {
+    "heading": "Testing a paper boat",
+    "page": 12,
+    "questions": [
+     {
+      "number": "1",
+      "text": "What would you use for a prototype of a phone?",
+      "type": "short",
+      "answer": "For example: a small box with paper buttons."
+     },
+     {
+      "number": "2",
+      "text": "Your friend cannot open your box. What do you do?",
+      "type": "short",
+      "answer": "Watch where the problem is and change the lid."
+     }
+    ]
+   },
+   {
+    "heading": "Then and now",
+    "page": 13,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name something that made life easier for your grandparents.",
+      "type": "short",
+      "answer": "For example: a gas stove, a mobile phone or a water tap at home."
+     },
+     {
+      "number": "2",
+      "text": "Invent something for a person with one hand. What does it do?",
+      "type": "short",
+      "answer": "For example: a plate with an edge, so that food does not slip off."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Do I need a computer for design?",
+    "answer": "No. Paper, scissors and good questions are enough to begin."
+   },
+   {
+    "question": "What if someone has already had my idea?",
+    "answer": "You can make it better or for other people. Say whose idea helped you."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Design and Make”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ },
+ "ibp3ic03.pdf": {
+  "curriculum": "IB PYP",
+  "grade": 3,
+  "subject": "ICT",
+  "chapterNo": 3,
+  "chapterTitle": "Technology around Us",
+  "noBook": true,
+  "sections": [
+   {
+    "heading": "Technology at home and school",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Name three pieces of technology you used this morning.",
+      "type": "short",
+      "answer": "For example: tap, toothbrush, gas stove."
+     },
+     {
+      "number": "2",
+      "text": "What did people use before fridges?",
+      "type": "short",
+      "answer": "For example: clay pots, salt, drying and ice."
+     }
+    ]
+   },
+   {
+    "heading": "The right tool for the job",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Which tools and materials do you need for a kite?",
+      "type": "short",
+      "answer": "For example: thin paper, two light sticks, string, glue, scissors."
+     },
+     {
+      "number": "2",
+      "text": "How can you make weak card stronger?",
+      "type": "short",
+      "answer": "For example: fold it, roll it or glue two pieces together."
+     }
+    ]
+   },
+   {
+    "heading": "Sending a message",
+    "page": 8,
+    "questions": [
+     {
+      "number": "1",
+      "text": "Write a subject and first line for an e-mail to a teacher because you are ill.",
+      "type": "short",
+      "answer": "For example: Subject: Absent today. \"Dear Ms Rao, I am ill and cannot come today.\""
+     },
+     {
+      "number": "2",
+      "text": "How did people send messages before there were phones? Name two ways.",
+      "type": "short",
+      "answer": "For example: letters, drums, smoke, pigeons or runners."
+     }
+    ]
+   }
+  ],
+  "illustrations": [],
+  "faqs": [
+   {
+    "question": "Is a book technology?",
+    "answer": "Yes. Paper, print and binding were great inventions."
+   },
+   {
+    "question": "Why do we need to be careful with e-waste?",
+    "answer": "Old phones and batteries have poisonous parts. They go to a special collection point."
+   }
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "criterion": "Understanding of “Technology around Us”",
+     "excellent": "Explains the ideas correctly in own words.",
+     "good": "Explains most ideas correctly.",
+     "developing": "Knows some ideas, but mixes others up.",
+     "beginning": "The ideas are not clear yet."
+    },
+    {
+     "criterion": "Examples and working",
+     "excellent": "Gives fitting examples or full working every time.",
+     "good": "Gives examples or working most of the time.",
+     "developing": "Some examples or steps are missing.",
+     "beginning": "No examples or steps yet."
+    }
+   ],
+   "byType": {
+    "short": "A correct answer in one or two sentences, with the working or an example where asked."
+   }
+  }
+ }
+}

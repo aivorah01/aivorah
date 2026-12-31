@@ -1,0 +1,385 @@
+= Mathematics
+== 1 Numbers up to 10,000
+# Counting to 10,000
+O We count to find out how many. In Class 3 we count forwards and backwards up to 10,000, and we skip count to go faster.
+X When you count by ones, the ones digit changes each time. After 9 ones comes a new ten, so 3,489 is followed by 3,490. After 3,999 comes 4,000 because the ones, tens and hundreds are all full.
+C Ways to skip count | By 10: 240, 250, 260, 270. The tens digit goes up by one. | By 100: 1,300, 1,400, 1,500. The hundreds digit goes up by one. | By 1,000: 2,050, 3,050, 4,050. The thousands digit goes up by one.
+W What are the next three numbers? 2,970, 2,980, 2,990, ... | Find the jump => 2,980 - 2,970 = 10 | Add 10 to 2,990. The tens are full, so we make a new hundred => 2,990 + 10 = 3,000 | Keep adding 10 => 3,010, 3,020 | = 3,000, 3,010, 3,020
+A Put 40 beans in a bowl. Count them by ones, then by fives, then by tens. Is the total always the same? Which way was fastest?
+M After 4,099 comes 4,100, not 5,000. Only the hundreds go up.
+K Skip counting is adding the same number again and again. | Counting backwards is taking away the same number each time. | The total does not change when you count in a different way.
+Q What number comes just after 5,999? | 6,000 | 5,990 | 6,999 | 5,1000 | The ones, tens and hundreds are full, so we move to the next thousand.
+Q Count by 100: 7,200, 7,300, 7,400, ... | 7,500 | 7,410 | 8,400 | 7,401 | Only the hundreds digit goes up by one.
+Q Count back by 10: 830, 820, 810, ... | 800 | 700 | 809 | 820 | 810 take away 10 is 800.
+S Write the four numbers that come after 3,997. | 3,998, 3,999, 4,000, 4,001
+S A jar has 8 packets with 100 buttons in each. Skip count to find the total. | 100, 200, 300, 400, 500, 600, 700, 800. There are 800 buttons.
+# Comparing and ordering numbers
+O Number sense means having a feel for how big a number is and how it sits next to other numbers.
+X To compare two numbers, first count their digits. The one with more digits is bigger. If they have the same number of digits, compare from the left: thousands first, then hundreds, tens and ones.
+C Comparing signs | Greater than: 5,620 > 5,260 because 6 hundreds is more than 2 hundreds. | Less than: 3,099 < 3,100 because 0 hundreds is less than 1 hundred. | Equal to: 400 + 50 = 450.
+W Put these in order from smallest to biggest: 4,512, 4,152, 987, 4,521 | Count the digits. The number with 3 digits is smallest => 987 | All the others have 4 thousands, so compare hundreds => 4,152 comes next | Compare the tens of the last two => 4,512 has 1 ten, 4,521 has 2 tens | = 987, 4,152, 4,512, 4,521
+A Write a secret number between 1,000 and 9,999. Let a friend guess it. Answer only "bigger" or "smaller". Count the guesses.
+T The open side of the sign > or < always faces the bigger number.
+K More digits means a bigger whole number. | Compare from the left side. | Rounding gives a near number that is easy to use.
+Q Which number is the biggest? | 6,310 | 6,130 | 6,301 | 999 | All the 4-digit numbers have 6 thousands. 6,310 has 3 hundreds and 1 ten.
+Q Which sign makes this true? 2,408 __ 2,480 | < | > | = | + | 0 tens is less than 8 tens.
+Q Which number is nearest to 500? | 496 | 450 | 560 | 520 | 496 is only 4 away from 500.
+S Use the digits 7, 0, 3 and 5 once each. Make the biggest 4-digit number and the smallest one. | Biggest: 7,530. Smallest: 3,057, because a 4-digit number cannot start with 0.
+S Is 3,870 nearer to 3,000 or to 4,000? How do you know? | Nearer to 4,000. It is 130 away from 4,000 but 870 away from 3,000.
+# Place value to thousands
+O The place of a digit tells us what it is worth. The 6 in 6,000 is worth far more than the 6 in 16.
+X Each place is ten times bigger than the place on its right. Ten ones make one ten. Ten tens make one hundred. Ten hundreds make one thousand. Ten thousands make ten thousand.
+V Digit: one of the symbols 0 to 9 | Place value: what a digit is worth because of where it stands | Expanded form: a number written as a sum of its parts
+W Write 4,736 in expanded form. | 4 is in the thousands place => 4,000 | 7 is in the hundreds place => 700 | 3 is in the tens place => 30 | 6 is in the ones place => 6 | = 4,000 + 700 + 30 + 6
+W What number is 5,000 + 40 + 2? | There are 5 thousands and no hundreds => 5,0__ | There are 4 tens and 2 ones => 5,042 | = 5,042
+A Make number cards 0 to 9. Pick four cards and build a number. Say what each digit is worth. Move one card and say what changed.
+M Do not forget the zero. Five thousand and forty-two is 5,042, not 542.
+K A digit has a different value in a different place. | Zero keeps a place when there is nothing in it. | Ten of one place make one of the next place.
+Q What is the value of 8 in 3,852? | 800 | 8 | 80 | 8,000 | The 8 stands in the hundreds place.
+Q Which number is 2,000 + 300 + 9? | 2,309 | 2,390 | 239 | 2,039 | There are no tens, so 0 goes in the tens place.
+Q How many tens make 1 hundred? | 10 | 1 | 100 | 20 | 10 tens is 100.
+S Write 7,205 in expanded form. | 7,000 + 200 + 5
+S In 4,444, how many times bigger is the first 4 than the second 4? | 10 times. 4,000 is 10 times 400.
+# Add, subtract, multiply and divide
+O The four operations are addition, subtraction, multiplication and division. They help us join, take away, repeat and share.
+X Add and subtract from the ones side. If the ones add up to 10 or more, carry a ten. If there are not enough ones to take away, borrow a ten. Multiplication is repeated addition of equal groups. Division shares into equal groups.
+W Work out 2,468 + 1,375. | Add the ones and carry 1 ten => 8 + 5 = 13 | Add the tens with the carried ten, and carry 1 hundred => 6 + 7 + 1 = 14 | Add the hundreds with the carried hundred => 4 + 3 + 1 = 8 | Add the thousands => 2 + 1 = 3 | = 3,843
+W Work out 24 × 3. | Break 24 into tens and ones => 24 = 20 + 4 | Multiply the tens => 20 × 3 = 60 | Multiply the ones => 4 × 3 = 12 | Add the two parts => 60 + 12 = 72 | = 72
+C Facts that help | Order of adding: 7 + 5 = 5 + 7. Changing the order does not change the sum. | Order of multiplying: 6 × 4 = 4 × 6. | Grouping: (8 + 2) + 9 = 8 + (2 + 9). Make a ten first, it is easier.
+A Take 24 counters. Find every way to put them into equal groups. Write a multiplication fact for each way.
+M In subtraction and division the order matters. 9 - 4 is 5, but 4 - 9 is not the same.
+K Addition and subtraction undo each other. | Multiplication and division undo each other. | Check a subtraction by adding back.
+Q What is 5,000 - 1,250? | 3,750 | 4,250 | 3,850 | 4,750 | 3,750 + 1,250 = 5,000.
+Q There are 6 boxes with 8 crayons in each. Which sum finds the total? | 6 × 8 | 6 + 8 | 8 - 6 | 8 ÷ 6 | Equal groups are multiplied.
+Q 35 sweets are shared by 5 children. How many does each get? | 7 | 5 | 30 | 40 | 35 ÷ 5 = 7.
+S A library has 3,240 books. It buys 685 more. How many books are there now? | 3,240 + 685 = 3,925 books.
+S Work out 13 × 12 by breaking 12 into 10 and 2. | 13 × 10 = 130 and 13 × 2 = 26. 130 + 26 = 156.
+S A bus has 45 people. 18 get off. How many are left? | 45 - 18 = 27 people.
+# Fact families, even and odd
+O Numbers are connected to each other. When we see the connection, we can use one fact to find many more.
+X A fact family is a set of facts made from the same three numbers. From 4, 7 and 28 we get two multiplication facts and two division facts. If you know one, you know all four.
+E 4 × 7 = 28, 7 × 4 = 28, 28 ÷ 4 = 7, 28 ÷ 7 = 4.
+C Even and odd numbers | Even: ends in 0, 2, 4, 6 or 8. It can be shared by two with nothing left. | Odd: ends in 1, 3, 5, 7 or 9. One is left over when you share by two.
+W Use 6 × 10 = 60 to find 6 × 9. | 6 × 9 is one group of 6 less => 60 - 6 | Take away => 60 - 6 = 54 | = 54
+A Add two odd numbers. Do it five times with different numbers. What do you notice about the answer? Try an odd and an even number too.
+K One fact can give you three more. | Odd + odd is always even. | Doubling helps: 4 times a number is double of 2 times the number.
+Q Which fact belongs to the family of 5, 8 and 40? | 40 ÷ 8 = 5 | 40 - 8 = 32 | 5 + 8 = 13 | 40 + 5 = 45 | The family uses only 5, 8 and 40 with × and ÷.
+Q Which number is odd? | 3,457 | 1,340 | 7,732 | 5,558 | It ends in 7.
+Q 3 × 6 = 18. What is 6 × 6? | 36 | 24 | 30 | 12 | 6 is double 3, so double 18 is 36.
+S Write the fact family for 3, 9 and 27. | 3 × 9 = 27, 9 × 3 = 27, 27 ÷ 3 = 9, 27 ÷ 9 = 3
+S Is the sum of 451 and 238 odd or even? Find out without adding. | Odd, because odd + even is odd.
+F Why do we put a comma in 4,500? | It separates the thousands from the hundreds, so big numbers are easier to read.
+F What should I do if I forget a multiplication fact? | Start from one you know. For 7 × 8, think 7 × 4 = 28, then double it: 56.
+== 2 Measuring Every Day
+# Length, weight and capacity
+O We measure length with a ruler or tape, weight (mass) with a scale, and capacity with a measuring jug.
+C What we measure | Length: how long, tall or far. Units are millimetre, centimetre, metre and kilometre. | Weight (mass): how heavy. Units are gram (g) and kilogram (kg). | Capacity: how much a container holds. Units are millilitre (ml) and litre (l).
+X Choose a unit that fits the thing. We weigh a pencil in grams and a school bag in kilograms. We measure a spoon of medicine in millilitres and a bucket of water in litres.
+W A bag of rice weighs 5 kg. A bag of dal weighs 2 kg 500 g. How much do they weigh together? | Add the kilograms => 5 + 2 = 7 kg | Put the grams with them => 7 kg 500 g | = 7 kg 500 g
+A Find three things at home that weigh less than 1 kg and three that weigh more. Check the packets for g or kg.
+M Start measuring from the 0 mark on the ruler, not from its edge.
+K 100 cm = 1 m. | 1,000 g = 1 kg. | 1,000 ml = 1 l.
+Q Which unit is best for the weight of an apple? | grams | litres | metres | kilometres | An apple weighs about 150 g.
+Q Which tool measures how much water a bottle holds? | a measuring jug | a ruler | a clock | a weighing scale | Capacity is measured with a jug marked in ml and l.
+Q Which is the longest? | 1 km | 100 cm | 10 m | 500 mm | 1 km is 1,000 metres.
+S Which holds more: a 750 ml bottle or a 1 l bottle? By how much? | The 1 l bottle, by 250 ml, because 1 l is 1,000 ml.
+S A ribbon is 1 m long. You cut off 35 cm. How much is left? | 100 cm - 35 cm = 65 cm
+# Reading the clock
+O A clock tells us the time. The short hand shows the hour, the long hand shows the minutes, and the thin hand shows the seconds.
+X The long hand moves from one number to the next in 5 minutes. When it points to 3, it is 15 minutes past the hour. Elapsed time is the time that passes from the start to the end of something.
+C Parts of the hour | Quarter past 4: 4:15, the long hand is at 3. | Half past 4: 4:30, the long hand is at 6. | Quarter to 5: 4:45, the long hand is at 9.
+W A film starts at 3:40 and ends at 5:10. How long is it? | Go to the next full hour => 3:40 to 4:00 is 20 minutes | Go to 5:00 => 1 hour | Go to the end => 5:00 to 5:10 is 10 minutes | Add them all => 1 hour + 20 minutes + 10 minutes | = 1 hour 30 minutes
+A Make a timeline of your Sunday. Mark when you wake up, eat, play and sleep. Find how long you play.
+M At half past 4 the hour hand is between 4 and 5, not exactly on 4.
+K 60 seconds = 1 minute. | 60 minutes = 1 hour. | 24 hours = 1 day.
+Q The long hand points to 8. How many minutes past the hour is it? | 40 | 8 | 35 | 45 | 8 × 5 = 40.
+Q School starts at 8:30 and break is at 10:00. How long is that? | 1 hour 30 minutes | 2 hours | 1 hour | 2 hours 30 minutes | 8:30 to 9:30 is 1 hour, and 9:30 to 10:00 is 30 minutes.
+Q How many seconds are in 2 minutes? | 120 | 60 | 200 | 90 | 60 + 60 = 120.
+S A cake goes into the oven at 4:25. It bakes for 40 minutes. When is it ready? | 5:05. 4:25 to 5:00 is 35 minutes, and 5 more minutes makes 40.
+S Which is longer: 100 minutes or 1 hour 30 minutes? | 100 minutes. 1 hour 30 minutes is 90 minutes.
+# Adding prices and getting change
+O Money lets us buy things. We need to add prices and find how much change we get back.
+X In India we use rupees (₹) and paise. 100 paise make 1 rupee. Other countries use other money, such as dollars and euros. The change is what you gave, minus the price.
+W A book costs ₹85 and a pen costs ₹20. You give ₹200. How much change do you get? | Add the prices => 85 + 20 = 105 | Take it away from what you gave => 200 - 105 = 95 | = ₹95
+A Play shop. Write prices on five things. Take turns to buy two things and give the right change.
+T Count up to find the change. From ₹105 to ₹110 is 5, to ₹200 is 90 more. That makes ₹95.
+K 100 paise = ₹1. | Total = all the prices added. | Change = money given - total.
+Q A toy costs ₹65. You pay with ₹100. What is the change? | ₹35 | ₹45 | ₹25 | ₹165 | 100 - 65 = 35.
+Q Which set makes ₹80? | ₹50 + ₹20 + ₹10 | ₹50 + ₹20 + ₹20 | ₹20 + ₹20 + ₹20 | ₹50 + ₹50 | 50 + 20 + 10 = 80.
+Q 3 juice boxes cost ₹15 each. What is the total? | ₹45 | ₹18 | ₹35 | ₹30 | 3 × 15 = 45.
+S You save ₹25 every week. How much do you have after 6 weeks? | 25 × 6 = ₹150
+S Show two ways to pay ₹120 with notes. | For example ₹100 + ₹20, or ₹50 + ₹50 + ₹20.
+# Metres and centimetres, kilograms and grams
+O The same length can be written as 1 m or as 100 cm. Changing the unit does not change the size.
+X To change a big unit into a small one, multiply. To change a small unit into a big one, divide. Small units need a bigger number, because you need more of them.
+C Useful conversions | Metre and centimetre: 1 m = 100 cm | Kilogram and gram: 1 kg = 1,000 g | Litre and millilitre: 1 l = 1,000 ml | Hour and minute: 1 hour = 60 minutes
+W Change 3 kg 200 g into grams. | Change the kilograms => 3 × 1,000 = 3,000 g | Add the other grams => 3,000 + 200 = 3,200 | = 3,200 g
+W Change 450 cm into metres and centimetres. | Find the full hundreds => 400 cm = 4 m | See what is left => 450 - 400 = 50 cm | = 4 m 50 cm
+A Measure the height of three people at home in centimetres. Write each height in metres and centimetres too.
+K Big unit to small unit: multiply. | Small unit to big unit: divide. | Use the same unit before you add or compare.
+Q How many centimetres are in 5 m? | 500 | 50 | 5,000 | 105 | 5 × 100 = 500.
+Q 2,000 ml is the same as ... | 2 l | 20 l | 200 l | 2 kg | 1,000 ml is 1 l.
+Q Which is heavier? | 2 kg | 1,500 g | 900 g | 1 kg 200 g | 2 kg is 2,000 g.
+S Change 2 l 350 ml into millilitres. | 2,000 + 350 = 2,350 ml
+S How many minutes are in 3 hours? | 3 × 60 = 180 minutes
+# Making a sensible guess
+O An estimate is a sensible guess that uses what you know. We estimate first and measure after.
+X Use something you know as a guide. A door is about 2 metres tall. A ruler is 30 cm. A big bottle of water weighs about 1 kg. For sums, round the numbers first.
+W About how much is 398 + 203? | Round 398 to the nearest hundred => 400 | Round 203 to the nearest hundred => 200 | Add the round numbers => 400 + 200 = 600 | = About 600. The exact answer is 601.
+A Estimate how many steps it is from your bed to the front door. Then count. Try three more places. Are your guesses getting better?
+M An estimate is not a wild guess. You must be able to say why you chose it.
+K Rounding makes numbers easy. | Estimate before you work out, then check. | 5 or more ones: round up to the next ten.
+Q What is 67 rounded to the nearest ten? | 70 | 60 | 65 | 100 | 7 ones is 5 or more, so round up.
+Q About how tall is a classroom door? | 2 m | 2 cm | 20 m | 2 km | A door is a little taller than an adult.
+Q Which is the best estimate for 41 × 5? | 200 | 20 | 450 | 100 | 40 × 5 = 200.
+S Estimate 612 - 298 by rounding to hundreds. Then find the exact answer. | About 600 - 300 = 300. Exact: 314.
+S You think a pencil is 15 cm. It measures 17 cm. How far off was your guess? | 2 cm
+F Are weight and mass the same thing? | In daily life we use both words. In science, mass is how much matter there is, and we measure it in grams and kilograms.
+F Why do we need the same units everywhere? | If each person used their own hand to measure, the answers would all be different.
+== 3 Shapes Around Us
+# Flat shapes and solid shapes
+O Flat shapes are 2D. Solid shapes are 3D, and you can hold them.
+C Flat and solid | 2D shapes: have length and width only. Circle, triangle, square, rectangle. | 3D shapes: have length, width and height. Cube, cuboid, sphere, cylinder, cone.
+V Face: a flat side of a solid shape | Edge: the line where two faces meet | Corner (vertex): the point where edges meet
+E A cube has 6 faces, 12 edges and 8 corners. Every face is a square. A dice is a cube.
+A Go on a shape hunt. Find a cuboid, a cylinder and a sphere in your kitchen. Draw each one and one of its faces.
+M A drawing of a ball is a 2D picture. The real ball is a 3D sphere.
+K 2D is flat, 3D is solid. | The faces of 3D shapes are 2D shapes. | A sphere has no edges and no corners.
+Q Which of these is a 3D shape? | cone | triangle | circle | rectangle | A cone is solid, like an ice cream cone.
+Q How many faces does a cube have? | 6 | 4 | 8 | 12 | Top, bottom and four sides.
+Q What shape is a tin of beans? | cylinder | cube | sphere | cone | It has two flat circles and one curved side.
+S Which solid shapes can roll? Name two. | Sphere, cylinder or cone (any two).
+S What flat shapes do you see on a cuboid box? | Rectangles (some may be squares).
+# Sides, corners and perimeter
+O A property is something that is always true of a shape, such as how many sides it has.
+X We sort shapes by their sides, corners and angles. A right angle is a square corner, like the corner of a book. A shape has line symmetry if you can fold it so both halves match.
+C Shapes with four sides | Square: 4 equal sides and 4 right angles. | Rectangle: opposite sides are equal, and 4 right angles. | Rhombus: 4 equal sides, but the corners need not be right angles.
+W Find the perimeter of a rectangle that is 8 cm long and 5 cm wide. | Perimeter is the distance all around. Write all four sides => 8 + 5 + 8 + 5 | Add them => 8 + 5 + 8 + 5 = 26 | = 26 cm
+A Fold a square sheet in different ways so the halves match. How many fold lines can you find? Try a rectangle too.
+M A square that is turned on its corner is still a square. Turning does not change its properties.
+K Triangle: 3 sides. Pentagon: 5 sides. Hexagon: 6 sides. | A square has 4 lines of symmetry. A rectangle has 2. | Perimeter is the distance around a shape.
+Q How many sides does a hexagon have? | 6 | 5 | 8 | 4 | Hexa means six. A honeycomb cell is a hexagon.
+Q Which shape always has 4 equal sides and 4 right angles? | square | rectangle | triangle | pentagon | A rectangle need not have 4 equal sides.
+Q What is the perimeter of a square with sides of 6 cm? | 24 cm | 12 cm | 36 cm | 10 cm | 4 × 6 = 24.
+S How are a square and a rectangle the same? | Both have 4 sides, 4 corners and 4 right angles.
+S The perimeter of a triangle is 15 cm. Two sides are 5 cm and 4 cm. Find the third side. | 15 - 5 - 4 = 6 cm
+# Building with cubes
+O Spatial reasoning is seeing shapes in your mind: turning them, fitting them and looking from another side.
+X The same object looks different from the front, the side and the top. A cup looks like a circle from above but not from the side. Good builders and artists can picture all the views.
+E Look at a table from above. You see one rectangle and no legs. Look from the front. You see a long thin top and two legs.
+W A tower has 3 layers. Each layer is 2 cubes long and 2 cubes wide. How many cubes are used? | Find the cubes in one layer => 2 × 2 = 4 | There are 3 layers => 4 × 3 = 12 | = 12 cubes
+A Build a small shape with 6 blocks. Ask a friend to draw it from the top and from the front. Hide the shape and let them build it from the drawings.
+K Views change when you move. | Hidden blocks still count. | Shapes can be put together to make new shapes.
+Q What do you see when you look at a ball from the top? | a circle | a square | a triangle | an oval with corners | A sphere looks like a circle from every side.
+Q Two equal squares are joined side by side. What shape do they make? | rectangle | circle | triangle | hexagon | It becomes twice as long but not wider.
+Q A block tower has 2 layers of 5 cubes. How many cubes are there? | 10 | 7 | 5 | 25 | 2 × 5 = 10.
+S What shape is a cylinder when you look at it from the side? | A rectangle
+S How can you make a square from two triangles? | Put two equal triangles with a right angle together along their longest side.
+# Slide, flip and turn
+O A transformation moves a shape. In Class 3 we learn to slide, flip and turn.
+C Three moves | Slide: the shape moves along but does not turn. | Flip: the shape turns over, like in a mirror. | Turn: the shape spins around a point.
+X When a shape slides, flips or turns, its size and its sides stay the same. Only its place or the way it faces changes.
+E A drawer slides. A page in a book flips. The hands of a clock turn.
+A Cut out the letter F. Draw around it. Now slide it and draw again. Then flip it, and then turn it. Label each picture.
+K A quarter turn four times brings a shape back to the start. | A flip gives a mirror picture. | The size does not change.
+Q You push a box along the floor without turning it. Which move is it? | slide | flip | turn | fold | It moved but faces the same way.
+Q Your face in a mirror shows which move? | flip | slide | turn | stretch | A mirror shows the picture flipped over.
+Q How many quarter turns make a full turn? | 4 | 2 | 3 | 1 | Four quarters make a whole.
+S An arrow points up. It makes a half turn. Where does it point now? | Down
+S Which capital letters look the same after a left to right flip: A, B, M, R, T? | A, M and T
+# Grids and directions
+O Position tells where something is. Direction tells which way to go.
+X A compass shows eight directions. The main four are north, east, south and west. Between them are north-east, south-east, south-west and north-west. On most maps north is at the top.
+P Reading a grid position | Start at the bottom left corner, called (0, 0). | Count the steps to the right. That is the first number. | Count the steps up. That is the second number. | Write them in brackets, like (3, 2).
+W A shop is at (2, 1). The park is 3 steps right and 2 steps up from it. Where is the park? | Add the steps to the right => 2 + 3 = 5 | Add the steps up => 1 + 2 = 3 | = (5, 3)
+A Hide a toy. Write directions from the door using steps and left or right turns. Let someone follow them.
+M (3, 2) and (2, 3) are different places. Go along first, then up.
+K The Sun rises in the east. | North is opposite south. East is opposite west. | Go along, then up.
+Q You face north and turn right one quarter turn. Which way do you face? | east | west | south | north | East is to the right of north.
+Q Which direction is between south and west? | south-west | north-east | south-east | north-west | Its name joins the two directions.
+Q For (4, 1), how many steps do you go up? | 1 | 4 | 5 | 0 | The second number tells the steps up.
+S You walk 5 steps east and then 5 steps west. Where are you? | Back where you started
+S You face south and make a half turn. Which way do you face? | North
+F Is a circle a shape with one side? | A circle has one curved line and no straight sides or corners.
+F How can I find east without a compass? | Look where the Sun comes up in the morning. That is the east side. Never look straight at the Sun.
+== 4 Collecting and Showing Data
+# Tally marks
+O Data is information we collect to answer a question.
+P How to collect data | Ask a clear question, like "Which fruit do you like best?" | Choose how to find out: ask, count, measure or watch. | Write each answer down at once with a tally mark. | Count the tallies and write the totals.
+X Tally marks are drawn in groups of five. The fifth mark crosses the first four. Then we can count by fives.
+W A tally shows 3 full groups of five and 2 extra marks. How many is it? | Count the groups => 3 × 5 = 15 | Add the extra marks => 15 + 2 = 17 | = 17
+A Ask ten people which season they like best. Use tally marks. Which season has the most?
+M Ask each person only once, or the numbers will be wrong.
+K Start with a clear question. | One mark for one answer. | Five marks make a group.
+Q What do we call information that we collect? | data | a graph | a guess | a rule | Data can be numbers, words or pictures.
+Q How many does this tally show: 2 groups of five and 4 extra marks? | 14 | 6 | 24 | 10 | 2 × 5 + 4 = 14.
+Q Which is a good survey question? | Which sport do you like best? | Hello, how are you? | You like cricket, don't you? | Can I ask? | It is clear and does not push for one answer.
+S Write a question to find out how children come to school. | For example: How do you come to school: walk, bus, car or cycle?
+S You want to know which bird visits the garden most. Would you ask or watch? Why? | Watch and count, because the birds come at different times and we can see the real number.
+# Sorting into groups
+O Sorting means putting things that are alike into the same group.
+X A Venn diagram uses circles that overlap. Things that fit both groups go in the middle. A Carroll diagram uses a table with "yes" and "no" boxes.
+E Sort 4, 9, 10, 15 and 20. Circle A is "even numbers". Circle B is "in the 5 times table". 4 goes in A only, 15 goes in B only, 10 and 20 go in the middle, and 9 stays outside.
+W Of 20 children, 12 like cricket, 9 like football and 5 like both. How many like only cricket? | Take away the ones who like both => 12 - 5 = 7 | = 7 children
+A Tip out a pencil case. Sort the things by colour. Mix them and sort again by use. Which way is more helpful?
+K Choose one clear rule for each group. | The same things can be sorted in many ways. | The middle of a Venn diagram means "both".
+Q Where does 30 go if the circles are "even" and "in the 5 times table"? | in the middle | in even only | in 5 times table only | outside | 30 is even and also 6 × 5.
+Q Which one does not belong: apple, mango, carrot, banana? | carrot | apple | mango | banana | A carrot is a root we eat as a vegetable. The others are sweet fruits.
+Q What is the rule for this group: 3, 6, 9, 12? | in the 3 times table | even numbers | bigger than 10 | odd numbers | Each is a number times 3.
+S Sort these by number of legs: spider, cow, hen, ant, dog. | 2 legs: hen. 4 legs: cow, dog. 6 legs: ant. 8 legs: spider.
+S Name something that goes in both circles: "can fly" and "is an animal". | For example a sparrow, a bat or a butterfly.
+# Bar graphs and pictographs
+O A graph is a picture of data. It lets us see the answer quickly.
+C Two kinds of graphs | Pictograph: uses small pictures. A key tells how many each picture means. | Bar graph: uses bars. The height of a bar shows the number.
+P Drawing a bar graph | Give the graph a title. | Write the groups along the bottom. | Choose a scale for the side, such as counting by 2. | Draw bars of the same width with gaps between them.
+W In a pictograph one star means 4 books. Riya has 3 and a half stars. How many books is that? | Find the full stars => 3 × 4 = 12 | Half a star is half of 4 => 2 | Add them => 12 + 2 = 14 | = 14 books
+A Draw a bar graph of the pets, plants or chairs in your home. Give it a title and labels.
+M Always read the key first. One picture may mean 2, 5 or 10 things.
+K Every graph needs a title and labels. | The scale goes up in equal steps. | The tallest bar is the most.
+Q One smiley means 5 children. How many children are 4 smileys? | 20 | 4 | 9 | 25 | 4 × 5 = 20.
+Q What does the height of a bar tell you? | how many | the title | the colour | the key | A taller bar means a bigger number.
+Q What is missing if you cannot tell what a graph is about? | the title | the bars | the gaps | the colours | The title says what the graph shows.
+S A bar graph goes up in tens. The bar ends halfway between 20 and 30. What number is it? | 25
+S 18 children like mango. One picture means 3 children. How many pictures do you draw? | 18 ÷ 3 = 6 pictures
+# Reading a table and a graph
+O Interpreting data means reading a graph or table and saying what it tells us.
+X First find the biggest and the smallest. Then ask "how many more?" and "how many altogether?". Last, think about what it means.
+E Books read this month: Monday group 12, Tuesday group 8, Friday group 15. The Friday group read the most. They read 7 more than the Tuesday group. Altogether 35 books were read.
+W A table shows: red 9, blue 14, green 6. How many more children chose blue than green? | "How many more" means subtract => 14 - 6 = 8 | = 8 children
+A Find a graph or table on a food packet or in a newspaper. Say three true things about it.
+K "How many more" means subtract. | "Altogether" means add. | Say only what the data shows.
+Q Votes: dog 11, cat 7, fish 4. How many votes altogether? | 22 | 11 | 18 | 15 | 11 + 7 + 4 = 22.
+Q Votes: dog 11, cat 7, fish 4. Which is true? | Cat got 3 more votes than fish. | Fish got the most votes. | Dog and cat are equal. | Nobody voted for cat. | 7 - 4 = 3.
+Q Sales of umbrellas are highest in July. What is a good reason? | It rains a lot in July. | July is a short word. | Umbrellas are red. | July has 31 days. | In much of India July is a rainy month.
+S A class read 20 books in week 1, 25 in week 2 and 30 in week 3. What do you notice? | The number goes up by 5 every week.
+S If this goes on, how many books might they read in week 4? | 35 books, but it is only a good guess.
+# Likely or not likely
+O Probability tells how likely it is that something will happen.
+C Words for chance | Certain: it will surely happen. The day after Monday is Tuesday. | Likely: it will probably happen. | Unlikely: it probably will not happen. | Impossible: it cannot happen. You roll a 7 on one normal dice.
+E A bag has 9 red balls and 1 blue ball. You pick one without looking. Red is likely. Blue is unlikely, but it can happen.
+W A coin is thrown. How many results can there be, and is it fair? | List the results => heads or tails, so 2 | Each has the same chance => fair | = 2 results, with the same chance for each
+A Throw a coin 20 times. Tally heads and tails. Are they nearly the same? Join your data with a friend.
+M Getting heads three times does not make tails more likely next time. The coin does not remember.
+K Chance goes from impossible to certain. | More of one thing means a better chance to pick it. | Fair means the same chance for all.
+Q A bag has only green balls. What is the chance of picking green? | certain | unlikely | impossible | likely | Every ball is green.
+Q A normal dice shows 1 to 6. What is the chance of rolling 9? | impossible | certain | likely | even chance | There is no 9 on it.
+Q A bag has 2 red and 8 yellow sweets. Which are you more likely to pick? | yellow | red | both the same | neither | There are more yellow sweets.
+S Name something that is certain and something that is impossible. | For example: night will come after day; a cat will turn into a car.
+S How would you make a fair bag game for two players with red and blue balls? | Put in the same number of red and blue balls.
+F What is the difference between a pictograph and a bar graph? | A pictograph uses pictures with a key. A bar graph uses bars and a number scale.
+F Does "unlikely" mean it will never happen? | No. It can happen, but not often. "Impossible" means never.
+== 5 Finding the Rule
+# What number comes next?
+O A number pattern follows a rule. If you find the rule, you can say what comes next.
+P Finding the rule | Look at the first two numbers. Is it going up or down? | Find the difference. | Check that the same rule works for all the numbers. | Use the rule to go on.
+W Find the next number: 7, 12, 17, 22, ... | Find the jump => 12 - 7 = 5 | Check it => 22 - 17 = 5 | Add 5 again => 22 + 5 = 27 | = 27
+W Find the missing number: 90, 81, __, 63 | It goes down. Find the jump => 90 - 81 = 9 | Take away 9 => 81 - 9 = 72 | Check => 72 - 9 = 63 | = 72
+A Colour the numbers of the 3 times table on a 100 square. What pattern do you see? Do it for 9 too.
+K Going up: add or multiply. | Going down: subtract or divide. | Always check the rule with every number.
+Q What comes next? 4, 8, 12, 16, ... | 20 | 18 | 24 | 17 | The rule is add 4.
+Q What is the rule? 50, 44, 38, 32 | take away 6 | add 6 | take away 4 | halve | 50 - 44 = 6, and it is the same each time.
+Q What comes next? 2, 4, 8, 16, ... | 32 | 18 | 20 | 24 | Each number is doubled.
+S Write the first five numbers of a pattern that starts at 10 and adds 15. | 10, 25, 40, 55, 70
+S Find the missing number: 105, __, 125, 135 | 115
+# Patterns that repeat
+O Shape patterns repeat or grow. We see them on clothes, floors and walls.
+C Two kinds of patterns | Repeating: the same part comes again and again, like circle, square, circle, square. | Growing: each step has more shapes than the one before.
+W A pattern repeats: star, moon, sun. What is the 10th shape? | The part that repeats has 3 shapes => 3 | Three full rounds use 9 shapes => 3 × 3 = 9 | The 10th shape starts a new round => star | = star
+A Make a rangoli or border with three shapes. Ask a friend to find the part that repeats.
+K Find the part that repeats. | In a growing pattern, count how many are added. | Colour, size and turn can also make a pattern.
+Q Red, blue, blue, red, blue, blue, ... What comes next? | red | blue | green | blue, blue | The part red, blue, blue starts again.
+Q A growing pattern uses 1, 3, 5, 7 squares. How many come next? | 9 | 8 | 10 | 7 | 2 squares are added each time.
+Q Circle, triangle repeats. What is the 6th shape? | triangle | circle | square | star | Every even place is a triangle.
+S One triangle needs 3 matchsticks. How many do 5 separate triangles need? | 5 × 3 = 15 matchsticks
+S Draw or describe a repeating pattern that uses size. | For example: big circle, small circle, small circle, big circle, small circle, small circle.
+# One-step number machines
+O A rule tells how one number is joined to another. We can show it with a machine: a number goes in, and a new number comes out.
+E The rule is "add 6". In goes 4, out comes 10. In goes 9, out comes 15.
+W A machine changes 3 to 12, 5 to 20 and 6 to 24. What is the rule? | Try adding => 3 + 9 = 12, but 5 + 9 = 14, so it is not adding | Try multiplying => 3 × 4 = 12 and 5 × 4 = 20 | Check the last one => 6 × 4 = 24 | = Multiply by 4
+A Be a number machine. Think of a secret rule. Friends give you numbers and you say what comes out. Can they find the rule?
+M Do not stop after one pair. A rule must work for every pair.
+K In goes a number, the rule works on it, out comes a number. | Test the rule with all the pairs. | To go backwards, do the opposite.
+Q The rule is "times 5". 7 goes in. What comes out? | 35 | 12 | 2 | 75 | 7 × 5 = 35.
+Q 10 becomes 7, and 15 becomes 12. What is the rule? | take away 3 | add 3 | halve | take away 5 | 10 - 3 = 7 and 15 - 3 = 12.
+Q The rule is "add 8". 20 came out. What went in? | 12 | 28 | 8 | 160 | Go backwards: 20 - 8 = 12.
+S One bicycle has 2 wheels. Make a table for 1 to 5 bicycles. | 1: 2, 2: 4, 3: 6, 4: 8, 5: 10. The rule is times 2.
+S The rule is "double, then add 1". What comes out for 6? | 6 × 2 = 12, then 12 + 1 = 13
+# Finding the hidden number
+O Algebraic thinking means finding a number that is hidden. We use a box or a letter for it.
+X The equals sign means "the same as". Both sides must balance, like a seesaw. In 8 + □ = 15, the box must be 7, because 8 + 7 is the same as 15.
+W Find the hidden number: □ × 6 = 42 | Use the opposite of multiplying => 42 ÷ 6 = 7 | Check it => 7 × 6 = 42 | = 7
+W Find the hidden number: 9 + 5 = □ + 4 | Work out the left side => 9 + 5 = 14 | Find what goes with 4 to make 14 => 14 - 4 = 10 | = 10
+A Use a hanger with two bags as a balance. Put 6 blocks on one side and 2 on the other. How many must you add to balance?
+M In 7 + 3 = □ + 2, the box is not 10. Both sides must be the same, so it is 8.
+K = means "the same as". | A box can stand for a number we do not know. | Use the opposite operation to find it.
+Q 25 - □ = 18. What is □? | 7 | 43 | 8 | 13 | 25 - 7 = 18.
+Q Which one is true? | 6 + 4 = 5 + 5 | 6 + 4 = 5 + 4 | 3 × 3 = 3 + 3 | 10 - 2 = 10 + 2 | Both sides are 10.
+Q I think of a number and add 9. I get 21. What is my number? | 12 | 30 | 9 | 21 | 21 - 9 = 12.
+S Find □: □ ÷ 4 = 5 | 20, because 5 × 4 = 20
+S Write a number sentence for: "Some birds sat on a wire. 6 flew away. 8 were left." | □ - 6 = 8, so □ is 14
+# In and out tables
+O A function joins each number that goes in with just one number that comes out.
+X We can show it in a table. If one packet has 6 biscuits, then 2 packets have 12 and 3 packets have 18. The number of biscuits depends on the number of packets.
+W One ticket costs ₹30. How much do 4 tickets cost, and how many can you buy for ₹150? | The rule is times 30 => 4 × 30 = 120 | Go backwards for ₹150 => 150 ÷ 30 = 5 | = ₹120 for 4 tickets, and 5 tickets for ₹150
+A Measure how tall a stack of 5 equal books is. Use it to say how tall 10 and 20 books are.
+K One number depends on another. | A table shows the pairs clearly. | The same number in always gives the same number out.
+Q A spider has 8 legs. How many legs do 6 spiders have? | 48 | 14 | 46 | 56 | 6 × 8 = 48.
+Q Cars and wheels: 1 gives 4, 2 gives 8, 3 gives ... | 12 | 9 | 16 | 10 | Each car has 4 wheels.
+Q What does the number of petals depend on, if each flower has 5? | the number of flowers | the colour | the day | the smell | More flowers mean more petals.
+S A tap fills 3 buckets in 1 minute. How many in 7 minutes? | 3 × 7 = 21 buckets
+S A child reads 4 pages a day. How many days does it take to read 36 pages? | 36 ÷ 4 = 9 days
+F Can a pattern have two rules? | Yes. For example 1, 3, 7, 15 uses "double, then add 1".
+F Why do we learn patterns? | They help us learn tables faster, find mistakes and say what may come next.
+== 6 Fractions, Symmetry and Turns
+# Parts of a whole
+O A fraction is a part of a whole that is cut into equal parts.
+C The two numbers | Bottom number, the denominator: how many equal parts in all. | Top number, the numerator: how many parts we take.
+W A roti is cut into 4 equal parts. Sam eats 3. What fraction is eaten and what is left? | Count all the parts => 4 parts, so the bottom number is 4 | Count the parts eaten => 3/4 | Take it from the whole => 4/4 - 3/4 = 1/4 | = 3/4 is eaten and 1/4 is left
+X We can also take a fraction of a group. One third of 12 marbles means 12 in 3 equal groups, so 4 marbles.
+A Fold paper into 2, 4 and 8 equal parts. Colour one part of each. Which part is the biggest?
+M 1/8 is smaller than 1/4. More parts means smaller parts.
+K Parts must be equal. | The bottom number tells how many parts make the whole. | More parts means smaller parts.
+Q What does the 5 in 2/5 tell? | the whole has 5 equal parts | we take 5 parts | there are 5 wholes | the answer is 5 | It is the denominator.
+Q What is 1/4 of 20? | 5 | 4 | 16 | 80 | 20 in 4 equal groups gives 5.
+Q Which is the biggest? | 1/2 | 1/3 | 1/6 | 1/10 | Fewer parts means bigger parts.
+S A cake has 8 pieces. 5 are eaten. Write the fraction that is left. | 3/8
+S What is 1/3 of 18? | 6
+# Equal fractions
+O Different fractions can show the same amount. One half is the same as two quarters.
+W Is 2/4 the same as 1/2? | Draw a bar with 2 parts and colour 1 => 1/2 | Draw a bar of the same size with 4 parts and colour 2 => 2/4 | The coloured parts have the same length => 1/2 = 2/4 | = Yes, they are equal
+X Multiply the top and the bottom by the same number and the fraction stays equal: 1/3 = 2/6 = 3/9.
+C Compare fractions | Same bottom: the bigger top wins. 5/8 > 3/8. | Same top: the smaller bottom wins. 2/3 > 2/5.
+A Make fraction strips for 1/2, 1/4 and 1/8. Find all that match one half.
+K Equal fractions look different but have the same size. | Do the same to the top and the bottom. | Add parts of the same kind: 1/5 + 2/5 = 3/5.
+Q Which fraction is equal to 1/2? | 4/8 | 2/8 | 1/4 | 3/8 | 4 is half of 8.
+Q 1/3 = ?/6 | 2 | 1 | 3 | 6 | Multiply top and bottom by 2.
+Q What is 2/7 + 3/7? | 5/7 | 5/14 | 6/7 | 1/7 | The parts are sevenths. Add the tops.
+S Write two fractions that are equal to 1/4. | For example: 2/8 and 3/12
+S Which is more, 3/5 or 3/10? | 3/5, because fifths are bigger than tenths.
+# Tenths, hundredths and money
+O A decimal is another way to write tenths and hundredths. We see it in prices.
+C Read the places | 0.1: one tenth, 1/10. | 0.01: one hundredth, 1/100. | 2.35: 2 wholes, 3 tenths and 5 hundredths.
+W A pen costs ₹7.50 and an eraser ₹3.25. What is the cost of both? | Add the paise => 50 + 25 = 75 paise | Add the rupees => 7 + 3 = 10 rupees | = ₹10.75
+X One rupee is 100 paise, so one paisa is one hundredth of a rupee. One metre is 100 centimetres, so 1.25 m is 1 m and 25 cm.
+A Measure three friends in centimetres. Write each height in metres with a decimal point.
+M 0.5 is bigger than 0.25. Compare the tenths first: 5 tenths and 2 tenths.
+K The point sits between ones and tenths. | 0.5 is one half. | Compare tenths first.
+Q How do you write 7 tenths? | 0.7 | 7.0 | 0.07 | 70 | The first place after the point is tenths.
+Q Which is bigger? | 0.6 | 0.45 | 0.09 | 0.5 | It has 6 tenths.
+Q 1 m and 40 cm is how many metres? | 1.40 m | 14 m | 1.04 m | 140 m | 40 cm is 40 hundredths.
+S Write 3 and 5 hundredths as a decimal. | 3.05
+S A book costs ₹45.50. You pay ₹50. How much change do you get? | ₹4.50
+# Symmetry and turns
+O A shape is symmetrical if one half is the mirror of the other. We can also turn shapes and measure the turn.
+C Turns | Full turn: back to the start, 360 degrees. | Half turn: look the other way, 180 degrees. | Quarter turn: a right angle, 90 degrees.
+W You face north and make a quarter turn to the right. Then you make a half turn. Where do you look? | Quarter turn right from north => east | Half turn from east => west | = You look west
+X A square has 4 lines of symmetry, a rectangle has 2 and a circle has as many as you like.
+A Fold a paper and cut a shape at the fold. Open it. Where is the line of symmetry?
+K A line of symmetry makes two mirror halves. | A right angle is a quarter turn. | Turns can go left or right.
+Q How many lines of symmetry does a square have? | 4 | 1 | 2 | 0 | Two through the sides and two through the corners.
+Q How many quarter turns make a full turn? | 4 | 2 | 3 | 1 | 4 × 90 = 360.
+Q Which letter has a line of symmetry? | A | F | G | R | Fold it down the middle.
+S Name two things in class with a right angle. | For example: a book and the door.
+S The minute hand goes from 12 to 6. What turn is it? | A half turn, 180 degrees.
+F Can a fraction be more than 1? | Yes. 5/4 is one whole and one quarter.
+F Do we use decimals outside money? | Yes, for length, mass, time in races and much more.

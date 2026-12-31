@@ -1,0 +1,363 @@
+3 en01 How to be a good listener | A good listener uses ears, eyes and mind | ear: Ears hear | eyes: Eyes look | brain: Mind thinks
+3 en01 Speaking clearly | Speak clearly so that everyone can follow | speaking-head: Clear voice | loudspeaker: Right loudness | snail: Slow enough
+3 en01 Taking turns to talk | A conversation goes back and forth | >speech-balloon: I speak | >ear: You listen | left-speech-bubble: You reply
+3 en01 Giving a short talk | A talk has three parts | >waving-hand: Beginning | >framed-picture: Middle | clapping-hands: End
+3 en01 Sharing ideas in a group | In a group, everyone gets a turn | raising-hands: Take turns | ear: Listen | light-bulb: Share ideas | handshake: Agree
+3 en02 Reading a picture | Look, think, then say what the picture tells you | >eyes: Look | >thinking-face: Think | speech-balloon: Say
+3 en02 Making a poster | Words and pictures work together | artist-palette: Colour | pencil: Words | framed-picture: Picture
+3 en02 Who made this message? | Messages come to us in many ways | newspaper: Newspaper | television: Television | mobile-phone: Phone | radio: Radio
+3 en02 Signs that speak without words | Signs speak without words | stop-sign: Stop | recycling-symbol: Recycle | no-bicycles: No cycling | wheelchair-symbol: Wheelchair access
+3 en02 Maps, labels and charts | Graphics show information quickly | bar-chart: Chart | world-map: Map | calendar: Calendar
+3 en03 Sounding out new words | Join the sounds to read the word | #word sh,i,p,ship
+3 en03 Reading aloud smoothly | Fluent reading is smooth, with feeling | >open-book: Read | >repeat-button: Read again | musical-note: Smooth voice
+3 en03 Who, what, where, when and why | Questions help us understand a story | bust-in-silhouette: Who? | round-pushpin: Where? | alarm-clock: When? | red-question-mark: Why?
+3 en03 Finding what a word means | Find out what a new word means | >magnifying-glass-tilted-left: Find clues | >books: Check a dictionary | speech-balloon: Use the word
+3 en03 What good readers do | Good readers do something before, during and after | >eyes: Before: look | >thinking-face: During: think | memo: After: retell
+3 en03 Enjoying stories, poems and plays | There are many kinds of books to enjoy | dragon: Fantasy | detective: Mystery | rocket: Adventure | scroll: Poems
+3 en04 The steps of writing | Good writing grows step by step | >light-bulb: Plan | >pencil: Draft | >magnifying-glass-tilted-left: Improve | open-book: Share
+3 en04 Kinds of writing | Different kinds of writing | dragon: Story | scroll: Poem | envelope: Letter | newspaper: Report
+3 en04 Nouns, verbs and tenses | Small marks and rules make writing clear | #word Ravi,runs,fast.,Ravi runs fast.
+3 en04 Making up a story | A story needs these things | person-superhero: Character | castle: Place | red-exclamation-mark: Problem | sparkles: Ending
+3 en04 Writing a good paragraph | Informational writing tells facts | elephant: Topic | magnifying-glass-tilted-left: Facts | framed-picture: Labelled picture
+3 en04 Checking and sharing my work | Check, correct, copy neatly, share | >magnifying-glass-tilted-left: Check | >pencil: Correct | >memo: Copy neatly | open-book: Share
+3 en05 What a comic or advert tells us | Colour, size and place all carry meaning | artist-palette: Colour | elephant: Size | bullseye: Main place
+3 en05 Planning my slides | Plan the slides before you speak | >light-bulb: Idea | >framed-picture: Pictures | speaking-head: Speak
+3 en05 Tools that help me share | Tools that help us present | laptop: Laptop | camera: Camera | microphone: Microphone
+3 en05 Who is my audience? | Think about who will watch or read | child: Small children | man+woman+girl: Families | old-woman: Grandparents
+3 en05 Making a one minute video | Making a video, step by step | >memo: Script | >video-camera: Film | >scissors: Edit | television: Show
+3 ma01 Counting to 10,000 | Counting on in tens: each jump adds 10 | #line 0,10,20,30,40,50,60
+3 ma01 Comparing and ordering numbers | The open side of the sign faces the bigger number | #compare 3482,3428
+3 ma01 Place value to thousands | Each digit has its own place | #place 3482
+3 ma01 Add, subtract, multiply and divide | The four operations | #ops
+3 ma01 Fact families, even and odd | Skip counting in fives | #line 0,5,10,15,20,25,30
+3 ma02 Length, weight and capacity | Each measure has its own tool | straight-ruler: Length | balance-scale: Weight | glass-of-milk: Capacity
+3 ma02 Reading the clock | The short hand shows the hour, the long hand shows the minutes | #clock
+3 ma02 Adding prices and getting change | We earn, save and spend money | coin: Coins | bank: Savings | shopping-cart: Spending
+3 ma02 Metres and centimetres, kilograms and grams | Units that go together | #units
+3 ma02 Making a sensible guess | Think first, then count or measure | >thinking-face: Guess | >straight-ruler: Measure | check-mark-button: Compare
+3 ma03 Flat shapes and solid shapes | Flat shapes and solid shapes | #shapes
+3 ma03 Sides, corners and perimeter | Count the sides and corners | #props
+3 ma03 Building with cubes | The same cubes seen from two sides | #views
+3 ma03 Slide, flip and turn | Slide, flip and turn | #moves
+3 ma03 Grids and directions | The four main directions | #compass
+3 ma04 Tally marks | Four lines and one across make a group of five | #tally
+3 ma04 Sorting into groups | A Venn diagram sorts things into groups | #venn
+3 ma04 Bar graphs and pictographs | A bar graph shows how many children chose each fruit | #bars
+3 ma04 Reading a table and a graph | Read the top of the bar to find the number | #bars read
+3 ma04 Likely or not likely | How likely is it? | #chance
+3 ma05 What number comes next? | The rule is: add 3 | #line 2,5,8,11,14,17
+3 ma05 Patterns that repeat | The part that repeats: circle, square, triangle | #shapepat
+3 ma05 One-step number machines | One rule changes every number in the same way | #table
+3 ma05 Finding the hidden number | Both sides must balance | #balance
+3 ma05 In and out tables | A number goes in, the rule works, a number comes out | #machine
+3 sc01 Living and non-living things | Living and non-living | seedling: Living: grows | bird: Living: moves | rock: Non-living | teddy-bear: Non-living
+3 sc01 Parts of a plant | Parts of a plant | #plant
+3 sc01 Groups of animals | Animals live and move in different ways | fish: Swims | eagle: Flies | tiger: Runs | snake: Slides
+3 sc01 My body and its organs | Parts inside our body | brain: Brain | lungs: Lungs | anatomical-heart: Heart | bone: Bones
+3 sc01 Food chains | A food chain: energy passes from one to the next | >sun: Sun | >sheaf-of-rice: Plant | >cricket: Insect | >frog: Frog | snake: Snake
+3 sc01 Life of a butterfly and a bean plant | How a butterfly grows | >egg: Egg | >bug: Caterpillar | >leaf-fluttering-in-wind: Pupa | butterfly: Butterfly
+3 sc02 Solids, liquids and gases | The tiny parts of a solid, a liquid and a gas | #states
+3 sc02 What materials are good for | Different materials for different jobs | window: Glass: see-through | hammer: Metal: strong | wood: Wood: hard | umbrella-with-rain-drops: Waterproof
+3 sc02 Melting, freezing and boiling | Heating and cooling can change matter | >ice: Ice | >fire: Heat it | droplet: Water
+3 sc02 Mixing and separating | Mixtures we can make | green-salad: Salad | tropical-drink: Fruit drink | beach-with-umbrella: Sand and shells
+3 sc02 Reduce, reuse, recycle | Reduce, reuse, recycle | down-arrow: Reduce | repeat-button: Reuse | recycling-symbol: Recycle
+3 sc03 Pushes and pulls | Forces are pushes and pulls | shopping-cart: Push | sled: Pull | magnet: Magnetic force | red-apple: Gravity pulls down
+3 sc03 Fast and slow | Slow and fast | snail: Very slow | bicycle: Faster | racing-car: Very fast
+3 sc03 Light, heat, sound and more | Energy comes in many forms | light-bulb: Light | fire: Heat | bell: Sound | high-voltage: Electricity | banana: Food energy
+3 sc03 How energy moves | Energy moves from one thing to another | >battery: Battery | >electric-plug: Wire | light-bulb: Lamp
+3 sc03 Ramps, wheels and levers | Machines that make work easier | playground-slide: Slope | screwdriver: Screwdriver | wheel: Wheel | axe: Wedge
+3 sc04 Land, water and layers | The layers of the Earth | #layers
+3 sc04 The Sun and eight planets | Eight planets go round the Sun | #planets
+3 sc04 Weather tools and the water cycle | Kinds of weather | sun: Sunny | cloud-with-rain: Rainy | wind-face: Windy | snowflake: Snowy
+3 sc04 Gifts of nature | Things nature gives us | droplet: Water | deciduous-tree: Wood | sun: Sunlight | rock: Minerals
+3 sc04 How places change | Changes made by nature and by people | volcano: Volcano | water-wave: Flood | factory: Factory smoke | seedling: New trees
+3 sc05 Looking closely | We observe with our senses | eye: See | ear: Hear | nose: Smell | hand-with-fingers-splayed: Touch
+3 sc05 A smart guess | A smart guess that we can test | >eyes: Observe | >thinking-face: Wonder | speech-balloon: Say: I think...
+3 sc05 Doing an experiment | A fair test changes only one thing | sun: Plant in light | crescent-moon: Plant in dark | droplet: Same water for both
+3 sc05 Writing results in a table | Measure and write it down | thermometer: Measure | memo: Write | bar-chart: Draw a chart
+3 sc05 What did I find out? | What did we find out? | >test-tube: Test | >bar-chart: Results | light-bulb: Conclusion
+3 ss01 From wheat to bread | From the field to the loaf | >sheaf-of-rice: Farm | >factory: Mill | >cook: Bakery | bread: Bread
+3 ss01 Moving goods to shops | Goods travel to the shop | >factory: Factory | >delivery-truck: Truck | convenience-store: Shop
+3 ss01 Needs and wants | Needs and wants | pot-of-food: Need: food | house: Need: home | teddy-bear: Want: toy | video-game: Want: game
+3 ss01 Buying from near and far | Things travel between countries | mango: Mangoes go out | ship: By ship | airplane: By air | laptop: Machines come in
+3 ss01 Earning, saving and spending | People, shops and government all take part | man+woman: People | convenience-store: Businesses | classical-building: Government
+3 ss02 Families are different | Families come in many forms | man+woman+girl: Parents and children | old-man: Grandfather | old-woman: Grandmother | baby: Baby
+3 ss02 People who help us | Helpers and places in a community | hospital: Hospital | school: School | fire-engine: Fire service | post-office: Post office
+3 ss02 Food, clothes and festivals | Parts of a culture | diya-lamp: Festivals | sari: Clothes | curry-rice: Food | long-drum: Music
+3 ss02 Groups I belong to | Groups we belong to | backpack: Class | soccer-ball: Team | musical-notes: Choir | houses: Neighbours
+3 ss02 Leaders and rules | How people are governed | ballot-box-with-ballot: We vote | classical-building: Leaders decide | motorway: Services for all
+3 ss03 What changed and what stayed | Then and now | >horse: Travel then | automobile: Travel now | diya-lamp: Festivals stay
+3 ss03 Why people move | Why people move | >house: Old home | >luggage: The journey | houses: New home
+3 ss03 Villages, towns and cities | Places where people live | hut: Village | houses: Town | cityscape: City
+3 ss03 Making life better | Development makes life better | potable-water: Clean water | school: Schools | hospital: Hospitals | high-voltage: Electricity
+3 ss03 Clues from the past | How we learn about the past | amphora: Old objects | scroll: Old writing | classical-building: Old buildings | old-woman: Stories
+3 ss04 Things we use from the Earth | Resources we use each day | droplet: Water | deciduous-tree: Trees | oil-drum: Oil | sun: Sunlight
+3 ss04 The world around me | Everything around us | cloud: Air | droplet: Water | national-park: Land | lion: Living things
+3 ss04 Saving for tomorrow | Use today, save for tomorrow | sun: Clean energy | shopping-bags: Reuse bags | seedling: Plant trees
+3 ss04 How land is used | How people use land | tractor: Farming | houses: Homes | factory: Factories | evergreen-tree: Forests
+3 ss04 Protecting nature and old places | Ways to protect nature | elephant: Save animals | droplet: Save water | deciduous-tree: Save trees
+3 ss05 Rights of every child | Every child has these rights | pot-of-food: Food | school: School | hospital: Health care | shield: Safety
+3 ss05 Being a good citizen | A good citizen helps | broom: Keep places clean | handshake: Help others | ballot-box-with-ballot: Vote when grown up
+3 ss05 Rules that keep us safe | Rules keep us safe | vertical-traffic-light: Traffic lights | no-littering: No littering | stop-sign: Stop
+3 ss05 Being fair | Justice means being fair | balance-scale: Fair | ear: Hear both sides | handshake: Put it right
+3 ss05 Choosing our leaders | People choose their leaders | >speech-balloon: Discuss | >ballot-box-with-ballot: Vote | bar-chart: Count
+3 ar01 Lines and shapes | Tools for drawing | pencil: Pencil | crayon: Crayon | straight-ruler: Ruler
+3 ar01 Mixing colours | The three primary colours | #colours
+3 ar01 Making a clay elephant | Art you can walk around | moai: Stone | snowman: Snow | amphora: Clay
+3 ar01 Leaf and potato prints | Press a shape to print it again and again | potato: Potato cut | leaf-fluttering-in-wind: Leaf | hand-with-fingers-splayed: Hand
+3 ar01 Looking at art | How to talk about art | >eyes: What do I see? | >thinking-face: What does it mean? | red-heart: How do I feel?
+3 ar02 Using my voice | Get ready to sing | >lungs: Breathe | >microphone: Sing | ear: Listen
+3 ar02 Families of instruments | Strike, blow and pluck | drum: Strike | trumpet: Blow | guitar: Pluck
+3 ar02 Beat and rhythm | Clap the long and short sounds | #rhythm
+3 ar02 High and low notes | Notes go up and down | #melody
+3 ar02 Listening to music | Listen, feel, then tell | >headphone: Listen | >smiling-face: Feel | speech-balloon: Tell
+3 ar03 Ways to move | Ways to move | woman-running: Travel | person-cartwheeling: Turn | person-in-lotus-position: Still
+3 ar03 Making a short dance | Make a dance step by step | >light-bulb: Idea | >footprints: Steps | >repeat-button: Repeat | woman-dancing: Dance
+3 ar03 Dances of festivals | Parts of a cultural dance | long-drum: Music | sari: Costume | man+woman: Together
+3 ar03 Feelings in dance | The body and face show feelings | grinning-face: Happy | crying-face: Sad | angry-face: Angry | face-screaming-in-fear: Scared
+3 ar03 Watching a dance | What to look for in a dance | eyes: Shapes | musical-note: Music | red-heart: Feeling
+3 ar04 Becoming someone else | Become someone else | cook: A cook | health-worker: A doctor | person-superhero: A hero
+3 ar04 Telling a story well | A story has a beginning, a middle and an end | >hatching-chick: Beginning | >dragon: Middle | party-popper: End
+3 ar04 On the stage | Practise before the show | >scroll: Learn the lines | >repeat-button: Practise | performing-arts: Perform
+3 ar04 People of the theatre | Jobs in a theatre | performing-arts: Actors | flashlight: Lights | coat: Costumes | loudspeaker: Sound
+3 ar04 Talking about a play | Be a good audience | ear: Listen | clapping-hands: Clap | speech-balloon: Talk about it
+3 pe01 What my body needs | What the body needs | green-salad: Good food | person-running: Exercise | sleeping-face: Sleep | droplet: Water
+3 pe01 A happy mind | Things that help the mind | speech-balloon: Talk | person-in-lotus-position: Rest | kite: Play
+3 pe01 Naming my feelings | All feelings are normal | grinning-face: Happy | crying-face: Sad | angry-face: Angry | worried-face: Worried
+3 pe01 Good habits every day | Small things to do every day | toothbrush: Brush teeth | soap: Wash hands | sleeping-face: Sleep on time
+3 pe01 Taking care of myself | Take care of yourself | shower: Bathe | nail-polish: Clean nails | t-shirt: Clean clothes
+3 pe02 Throwing and catching | Move in many ways | person-running: Run | person-cartwheeling: Balance | basketball: Bounce | person-swimming: Swim
+3 pe02 Playing by the rules | Sports we can play | cricket-game: Cricket | soccer-ball: Football | badminton: Badminton | field-hockey: Hockey
+3 pe02 Getting fit | Parts of fitness | anatomical-heart: Strong heart | flexed-biceps: Strong muscles | person-in-lotus-position: Bend and stretch
+3 pe02 Good team play | A team works together | handshake: Fair play | soccer-ball: Pass the ball | clapping-hands: Cheer
+3 pe02 A healthy plate | A healthy day | sun: Active morning | green-salad: Good food | crescent-moon: Early sleep
+3 pe03 Sharing a message | Ways to share a message | speech-balloon: Words | waving-hand: Hands | slightly-smiling-face: Face | ear: Listening
+3 pe03 Working together | Working together | puzzle-piece: Each has a part | handshake: Help | trophy: Done together
+3 pe03 Solving a quarrel | Solve a quarrel in steps | >person-in-lotus-position: Calm down | >ear: Listen | >light-bulb: Find an idea | handshake: Agree
+3 pe03 How do they feel? | See, feel, help | >crying-face: See how they feel | >thinking-face: Think | hugging-face: Help
+3 pe03 Being a good friend | People close to us | man+woman+girl: Family | boy+girl: Friends | woman-teacher: Teachers
+3 pe04 What makes me, me | What makes me, me | mirror: Who I am | artist-palette: What I like | glowing-star: What I am good at
+3 pe04 Calming down | Calm down in three steps | >stop-sign: Stop | >wind-face: Breathe | speech-balloon: Talk
+3 pe04 Moving every day | Be active every day | bicycle: Cycle | soccer-ball: Play | broom: Help at home
+3 pe04 Kind friends and bullying | A good friend | ear: Listens | handshake: Is fair | red-heart: Is kind
+3 pe04 Safe habits and safe touch | Say no, go away, tell | >raised-hand: Say NO | >person-running: Go away | speaking-head: Tell a trusted adult
+3 pe04 Making a good choice | Choose what is good for you | red-apple: Fruit | person-running: Movement | alarm-clock: Less screen time
+3 ic01 Parts of a computer | Parts of a computer | desktop-computer: Screen | keyboard: Keyboard | computer-mouse: Mouse | printer: Printer
+3 ic01 Apps and saving work | Software for different jobs | memo: Writing | artist-palette: Drawing | video-game: Games | musical-note: Music
+3 ic01 Staying safe online | Keep safe online | locked: Keep passwords secret | no-entry: Do not share details | speaking-head: Tell an adult
+3 ic01 Being kind online | Be kind and careful online | red-heart: Be kind | thinking-face: Think first | check-mark-button: Check if it is true
+3 ic01 Choosing a tool | Tools and their jobs | camera: Take pictures | printer: Print | magnifying-glass-tilted-left: Search | clipboard: List
+3 ic02 Steps of making something | Design goes round and round | >red-question-mark: Ask | >light-bulb: Imagine | >pencil: Plan | >hammer: Make | magnifying-glass-tilted-left: Test
+3 ic02 Breaking a problem into steps | Break a big problem into small parts | >red-question-mark: Problem | >puzzle-piece: Small parts | light-bulb: Solution
+3 ic02 Getting many ideas | New ideas from old things | >package: A box | >thinking-face: What if? | castle: A castle
+3 ic02 Testing a paper boat | Make a simple first model | >pencil: Sketch | >package: Model | >magnifying-glass-tilted-left: Test | wrench: Improve
+3 ic02 Then and now | Making things better | >candle: Candle | >light-bulb: Bulb | sun: Solar lamp
+3 ic03 Technology at home and school | Technology around us | mobile-phone: Phone | light-bulb: Light | elevator: Lift | bus: Bus
+3 ic03 The right tool for the job | Tools and materials | scissors: Scissors | hammer: Hammer | thread: Thread | wood: Wood
+3 ic03 Sending a message | Ways to send a message | envelope: Letter | telephone-receiver: Call | e-mail: Email | video-camera: Video call
+5 en01 Listening and taking notes | Listen, note, then ask | >ear: Listen | >memo: Take notes | red-question-mark: Ask
+5 en01 Formal and informal speaking | The words fit the people | necktie: Formal: to a principal | t-shirt: Informal: to a friend
+5 en01 Keeping a conversation going | A follow-up question keeps the talk alive | >left-speech-bubble: They share | >thinking-face: You think | red-question-mark: You ask more
+5 en01 A talk with a hook and evidence | Build a strong talk | >fishing-pole: Hook | >bar-chart: Evidence | glowing-star: Strong ending
+5 en01 Giving reasons in a discussion | A view needs a reason | >speech-balloon: My view | >light-bulb: My reason | handshake: We agree or differ politely
+5 en02 How an image is made | Image makers choose these | camera: Angle | sun: Light | bullseye: Focus | artist-palette: Colour
+5 en02 Designing infographics and brochures | An infographic joins these | bar-chart: Numbers | world-map: Maps | label: Short labels
+5 en02 Bias and false news | Check before you share | >newspaper: Read | >magnifying-glass-tilted-left: Find the source | >thinking-face: Is it true? | check-mark-button: Then share
+5 en02 Symbols, logos and layout | Signs that work in every language | biohazard: Danger | wheelchair-symbol: Access | airplane: Airport | restroom: Toilets
+5 en02 Checking graphs and infographics | Look closely before you believe a graph | >chart-increasing: Graph | >magnifying-glass-tilted-left: Check the scale | open-book: Compare with the text
+5 en03 Word roots, prefixes and suffixes | Break a long word into parts | #word re,build,ing,rebuilding
+5 en03 Changing pace and voice to fit the text | Different texts need different voices | scroll: Poem: slow | newspaper: News: clear | performing-arts: Play: with feeling
+5 en03 Inferring and proving from the text | Find proof for your answer | >open-book: Read | >thinking-face: Infer | magnifying-glass-tilted-left: Show proof
+5 en03 Context clues and figurative language | A simile: as brave as a lion | person-superhero: The girl | >red-heart: is as brave as | lion: a lion
+5 en03 The SQ3R study method | Five steps to study a text | >eyes: Survey | >red-question-mark: Question | >open-book: Read | >speech-balloon: Recite | repeat-button: Review
+5 en03 Plot, theme and mood | Three things to look for | mountain: Plot: rise and fall | light-bulb: Theme: the message | cloud-with-lightning: Mood: the feeling
+5 en04 Revising your draft | Revise with ARMS | plus: Add | minus: Remove | shuffle-tracks-button: Move | pencil: Substitute
+5 en04 The persuasive letter | A persuasive letter has these parts | >envelope: Opinion | >light-bulb: Reasons | megaphone: Call to act
+5 en04 Active and passive sentences | The same event, said in two ways | #voices
+5 en04 Show, do not tell | Do not say "she was scared". Show it | face-screaming-in-fear: Wide eyes | person-running: She ran | anatomical-heart: Heart beating fast
+5 en04 From research to report | Use more than one source | >books: Read sources | >memo: Make notes | open-book: Write the report
+5 en04 Editing like an editor | Then choose how to publish | >magnifying-glass-tilted-left: Edit | >laptop: Type | globe-showing-asia-australia: Publish
+5 en05 The language of film | Film makers use these | movie-camera: Shot | light-bulb: Light | musical-note: Sound | clapper-board: Cut
+5 en05 Storyboards and strong slides | One idea on each slide | >memo: Storyboard | >framed-picture: One picture | speaking-head: You explain
+5 en05 Research and teamwork online | Work together online | laptop: Shared file | magnifying-glass-tilted-left: Research | speech-balloon: Comments
+5 en05 Fitting tone and form to an audience | Ask before you write | bust-in-silhouette: Who are they? | brain: What do they know? | red-heart: What do they need?
+5 en05 Producing a podcast | From idea to listeners | >light-bulb: Idea | >memo: Script | >studio-microphone: Record | headphone: Share
+5 ma01 Numbers up to nine digits | Counting on in steps of 250,000 | #line 1500000,1750000,2000000,2250000,2500000
+5 ma01 Factors, multiples and prime numbers | 12 broken into prime numbers: 2 × 2 × 3 | #factors
+5 ma01 Place value to billions and decimals | Each place is ten times the place on its right | #decimals
+5 ma01 Order of operations and long division | What to work out first | #order
+5 ma01 Fractions, decimals and percentages | The same amount in three ways | #percent
+5 ma02 Perimeter, area and volume | Around, on top and inside | #volume
+5 ma02 The 24-hour clock and time zones | The same time, written in two ways | #clock24
+5 ma02 Budget, profit, loss and discount | Selling for more than the cost is profit | #profit
+5 ma02 Converting units with decimals | Multiply or divide by 1,000 | #convert
+5 ma02 Rounding to check an answer | 48,730 is nearer to 49,000 than to 48,000 | #round
+5 ma03 Prisms, pyramids and nets | A net folds up to make a solid | #net
+5 ma03 Angles and triangles | Kinds of angles | #angles
+5 ma03 Plan views and hidden cubes | A solid drawn from the front, the top and the side | #views3
+5 ma03 Translation, reflection and rotation on a grid | A move of 4 right and 1 up | #grid
+5 ma03 Coordinates in four quadrants | Each point has two numbers: (across, up) | #quadrants
+5 ma04 Planning a fair survey | A fair sample has all kinds of people | >red-question-mark: Good question | >man+woman+girl: Fair sample | bar-chart: Results
+5 ma04 Grouping data in intervals | Scores put in equal groups | #intervals
+5 ma04 Line graphs and pie charts | A line graph shows change. A pie chart shows parts of a whole | #linepie
+5 ma04 Mean, median, mode and range | Four numbers that describe 4, 6, 7, 9, 9 | #mean
+5 ma04 Probability as a fraction | 5 of the 10 balls are red, so the chance is 5/10 | #bag
+5 ma05 Finding the 20th term | Start at 4 and add 3 each time | #line 4,7,10,13,16,19
+5 ma05 Growing patterns with matchsticks | Each new square needs 3 more matchsticks | #matches
+5 ma05 Two-step rules and ratios | A rule with two steps | #machine 4,× 2 + 5,13
+5 ma05 Solving equations with letters | Do the same to both sides | #solve
+5 ma05 Formulas and graphs of functions | Taxi cost: ₹50 to start and ₹15 for each km | #taxi
+5 sc01 Life processes and cells | A plant cell | #cell
+5 sc01 Photosynthesis and plant reproduction | How a leaf makes food | #photo
+5 sc01 Vertebrates, invertebrates and adaptations | With and without a backbone | fish: Backbone | frog: Backbone | octopus: No backbone | spider: No backbone
+5 sc01 Body systems | Each system has its own organs | anatomical-heart: Circulation | lungs: Breathing | brain: Nervous system | bone: Skeleton
+5 sc01 Food webs and energy flow | In a food web, one animal eats and is eaten by many | #web
+5 sc01 Life cycles of insects and vertebrates | A frog changes its body as it grows | >bubbles: Eggs in water | >fish: Tadpole with a tail | frog: Frog
+5 sc02 The particle model of matter | The particles of a solid, a liquid and a gas | #states
+5 sc02 Testing conductors and insulators | Which ones let electricity pass? | key: Metal: conductor | coin: Copper: conductor | wood: Wood: insulator | thread: Cotton: insulator
+5 sc02 Physical and chemical changes | One makes no new material, the other does | ice: Melting: physical | scissors: Cutting: physical | fire: Burning: chemical | cooking: Cooking: chemical
+5 sc02 Solutions and how to separate them | Separate sand, salt and iron | >magnet: Magnet takes iron | >droplet: Add water, filter sand | sun: Dry to get salt
+5 sc02 The life of a product | From nature to bin, or back again | >oil-drum: Raw material | >factory: Made | >shopping-bags: Used | recycling-symbol: Recycled
+5 sc03 Balanced and unbalanced forces | The bigger force wins | #tug
+5 sc03 Distance, time and speed | Speed = distance ÷ time | >straight-ruler: Distance | >stopwatch: Time | racing-car: Speed
+5 sc03 Stored energy and moving energy | Stored, then moving | battery: Stored | bow-and-arrow: Stored | person-running: Moving | wind-face: Moving
+5 sc03 Conservation of energy | 60 J go in, and 60 J come out | #bulb
+5 sc03 Levers and gears | A small push far from the fulcrum lifts a heavy load | #lever
+5 sc04 Rocks, plates and volcanoes | Three kinds of rock | volcano: Igneous: from hot magma | water-wave: Sedimentary: from layers | gem-stone: Metamorphic: heat and pressure
+5 sc04 Planet groups and eclipses | A solar eclipse: the Moon blocks the Sun | #eclipse
+5 sc04 What makes a climate | Things that change a climate | globe-showing-europe-africa: Distance from the equator | mountain: Height | water-wave: Nearness to the sea
+5 sc04 Renewable and non-renewable energy | Some come back quickly, some do not | sun: Renewable | wind-face: Renewable | oil-drum: Non-renewable | rock: Coal: non-renewable
+5 sc04 Climate change and the greenhouse effect | Gases in the air hold the heat | #greenhouse
+5 sc05 Observing with words and numbers | Two kinds of observation | speech-balloon: Words: it is rough | straight-ruler: Numbers: it is 12 cm
+5 sc05 Variables and hypotheses | Three kinds of variables | pencil: Change one thing | stopwatch: Measure one thing | locked: Keep the rest the same
+5 sc05 A fair and safe experiment | Good experiments are | balance-scale: Fair | goggles: Safe | repeat-button: Repeated
+5 sc05 Accurate data and graphs | Repeat, then find the mean | >thermometer: Measure | >repeat-button: Repeat 3 times | chart-increasing: Graph
+5 sc05 Claim, evidence and reasoning | Three parts of a conclusion | >speaking-head: Claim | >bar-chart: Evidence | brain: Reasoning
+5 ss01 Land, labour, capital and enterprise | Four things needed to make goods | national-park: Land | construction-worker: Labour | factory: Capital | light-bulb: Enterprise
+5 ss01 Global supply chains | The journey of a phone | >pick: Metals | >factory: Factory | >ship: Ship | mobile-phone: You
+5 ss01 Choices and opportunity cost | Choose one, give up the other | soccer-ball: I choose the ball | thinking-face: With the same money | books: I give up the books
+5 ss01 Imports, exports and trade between countries | Goods go out and come in | outbox-tray: Export | ship: Trade | inbox-tray: Import
+5 ss01 Supply, demand and prices | When many people want a few things, the price goes up | #supply
+5 ss02 How family roles change | People share the work in new ways | man-cook: Cooking | woman-office-worker: Earning | man-feeding-baby: Child care | woman-mechanic: Repairing
+5 ss02 Local, national and global communities | From near to far | >houses: Local | >classical-building: National | globe-showing-asia-australia: Global
+5 ss02 The culture iceberg | We see only a small part of a culture | #iceberg
+5 ss02 Belonging and peer pressure | You can say no to a group | busts-in-silhouette: The group | thinking-face: Do I want this? | raised-hand: I can say no
+5 ss02 Three branches of government | Power is shared | classical-building: Legislature makes laws | office-building: Executive runs the country | balance-scale: Judiciary judges
+5 ss03 Sources and timelines | Years before and after | #timeline
+5 ss03 Migrants and refugees | Some choose to move, some must | briefcase: For work | graduation-cap: For study | warning: To escape danger
+5 ss03 River valley civilizations | Rivers gave people these | droplet: Water | sheaf-of-rice: Rich soil | sailboat: Transport | brick: Clay for bricks
+5 ss03 Measuring development | More than money | hospital: Health | graduation-cap: Education | coin: Income | seedling: Nature
+5 ss03 The rise and fall of empires | An empire can grow, stay strong and fall | >crossed-swords: Rise | >crown: Peak | classical-building: Fall and what is left
+5 ss04 Sharing resources fairly | One river, many users | droplet: One river | sheaf-of-rice: Farms | factory: Factories | houses: Homes
+5 ss04 How people change the environment | We depend, adapt and change | fish: Depend: food | coat: Adapt: warm clothes | building-construction: Change: a dam
+5 ss04 People, planet and economy in balance | Three sides of sustainability | man+woman: People | globe-showing-asia-australia: Planet | coin: Economy
+5 ss04 Planning land use | One district and its land | #landuse
+5 ss04 Protecting species and habitats | Ways to protect | tiger: Save species | evergreen-tree: Save habitats | seedling: Grow again | handshake: Work with local people
+5 ss05 The Universal Declaration of 1948 | Rights for every person | scroll: 30 articles | speech-balloon: Free speech | school: Education | balance-scale: Equality
+5 ss05 Active citizens and duties | From problem to action | >eyes: See a problem | >memo: Write or plan | handshake: Act together
+5 ss05 How a law is made | Steps of a law in India | >memo: Bill | >classical-building: Parliament | >fountain-pen: President signs | scroll: Law
+5 ss05 Justice in a court | A judge hears both sides | speaking-head: One side | judge: Judge | left-speech-bubble: Other side
+5 ss05 Free media, fair courts and voting | A democracy needs all of these | ballot-box-with-ballot: Voting | newspaper: Free media | balance-scale: Fair courts
+5 ar01 Shading and perspective | A road in one-point perspective | #perspective
+5 ar01 Colour mood and composition | Warm and cool colours | #warmcool
+5 ar01 Form, balance and material | Two ways to make a sculpture | amphora: Add: build with clay | moai: Take away: carve stone
+5 ar01 Relief, stencil and single prints | Three kinds of prints | #prints
+5 ar01 Describe, analyse, interpret and judge | Four steps to talk about art | >eyes: Describe | >magnifying-glass-tilted-left: Analyse | >thinking-face: Interpret | balance-scale: Judge
+5 ar02 Dynamics and singing in parts | Two parts sung together make harmony | #harmony
+5 ar02 Orchestra and Indian classical music | Four groups of the orchestra | violin: Strings | trumpet: Brass | saxophone: Woodwind | drum: Percussion
+5 ar02 Reading notes in 4/4 time | Each bar has 4 beats | #notes
+5 ar02 Scales and ragas | A scale starts and ends on the home note | #melody
+5 ar02 Comparing two pieces of music | Listen for these | high-voltage: Speed | loudspeaker: Loudness | violin: Instruments | smiling-face: Mood
+5 ar03 Body, space, time and energy | The four elements of dance | person-cartwheeling: Body | compass: Space | stopwatch: Time | high-voltage: Energy
+5 ar03 Growing a dance from a motif | Change a small move to grow a dance | >footprints: Motif | >repeat-button: Repeat | >left-right-arrow: Make bigger | woman-dancing: Dance
+5 ar03 Classical dances of India | A classical dance uses all of these | hand-with-fingers-splayed: Hand signs | eyes: Eyes and face | footprints: Footwork | sari: Costume
+5 ar03 Dancing an idea | Ideas can be danced | dove: Freedom | cloud-with-lightning: Conflict | sunrise: Hope
+5 ar03 Writing a dance review | Parts of a review | >eyes: What I saw | >thinking-face: What it meant | memo: My feedback
+5 ar04 Exploring points of view | The same story from two sides | wolf: The wolf says... | red-question-mark: Who is right? | pig: The pig says...
+5 ar04 Voice and viewpoint in stories | Who tells the story? | bust-in-silhouette: I was there | eye: They saw it all | speaking-head: Voice changes
+5 ar04 Rehearsal and blocking | Parts of the stage | #stage
+5 ar04 Forms of theatre and stages | Forms of theatre | performing-arts: Play | musical-notes: Musical | person-in-suit-levitating: Mime | teddy-bear: Puppets
+5 ar04 Writing a drama review | Look at all the parts | scroll: Script | performing-arts: Acting | light-bulb: Design | memo: My view
+5 pe01 Food groups and sugar in drinks | Food groups and their jobs | cooked-rice: Energy | egg: Growth | red-apple: Vitamins | droplet: Water
+5 pe01 Coping with stress | Things that lower stress | person-in-lotus-position: Breathe | person-walking: Move | speech-balloon: Talk | sleeping-face: Sleep
+5 pe01 Triggers, thoughts and choices | There is a choice between the feeling and the action | >high-voltage: Trigger | >thinking-face: Thought | >red-heart: Feeling | check-mark-button: Choice
+5 pe01 Building a habit | Cue, routine, reward | >alarm-clock: Cue | >toothbrush: Routine | grinning-face: Reward
+5 pe01 Balancing my time and energy | A balanced day | sleeping-face: Sleep | school: School | soccer-ball: Play | man+woman+girl: Family
+5 pe02 Improving a technique | Practise, look, improve | >person-bouncing-ball: Practise | >video-camera: Look at it | chart-increasing: Improve
+5 pe02 Tactics in games | Families of games | goal-net: Goal games | volleyball: Net games | cricket-game: Bat and field games
+5 pe02 Testing and planning fitness | Test, plan, test again | >stopwatch: Test | >calendar: Plan | chart-increasing: Test again
+5 pe02 Roles and trust in a team | Each role matters | crown: Captain | shield: Defender | bullseye: Attacker
+5 pe02 Healthy choices for years | Small choices add up over the years | >seedling: Start small | >calendar: Keep going | flexed-biceps: Strong for life
+5 pe03 Assertive communication | Three styles | mouse-face: Passive: too quiet | slightly-smiling-face: Assertive: clear and kind | angry-face: Aggressive: hurts others
+5 pe03 Planning a group project | Share the work | >clipboard: List the jobs | >busts-in-silhouette: Share them | >calendar: Set dates | trophy: Finish
+5 pe03 Needs behind a conflict | Look below the words | speech-balloon: Position: what I say | red-heart: Need: why I want it | handshake: A way for both
+5 pe03 Understanding and feeling with others | Two parts of empathy | brain: Understand | red-heart: Feel with them | hugging-face: Then help
+5 pe03 Trust and boundaries | Friendships need these | locked-with-key: Trust | raised-hand: Boundaries | handshake: Respect
+5 pe04 Layers of identity | Many layers make one person | man+woman+girl: Family | speech-balloon: Language | glowing-star: Talents | red-heart: Values
+5 pe04 Building resilience | Bend, then stand up again | >cloud-with-rain: A hard time | >handshake: Get support | sun-behind-small-cloud: Come back
+5 pe04 Planning weekly activity | Light, medium and hard activity | person-walking: Light | person-biking: Medium | person-running: Hard
+5 pe04 Respect online and offline | If someone bullies you online | >raised-hand: Do not reply | >camera-with-flash: Save proof | >no-entry: Block | speaking-head: Tell an adult
+5 pe04 Risks and emergencies | In an emergency | >eyes: Look: is it safe? | >telephone-receiver: Call 112 | ambulance: Help comes
+5 pe04 Making decisions with STAR | Four steps of a decision | >stop-sign: Stop | >thinking-face: Think | >person-running: Act | repeat-button: Review
+5 ic01 Bits, bytes and storage | Inside a computer | brain: Processor: thinks | floppy-disk: Storage: keeps | input-numbers: Data: 0 and 1
+5 ic01 Spreadsheets and coding | A spreadsheet can add for you | #sheet
+5 ic01 Online tricks and strong passphrases | Signs of a trick | wrapped-gift: Free prize | hourglass-not-done: Hurry up! | link: Strange link
+5 ic01 Copyright and digital footprint | What you post stays | copyright: Ask before you use | footprints: You leave a trail | red-heart: Post with respect
+5 ic01 Judging tools and information | Ask before you trust it | bust-in-silhouette: Who wrote it? | calendar: How new is it? | magnifying-glass-tilted-left: Where is the proof?
+5 ic02 The design cycle | The cycle starts again | >books: Research | >light-bulb: Ideas | >hammer: Make | repeat-button: Evaluate
+5 ic02 Algorithms and debugging | An error is called a bug | >input-latin-letters: Write steps | >bug: Find the bug | check-mark-button: Fix it
+5 ic02 SCAMPER and new ideas | Ways to change an idea | shuffle-tracks-button: Combine | left-right-arrow: Make bigger | minus: Remove | up-down-arrow: Turn around
+5 ic02 Testing a prototype with users | From rough to exact | >pencil: Sketch | >package: Card model | >bust-in-silhouette: User test | robot: Exact model
+5 ic02 How innovations change lives | Good effects and side effects | light-bulb: New idea | slightly-smiling-face: What gets better? | warning: What could go wrong?
+5 ic03 Technology and society | Fields of technology | health-worker: Health | tractor: Farming | satellite: Space | bus: Transport
+5 ic03 Measuring and joining materials | Measure twice, cut once | >triangular-ruler: Measure | >carpentry-saw: Cut | nut-and-bolt: Join
+5 ic03 How messages travel in a network | A message is cut into packets | >laptop: You | >package: Packets | >satellite-antenna: Network | mobile-phone: Your friend
+3 ui01 What nutrition means | Many kinds of food, many jobs | cooked-rice: Energy | egg: Growth | leafy-green: Protection | droplet: Water
+3 ui01 How food choices change my health | What to eat often and what only sometimes | red-apple: Often | carrot: Often | french-fries: Sometimes | lollipop: Sometimes
+3 ui01 Taking care of my well-being | Four habits for body and mind | sleeping-face: Sleep | person-running: Move | soap: Wash | speech-balloon: Talk
+3 ui02 How archaeologists find clues | From the ground to the museum | >pick: Dig | >amphora: Find | >magnifying-glass-tilted-left: Study | classical-building: Keep safe
+3 ui02 How the first cities began | From camp to city | >camping: Camp | >sheaf-of-rice: Farm | >hut: Village | cityscape: City
+3 ui02 Gifts from long ago | Old ideas that we still use | wheel: Wheel | scroll: Paper | thread: Silk | keycap-0: Zero
+3 ui03 Why people tell stories | A story goes from old to young | >older-person: Teller | >open-book: Story | child: Listener
+3 ui03 Many ways to tell a story | One story, four ways | speaking-head: Voice | artist-palette: Painting | woman-dancing: Dance | performing-arts: Puppets and plays
+3 ui03 How stories touch us | The same story has two sides | wolf: The wolf | red-heart: How do they feel? | pig: The pigs
+3 ui04 Why the Earth moves | Four sudden events | volcano: Volcano | water-wave: Tsunami | cyclone: Cyclone | house: Earthquake shakes homes
+3 ui04 What disasters do to people | After a disaster | derelict-house: Homes | potable-water: Clean water | school: School | rescue-workers-helmet: Helpers
+3 ui04 How we can be ready | An emergency bag | flashlight: Torch | radio: Radio | adhesive-bandage: First aid | canned-food: Food
+3 ui05 Kinds of markets | Places to buy | circus-tent: Weekly haat | convenience-store: Shop | department-store: Mall | mobile-phone: Online
+3 ui05 From barter to digital money | How money changed | >handshake: Barter | >spiral-shell: Shells | >coin: Coins | >dollar-banknote: Notes | mobile-phone: Phone
+3 ui05 Who decides the price? | Few or many mangoes | mango: Few to sell, high price | mango+mango+mango: Many to sell, low price
+3 ui06 What can run out and what cannot | Two kinds of resources | sun: Will last | wind-face: Will last | rock: Can run out | fuel-pump: Can run out
+3 ui06 Where our waste goes | The trip of a plastic cup | >cup-with-straw: Used | >wastebasket: Bin | >delivery-truck: Truck | fish: Sea
+3 ui06 What I can do | Refuse, reuse, recycle, rot | raised-hand: Refuse | jar: Reuse | recycling-symbol: Recycle | seedling: Rot
+3 ma06 Parts of a whole | Three of four equal parts | #fractions 3/4
+3 ma06 Equal fractions | One half looks different but stays the same | #fractions 1/2,2/4,4/8
+3 ma06 Tenths, hundredths and money | One tenth and one hundredth of the same square | #hundred
+3 ma06 Symmetry and turns | Quarter, half and full turn | #turns
+5 ui01 Changes in my body | Growing at your own speed | >baby: Baby | >child: Child | >boy: About 11 years | person: Adult
+5 ui01 Changes in my feelings | Feelings can change fast | grinning-face: Happy | crying-face: Sad | angry-face: Angry | person-in-lotus-position: Calm again
+5 ui01 Being ready for change | From worry to plan | >thinking-face: Worry | >magnifying-glass-tilted-left: Find facts | >handshake: Ask for help | flexed-biceps: Ready
+5 ui02 Why people explore | Reasons to explore | coin: Trade | books: Knowledge | crown: Power | compass: To know what is there
+5 ui02 When worlds met | What crossed the ocean | potato: From the Americas | hot-pepper: From the Americas | horse: To the Americas | microbe: Diseases
+5 ui02 Whose discovery is it? | Two views of one day | sailboat: From the ship: a new land | eyes: Two views | house-with-garden: From the shore: our home
+5 ui03 Art through history | Art changes with time | >bison: Cave walls | >place-of-worship: Holy places | >newspaper: Posters | cityscape: Street art
+5 ui03 Words and pictures that persuade | Tools that persuade | repeat-button: Repeat | crying-face: Feeling | bar-chart: Facts | red-question-mark: Question
+5 ui03 One voice, many people | How a small act grows | >bust-in-silhouette: One person | >megaphone: A message | busts-in-silhouette: Many people
+5 ui04 Newton and the laws of motion | Push down, go up | rocket: The rocket goes up | fire: The gas goes down | balloon: A balloon works in the same way
+5 ui04 Air, water and flight | Four forces on a plane | #plane
+5 ui04 From law to invention | Try, test and improve | >light-bulb: Idea | >hammer-and-wrench: Model | >stopwatch: Test | airplane: Better
+5 ui05 Earning and planning | The 50, 30, 20 plan | #budget
+5 ui05 Banks, interest and loans | Savings of ₹2,000 grow by ₹100 each year | #line 2000,2100,2200,2300
+5 ui05 Young business people | From need to profit | >eyes: See a need | >hammer: Make | >label: Set a price | money-bag: Profit
+5 ui06 Everything is connected | Wolves, elk and trees | >wolf: Wolves hunt elk | >deer: Fewer elk | deciduous-tree: Young trees grow
+5 ui06 How living things adapt | Made for its place | camel: Desert | penguin: Ice | cactus: Dry land | bat: Night
+5 ui06 Threats and protection | Threats and help | axe: Lost homes | fishing-pole: Overuse | oil-drum: Pollution | shield: Protection
+5 ui07 What the Exhibition is | From problem to action | >red-exclamation-mark: Real problem | >magnifying-glass-tilted-left: Research | >flexed-biceps: Action | megaphone: Show
+5 ui07 Finding a central idea and questions | From a big topic to good questions | >globe-showing-asia-australia: Topic | >light-bulb: Central idea | red-question-mark: Open questions
+5 ui07 Research and evidence | Many kinds of sources | studio-microphone: Interview | clipboard: Survey | books: Books | laptop: Websites
+5 ui07 Action and presentation | Act, show and look back | >seedling: Act | >speaking-head: Present | mirror: Look back
+5 ma06 Powers and square roots | Squares of 2, 3, 4 and 5 | #squares
+5 ma06 Integers below and above zero | From -6 up to 9 is 15 | #line -6,-3,0,3,6,9
+5 ma06 Ratio and scale | One red part and three yellow parts | #ratio
+5 ma06 Circles | Radius, diameter and circumference | #circle
+5 ma06 Measuring angles and bearings | Bearings start at north and go clockwise | #bearing

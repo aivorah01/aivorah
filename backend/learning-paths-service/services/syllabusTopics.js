@@ -10,6 +10,7 @@ const { listSubjects, listSyllabus } = require('./qdrant');
 const { subjectsFor } = require('./syllabus-map');
 const { isCbse } = require('./curriculumName');
 const { isBoardWithoutBooks, listBoardSubjects, listBoardSyllabus } = require('./boardSyllabus');
+const { ibPypSubjects } = require('./ibPyp');
 const { currentUnits } = require('./syllabusUnits');
 
 const TTL_MS = 30 * 60 * 1000;
@@ -24,7 +25,7 @@ async function load(curriculum, grade) {
   const board = !cbse && isBoardWithoutBooks(curriculum);
   const subjects = cbse ? subjectsFor(grade)
     : board ? await listBoardSubjects(curriculum, grade)
-      : await listSubjects(curriculum, grade);
+      : ibPypSubjects(curriculum, grade) || await listSubjects(curriculum, grade);
 
   const perSubject = await Promise.all((subjects || []).map(async (s) => {
     const numbers = new Map((s.chapters || []).map((c) => [c.title, c.unitNo]));

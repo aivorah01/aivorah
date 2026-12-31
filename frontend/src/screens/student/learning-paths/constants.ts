@@ -27,6 +27,7 @@ export const SUBJECT_META: Record<string, SubjectMeta> = {
   Arts: { icon: 'feather', ...GOLD_META },
   'Physical Education': { icon: 'activity', ...GOLD_META },
   ICT: { icon: 'monitor', ...GOLD_META },
+  'Units of Inquiry': { icon: 'globe', ...GOLD_META },
   'Economics & Trade': { icon: 'dollar-sign', ...GOLD_META },
 };
 

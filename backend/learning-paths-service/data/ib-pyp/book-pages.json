@@ -1,0 +1,5504 @@
+{
+ "ibp3ui01.pdf": {
+  "topics": {
+   "What nutrition means": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ui01-what-nutrition-means",
+    "caption": "Many kinds of food, many jobs"
+   },
+   "How food choices change my health": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ui01-how-food-choices-change-my-health",
+    "caption": "What to eat often and what only sometimes"
+   },
+   "Taking care of my well-being": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ui01-taking-care-of-my-well-being",
+    "caption": "Four habits for body and mind"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp3ui02.pdf": {
+  "topics": {
+   "How archaeologists find clues": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-ui02-how-archaeologists-find-clues",
+    "caption": "From the ground to the museum"
+   },
+   "How the first cities began": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ui02-how-the-first-cities-began",
+    "caption": "From camp to city"
+   },
+   "Gifts from long ago": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ui02-gifts-from-long-ago",
+    "caption": "Old ideas that we still use"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp3ui03.pdf": {
+  "topics": {
+   "Why people tell stories": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-ui03-why-people-tell-stories",
+    "caption": "A story goes from old to young"
+   },
+   "Many ways to tell a story": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ui03-many-ways-to-tell-a-story",
+    "caption": "One story, four ways"
+   },
+   "How stories touch us": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ui03-how-stories-touch-us",
+    "caption": "The same story has two sides"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp3ui04.pdf": {
+  "topics": {
+   "Why the Earth moves": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ui04-why-the-earth-moves",
+    "caption": "Four sudden events"
+   },
+   "What disasters do to people": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ui04-what-disasters-do-to-people",
+    "caption": "After a disaster"
+   },
+   "How we can be ready": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-ui04-how-we-can-be-ready",
+    "caption": "An emergency bag"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp3ui05.pdf": {
+  "topics": {
+   "Kinds of markets": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ui05-kinds-of-markets",
+    "caption": "Places to buy"
+   },
+   "From barter to digital money": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-ui05-from-barter-to-digital-money",
+    "caption": "How money changed"
+   },
+   "Who decides the price?": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-ui05-who-decides-the-price-",
+    "caption": "Few or many mangoes"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp3ui06.pdf": {
+  "topics": {
+   "What can run out and what cannot": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ui06-what-can-run-out-and-what-cannot",
+    "caption": "Two kinds of resources"
+   },
+   "Where our waste goes": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ui06-where-our-waste-goes",
+    "caption": "The trip of a plastic cup"
+   },
+   "What I can do": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ui06-what-i-can-do",
+    "caption": "Refuse, reuse, recycle, rot"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp3en01.pdf": {
+  "topics": {
+   "How to be a good listener": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-en01-how-to-be-a-good-listener",
+    "caption": "A good listener uses ears, eyes and mind"
+   },
+   "Speaking clearly": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-en01-speaking-clearly",
+    "caption": "Speak clearly so that everyone can follow"
+   },
+   "Taking turns to talk": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-en01-taking-turns-to-talk",
+    "caption": "A conversation goes back and forth"
+   },
+   "Giving a short talk": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-en01-giving-a-short-talk",
+    "caption": "A talk has three parts"
+   },
+   "Sharing ideas in a group": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-en01-sharing-ideas-in-a-group",
+    "caption": "In a group, everyone gets a turn"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3en02.pdf": {
+  "topics": {
+   "Reading a picture": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-en02-reading-a-picture",
+    "caption": "Look, think, then say what the picture tells you"
+   },
+   "Making a poster": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-en02-making-a-poster",
+    "caption": "Words and pictures work together"
+   },
+   "Who made this message?": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-en02-who-made-this-message-",
+    "caption": "Messages come to us in many ways"
+   },
+   "Signs that speak without words": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-en02-signs-that-speak-without-words",
+    "caption": "Signs speak without words"
+   },
+   "Maps, labels and charts": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-3-en02-maps-labels-and-charts",
+    "caption": "Graphics show information quickly"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3en03.pdf": {
+  "topics": {
+   "Sounding out new words": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-en03-sounding-out-new-words",
+    "caption": "Join the sounds to read the word"
+   },
+   "Reading aloud smoothly": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-en03-reading-aloud-smoothly",
+    "caption": "Fluent reading is smooth, with feeling"
+   },
+   "Who, what, where, when and why": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-en03-who-what-where-when-and-why",
+    "caption": "Questions help us understand a story"
+   },
+   "Finding what a word means": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-3-en03-finding-what-a-word-means",
+    "caption": "Find out what a new word means"
+   },
+   "What good readers do": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-en03-what-good-readers-do",
+    "caption": "Good readers do something before, during and after"
+   },
+   "Enjoying stories, poems and plays": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     12,
+     13,
+     13
+    ],
+    "picture": "class-3-en03-enjoying-stories-poems-and-plays",
+    "caption": "There are many kinds of books to enjoy"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ]
+ },
+ "ibp3en04.pdf": {
+  "topics": {
+   "The steps of writing": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-en04-the-steps-of-writing",
+    "caption": "Good writing grows step by step"
+   },
+   "Kinds of writing": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-en04-kinds-of-writing",
+    "caption": "Different kinds of writing"
+   },
+   "Nouns, verbs and tenses": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-en04-nouns-verbs-and-tenses",
+    "caption": "Small marks and rules make writing clear"
+   },
+   "Making up a story": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-en04-making-up-a-story",
+    "caption": "A story needs these things"
+   },
+   "Writing a good paragraph": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-en04-writing-a-good-paragraph",
+    "caption": "Informational writing tells facts"
+   },
+   "Checking and sharing my work": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     12,
+     13
+    ],
+    "picture": "class-3-en04-checking-and-sharing-my-work",
+    "caption": "Check, correct, copy neatly, share"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ]
+ },
+ "ibp3en05.pdf": {
+  "topics": {
+   "What a comic or advert tells us": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-en05-what-a-comic-or-advert-tells-us",
+    "caption": "Colour, size and place all carry meaning"
+   },
+   "Planning my slides": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-en05-planning-my-slides",
+    "caption": "Plan the slides before you speak"
+   },
+   "Tools that help me share": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-en05-tools-that-help-me-share",
+    "caption": "Tools that help us present"
+   },
+   "Who is my audience?": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-en05-who-is-my-audience-",
+    "caption": "Think about who will watch or read"
+   },
+   "Making a one minute video": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-en05-making-a-one-minute-video",
+    "caption": "Making a video, step by step"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ma01.pdf": {
+  "topics": {
+   "Counting to 10,000": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ma01-counting-to-10-000",
+    "caption": "Counting on in tens: each jump adds 10"
+   },
+   "Comparing and ordering numbers": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-ma01-comparing-and-ordering-numbers",
+    "caption": "The open side of the sign faces the bigger number"
+   },
+   "Place value to thousands": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     8
+    ],
+    "picture": "class-3-ma01-place-value-to-thousands",
+    "caption": "Each digit has its own place"
+   },
+   "Add, subtract, multiply and divide": {
+    "page": 9,
+    "blocks": [
+     9,
+     9,
+     9,
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ma01-add-subtract-multiply-and-divide",
+    "caption": "The four operations"
+   },
+   "Fact families, even and odd": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     12,
+     13,
+     13,
+     13
+    ],
+    "picture": "class-3-ma01-fact-families-even-and-odd",
+    "caption": "Skip counting in fives"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15
+  ]
+ },
+ "ibp3ma02.pdf": {
+  "topics": {
+   "Length, weight and capacity": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ma02-length-weight-and-capacity",
+    "caption": "Each measure has its own tool"
+   },
+   "Reading the clock": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-ma02-reading-the-clock",
+    "caption": "The short hand shows the hour, the long hand shows the minutes"
+   },
+   "Adding prices and getting change": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-ma02-adding-prices-and-getting-change",
+    "caption": "We earn, save and spend money"
+   },
+   "Metres and centimetres, kilograms and grams": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-3-ma02-metres-and-centimetres-kilograms-and-grams",
+    "caption": "Units that go together"
+   },
+   "Making a sensible guess": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-ma02-making-a-sensible-guess",
+    "caption": "Think first, then count or measure"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ma03.pdf": {
+  "topics": {
+   "Flat shapes and solid shapes": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ma03-flat-shapes-and-solid-shapes",
+    "caption": "Flat shapes and solid shapes"
+   },
+   "Sides, corners and perimeter": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-ma03-sides-corners-and-perimeter",
+    "caption": "Count the sides and corners"
+   },
+   "Building with cubes": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-ma03-building-with-cubes",
+    "caption": "The same cubes seen from two sides"
+   },
+   "Slide, flip and turn": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-ma03-slide-flip-and-turn",
+    "caption": "Slide, flip and turn"
+   },
+   "Grids and directions": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-3-ma03-grids-and-directions",
+    "caption": "The four main directions"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ma04.pdf": {
+  "topics": {
+   "Tally marks": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ma04-tally-marks",
+    "caption": "Four lines and one across make a group of five"
+   },
+   "Sorting into groups": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ma04-sorting-into-groups",
+    "caption": "A Venn diagram sorts things into groups"
+   },
+   "Bar graphs and pictographs": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-ma04-bar-graphs-and-pictographs",
+    "caption": "A bar graph shows how many children chose each fruit"
+   },
+   "Reading a table and a graph": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-ma04-reading-a-table-and-a-graph",
+    "caption": "Read the top of the bar to find the number"
+   },
+   "Likely or not likely": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-3-ma04-likely-or-not-likely",
+    "caption": "How likely is it?"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ma05.pdf": {
+  "topics": {
+   "What number comes next?": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ma05-what-number-comes-next-",
+    "caption": "The rule is: add 3"
+   },
+   "Patterns that repeat": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ma05-patterns-that-repeat",
+    "caption": "The part that repeats: circle, square, triangle"
+   },
+   "One-step number machines": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-ma05-one-step-number-machines",
+    "caption": "One rule changes every number in the same way"
+   },
+   "Finding the hidden number": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-3-ma05-finding-the-hidden-number",
+    "caption": "Both sides must balance"
+   },
+   "In and out tables": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-ma05-in-and-out-tables",
+    "caption": "A number goes in, the rule works, a number comes out"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ma06.pdf": {
+  "topics": {
+   "Parts of a whole": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ma06-parts-of-a-whole",
+    "caption": "Three of four equal parts"
+   },
+   "Equal fractions": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-ma06-equal-fractions",
+    "caption": "One half looks different but stays the same"
+   },
+   "Tenths, hundredths and money": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-ma06-tenths-hundredths-and-money",
+    "caption": "One tenth and one hundredth of the same square"
+   },
+   "Symmetry and turns": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-3-ma06-symmetry-and-turns",
+    "caption": "Quarter, half and full turn"
+   }
+  },
+  "practice": [
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ "ibp3sc01.pdf": {
+  "topics": {
+   "Living and non-living things": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-sc01-living-and-non-living-things",
+    "caption": "Living and non-living"
+   },
+   "Parts of a plant": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-sc01-parts-of-a-plant",
+    "caption": "Parts of a plant"
+   },
+   "Groups of animals": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-sc01-groups-of-animals",
+    "caption": "Animals live and move in different ways"
+   },
+   "My body and its organs": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-sc01-my-body-and-its-organs",
+    "caption": "Parts inside our body"
+   },
+   "Food chains": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-sc01-food-chains",
+    "caption": "A food chain: energy passes from one to the next"
+   },
+   "Life of a butterfly and a bean plant": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     12,
+     13,
+     13
+    ],
+    "picture": "class-3-sc01-life-of-a-butterfly-and-a-bean-plant",
+    "caption": "How a butterfly grows"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ]
+ },
+ "ibp3sc02.pdf": {
+  "topics": {
+   "Solids, liquids and gases": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-sc02-solids-liquids-and-gases",
+    "caption": "The tiny parts of a solid, a liquid and a gas"
+   },
+   "What materials are good for": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-sc02-what-materials-are-good-for",
+    "caption": "Different materials for different jobs"
+   },
+   "Melting, freezing and boiling": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-sc02-melting-freezing-and-boiling",
+    "caption": "Heating and cooling can change matter"
+   },
+   "Mixing and separating": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-sc02-mixing-and-separating",
+    "caption": "Mixtures we can make"
+   },
+   "Reduce, reuse, recycle": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-sc02-reduce-reuse-recycle",
+    "caption": "Reduce, reuse, recycle"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3sc03.pdf": {
+  "topics": {
+   "Pushes and pulls": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-sc03-pushes-and-pulls",
+    "caption": "Forces are pushes and pulls"
+   },
+   "Fast and slow": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-sc03-fast-and-slow",
+    "caption": "Slow and fast"
+   },
+   "Light, heat, sound and more": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-sc03-light-heat-sound-and-more",
+    "caption": "Energy comes in many forms"
+   },
+   "How energy moves": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-sc03-how-energy-moves",
+    "caption": "Energy moves from one thing to another"
+   },
+   "Ramps, wheels and levers": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-sc03-ramps-wheels-and-levers",
+    "caption": "Machines that make work easier"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3sc04.pdf": {
+  "topics": {
+   "Land, water and layers": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-sc04-land-water-and-layers",
+    "caption": "The layers of the Earth"
+   },
+   "The Sun and eight planets": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-sc04-the-sun-and-eight-planets",
+    "caption": "Eight planets go round the Sun"
+   },
+   "Weather tools and the water cycle": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-sc04-weather-tools-and-the-water-cycle",
+    "caption": "Kinds of weather"
+   },
+   "Gifts of nature": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-sc04-gifts-of-nature",
+    "caption": "Things nature gives us"
+   },
+   "How places change": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-sc04-how-places-change",
+    "caption": "Changes made by nature and by people"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3sc05.pdf": {
+  "topics": {
+   "Looking closely": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-sc05-looking-closely",
+    "caption": "We observe with our senses"
+   },
+   "A smart guess": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-sc05-a-smart-guess",
+    "caption": "A smart guess that we can test"
+   },
+   "Doing an experiment": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-sc05-doing-an-experiment",
+    "caption": "A fair test changes only one thing"
+   },
+   "Writing results in a table": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-sc05-writing-results-in-a-table",
+    "caption": "Measure and write it down"
+   },
+   "What did I find out?": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-sc05-what-did-i-find-out-",
+    "caption": "What did we find out?"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ss01.pdf": {
+  "topics": {
+   "From wheat to bread": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-ss01-from-wheat-to-bread",
+    "caption": "From the field to the loaf"
+   },
+   "Moving goods to shops": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ss01-moving-goods-to-shops",
+    "caption": "Goods travel to the shop"
+   },
+   "Needs and wants": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ss01-needs-and-wants",
+    "caption": "Needs and wants"
+   },
+   "Buying from near and far": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ss01-buying-from-near-and-far",
+    "caption": "Things travel between countries"
+   },
+   "Earning, saving and spending": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-3-ss01-earning-saving-and-spending",
+    "caption": "People, shops and government all take part"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ss02.pdf": {
+  "topics": {
+   "Families are different": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ss02-families-are-different",
+    "caption": "Families come in many forms"
+   },
+   "People who help us": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ss02-people-who-help-us",
+    "caption": "Helpers and places in a community"
+   },
+   "Food, clothes and festivals": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ss02-food-clothes-and-festivals",
+    "caption": "Parts of a culture"
+   },
+   "Groups I belong to": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ss02-groups-i-belong-to",
+    "caption": "Groups we belong to"
+   },
+   "Leaders and rules": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ss02-leaders-and-rules",
+    "caption": "How people are governed"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ss03.pdf": {
+  "topics": {
+   "What changed and what stayed": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ss03-what-changed-and-what-stayed",
+    "caption": "Then and now"
+   },
+   "Why people move": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ss03-why-people-move",
+    "caption": "Why people move"
+   },
+   "Villages, towns and cities": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ss03-villages-towns-and-cities",
+    "caption": "Places where people live"
+   },
+   "Making life better": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ss03-making-life-better",
+    "caption": "Development makes life better"
+   },
+   "Clues from the past": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ss03-clues-from-the-past",
+    "caption": "How we learn about the past"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ss04.pdf": {
+  "topics": {
+   "Things we use from the Earth": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ss04-things-we-use-from-the-earth",
+    "caption": "Resources we use each day"
+   },
+   "The world around me": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ss04-the-world-around-me",
+    "caption": "Everything around us"
+   },
+   "Saving for tomorrow": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ss04-saving-for-tomorrow",
+    "caption": "Use today, save for tomorrow"
+   },
+   "How land is used": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ss04-how-land-is-used",
+    "caption": "How people use land"
+   },
+   "Protecting nature and old places": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ss04-protecting-nature-and-old-places",
+    "caption": "Ways to protect nature"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ss05.pdf": {
+  "topics": {
+   "Rights of every child": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-ss05-rights-of-every-child",
+    "caption": "Every child has these rights"
+   },
+   "Being a good citizen": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ss05-being-a-good-citizen",
+    "caption": "A good citizen helps"
+   },
+   "Rules that keep us safe": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ss05-rules-that-keep-us-safe",
+    "caption": "Rules keep us safe"
+   },
+   "Being fair": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ss05-being-fair",
+    "caption": "Justice means being fair"
+   },
+   "Choosing our leaders": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ss05-choosing-our-leaders",
+    "caption": "People choose their leaders"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ar01.pdf": {
+  "topics": {
+   "Lines and shapes": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-ar01-lines-and-shapes",
+    "caption": "Tools for drawing"
+   },
+   "Mixing colours": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ar01-mixing-colours",
+    "caption": "The three primary colours"
+   },
+   "Making a clay elephant": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-ar01-making-a-clay-elephant",
+    "caption": "Art you can walk around"
+   },
+   "Leaf and potato prints": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-3-ar01-leaf-and-potato-prints",
+    "caption": "Press a shape to print it again and again"
+   },
+   "Looking at art": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-ar01-looking-at-art",
+    "caption": "How to talk about art"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ar02.pdf": {
+  "topics": {
+   "Using my voice": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-3-ar02-using-my-voice",
+    "caption": "Get ready to sing"
+   },
+   "Families of instruments": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ar02-families-of-instruments",
+    "caption": "Strike, blow and pluck"
+   },
+   "Beat and rhythm": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ar02-beat-and-rhythm",
+    "caption": "Clap the long and short sounds"
+   },
+   "High and low notes": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ar02-high-and-low-notes",
+    "caption": "Notes go up and down"
+   },
+   "Listening to music": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ar02-listening-to-music",
+    "caption": "Listen, feel, then tell"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ar03.pdf": {
+  "topics": {
+   "Ways to move": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ar03-ways-to-move",
+    "caption": "Ways to move"
+   },
+   "Making a short dance": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ar03-making-a-short-dance",
+    "caption": "Make a dance step by step"
+   },
+   "Dances of festivals": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ar03-dances-of-festivals",
+    "caption": "Parts of a cultural dance"
+   },
+   "Feelings in dance": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ar03-feelings-in-dance",
+    "caption": "The body and face show feelings"
+   },
+   "Watching a dance": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ar03-watching-a-dance",
+    "caption": "What to look for in a dance"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ar04.pdf": {
+  "topics": {
+   "Becoming someone else": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ar04-becoming-someone-else",
+    "caption": "Become someone else"
+   },
+   "Telling a story well": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-ar04-telling-a-story-well",
+    "caption": "A story has a beginning, a middle and an end"
+   },
+   "On the stage": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-ar04-on-the-stage",
+    "caption": "Practise before the show"
+   },
+   "People of the theatre": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-ar04-people-of-the-theatre",
+    "caption": "Jobs in a theatre"
+   },
+   "Talking about a play": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "picture": "class-3-ar04-talking-about-a-play",
+    "caption": "Be a good audience"
+   }
+  },
+  "practice": [
+   11,
+   11,
+   11,
+   11,
+   12
+  ]
+ },
+ "ibp3pe01.pdf": {
+  "topics": {
+   "What my body needs": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-pe01-what-my-body-needs",
+    "caption": "What the body needs"
+   },
+   "A happy mind": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-pe01-a-happy-mind",
+    "caption": "Things that help the mind"
+   },
+   "Naming my feelings": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-pe01-naming-my-feelings",
+    "caption": "All feelings are normal"
+   },
+   "Good habits every day": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-pe01-good-habits-every-day",
+    "caption": "Small things to do every day"
+   },
+   "Taking care of myself": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "picture": "class-3-pe01-taking-care-of-myself",
+    "caption": "Take care of yourself"
+   }
+  },
+  "practice": [
+   11,
+   11,
+   11,
+   11,
+   12
+  ]
+ },
+ "ibp3pe02.pdf": {
+  "topics": {
+   "Throwing and catching": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-pe02-throwing-and-catching",
+    "caption": "Move in many ways"
+   },
+   "Playing by the rules": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-pe02-playing-by-the-rules",
+    "caption": "Sports we can play"
+   },
+   "Getting fit": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-pe02-getting-fit",
+    "caption": "Parts of fitness"
+   },
+   "Good team play": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-pe02-good-team-play",
+    "caption": "A team works together"
+   },
+   "A healthy plate": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-pe02-a-healthy-plate",
+    "caption": "A healthy day"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3pe03.pdf": {
+  "topics": {
+   "Sharing a message": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "picture": "class-3-pe03-sharing-a-message",
+    "caption": "Ways to share a message"
+   },
+   "Working together": {
+    "page": 3,
+    "blocks": [
+     3,
+     3,
+     3,
+     3,
+     4
+    ],
+    "picture": "class-3-pe03-working-together",
+    "caption": "Working together"
+   },
+   "Solving a quarrel": {
+    "page": 5,
+    "blocks": [
+     5,
+     5,
+     5,
+     5,
+     6
+    ],
+    "picture": "class-3-pe03-solving-a-quarrel",
+    "caption": "Solve a quarrel in steps"
+   },
+   "How do they feel?": {
+    "page": 7,
+    "blocks": [
+     7,
+     7,
+     7,
+     7,
+     8
+    ],
+    "picture": "class-3-pe03-how-do-they-feel-",
+    "caption": "See, feel, help"
+   },
+   "Being a good friend": {
+    "page": 9,
+    "blocks": [
+     9,
+     9,
+     9,
+     9,
+     10
+    ],
+    "picture": "class-3-pe03-being-a-good-friend",
+    "caption": "People close to us"
+   }
+  },
+  "practice": [
+   11,
+   11,
+   11,
+   11,
+   12
+  ]
+ },
+ "ibp3pe04.pdf": {
+  "topics": {
+   "What makes me, me": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-pe04-what-makes-me-me",
+    "caption": "What makes me, me"
+   },
+   "Calming down": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-3-pe04-calming-down",
+    "caption": "Calm down in three steps"
+   },
+   "Moving every day": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-pe04-moving-every-day",
+    "caption": "Be active every day"
+   },
+   "Kind friends and bullying": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-pe04-kind-friends-and-bullying",
+    "caption": "A good friend"
+   },
+   "Safe habits and safe touch": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-3-pe04-safe-habits-and-safe-touch",
+    "caption": "Say no, go away, tell"
+   },
+   "Making a good choice": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     12,
+     13
+    ],
+    "picture": "class-3-pe04-making-a-good-choice",
+    "caption": "Choose what is good for you"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ]
+ },
+ "ibp3ic01.pdf": {
+  "topics": {
+   "Parts of a computer": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-3-ic01-parts-of-a-computer",
+    "caption": "Parts of a computer"
+   },
+   "Apps and saving work": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ic01-apps-and-saving-work",
+    "caption": "Software for different jobs"
+   },
+   "Staying safe online": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-3-ic01-staying-safe-online",
+    "caption": "Keep safe online"
+   },
+   "Being kind online": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-3-ic01-being-kind-online",
+    "caption": "Be kind and careful online"
+   },
+   "Choosing a tool": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-3-ic01-choosing-a-tool",
+    "caption": "Tools and their jobs"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ic02.pdf": {
+  "topics": {
+   "Steps of making something": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ic02-steps-of-making-something",
+    "caption": "Design goes round and round"
+   },
+   "Breaking a problem into steps": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-3-ic02-breaking-a-problem-into-steps",
+    "caption": "Break a big problem into small parts"
+   },
+   "Getting many ideas": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-3-ic02-getting-many-ideas",
+    "caption": "New ideas from old things"
+   },
+   "Testing a paper boat": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-3-ic02-testing-a-paper-boat",
+    "caption": "Make a simple first model"
+   },
+   "Then and now": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-3-ic02-then-and-now",
+    "caption": "Making things better"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp3ic03.pdf": {
+  "topics": {
+   "Technology at home and school": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-3-ic03-technology-at-home-and-school",
+    "caption": "Technology around us"
+   },
+   "The right tool for the job": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-3-ic03-the-right-tool-for-the-job",
+    "caption": "Tools and materials"
+   },
+   "Sending a message": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-3-ic03-sending-a-message",
+    "caption": "Ways to send a message"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp5ui01.pdf": {
+  "topics": {
+   "Changes in my body": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ui01-changes-in-my-body",
+    "caption": "Growing at your own speed"
+   },
+   "Changes in my feelings": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ui01-changes-in-my-feelings",
+    "caption": "Feelings can change fast"
+   },
+   "Being ready for change": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ui01-being-ready-for-change",
+    "caption": "From worry to plan"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp5ui02.pdf": {
+  "topics": {
+   "Why people explore": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-5-ui02-why-people-explore",
+    "caption": "Reasons to explore"
+   },
+   "When worlds met": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ui02-when-worlds-met",
+    "caption": "What crossed the ocean"
+   },
+   "Whose discovery is it?": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-5-ui02-whose-discovery-is-it-",
+    "caption": "Two views of one day"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp5ui03.pdf": {
+  "topics": {
+   "Art through history": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-5-ui03-art-through-history",
+    "caption": "Art changes with time"
+   },
+   "Words and pictures that persuade": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ui03-words-and-pictures-that-persuade",
+    "caption": "Tools that persuade"
+   },
+   "One voice, many people": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-ui03-one-voice-many-people",
+    "caption": "How a small act grows"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp5ui04.pdf": {
+  "topics": {
+   "Newton and the laws of motion": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ui04-newton-and-the-laws-of-motion",
+    "caption": "Push down, go up"
+   },
+   "Air, water and flight": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ui04-air-water-and-flight",
+    "caption": "Four forces on a plane"
+   },
+   "From law to invention": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-ui04-from-law-to-invention",
+    "caption": "Try, test and improve"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp5ui05.pdf": {
+  "topics": {
+   "Earning and planning": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ui05-earning-and-planning",
+    "caption": "The 50, 30, 20 plan"
+   },
+   "Banks, interest and loans": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ui05-banks-interest-and-loans",
+    "caption": "Savings of ₹2,000 grow by ₹100 each year"
+   },
+   "Young business people": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ui05-young-business-people",
+    "caption": "From need to profit"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp5ui06.pdf": {
+  "topics": {
+   "Everything is connected": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ui06-everything-is-connected",
+    "caption": "Wolves, elk and trees"
+   },
+   "How living things adapt": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-5-ui06-how-living-things-adapt",
+    "caption": "Made for its place"
+   },
+   "Threats and protection": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ui06-threats-and-protection",
+    "caption": "Threats and help"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ },
+ "ibp5ui07.pdf": {
+  "topics": {
+   "What the Exhibition is": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ui07-what-the-exhibition-is",
+    "caption": "From problem to action"
+   },
+   "Finding a central idea and questions": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ui07-finding-a-central-idea-and-questions",
+    "caption": "From a big topic to good questions"
+   },
+   "Research and evidence": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ui07-research-and-evidence",
+    "caption": "Many kinds of sources"
+   },
+   "Action and presentation": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-ui07-action-and-presentation",
+    "caption": "Act, show and look back"
+   }
+  },
+  "practice": [
+   10,
+   10,
+   10,
+   10
+  ]
+ },
+ "ibp5en01.pdf": {
+  "topics": {
+   "Listening and taking notes": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-en01-listening-and-taking-notes",
+    "caption": "Listen, note, then ask"
+   },
+   "Formal and informal speaking": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-en01-formal-and-informal-speaking",
+    "caption": "The words fit the people"
+   },
+   "Keeping a conversation going": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-en01-keeping-a-conversation-going",
+    "caption": "A follow-up question keeps the talk alive"
+   },
+   "A talk with a hook and evidence": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-en01-a-talk-with-a-hook-and-evidence",
+    "caption": "Build a strong talk"
+   },
+   "Giving reasons in a discussion": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-5-en01-giving-reasons-in-a-discussion",
+    "caption": "A view needs a reason"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5en02.pdf": {
+  "topics": {
+   "How an image is made": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-en02-how-an-image-is-made",
+    "caption": "Image makers choose these"
+   },
+   "Designing infographics and brochures": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-en02-designing-infographics-and-brochures",
+    "caption": "An infographic joins these"
+   },
+   "Bias and false news": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-en02-bias-and-false-news",
+    "caption": "Check before you share"
+   },
+   "Symbols, logos and layout": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-en02-symbols-logos-and-layout",
+    "caption": "Signs that work in every language"
+   },
+   "Checking graphs and infographics": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-en02-checking-graphs-and-infographics",
+    "caption": "Look closely before you believe a graph"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5en03.pdf": {
+  "topics": {
+   "Word roots, prefixes and suffixes": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-en03-word-roots-prefixes-and-suffixes",
+    "caption": "Break a long word into parts"
+   },
+   "Changing pace and voice to fit the text": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-en03-changing-pace-and-voice-to-fit-the-text",
+    "caption": "Different texts need different voices"
+   },
+   "Inferring and proving from the text": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-en03-inferring-and-proving-from-the-text",
+    "caption": "Find proof for your answer"
+   },
+   "Context clues and figurative language": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-en03-context-clues-and-figurative-language",
+    "caption": "A simile: as brave as a lion"
+   },
+   "The SQ3R study method": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-en03-the-sq3r-study-method",
+    "caption": "Five steps to study a text"
+   },
+   "Plot, theme and mood": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     13,
+     13,
+     13,
+     13
+    ],
+    "picture": "class-5-en03-plot-theme-and-mood",
+    "caption": "Three things to look for"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ]
+ },
+ "ibp5en04.pdf": {
+  "topics": {
+   "Revising your draft": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-en04-revising-your-draft",
+    "caption": "Revise with ARMS"
+   },
+   "The persuasive letter": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-en04-the-persuasive-letter",
+    "caption": "A persuasive letter has these parts"
+   },
+   "Active and passive sentences": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     8
+    ],
+    "picture": "class-5-en04-active-and-passive-sentences",
+    "caption": "The same event, said in two ways"
+   },
+   "Show, do not tell": {
+    "page": 9,
+    "blocks": [
+     9,
+     9,
+     9,
+     9,
+     10,
+     10,
+     10
+    ],
+    "picture": "class-5-en04-show-do-not-tell",
+    "caption": "Do not say \"she was scared\". Show it"
+   },
+   "From research to report": {
+    "page": 11,
+    "blocks": [
+     11,
+     11,
+     11,
+     12,
+     12,
+     12,
+     12
+    ],
+    "picture": "class-5-en04-from-research-to-report",
+    "caption": "Use more than one source"
+   },
+   "Editing like an editor": {
+    "page": 13,
+    "blocks": [
+     13,
+     13,
+     13,
+     13,
+     14,
+     14
+    ],
+    "picture": "class-5-en04-editing-like-an-editor",
+    "caption": "Then choose how to publish"
+   }
+  },
+  "practice": [
+   15,
+   15,
+   15,
+   15,
+   16,
+   16
+  ]
+ },
+ "ibp5en05.pdf": {
+  "topics": {
+   "The language of film": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-en05-the-language-of-film",
+    "caption": "Film makers use these"
+   },
+   "Storyboards and strong slides": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-5-en05-storyboards-and-strong-slides",
+    "caption": "One idea on each slide"
+   },
+   "Research and teamwork online": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-5-en05-research-and-teamwork-online",
+    "caption": "Work together online"
+   },
+   "Fitting tone and form to an audience": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-en05-fitting-tone-and-form-to-an-audience",
+    "caption": "Ask before you write"
+   },
+   "Producing a podcast": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-en05-producing-a-podcast",
+    "caption": "From idea to listeners"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ma01.pdf": {
+  "topics": {
+   "Numbers up to nine digits": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ma01-numbers-up-to-nine-digits",
+    "caption": "Counting on in steps of 250,000"
+   },
+   "Factors, multiples and prime numbers": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6
+    ],
+    "picture": "class-5-ma01-factors-multiples-and-prime-numbers",
+    "caption": "12 broken into prime numbers: 2 × 2 × 3"
+   },
+   "Place value to billions and decimals": {
+    "page": 7,
+    "blocks": [
+     7,
+     7,
+     7,
+     8,
+     8,
+     8,
+     8,
+     8
+    ],
+    "picture": "class-5-ma01-place-value-to-billions-and-decimals",
+    "caption": "Each place is ten times the place on its right"
+   },
+   "Order of operations and long division": {
+    "page": 9,
+    "blocks": [
+     9,
+     9,
+     9,
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-ma01-order-of-operations-and-long-division",
+    "caption": "What to work out first"
+   },
+   "Fractions, decimals and percentages": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     13,
+     13,
+     13
+    ],
+    "picture": "class-5-ma01-fractions-decimals-and-percentages",
+    "caption": "The same amount in three ways"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15
+  ]
+ },
+ "ibp5ma02.pdf": {
+  "topics": {
+   "Perimeter, area and volume": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4
+    ],
+    "picture": "class-5-ma02-perimeter-area-and-volume",
+    "caption": "Around, on top and inside"
+   },
+   "The 24-hour clock and time zones": {
+    "page": 5,
+    "blocks": [
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6
+    ],
+    "picture": "class-5-ma02-the-24-hour-clock-and-time-zones",
+    "caption": "The same time, written in two ways"
+   },
+   "Budget, profit, loss and discount": {
+    "page": 7,
+    "blocks": [
+     7,
+     7,
+     8,
+     8,
+     8,
+     8
+    ],
+    "picture": "class-5-ma02-budget-profit-loss-and-discount",
+    "caption": "Selling for more than the cost is profit"
+   },
+   "Converting units with decimals": {
+    "page": 9,
+    "blocks": [
+     9,
+     9,
+     9,
+     10,
+     10,
+     10,
+     10
+    ],
+    "picture": "class-5-ma02-converting-units-with-decimals",
+    "caption": "Multiply or divide by 1,000"
+   },
+   "Rounding to check an answer": {
+    "page": 11,
+    "blocks": [
+     11,
+     11,
+     11,
+     12,
+     12,
+     12
+    ],
+    "picture": "class-5-ma02-rounding-to-check-an-answer",
+    "caption": "48,730 is nearer to 49,000 than to 48,000"
+   }
+  },
+  "practice": [
+   13,
+   13,
+   13,
+   13,
+   14
+  ]
+ },
+ "ibp5ma03.pdf": {
+  "topics": {
+   "Prisms, pyramids and nets": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ma03-prisms-pyramids-and-nets",
+    "caption": "A net folds up to make a solid"
+   },
+   "Angles and triangles": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ma03-angles-and-triangles",
+    "caption": "Kinds of angles"
+   },
+   "Plan views and hidden cubes": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-5-ma03-plan-views-and-hidden-cubes",
+    "caption": "A solid drawn from the front, the top and the side"
+   },
+   "Translation, reflection and rotation on a grid": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     9,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ma03-translation-reflection-and-rotation-on-a-grid",
+    "caption": "A move of 4 right and 1 up"
+   },
+   "Coordinates in four quadrants": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-ma03-coordinates-in-four-quadrants",
+    "caption": "Each point has two numbers: (across, up)"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ma04.pdf": {
+  "topics": {
+   "Planning a fair survey": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ma04-planning-a-fair-survey",
+    "caption": "A fair sample has all kinds of people"
+   },
+   "Grouping data in intervals": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ma04-grouping-data-in-intervals",
+    "caption": "Scores put in equal groups"
+   },
+   "Line graphs and pie charts": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     8
+    ],
+    "picture": "class-5-ma04-line-graphs-and-pie-charts",
+    "caption": "A line graph shows change. A pie chart shows parts of a whole"
+   },
+   "Mean, median, mode and range": {
+    "page": 9,
+    "blocks": [
+     9,
+     9,
+     10,
+     10,
+     10,
+     10
+    ],
+    "picture": "class-5-ma04-mean-median-mode-and-range",
+    "caption": "Four numbers that describe 4, 6, 7, 9, 9"
+   },
+   "Probability as a fraction": {
+    "page": 11,
+    "blocks": [
+     11,
+     11,
+     11,
+     12,
+     12,
+     12,
+     12
+    ],
+    "picture": "class-5-ma04-probability-as-a-fraction",
+    "caption": "5 of the 10 balls are red, so the chance is 5/10"
+   }
+  },
+  "practice": [
+   13,
+   13,
+   13,
+   13,
+   14
+  ]
+ },
+ "ibp5ma05.pdf": {
+  "topics": {
+   "Finding the 20th term": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ma05-finding-the-20th-term",
+    "caption": "Start at 4 and add 3 each time"
+   },
+   "Growing patterns with matchsticks": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ma05-growing-patterns-with-matchsticks",
+    "caption": "Each new square needs 3 more matchsticks"
+   },
+   "Two-step rules and ratios": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ma05-two-step-rules-and-ratios",
+    "caption": "A rule with two steps"
+   },
+   "Solving equations with letters": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ma05-solving-equations-with-letters",
+    "caption": "Do the same to both sides"
+   },
+   "Formulas and graphs of functions": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-ma05-formulas-and-graphs-of-functions",
+    "caption": "Taxi cost: ₹50 to start and ₹15 for each km"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ma06.pdf": {
+  "topics": {
+   "Powers and square roots": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ma06-powers-and-square-roots",
+    "caption": "Squares of 2, 3, 4 and 5"
+   },
+   "Integers below and above zero": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ma06-integers-below-and-above-zero",
+    "caption": "From -6 up to 9 is 15"
+   },
+   "Ratio and scale": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ma06-ratio-and-scale",
+    "caption": "One red part and three yellow parts"
+   },
+   "Circles": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     9,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ma06-circles",
+    "caption": "Radius, diameter and circumference"
+   },
+   "Measuring angles and bearings": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-ma06-measuring-angles-and-bearings",
+    "caption": "Bearings start at north and go clockwise"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5sc01.pdf": {
+  "topics": {
+   "Life processes and cells": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-sc01-life-processes-and-cells",
+    "caption": "A plant cell"
+   },
+   "Photosynthesis and plant reproduction": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-sc01-photosynthesis-and-plant-reproduction",
+    "caption": "How a leaf makes food"
+   },
+   "Vertebrates, invertebrates and adaptations": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-sc01-vertebrates-invertebrates-and-adaptations",
+    "caption": "With and without a backbone"
+   },
+   "Body systems": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-sc01-body-systems",
+    "caption": "Each system has its own organs"
+   },
+   "Food webs and energy flow": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-sc01-food-webs-and-energy-flow",
+    "caption": "In a food web, one animal eats and is eaten by many"
+   },
+   "Life cycles of insects and vertebrates": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     12,
+     13,
+     13
+    ],
+    "picture": "class-5-sc01-life-cycles-of-insects-and-vertebrates",
+    "caption": "A frog changes its body as it grows"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ]
+ },
+ "ibp5sc02.pdf": {
+  "topics": {
+   "The particle model of matter": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-sc02-the-particle-model-of-matter",
+    "caption": "The particles of a solid, a liquid and a gas"
+   },
+   "Testing conductors and insulators": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-5-sc02-testing-conductors-and-insulators",
+    "caption": "Which ones let electricity pass?"
+   },
+   "Physical and chemical changes": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-sc02-physical-and-chemical-changes",
+    "caption": "One makes no new material, the other does"
+   },
+   "Solutions and how to separate them": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-sc02-solutions-and-how-to-separate-them",
+    "caption": "Separate sand, salt and iron"
+   },
+   "The life of a product": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-5-sc02-the-life-of-a-product",
+    "caption": "From nature to bin, or back again"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5sc03.pdf": {
+  "topics": {
+   "Balanced and unbalanced forces": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-sc03-balanced-and-unbalanced-forces",
+    "caption": "The bigger force wins"
+   },
+   "Distance, time and speed": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-sc03-distance-time-and-speed",
+    "caption": "Speed = distance ÷ time"
+   },
+   "Stored energy and moving energy": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-sc03-stored-energy-and-moving-energy",
+    "caption": "Stored, then moving"
+   },
+   "Conservation of energy": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-sc03-conservation-of-energy",
+    "caption": "60 J go in, and 60 J come out"
+   },
+   "Levers and gears": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-sc03-levers-and-gears",
+    "caption": "A small push far from the fulcrum lifts a heavy load"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5sc04.pdf": {
+  "topics": {
+   "Rocks, plates and volcanoes": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-sc04-rocks-plates-and-volcanoes",
+    "caption": "Three kinds of rock"
+   },
+   "Planet groups and eclipses": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-sc04-planet-groups-and-eclipses",
+    "caption": "A solar eclipse: the Moon blocks the Sun"
+   },
+   "What makes a climate": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-sc04-what-makes-a-climate",
+    "caption": "Things that change a climate"
+   },
+   "Renewable and non-renewable energy": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-sc04-renewable-and-non-renewable-energy",
+    "caption": "Some come back quickly, some do not"
+   },
+   "Climate change and the greenhouse effect": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-sc04-climate-change-and-the-greenhouse-effect",
+    "caption": "Gases in the air hold the heat"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5sc05.pdf": {
+  "topics": {
+   "Observing with words and numbers": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-5-sc05-observing-with-words-and-numbers",
+    "caption": "Two kinds of observation"
+   },
+   "Variables and hypotheses": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-sc05-variables-and-hypotheses",
+    "caption": "Three kinds of variables"
+   },
+   "A fair and safe experiment": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-sc05-a-fair-and-safe-experiment",
+    "caption": "Good experiments are"
+   },
+   "Accurate data and graphs": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-sc05-accurate-data-and-graphs",
+    "caption": "Repeat, then find the mean"
+   },
+   "Claim, evidence and reasoning": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-sc05-claim-evidence-and-reasoning",
+    "caption": "Three parts of a conclusion"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ss01.pdf": {
+  "topics": {
+   "Land, labour, capital and enterprise": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ss01-land-labour-capital-and-enterprise",
+    "caption": "Four things needed to make goods"
+   },
+   "Global supply chains": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-5-ss01-global-supply-chains",
+    "caption": "The journey of a phone"
+   },
+   "Choices and opportunity cost": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-ss01-choices-and-opportunity-cost",
+    "caption": "Choose one, give up the other"
+   },
+   "Imports, exports and trade between countries": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ss01-imports-exports-and-trade-between-countries",
+    "caption": "Goods go out and come in"
+   },
+   "Supply, demand and prices": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-ss01-supply-demand-and-prices",
+    "caption": "When many people want a few things, the price goes up"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ss02.pdf": {
+  "topics": {
+   "How family roles change": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-5-ss02-how-family-roles-change",
+    "caption": "People share the work in new ways"
+   },
+   "Local, national and global communities": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5
+    ],
+    "picture": "class-5-ss02-local-national-and-global-communities",
+    "caption": "From near to far"
+   },
+   "The culture iceberg": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ss02-the-culture-iceberg",
+    "caption": "We see only a small part of a culture"
+   },
+   "Belonging and peer pressure": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-ss02-belonging-and-peer-pressure",
+    "caption": "You can say no to a group"
+   },
+   "Three branches of government": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-ss02-three-branches-of-government",
+    "caption": "Power is shared"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ss03.pdf": {
+  "topics": {
+   "Sources and timelines": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ss03-sources-and-timelines",
+    "caption": "Years before and after"
+   },
+   "Migrants and refugees": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ss03-migrants-and-refugees",
+    "caption": "Some choose to move, some must"
+   },
+   "River valley civilizations": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-ss03-river-valley-civilizations",
+    "caption": "Rivers gave people these"
+   },
+   "Measuring development": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ss03-measuring-development",
+    "caption": "More than money"
+   },
+   "The rise and fall of empires": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-ss03-the-rise-and-fall-of-empires",
+    "caption": "An empire can grow, stay strong and fall"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ss04.pdf": {
+  "topics": {
+   "Sharing resources fairly": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ss04-sharing-resources-fairly",
+    "caption": "One river, many users"
+   },
+   "How people change the environment": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ss04-how-people-change-the-environment",
+    "caption": "We depend, adapt and change"
+   },
+   "People, planet and economy in balance": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ss04-people-planet-and-economy-in-balance",
+    "caption": "Three sides of sustainability"
+   },
+   "Planning land use": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-ss04-planning-land-use",
+    "caption": "One district and its land"
+   },
+   "Protecting species and habitats": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-ss04-protecting-species-and-habitats",
+    "caption": "Ways to protect"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ss05.pdf": {
+  "topics": {
+   "The Universal Declaration of 1948": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ss05-the-universal-declaration-of-1948",
+    "caption": "Rights for every person"
+   },
+   "Active citizens and duties": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ss05-active-citizens-and-duties",
+    "caption": "From problem to action"
+   },
+   "How a law is made": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-ss05-how-a-law-is-made",
+    "caption": "Steps of a law in India"
+   },
+   "Justice in a court": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-ss05-justice-in-a-court",
+    "caption": "A judge hears both sides"
+   },
+   "Free media, fair courts and voting": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-ss05-free-media-fair-courts-and-voting",
+    "caption": "A democracy needs all of these"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ar01.pdf": {
+  "topics": {
+   "Shading and perspective": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ar01-shading-and-perspective",
+    "caption": "A road in one-point perspective"
+   },
+   "Colour mood and composition": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ar01-colour-mood-and-composition",
+    "caption": "Warm and cool colours"
+   },
+   "Form, balance and material": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7
+    ],
+    "picture": "class-5-ar01-form-balance-and-material",
+    "caption": "Two ways to make a sculpture"
+   },
+   "Relief, stencil and single prints": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ar01-relief-stencil-and-single-prints",
+    "caption": "Three kinds of prints"
+   },
+   "Describe, analyse, interpret and judge": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-5-ar01-describe-analyse-interpret-and-judge",
+    "caption": "Four steps to talk about art"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ar02.pdf": {
+  "topics": {
+   "Dynamics and singing in parts": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ar02-dynamics-and-singing-in-parts",
+    "caption": "Two parts sung together make harmony"
+   },
+   "Orchestra and Indian classical music": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ar02-orchestra-and-indian-classical-music",
+    "caption": "Four groups of the orchestra"
+   },
+   "Reading notes in 4/4 time": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ar02-reading-notes-in-4-4-time",
+    "caption": "Each bar has 4 beats"
+   },
+   "Scales and ragas": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-ar02-scales-and-ragas",
+    "caption": "A scale starts and ends on the home note"
+   },
+   "Comparing two pieces of music": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-ar02-comparing-two-pieces-of-music",
+    "caption": "Listen for these"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ar03.pdf": {
+  "topics": {
+   "Body, space, time and energy": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ar03-body-space-time-and-energy",
+    "caption": "The four elements of dance"
+   },
+   "Growing a dance from a motif": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ar03-growing-a-dance-from-a-motif",
+    "caption": "Change a small move to grow a dance"
+   },
+   "Classical dances of India": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ar03-classical-dances-of-india",
+    "caption": "A classical dance uses all of these"
+   },
+   "Dancing an idea": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9
+    ],
+    "picture": "class-5-ar03-dancing-an-idea",
+    "caption": "Ideas can be danced"
+   },
+   "Writing a dance review": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-5-ar03-writing-a-dance-review",
+    "caption": "Parts of a review"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ar04.pdf": {
+  "topics": {
+   "Exploring points of view": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-ar04-exploring-points-of-view",
+    "caption": "The same story from two sides"
+   },
+   "Voice and viewpoint in stories": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-ar04-voice-and-viewpoint-in-stories",
+    "caption": "Who tells the story?"
+   },
+   "Rehearsal and blocking": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ar04-rehearsal-and-blocking",
+    "caption": "Parts of the stage"
+   },
+   "Forms of theatre and stages": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ar04-forms-of-theatre-and-stages",
+    "caption": "Forms of theatre"
+   },
+   "Writing a drama review": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11
+    ],
+    "picture": "class-5-ar04-writing-a-drama-review",
+    "caption": "Look at all the parts"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5pe01.pdf": {
+  "topics": {
+   "Food groups and sugar in drinks": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-pe01-food-groups-and-sugar-in-drinks",
+    "caption": "Food groups and their jobs"
+   },
+   "Coping with stress": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-pe01-coping-with-stress",
+    "caption": "Things that lower stress"
+   },
+   "Triggers, thoughts and choices": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7
+    ],
+    "picture": "class-5-pe01-triggers-thoughts-and-choices",
+    "caption": "There is a choice between the feeling and the action"
+   },
+   "Building a habit": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-pe01-building-a-habit",
+    "caption": "Cue, routine, reward"
+   },
+   "Balancing my time and energy": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-pe01-balancing-my-time-and-energy",
+    "caption": "A balanced day"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5pe02.pdf": {
+  "topics": {
+   "Improving a technique": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-pe02-improving-a-technique",
+    "caption": "Practise, look, improve"
+   },
+   "Tactics in games": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-pe02-tactics-in-games",
+    "caption": "Families of games"
+   },
+   "Testing and planning fitness": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-pe02-testing-and-planning-fitness",
+    "caption": "Test, plan, test again"
+   },
+   "Roles and trust in a team": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-pe02-roles-and-trust-in-a-team",
+    "caption": "Each role matters"
+   },
+   "Healthy choices for years": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-pe02-healthy-choices-for-years",
+    "caption": "Small choices add up over the years"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5pe03.pdf": {
+  "topics": {
+   "Assertive communication": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "picture": "class-5-pe03-assertive-communication",
+    "caption": "Three styles"
+   },
+   "Planning a group project": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-pe03-planning-a-group-project",
+    "caption": "Share the work"
+   },
+   "Needs behind a conflict": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-pe03-needs-behind-a-conflict",
+    "caption": "Look below the words"
+   },
+   "Understanding and feeling with others": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-pe03-understanding-and-feeling-with-others",
+    "caption": "Two parts of empathy"
+   },
+   "Trust and boundaries": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-pe03-trust-and-boundaries",
+    "caption": "Friendships need these"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5pe04.pdf": {
+  "topics": {
+   "Layers of identity": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-5-pe04-layers-of-identity",
+    "caption": "Many layers make one person"
+   },
+   "Building resilience": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     4,
+     5,
+     5
+    ],
+    "picture": "class-5-pe04-building-resilience",
+    "caption": "Bend, then stand up again"
+   },
+   "Planning weekly activity": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-pe04-planning-weekly-activity",
+    "caption": "Light, medium and hard activity"
+   },
+   "Respect online and offline": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-pe04-respect-online-and-offline",
+    "caption": "If someone bullies you online"
+   },
+   "Risks and emergencies": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-pe04-risks-and-emergencies",
+    "caption": "In an emergency"
+   },
+   "Making decisions with STAR": {
+    "page": 12,
+    "blocks": [
+     12,
+     12,
+     12,
+     12,
+     13,
+     13
+    ],
+    "picture": "class-5-pe04-making-decisions-with-star",
+    "caption": "Four steps of a decision"
+   }
+  },
+  "practice": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ]
+ },
+ "ibp5ic01.pdf": {
+  "topics": {
+   "Bits, bytes and storage": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ic01-bits-bytes-and-storage",
+    "caption": "Inside a computer"
+   },
+   "Spreadsheets and coding": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ic01-spreadsheets-and-coding",
+    "caption": "A spreadsheet can add for you"
+   },
+   "Online tricks and strong passphrases": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ic01-online-tricks-and-strong-passphrases",
+    "caption": "Signs of a trick"
+   },
+   "Copyright and digital footprint": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     8,
+     9,
+     9
+    ],
+    "picture": "class-5-ic01-copyright-and-digital-footprint",
+    "caption": "What you post stays"
+   },
+   "Judging tools and information": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     11,
+     11,
+     11
+    ],
+    "picture": "class-5-ic01-judging-tools-and-information",
+    "caption": "Ask before you trust it"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ic02.pdf": {
+  "topics": {
+   "The design cycle": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "picture": "class-5-ic02-the-design-cycle",
+    "caption": "The cycle starts again"
+   },
+   "Algorithms and debugging": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ic02-algorithms-and-debugging",
+    "caption": "An error is called a bug"
+   },
+   "SCAMPER and new ideas": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ic02-scamper-and-new-ideas",
+    "caption": "Ways to change an idea"
+   },
+   "Testing a prototype with users": {
+    "page": 8,
+    "blocks": [
+     8,
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "picture": "class-5-ic02-testing-a-prototype-with-users",
+    "caption": "From rough to exact"
+   },
+   "How innovations change lives": {
+    "page": 10,
+    "blocks": [
+     10,
+     10,
+     10,
+     10,
+     11,
+     11
+    ],
+    "picture": "class-5-ic02-how-innovations-change-lives",
+    "caption": "Good effects and side effects"
+   }
+  },
+  "practice": [
+   12,
+   12,
+   12,
+   12,
+   13
+  ]
+ },
+ "ibp5ic03.pdf": {
+  "topics": {
+   "Technology and society": {
+    "page": 2,
+    "blocks": [
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "picture": "class-5-ic03-technology-and-society",
+    "caption": "Fields of technology"
+   },
+   "Measuring and joining materials": {
+    "page": 4,
+    "blocks": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "picture": "class-5-ic03-measuring-and-joining-materials",
+    "caption": "Measure twice, cut once"
+   },
+   "How messages travel in a network": {
+    "page": 6,
+    "blocks": [
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7
+    ],
+    "picture": "class-5-ic03-how-messages-travel-in-a-network",
+    "caption": "A message is cut into packets"
+   }
+  },
+  "practice": [
+   8,
+   8,
+   8
+  ]
+ }
+}

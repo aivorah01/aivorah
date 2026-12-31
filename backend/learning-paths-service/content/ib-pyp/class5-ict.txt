@@ -1,0 +1,170 @@
+= ICT
+== 1 Data, Software and Online Safety
+# Bits, bytes and storage
+O A computer system joins hardware and software. Data is stored as bits, and computers talk to each other in networks.
+C Inside | CPU: carries out instructions. | RAM: holds what is open now. It is cleared when the power goes off. | Storage (SSD or hard disk): keeps files for a long time. | Operating system: runs the hardware and apps.
+X A computer uses only 0 and 1. One such digit is a bit, and 8 bits make a byte. A letter needs about one byte, a photo a few million. 1 MB is about 1,000 KB, and 1 GB is about 1,000 MB.
+W A memory card has 32 GB. One photo needs 4 MB. About how many photos fit on it? | Change GB to MB => 32 × 1,000 = 32,000 | Divide => 32,000 ÷ 4 = 8,000 | = About 8,000 photos
+X In binary, 1 is 1, 2 is 10, 3 is 11, 4 is 100 and 5 is 101. The places are worth 1, 2, 4, 8 and so on.
+A Write your age in binary. Use the place values 8, 4, 2 and 1.
+K RAM is the desk, storage is the cupboard. | The internet is a network of networks. The web is one service on it. | Updates close security holes.
+Q Which memory is cleared when the power goes off? | RAM | SSD | memory card | hard disk | It holds only what is open now.
+Q What is 6 in binary? | 110 | 101 | 111 | 011 | 4 + 2 = 6.
+Q What does an operating system do? | runs the hardware and apps | writes essays | cools the room | makes electricity | Windows, Android and Linux are examples.
+S What is the difference between the internet and the World Wide Web? | The internet is the network of connected computers. The web is the pages and links that we open on it.
+S A film has 2.4 GB. How many MB is that? | About 2,400 MB
+# Spreadsheets and coding
+O We use software to write, calculate, design and code, and we choose it with care.
+C Kinds of software | System software: the operating system, security tools. | Application software: word processor, spreadsheet, video editor. | Open source: everyone may see and change the code. | Free or paid: some free apps earn money with adverts or your data.
+P Use a spreadsheet | Each box is a cell with a name such as B3. | Type the data in rows and columns. | Begin a formula with =. | =SUM(B2:B6) adds the cells from B2 to B6. | Make a chart from the data.
+E In B2 to B4 stand 12, 15 and 9. =SUM(B2:B4) gives 36, and =AVERAGE(B2:B4) gives 12. If you change 9 to 18, the results change by themselves.
+A Make a spreadsheet for your pocket money: date, in, out, balance. Use a formula for the balance.
+K A formula refers to cells. | Shortcuts save time: Ctrl+C, Ctrl+V, Ctrl+Z. | Read which permissions an app asks for.
+Q What does a formula in a spreadsheet begin with? | = | + | # | ? | It tells the program to calculate.
+Q What does =SUM(A1:A3) do? | adds A1, A2 and A3 | adds only A1 and A3 | counts letters | deletes them | The colon means "to".
+Q A torch app wants to read your contacts. What do you think? | it does not need them | all apps need them | it is nice | nothing | Do not allow it.
+S Which formula finds the biggest number in C1 to C10? | =MAX(C1:C10)
+S How can a "free" app earn money? | With adverts, by selling extras or with your data
+# Online tricks and strong passphrases
+O We protect our data, know common tricks and help others to stay safe.
+V Phishing: messages that pretend to be from someone you trust to steal data | Malware: harmful software, such as a virus | Two-step login: password plus a second proof, such as a code
+C Signs of a trick | Hurry: "Only 10 minutes left!" | Fear: "Your account will be closed!" | Gift: "You have won!" | Strange link: paypa1.com with the number 1, not the letter l.
+P A strong passphrase | Take four random words. | Add a number or sign. | Use another one for each site. | Turn on two-step login. | Never tell anyone a code.
+A Check the privacy settings of an app with an adult. Who can see you, find you and write to you?
+K A photo can show where you are. | Public Wi-Fi is not for private things. | If you made a mistake, tell someone at once. You are not in trouble.
+Q A message says "Your parcel is waiting. Pay here now." What could it be? | phishing | a gift | an update | a game | Check with the real company.
+Q Which is the strongest? | lamp-River-99-otter | password123 | your birthday | your dog's name | It is long and random.
+Q Someone asks for the code that was sent to your phone. What do you do? | never give it | send it | ask why, then send it | post it | It opens your account.
+S What can people learn from a photo of you in school uniform in front of your house? | For example: your school, your home and when you are there.
+S A person you met in a game wants to move to a private chat and keep it secret. Why is that a warning? | Secrets and private chats keep adults from seeing it. Stop, block and tell someone.
+# Copyright and digital footprint
+O We act with respect, follow the law about works of others and look after our digital footprint and balance.
+C Rights and duties online | Right: to privacy, to speak, to be safe. | Duty: respect others, check facts, report harm.
+C May I use it? | Copyright: ask first. | Creative Commons: yes, if you follow its rules, for example name the maker. | Public domain: free for all.
+X Algorithms choose what you see. If you watch one cat video, you get more cats. With news you may see only one opinion. This is a filter bubble. Look for other views on purpose.
+A Search for your own name with an adult. What do you find? What would you like people to find in ten years?
+K Online acts have real effects. | Do not pass on rumours. | Your attention is valuable.
+Q What is a filter bubble? | you see mostly things like what you already saw | a soap | a slow net | a kind of virus | Other views are hidden.
+Q What does Creative Commons "BY" ask? | name the maker | pay money | change nothing ever | delete it | BY means by whom.
+Q What do you do with a rumour about a classmate? | do not pass it on | send it with a smiley | send it to two friends | make a poll | Each share does more harm.
+S Write a credit for a photo by A. Khan from a Creative Commons site. | For example: Photo: A. Khan, CC BY 4.0, with the link.
+S How would you answer someone who writes something wrong but not mean? | For example: politely, with a trusted source.
+# Judging tools and information
+O We choose tools with criteria, use them together and judge the information they give.
+C Criteria for a tool | Purpose: does it do what I need? | Safe: which data does it take? | Easy: can everyone in the team use it? | Cost: what does it cost, also later?
+P Research | Write a question and key words. | Use quotation marks for exact words and a minus to leave out a word. | Compare three sources. | Note title, author, date and link. | Say it in your own words.
+X AI chatbots build answers from patterns in very many texts. They may invent facts or sources, and they can carry unfair ideas from their data. Use them to get ideas and explanations, check facts elsewhere, and never type in private data.
+A Ask the same question to a search engine, a book and an AI tool with an adult. Compare the answers.
+K The best tool may be a pencil. | Check who, when and why. | Say when AI helped you.
+Q Which search leaves out cars for the animal jaguar? | jaguar -car | jaguar car | "car" | jaguar + | The minus leaves out a word.
+Q Why must you check answers from AI? | it can invent things | it is always slow | it is a person | it is a book | It sounds sure even when it is wrong.
+Q Your team has old phones with little space. Which criterion matters? | works on every device | many colours | famous star | long name | All must be able to use it.
+S Judge a website with three questions. Which ones? | For example: Who wrote it? When? Does another source say the same?
+S Choose a tool for a survey of 100 people and give two reasons. | For example: an online form: quick to share, and it counts by itself.
+F Is private browsing invisible? | No. It only does not save the history on your device. The network and websites can still see you.
+F Can viruses come from a USB stick? | Yes. Do not plug in one that you found.
+== 2 Design Cycle and Computational Thinking
+# The design cycle
+O The design cycle joins research, ideas, making and evaluation, with people at the centre.
+P The design cycle | Inquire: understand the user and the need. | Write a design brief with criteria and limits. | Develop ideas and choose with a table. | Create a plan and build. | Evaluate with the criteria and improve.
+V Design brief: a short text that says what is needed, for whom and why | Criteria: what a good solution must do | Constraint: a limit, such as time, money or material
+E Brief: "Design a bag for a street seller of fruit. It must carry 8 kg, stand by itself, cost less than ₹150 and be made from used material."
+W Three ideas get points from 1 to 5 for strong, cheap and easy. A: 5, 2, 3. B: 4, 4, 4. C: 2, 5, 3. Strong counts double. Which wins? | A => 5 × 2 + 2 + 3 = 15 | B => 4 × 2 + 4 + 4 = 16 | C => 2 × 2 + 5 + 3 = 12 | = B
+A Interview a user for ten minutes. Write: "... needs a way to ... because ..."
+K Fall in love with the problem, not with your first idea. | Good criteria can be tested. | Failure is data.
+Q What is a constraint? | a limit such as cost or time | an idea | a user | a prize | The design must fit in it.
+Q Which criterion can be tested? | holds 8 kg for ten minutes | is nice | is cool | feels good | It has a number.
+Q Why talk to users first? | to find their real need | to sell to them | to save paper | to fill time | You may guess wrongly.
+S Write a design brief for a lunch box for small children. | Your own answer with user, need, two criteria and one limit.
+S Your design fails one criterion. What next? | Find out why, change one thing and test again.
+# Algorithms and debugging
+O Computational thinking helps with problems on and off the computer.
+C Four ideas | Break down: cut it into parts. | Pattern: what is the same? | Abstraction: leave out what is not important. | Algorithm: write exact steps.
+C Building blocks of a program | Sequence: one after the other. | Loop: repeat. | Condition: if ... then ... else. | Variable: a named box for a value.
+E A game in blocks: when the flag is clicked, set score to 0. Repeat for ever: if the cat touches the star, then change score by 1.
+P Debug | What should happen? | What happens? | Test one part at a time. | Change one thing. | Test again.
+A Write an algorithm that finds the biggest of three numbers. Test it with 4, 9, 2 and with 5, 5, 1.
+K Computers do exactly what you write, not what you mean. | Test unusual cases. | Explain your code to a toy, and you may find the bug.
+Q What does this do: repeat 4 (move 10, turn 90°)? | draws a square | draws a circle | draws a triangle | stands still | Four equal sides and four right angles.
+Q score = 3, then score = score + 2. What is the score? | 5 | 3 | 2 | 32 | The old value plus 2.
+Q "If it rains, take an umbrella, else take a hat." What is this? | a condition | a loop | a variable | a bug | It decides between two ways.
+S How do you change the square program to draw a triangle with equal sides? | Repeat 3 times and turn 120°.
+S Use the four ideas to plan a school trip. Give one example of breaking down. | For example: transport, food, money, safety, programme.
+# SCAMPER and new ideas
+O Creative people use methods to find ideas, then test them and improve them.
+C SCAMPER | Substitute: use another thing. | Combine: join two. | Adapt: take from another field. | Modify: change size or shape. | Put to other use: give it a new job. | Eliminate: leave out. | Reverse: turn it round.
+X Nature gives ideas. This is called biomimicry. A fast train in Japan got a front like the beak of a kingfisher. It became quieter and used less energy.
+P Diverge and converge | Collect as many ideas as you can. | Group them. | Vote with three dots each. | Mix the best two.
+A Use SCAMPER on an umbrella. Draw your two best ideas.
+K Limits can make you more creative. | Breaks help. | Credit the ideas of others.
+Q What is biomimicry? | learning from nature for design | copying homework | a study of cats | painting trees | The kingfisher train is an example.
+Q A phone with a camera is an example of ... | combine | eliminate | reverse | nothing | Two devices became one.
+Q When do you judge ideas? | after you have collected many | at once | never | before you start | Early judging stops ideas.
+S Which animal could inspire a better glove for climbing? Why? | For example: a gecko, because its feet stick to walls.
+S Eliminate: which part of a bicycle could you leave out for small children? | The pedals. A balance bike has none.
+# Testing a prototype with users
+O Prototypes answer questions. We build from simple to exact and test with real users.
+C From rough to exact | Sketch or storyboard: does the idea make sense? | Paper model of an app: can people find their way? | Working model: does it do the job? | Final prototype: does it meet all criteria?
+P User test | Give a task: "Find the bus time to the zoo." | Watch and do not help. | Ask: what was hard? | Write it down. | Change the biggest problem first.
+W A toy car runs 120 cm, 135 cm and 129 cm. With new wheels it runs 150 cm, 144 cm and 156 cm. How much better is the mean? | First mean => 384 ÷ 3 = 128 | Second mean => 450 ÷ 3 = 150 | Difference => 150 - 128 = 22 | = 22 cm better
+A Draw an app for your library on five sheets of paper. Let a friend "tap" with a finger.
+K Cheap and early beats perfect and late. | Triangles make frames strong. | Keep a log of versions with photos.
+Q Why do you not help in a user test? | you want to see what is hard | it is rude | you are tired | the user is wrong | The design must speak for itself.
+Q Which shape makes a frame stiff? | triangle | square | circle | star | It cannot be pushed out of shape.
+Q What do you test first with a paper app? | if people find their way | the battery | the sound | the price | It has no code yet.
+S Three of five users press the wrong button. What do you do? | Change its place, name or look and test again.
+S Name a question and a prototype that answers it for a rain shelter. | For example: Is it high enough? A model in full size from sticks and cloth.
+# How innovations change lives
+O An innovation is a new solution that people accept and that brings value. It has effects we want and effects we do not expect.
+C Kinds | Product: a new thing. | Process: a new way to make it. | Service: a new way to help. UPI lets people in India pay by phone in seconds.
+X Inventions often come from many people over time. The light bulb needed better vacuum pumps, thread and power stations. Edison and his team tested thousands of materials.
+C Think ahead | Good: who gains? | Bad: who loses? Is there waste or danger? | Access: can poor people and people with disabilities use it?
+A Study an invention from the last 20 years. Make a wheel of effects: first effects, then the effects of these.
+K New is not always better. | Simple solutions can reach more people. | Patents protect inventors for a time.
+Q What makes an invention an innovation? | people use it and it brings value | it is loud | it is secret | it is made of steel | An idea in a drawer is not yet one.
+Q UPI is mainly a new ... | service | animal | material | building | It changed the way of paying.
+Q Why ask "Who could lose?" | to see and reduce harm | to stop all ideas | to be rude | to save time | We can plan for it.
+S Name one unwanted effect of plastic, which was once a wonderful new material. | For example: waste that stays in the sea for hundreds of years.
+S Pitch your own innovation in three sentences: problem, solution, value. | Your own answer.
+F Do designers work alone? | Hardly ever. Users, makers, engineers and artists work together.
+F Which free tool can I use to learn coding? | For example Scratch, which is made for children. Ask an adult to help you to begin.
+== 3 Technology, Networks and Making
+# Technology and society
+O Technology shapes how we live, work and think, and we shape technology with our choices.
+C Fields | Home: smart meters, sensors. | Health: scans, artificial limbs. | Farming: drones, drip irrigation. | Transport: metro, electric cars. | Learning: online lessons.
+X Automation means that machines do tasks by themselves. Some jobs disappear, others are born. Not everyone has a device, power or a good connection. This gap is called the digital divide.
+A Make a two-column table for one device: how it helps me and what it takes from me (time, data, money, energy).
+K Sensors measure, programs decide, motors act. | Every device needs energy and material. | We may say no to a technology.
+Q What is the digital divide? | not everyone has access to technology | a broken screen | a line on a map | a kind of cable | It can be about money, place or age.
+Q A street light turns on when it gets dark. What does it use? | a light sensor | a camera for faces | a compass | a loudspeaker | It measures the light.
+Q What is automation? | machines doing tasks by themselves | driving fast | a car shop | a hobby | A washing machine is an example.
+S Describe an automatic door with the words sensor, program and motor. | The sensor notices a person, the program decides to open, and the motor moves the door.
+S How could your town make the digital divide smaller? | For example: free computers in the library and courses for older people.
+# Measuring and joining materials
+O We choose materials by their properties and tools by their precision and safety.
+C Materials | Bamboo: light, strong, grows fast. | Aluminium: light, does not rust. | Acrylic: clear, can be cut by laser. | PLA: a plastic from plants for 3D printing.
+P Work safely | Wear goggles and tie back hair. | Fix the piece with a clamp. | Cut away from your body. | Have an adult with you for saws, hot glue and power tools. | Clean up.
+W You need four sides of 12.5 cm for a frame. Each cut loses 0.3 cm, and you make 4 cuts. How long must the strip be? | Sides => 4 × 12.5 = 50 | Loss => 4 × 0.3 = 1.2 | Add => 50 + 1.2 = 51.2 | = 51.2 cm
+C Making | Take away: saw, laser, drill. | Add: 3D printer, glue. | Form: bend, fold, mould.
+A Test three joints for card: tape, slots and folded tabs. Which holds the most?
+K Measure in millimetres. | Think about where it comes from and where it goes. | Strong shape beats thick material.
+Q Which way does a 3D printer work? | adds layer on layer | cuts away | bends | melts everything | The object grows from below.
+Q Why use a clamp? | so the piece does not slip | to colour it | to make it hot | to weigh it | Both hands stay safe.
+Q Which material is a fast-growing plant? | bamboo | aluminium | acrylic | glass | Some kinds grow very fast.
+S Choose a material for a bird feeder that stays outside. Give two reasons. | For example: bamboo: stands rain for some time and is natural.
+S How can one sheet of paper carry a book? | Roll it into a tube or fold it like a fan and stand it up.
+# How messages travel in a network
+O Digital messages travel as packets through networks. We choose the tool by purpose, speed, privacy and audience.
+P The way of an e-mail | It is cut into small packets. | Each packet has an address. | Routers send them on, sometimes on different ways. | At the goal they are put together. | If one is missing, it is sent again.
+C Live or later | Live (synchronous): call, video meeting, chat. | Later (asynchronous): e-mail, forum, shared document.
+X Encryption turns a message into a secret code. Only the person with the key can read it. The Caesar cipher moves each letter: with a shift of 3, A becomes D and CAT becomes FDW.
+E Good manners in a video meeting: be on time, mute your microphone when you do not speak, raise your hand, no photos of others.
+A Write a short message with the Caesar cipher and a shift of 4. Give it to a friend with the key.
+K Most data between continents runs through cables under the sea. | Look for the lock sign, but a lock does not prove that a site is honest. | Important or hard things: talk in person.
+Q With a shift of 3, what does DOG become? | GRJ | FQI | CNF | GOD | D to G, O to R, G to J.
+Q Which is asynchronous? | e-mail | phone call | video meeting | talking | The other person can answer later.
+Q How does most data go from India to Europe? | through cables under the sea | by balloon | by ship | by radio on the Moon | Satellites carry only a small part.
+S Decode with shift 3: KHOOR | HELLO
+S Which tool do you choose to plan a party with ten families, and why? | For example: a shared list, because everyone can see and change it at any time.
+F What does "the cloud" mean? | Your files are stored on computers of a company somewhere else, and you reach them through the internet.
+F Can a deleted message come back? | Maybe. Others may have saved it. So think before you send.

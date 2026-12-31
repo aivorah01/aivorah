@@ -13,6 +13,7 @@ const { listSubjects, listSyllabus } = require('../services/qdrant');
 const { syllabusTopics } = require('../services/syllabusTopics');
 const { subjectsFor } = require('../services/syllabus-map');
 const { isCbse } = require('../services/curriculumName');
+const { hasIbPyp, ibPypSubjects, ibPypUnits } = require('../services/ibPyp');
 const { isBoardWithoutBooks, listBoardSubjects, listBoardSyllabus } = require('../services/boardSyllabus');
 
 // IB programmes are grade-bound (PYP 1–5, MYP 6–10, DP 11–12). A profile saved
@@ -46,6 +47,11 @@ router.get('/subjects', async (req, res) => {
     res.set('Cache-Control', CACHE_5_MIN);
     return res.json({ grade, curriculum, subjects: subjectsFor(grade) });
   }
+  // IB PYP Class 3 and Class 5 are kept with the code (services/ibPyp.js).
+  if (hasIbPyp(curriculum, grade)) {
+    res.set('Cache-Control', CACHE_5_MIN);
+    return res.json({ grade, curriculum, subjects: ibPypSubjects(curriculum, grade) });
+  }
   try {
     // ICSE/Cambridge: no textbook yet — syllabus-only subjects resolved across
     // the grade labels their content was ingested under (boardSyllabus.js).
@@ -68,6 +74,11 @@ router.get('/syllabus', async (req, res) => {
   const curriculum = ibProgrammeFor(req.query.curriculum, grade);
   if (!curriculum || !grade || !subject) {
     return res.status(400).json({ error: 'curriculum, grade and subject are required.' });
+  }
+  const ibUnits = ibPypUnits(curriculum, grade, subject);
+  if (ibUnits) {
+    res.set('Cache-Control', CACHE_5_MIN);
+    return res.json({ units: ibUnits });
   }
   try {
     const units = isBoardWithoutBooks(curriculum)

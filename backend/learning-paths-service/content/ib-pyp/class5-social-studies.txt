@@ -1,0 +1,317 @@
+= Social Studies
+== 1 How Economies Work
+# Land, labour, capital and enterprise
+O Production uses four things together: land, labour, capital and enterprise. The choices made here affect people and the planet.
+C Factors of production | Land: soil, water, minerals. | Labour: the work of people. | Capital: tools, machines and money. | Enterprise: the idea and the courage to start.
+C Three sectors | Primary: takes from nature. Farming, fishing, mining. | Secondary: makes goods. Factories, building. | Tertiary: gives services. Schools, banks, transport.
+X In mass production each worker or machine does one step, so goods are made fast and cheaply. In craft production one skilled person makes the whole thing. It takes longer, but each piece is special.
+A Run a paper bag factory in class. First each person makes a whole bag. Then work in a line with one step each. Count the bags in ten minutes.
+K Raw materials gain value when they are worked on. | Machines change jobs. | Good work conditions are part of a good product.
+Q Which job is in the primary sector? | fisher | nurse | car builder | banker | It takes directly from nature.
+Q What is capital? | tools, machines and money | the workers only | the sea | the customers | They are used to make other things.
+Q Why is mass production cheap? | each step is done quickly many times | it uses no workers | it needs no material | it is done at night | The cost for each piece falls.
+S Name the primary, secondary and tertiary steps for a chocolate bar. | For example: growing cocoa, making the bar in a factory, selling it in a shop.
+S 5 workers make 60 bags in an hour. How many does each make, and how many would 8 workers make? | 12 each, so 96 bags.
+# Global supply chains
+O A supply chain links producers, transport, stores and buyers all over the world.
+P The journey of a phone | Minerals are mined in several countries. | Parts are made in different factories. | The phone is put together in one place. | Ships and planes carry it. | Shops and websites sell it.
+X When one link breaks, the whole chain stops. In 2021 one big ship blocked the Suez Canal for six days, and hundreds of ships had to wait. Distribution is also about fairness: the world grows enough food, yet many people are hungry because of poverty, war or poor transport.
+A Trace a food item from farm to plate. Estimate the kilometres it travelled. Is there one that grew closer?
+K Food miles tell how far food has travelled. | Refrigeration changed what we eat. | Local chains are short, but not always better for the climate.
+Q What is a supply chain? | all the steps from raw material to buyer | a metal chain | a row of shops | a list of prices | Each step depends on the one before.
+Q Why did the blocked Suez Canal matter to shops far away? | goods arrived late | the sea dried up | money changed | shops moved | Many ships use this short way between Asia and Europe.
+Q The world grows enough food, but some are hungry. What is the main problem? | access and distribution | too many farmers | no ships at all | people do not like food | Food does not reach everyone.
+S Give one good and one bad side of buying strawberries flown in winter. | Good: fresh fruit and jobs far away. Bad: much fuel and a high price.
+S How could a town make sure that nobody goes hungry? | For example: a food bank, school meals and fair prices.
+# Choices and opportunity cost
+O Consumers make choices with limited money. Each choice has an opportunity cost: what you give up.
+V Opportunity cost: the next best thing you give up when you choose | Scarcity: not enough for everything people want | Ethical buying: thinking about people and nature when you buy
+E You have ₹300. You can buy a book or go to a film. If you choose the book, the film is the opportunity cost.
+X Adverts and friends influence us. Before you buy, compare price, quality, how long it lasts, how it was made and what will happen to it later. A ₹900 bag that lasts six years costs ₹150 a year. A ₹300 bag that lasts one year costs ₹300 a year.
+A Keep a diary of all you use in one day: water, food, electricity, paper. What could you cut by a quarter?
+K Cheap can be costly later. | Labels such as Fairtrade tell about how things were made. | Consumers have rights: safe goods and true information.
+Q What is opportunity cost? | what you give up when you choose | the price on the label | a discount | a tax | You cannot have both.
+Q Shoes A cost ₹1,200 and last 3 years. Shoes B cost ₹600 and last 1 year. Which cost less each year? | A | B | they are the same | we cannot know | A costs ₹400 a year and B ₹600.
+Q What does scarcity mean? | there is not enough for all wants | things are free | everything is cheap | shops are full | So people must choose.
+S Name a time when a friend or an advert changed what you wanted. | Your own answer.
+S A toy breaks on the first day. What can a consumer do? | Take it back with the bill and ask for a repair, a new one or the money.
+# Imports, exports and trade between countries
+O Trade lets countries specialise in what they do well and exchange it. It connects people and also makes them depend on each other.
+C Words of trade | Export: sold to other countries. | Import: bought from other countries. | Tariff: a tax on imports. | Trade balance: exports minus imports.
+X Trade is very old. On the Silk Routes silk, spices, paper and ideas moved between Asia, Africa and Europe. Traders of the Indus cities sold beads as far away as Mesopotamia more than 4,000 years ago.
+W A country exports goods for 85 billion dollars and imports for 97 billion dollars. What is its trade balance? | Exports minus imports => 85 - 97 = -12 | = A deficit of 12 billion dollars
+A Hold a trading game. Teams get different amounts of paper, scissors and rulers. They make shapes to "sell". Who had the best start? Was it fair?
+K Specialising saves time and cost. | Fair trade pays farmers a better price. | Ideas travel with goods.
+Q What is a tariff? | a tax on imports | a ship | a kind of coin | a trade route | It makes foreign goods cost more.
+Q What moved along the Silk Routes? | goods and ideas | only silk | only soldiers | electricity | Religion, paper and art travelled too.
+Q Why do countries specialise? | they can make some things better or cheaper | they do not like others | the law says so | to avoid ships | Then they exchange.
+S Give one good and one bad result when a country imports most of its food. | Good: more choice. Bad: trouble if ships stop or prices rise.
+S How does fair trade help a cocoa farmer? | The farmer gets a steady, fair price and can pay for school and health.
+# Supply, demand and prices
+O An economic system answers three questions: What do we make? How do we make it? Who gets it?
+C Kinds of systems | Traditional: people do what their parents did. | Market: buyers and sellers decide. | Command: the government decides. | Mixed: both. Most countries, India too, are mixed.
+C Supply and demand | Demand goes up and supply stays: the price rises. | Supply goes up and demand stays: the price falls.
+X Governments collect taxes such as income tax and GST. They use the money for schools, roads, health and defence. A bank keeps savings and lends money. The borrower pays back more than was lent. The extra is called interest.
+W You put ₹2,000 in a bank for one year at 5% interest. How much will you have? | Find 5% => 2,000 ÷ 100 × 5 = 100 | Add it => 2,000 + 100 = 2,100 | = ₹2,100
+A Study the price of one vegetable for four weeks. Draw a graph. What could explain the changes?
+K Prices carry information. | Taxes pay for shared services. | No system is perfect for everyone.
+Q Who decides what to make in a market economy? | buyers and sellers | only the king | only the army | nobody | They decide through prices.
+Q Rain destroys many tomatoes. What happens to the price? | it rises | it falls | it stays at zero | it is fixed by the rain | Supply is lower while demand is the same.
+Q What is interest? | extra money paid for borrowing | a tax on food | a kind of bank | a prize | It is the cost of using someone's money.
+S What does your family get from taxes? Name three things. | For example: roads, public schools and hospitals.
+S Why do governments give some goods, such as rice, at a low price? | So that people with little money can also eat.
+F What is an entrepreneur? | A person who sees a need, starts a business and takes the risk.
+F Is a rich country always a happy one? | No. Health, safety, fairness and friends matter too.
+== 2 Society and Government
+# How family roles change
+O Families everywhere care, teach and share, but their form and roles differ and change over time.
+C Roles change | Then: in many places men earned and women worked at home. | Now: in many families both earn and both do housework. | Children: long ago many worked. Now they have the right to learn.
+X Relatives by blood, marriage or adoption are called kin. In some cultures children call many older people aunt and uncle. Family values, such as honesty or hospitality, shape who we become.
+A Interview two people of different ages: Who cooked, who earned, who decided? Compare the answers.
+K There is no single right kind of family. | Conflicts are normal. Talking and respect help to solve them. | Families pass on language and values.
+Q Which statement is true? | families have many forms | all families are alike | only big families care | roles never change | Look at your own class.
+Q What does kin mean? | relatives | neighbours | classmates | teachers | By blood, marriage or adoption.
+Q Two sisters both want the computer. Which is a good solution? | make a timetable together | the stronger one takes it | hide it | break it | Both get a fair share.
+S How have the roles of children changed in 100 years? | Many children used to work. Now most go to school, and work by children is against the law in many countries.
+S Name a value from your family and an action that shows it. | For example: hospitality: we always offer a guest water.
+# Local, national and global communities
+O Communities can be local, national, global or online. They grow strong when people take part.
+X People of all ages use public services: water, transport, hospitals, libraries. NGOs and volunteers help where services are missing. An accessible community has ramps, sound signals and signs so that everyone can take part.
+E After a cyclone, neighbours cook together, share boats and check on old people before help from outside comes.
+A Do an access check of your school. Could a person in a wheelchair or a blind person reach the library alone? Suggest three changes.
+K Everybody brings a skill. | Diversity makes solutions better. | Online communities need rules too.
+Q What is a volunteer? | someone who helps without pay | a paid guard | a leader by law | a visitor | They give time freely.
+Q Which makes a community more accessible? | a ramp at the entrance | higher steps | smaller signs | a locked gate | Wheelchairs and prams can enter.
+Q Why are neighbours important in a disaster? | they are the first to help | they sell water | they stop storms | they write the news | Help from outside takes time.
+S Name an NGO or a volunteer group and what it does. | For example: the Red Cross helps people in disasters.
+S Design one project that would help your community. Who, what, when? | Your own answer with all three parts.
+# The culture iceberg
+O Culture has parts we see and parts we do not see at once. Both shape who we are.
+C The culture iceberg | Above the water: food, clothes, music, festivals. | Below the water: ideas about time, respect, family, right and wrong.
+X Cultures change by contact, new technology and choice. The Hindi word "jungle" entered English, and the English word "station" entered Hindi. Some languages are dying: when the last speaker is gone, songs and knowledge go too.
+V Tradition: something handed down | Heritage: what we receive from the past and want to keep | Stereotype: a simple and unfair idea about a group
+A Choose one of your customs. Find out where it comes from and what it means. Has it changed?
+M Do not judge a culture by one person or one film.
+K Culture is learned. | We see the world through our own culture first. | UNESCO protects heritage sites and living traditions.
+Q Which part of culture is below the water? | ideas about respect | food | clothes | dances | We cannot see it at first.
+Q What is heritage? | what we receive from the past | a new phone | a kind of tax | tomorrow's plan | Buildings, songs and skills are examples.
+Q What is lost when a language dies? | songs and knowledge | only an alphabet | money | nothing | Many ideas live only in that language.
+S Give an example of two cultures that mixed in food, music or language. | For example: Indo-Chinese noodles or film songs with rap.
+S A visitor does not take off shoes at your door. How can you explain kindly? | For example: "In our home we leave shoes outside to keep it clean. You can put yours here."
+# Belonging and peer pressure
+O Groups give us belonging, but they can also leave people out or push us. We learn to notice both.
+C Good and bad pressure | Good: friends who help you to practise or to be honest. | Bad: friends who want you to be mean, to lie or to take risks.
+X People treat others unfairly because of gender, religion, caste, skin colour, disability or money. This is discrimination. Dr B. R. Ambedkar, who led the writing of India's Constitution, faced it as a child and worked all his life against it.
+E "You can only sit with us if you stop talking to Kim." This is bad pressure. An answer can be: "Kim is my friend. We can all sit here."
+A Study a break time. Who plays with whom? Who is alone? Plan a "bench for friends" or a mixed game.
+K You are more than one group. | Being different is not a reason for unfair treatment. | An upstander acts. A bystander only watches.
+Q What is discrimination? | unfair treatment because of who someone is | choosing a team | a fair rule | a school subject | It harms people and is against the law in many places.
+Q What does an upstander do? | helps the person who is treated badly | films it for fun | laughs | walks away | They act or get help.
+Q A friend dares you to steal a sweet. What is a good answer? | "No, that is not right. Let's go." | "Only one." | "You hold it." | "Quick!" | You can say no and leave.
+S Write three groups that shape who you are. | Your own answer.
+S Which action could make your class more inclusive? | For example: change seats each week or learn hello in all home languages.
+# Three branches of government
+O Government works at different levels and in different branches so that no one has all the power.
+C Three branches | Legislature: makes laws. In India, Parliament has the Lok Sabha and the Rajya Sabha. | Executive: carries them out. The prime minister and ministers. | Judiciary: explains the law and settles disputes. The courts, with the Supreme Court at the top.
+C Three levels in India | National: defence, money, foreign affairs. | State: police, health, farming. | Local: water supply, waste, street lights.
+X Government can take many forms. In a democracy people choose. In a monarchy a king or queen is head of state, often with an elected parliament. In a dictatorship one person or group rules without free elections.
+A Choose a local problem, such as a broken street light. Find out which office is in charge. Write a short, polite letter.
+K Separate powers check each other. | A constitution is the highest law. | Citizens can ask questions, protest peacefully and vote.
+Q Which branch makes laws? | legislature | judiciary | executive | police | In India it is Parliament or a state assembly.
+Q Who is in charge of the army? | the national government | the village | the city | a school | Defence is a national matter.
+Q Why is power divided? | so that nobody has too much | to have more buildings | to be slow | to save money | Each part can check the others.
+S Which level of government would you ask about waste on your street? | The local government
+S What is the difference between the head of state and the head of government in India? | The president is the head of state. The prime minister leads the government.
+F Can a constitution be changed? | Yes, by a special process that is harder than for a normal law. India's has been changed more than 100 times.
+F Are rules in families a kind of governance? | Yes, in a small way: someone decides, others follow, and it can be fair or unfair.
+== 3 Civilizations and Change
+# Sources and timelines
+O Historians ask what changed, what stayed the same, how fast and why.
+C Sources | Primary: from the time itself. A diary, a coin, a photo. | Secondary: made later by someone who studied it. A textbook, a film.
+C Counting time | BCE: before the common era. Count down to 1. | CE: the common era. Count up from 1. | Century: 100 years. | Millennium: 1,000 years.
+W A city began in 2600 BCE and a visitor came in 2023 CE. How many years lie between? | There is no year 0, so add and take away 1 => 2,600 + 2,023 - 1 = 4,622 | = 4,622 years
+X The Industrial Revolution began in Britain about 1760. Steam engines moved work from homes to factories. Cities grew quickly. Goods became cheap, but many people, also children, worked in dirty and dangerous places.
+A Find an old and a new photo of the same place. List three changes and three things that continued.
+K One change leads to others. | Not everyone gains from a change. | Sources can disagree, so compare them.
+Q Which is a primary source about 1947? | a letter written in 1947 | a film from 2010 | a textbook | a website | It was made at that time.
+Q Which year is the earliest? | 500 BCE | 100 BCE | 50 CE | 1500 CE | BCE years count down.
+Q Which century is 1760 in? | the 18th | the 17th | the 16th | the 7th | 1701 to 1800 is the 18th century.
+S Give one good and one bad effect of the Industrial Revolution. | Good: cheap cloth, trains. Bad: smoke and child labour.
+S A diary by a soldier and a diary by a farmer tell about the same war. Why are they different? | They saw different parts and had different feelings.
+# Migrants and refugees
+O People have always moved. Migration changes the people, the place they leave and the place they reach.
+V Migrant: a person who moves to live in another place | Refugee: a person who must flee because of war or danger | Emigrate: to leave a country | Immigrate: to come into a country
+C Kinds of migration | By choice: for work, study or love. | Forced: because of war, disaster or hunger. | Seasonal: for a harvest and then back. | Rural to urban: from village to city.
+X All humans have roots in Africa. Groups began to spread over the world long ago, over many thousands of years. In 1947, when India and Pakistan became two countries, more than ten million people moved. It was one of the biggest migrations in history, and many lost their homes and families.
+A Make a map with threads for the moves in the families of your class. What pattern do you see?
+K Push and pull work together. | Migrants bring skills and may face unfair treatment. | People who stay are also affected.
+Q Who is a refugee? | someone who flees from danger | a tourist | a student on a trip | a farmer at home | Going back is not safe.
+Q Someone leaves Nepal to live in Japan. For Japan, this person ... | immigrates | emigrates | trades | votes | Immigrate means come in.
+Q Which is a forced migration? | fleeing a flood | a new job | a holiday | going to college | They had no real choice.
+S How can migration help both the place left and the new place? | For example: money is sent home, and the new place gets workers and ideas.
+S What might a refugee child in your class need? | For example: safety, friends, help with the language and someone who listens.
+# River valley civilizations
+O The first civilizations grew in river valleys. Their choices can still be seen in cities today.
+C Early river civilizations | Mesopotamia: Tigris and Euphrates. Writing in clay. | Egypt: the Nile. Pyramids and papyrus. | Indus Valley: planned streets, drains and wells. | China: the Yellow River. Bronze and silk.
+X When farmers grew more food than they needed, some people could do other work: potters, traders, priests, soldiers. Towns grew. People needed rules, writing and leaders. These are signs of a civilization.
+E In Mohenjo-daro the streets crossed at right angles. Bricks had the same size. Many homes had a bathroom joined to a covered drain. Its writing has not been read yet.
+A Plan a city for 4,500 years ago. You have a river that floods every year. Where will you put homes, fields and food stores?
+K Extra food made cities possible. | Settlements have a site and a reason. | Too much use of land or a change in climate can end a city.
+Q On which river did ancient Egypt grow? | the Nile | the Indus | the Ganga | the Amazon | Its floods made the soil rich.
+Q What made it possible for some people to be potters or priests? | farmers grew extra food | they had cars | it rained less | nobody was hungry anywhere | Not everyone had to farm.
+Q What is special about Mohenjo-daro? | planned streets and drains | steel towers | pyramids | it is in China | It was a city of the Indus civilization.
+S Compare one thing in an Indus city with your own town. | For example: both have drains; theirs were made of brick, and ours are pipes.
+S Why are floods both good and bad for farmers? | They bring rich soil and water, but they can destroy homes and crops.
+# Measuring development
+O Development is more than money. We measure it with health, education and income, and it should not harm the future.
+C Ways to measure | Life expectancy: how long people live. | Literacy: how many can read and write. | Income: how much people earn. | Access: clean water, toilets, electricity.
+X In 2015 the countries of the United Nations agreed on 17 Sustainable Development Goals (SDGs). They include no poverty, zero hunger, quality education, clean water and climate action.
+W A town has 8,000 people and 6,000 can read. What is the literacy rate? | Write it as a fraction => 6,000 ÷ 8,000 = 0.75 | Change to percent => 0.75 × 100 = 75 | = 75%
+A Choose one SDG. Find one problem near you that belongs to it and one action your class can take.
+K Average numbers hide differences. | Teaching girls helps whole families. | Development should be fair and green.
+Q How many Sustainable Development Goals are there? | 17 | 7 | 10 | 27 | They were agreed in 2015.
+Q Which measure tells how many can read and write? | literacy rate | income | life expectancy | rainfall | It is given as a percentage.
+Q A dam gives power, but a village must move. What is the best question? | How can both needs be met fairly? | Who is the strongest? | What colour is the dam? | Can we forget the village? | Fair development counts everyone.
+S Two countries have the same average income. Why can life still be very different? | The money may be shared unequally, and schools and hospitals may differ.
+S Link a clean toilet at school to two goals. | For example: health, and education, because girls miss fewer days.
+# The rise and fall of empires
+O When we compare times and places, we see patterns such as rise and fall, invention and spread, and struggle for rights.
+P Rise and fall of an empire | It gains land, trade and power. | It builds roads, laws and art. | It gets too big, or leaders fight. | War, disease or a dry climate make it weak. | It breaks up, but its ideas live on.
+E The Maurya empire grew large under Chandragupta. His grandson Ashoka saw the suffering in the war of Kalinga and turned to peace. He had messages about kindness cut into rocks and pillars. About fifty years after his death the empire ended, but the lions of his pillar at Sarnath are India's emblem today.
+X Struggles for rights also show a pattern: people see something unfair, speak up, join others, face danger and in time change the law. Gandhi's Salt March in 1930 inspired others, and Martin Luther King Jr learned from Gandhi's peaceful ways.
+A Compare two changes in communication: printing and the internet. Who gained? Who was afraid of it?
+K Patterns help us ask questions, but history does not repeat in exactly the same way. | Causes are usually many. | Ordinary people make history too.
+Q What changed Ashoka's way of ruling? | the suffering in the Kalinga war | a new road | a dream of gold | a trade deal | He turned to peace.
+Q What did the Salt March protest against? | the British law and tax on salt | the price of tea | schools | trains | People made salt from the sea.
+Q Which pattern do printing and the internet share? | ideas spread faster | people forgot reading | news stopped | paper vanished | More people could share knowledge.
+S Name two reasons why empires fall. | For example: weak leaders, attacks, disease or money problems.
+S Why is "We have always done it this way" not a good reason to go on? | A custom can be unfair, and history shows that people can change it.
+F How can we know if a source tells the truth? | Ask who made it, when and why, and compare it with other sources.
+F Why do historians change their story of the past? | New finds and new questions give new answers.
+== 4 People, Planet and Economy
+# Sharing resources fairly
+O How we take, share and use resources affects peace, health and nature.
+W A tank holds 9,000 litres. A family of 5 uses 120 litres each per day. How many days will it last? | Find the use for one day => 5 × 120 = 600 | Divide => 9,000 ÷ 600 = 15 | = 15 days
+X Virtual water is the water used to make a thing. One cotton T-shirt needs about 2,700 litres, mostly to grow the cotton. When we buy it, we use water from another place.
+C Two ways to share | Common use: a village agrees on rules for a forest, and it lasts. | No rules: each takes as much as possible, and soon it is gone.
+A Find where the metals in a phone come from. Mark them on a map. Who works there?
+K Mining brings money and also harm. | Conflicts can grow over water. | Saving is often cheaper than finding more.
+Q What is virtual water? | the water used to make a product | water in a game | rain | sea water | It is hidden in food and clothes.
+Q What happens to a shared pasture without any rules? | too many animals eat it bare | it grows better | nobody uses it | it becomes a sea | Each owner wants a little more.
+Q Which resource is renewable but can still be used up too fast? | groundwater | coal | crude oil | iron ore | It fills up slowly with rain.
+S Two states share a river. Suggest a fair rule. | For example: divide it by need, and let more flow in dry months to those with no other water.
+S How can you save virtual water? | Buy fewer clothes, use them longer and do not waste food.
+# How people change the environment
+O People depend on, adapt to and change the environment. Each change has effects.
+C People and environment | Depend: we need rain for crops. | Adapt: we build on stilts where it floods. | Modify: we cut a hill to make a road.
+X Pollution can be in air, water, soil, light and noise. Air pollution comes from traffic, factories, burning crops and cooking fires. Its smallest dust can enter the lungs. Cities measure it with the Air Quality Index. A higher number is worse.
+E A lake gets fertiliser from fields. Green algae grow and cover it. When they die and rot, the oxygen in the water is used up and fish die.
+A Follow the Air Quality Index of your town for ten days. Draw a graph. What do you notice on windy days?
+K One action can have many results. | Those who pollute the least are often harmed the most. | Laws and habits both help.
+Q Building a house on stilts is an example of ... | adapting | polluting | mining | trading | People fit in with the flood.
+Q What does a high Air Quality Index mean? | bad air | clean air | rain | strong wind | Be careful with sports outdoors.
+Q Why do fish die in a lake full of rotting algae? | there is too little oxygen | the water is too clean | they are too many | it is too deep | Rotting uses up the oxygen.
+S Name one example each of depending on, adapting to and modifying your local environment. | Your own answer.
+S What can a city do to have cleaner air? | For example: more buses and cycle paths, trees, and rules for factories.
+# People, planet and economy in balance
+O Sustainability has three sides that must be in balance: people, planet and economy.
+C Three sides | People: is it fair and healthy? | Planet: does nature stay strong? | Economy: can people earn and pay for it?
+V Ecological footprint: how much land and water are needed for the way we live | Carbon footprint: how much carbon dioxide and similar gases our actions cause
+X If everybody on Earth lived like people in the richest countries, we would need several Earths. Big changes come from what we eat, how we travel, how we heat and cool our homes and how much we buy.
+W A car gives off about 170 g of CO₂ for each km. A school run is 6 km a day for 200 days. How much is that in a year? | Find the distance => 6 × 200 = 1,200 km | Multiply => 1,200 × 170 = 204,000 g | Change to kg => 204,000 ÷ 1,000 = 204 | = 204 kg of CO₂
+A Judge one product with the three sides. Give marks from 1 to 5 for people, planet and economy.
+K Think in systems, not single steps. | Governments and companies must act too. | A solution must work for poor people as well.
+Q Which are the three sides of sustainability? | people, planet, economy | air, water, fire | past, present, future | home, school, park | All three must be in balance.
+Q Which has the smallest carbon footprint for 3 km? | cycling | a car with one person | a taxi | a motorcycle | It burns no fuel.
+Q A factory makes "green" bags but pays workers very little. Which side fails? | people | planet | none | weather | It is not fair.
+S Suggest a more sustainable school lunch and explain with the three sides. | For example: local vegetables: healthy, little transport and income for near farms.
+S What is greenwashing? | When a company says that it is kind to nature without real action.
+# Planning land use
+O Land use changes when people's needs change. Planning tries to balance them.
+X Many places have conflicts about land. Should it be a forest or a mine, a farm or housing, a wetland or an airport, a park or a parking place?
+X When a city grows, fields become houses. This is urban sprawl. Hard ground does not let rain sink in, so there are more floods. Wetlands act like sponges, but many have been built over.
+W A district has 400 km². Farms cover 45%, forest 30% and the rest is built up. How large is the built-up area? | Find the rest => 100 - 45 - 30 = 25% | A quarter of 400 => 400 ÷ 4 = 100 | = 100 km²
+A Hold a town meeting. A company wants to build a mall on a lake shore. Take roles: builder, fisher, mayor, child, bird expert. Then vote.
+K Maps and satellite photos show change. | Who decides matters. | Terraces, crop rotation and trees protect soil.
+Q What is urban sprawl? | a city spreading over the land around it | a tall tower | a kind of crop | a village fair | Fields turn into houses and roads.
+Q Why do wetlands help in heavy rain? | they soak up water | they are dry | they block the sun | they make clouds | They work like a sponge.
+Q Farmers on hills cut steps into the slope. What are these called? | terraces | dams | dunes | plazas | They hold soil and water.
+S List two people who gain and two who lose if a forest becomes a mine. | For example: gain: mine owner, workers. Lose: forest people, animals.
+S Suggest a use for flat roofs in a crowded city. | For example: gardens, solar panels or rainwater collection.
+# Protecting species and habitats
+O Conservation protects species, habitats and culture, and it works best when local people take part.
+E In the 1970s women in the Himalaya hugged trees to stop them from being cut. This was the Chipko movement. It helped to bring a ban on cutting trees in parts of the hills.
+C Ways to conserve | In place: national parks and marine reserves. | Away from the wild: zoos, seed banks, breeding centres. | Laws: no trade in endangered species. | Community: forests cared for by villagers.
+X Sometimes there is a conflict. Elephants eat a farmer's crops. Chilli fences, bee hives, warning signals and payment for damage can help people and elephants to live side by side.
+A Study one endangered species. Make a cause, effect and action chart.
+K Saving a habitat saves many species. | A keystone species, such as a wolf or an elephant, shapes the whole ecosystem. | Restoring costs more than protecting.
+Q What did the Chipko movement protect? | trees | tigers | rivers | forts | Women hugged them.
+Q What does a seed bank do? | keeps seeds safe for the future | sells bread | lends money | grows only rice | Plants can be grown again.
+Q Which plan helps both farmers and elephants? | a fence of bee hives | shooting elephants | moving all farmers | doing nothing | Elephants avoid bees, and farmers get honey.
+S Should we spend money on saving a small frog? Give one reason for and one against. | For: every species has a role. Against: money is also needed for people. Your own view follows.
+S Why must local people be part of a plan for a park? | They know the land and depend on it, and the plan fails if they lose everything.
+F What is the difference between conservation and preservation? | Conservation allows careful use. Preservation tries to keep a place without use.
+F Can technology save nature? | It can help, for example with satellites and drones, but people must also change how they act.
+== 5 Rights, Laws and Democracy
+# The Universal Declaration of 1948
+O In 1948 the United Nations agreed on the Universal Declaration of Human Rights. It has 30 articles and is for every person.
+C Kinds of rights | Civil and political: life, freedom, a fair trial, a vote. | Economic and social: school, health, work, food. | Cultural: your language, faith and customs.
+X Rights cannot be taken away, but they can be violated. They can also clash. Free speech does not mean that you may spread lies that harm others. Then we must find a fair balance.
+E Malala Yousafzai from Pakistan spoke up for the right of girls to learn. She was attacked in 2012 but went on. In 2014 she and Kailash Satyarthi from India, who fights child labour, received the Nobel Peace Prize.
+A Choose three news stories. Which right is respected or violated in each?
+K Rights are universal: for all, everywhere. | Governments must protect them. | Each of us can defend them.
+Q When was the Universal Declaration of Human Rights agreed? | 1948 | 1848 | 1989 | 2015 | It came after the Second World War.
+Q Why is 10 December called Human Rights Day? | the Declaration was agreed on that day | it is a holiday for judges | it is the shortest day | a king was born | It was 10 December 1948.
+Q Which is a limit to free speech? | you may not spread harmful lies | you may never disagree | only adults speak | you must whisper | Rights of others count too.
+S What did Malala Yousafzai and Kailash Satyarthi both work for? | For the rights of children, above all to learn and to be free from work.
+S Two rights clash: a loud festival and a patient who must sleep. Find a fair solution. | For example: music only until an agreed time and away from the hospital.
+# Active citizens and duties
+O Active citizens know their rights, take responsibility and work with others for change, near and far.
+C Rights and duties in India | Rights: equality, freedom, learning, faith. | Duties: respect the Constitution, protect nature, keep public property safe, live in harmony.
+P Take action | Find a problem and learn the facts. | Talk to the people concerned. | Set one small, clear goal. | Act: write, collect, build, teach. | Look back: did it help? What next?
+X Digital citizenship is part of it. What you write online is also a public act. A global citizen thinks about people in other places and in the future.
+A Plan a class action for one week. Write the goal with a number, for example: "Cut food waste from 8 kg to 4 kg."
+K Taking part is more than voting. | Service should be done with people, not only for them. | Small groups can start big changes.
+Q Which goal is the clearest? | Cut lunch waste by half in one month. | Be good. | Help everyone. | Do something nice. | It can be measured.
+Q Which is a duty of Indian citizens? | to protect the environment | to own a car | to win medals | to speak one language only | It is named in the Constitution.
+Q What is a global citizen? | someone who cares about people everywhere | a person with ten passports | a pilot | a tourist | Our choices affect others.
+S What is the difference between charity and changing a cause? Use "hunger". | Charity gives food today. Changing the cause helps people to grow or earn food.
+S Name one right you have at school and the duty that goes with it. | For example: right to learn; duty not to disturb others.
+# How a law is made
+O Laws are made in steps, apply to everyone and can be changed.
+P How a law is made in India | A bill is written. | It is read and debated in one house of Parliament. | It is voted on. | The other house does the same. | The president signs it, and it becomes an Act.
+C Fair and unfair laws | Fair: clear, the same for all, with a good reason. | Unfair: treats people badly because of who they are. For example, laws in South Africa once kept black and white people apart.
+X Nelson Mandela spent 27 years in prison for fighting those laws, called apartheid. In 1994 he became president in the first election where all adults could vote.
+A Study a school rule with four questions: What is it for? Is it clear? Is it fair? Does it work? Write a better version.
+K The rule of law means nobody is above it. | Breaking a law has consequences. | People can work peacefully to change a law.
+Q What is a bill? | a plan for a law | a finished law | a judge | a prison | It must first be passed.
+Q Who signs a bill so that it becomes law in India? | the president | the mayor | a teacher | the police | It is the last step.
+Q What was apartheid? | unfair laws that separated people by race | a sport | a festival | a new city | It was in South Africa.
+S What does "nobody is above the law" mean? | Leaders and rich people must follow the law like all others.
+S Write a law you would like to have. Say who it helps and who it may trouble. | Your own answer.
+# Justice in a court
+O Justice asks what is fair when there is harm, difference or need.
+C Kinds of justice | Fair shares: who gets what? | Fair process: is everyone heard, with proof? | Repair: how do we heal the harm? | Punishment: what is a right result for a wrong act?
+P In a court | One side says what happened. | The other side answers. | Proof and witnesses are heard. | The judge decides by the law. | The loser may appeal to a higher court.
+X A person is innocent until proven guilty. Equality gives all the same. Equity gives each what is needed to have the same chance. A blind student who gets a test in Braille does not get an advantage. The barrier is taken away.
+A Hold a class court about a case from a story: Was Jack right to take the giant's gold? Give both sides a lawyer.
+K Bias can lead to a wrong decision. | Justice needs proof. | Free legal help matters for poor people.
+Q What is equity? | giving what each needs for a fair chance | the same for all | the most for me | nothing for anyone | Needs are different.
+Q "Innocent until proven guilty" means ... | there must be proof | everyone is guilty | no trial | the police decide | The court must be shown proof.
+Q What can someone do who thinks the court was wrong? | appeal | run away | fight the judge | nothing | A higher court looks at it again.
+S Someone wrote on a school wall. Give one punishing and one repairing answer. Which is better? | Punishing: lose break. Repairing: clean and paint the wall. Your own view with a reason.
+S Is it fair that a taller child gets no box to look over the wall? | Yes, if all can now see. That is equity.
+# Free media, fair courts and voting
+O A democracy is more than elections. It needs free speech, free media, fair courts and people who take part.
+C Two forms | Direct: people vote on the question itself. | Representative: people choose others to decide for them. India works like this.
+W In a district 60,000 people may vote and 39,000 do. What is the turnout? | Divide => 39,000 ÷ 60,000 = 0.65 | Change to percent => 0.65 × 100 = 65 | = 65%
+X A majority can be wrong or can hurt a small group. That is why a constitution protects minorities. In India the Election Commission makes sure that elections are free and fair. The voting age has been 18 since 1989.
+A Hold an election with three parties. Each writes three promises. Voters ask: How will you do it? What does it cost?
+K Every vote counts the same. | Losing with respect is part of democracy. | An informed voter checks facts.
+Q What form of democracy does India have? | representative | direct only | none | a monarchy | People elect members to decide for them.
+Q Why do constitutions protect minorities? | so that the majority cannot harm them | to stop elections | to make them leaders | to save time | Rights are for all.
+Q Who runs elections in India? | the Election Commission | the army | the biggest party | the newspapers | It must be neutral.
+S Results: A 420, B 380, C 200. Did A get more than half? | No. There were 1,000 votes and A got 42%.
+S Why is a free press important? | It tells people what leaders do, so that they can choose well.
+F Are there democracies with a king or queen? | Yes, for example Japan, Norway and the United Kingdom. The elected government makes the decisions.
+F What can a ten-year-old do in a democracy? | Join a school council, write to leaders, start a petition with adults and learn to judge news.

@@ -19,6 +19,9 @@ const { currentUnits } = require('../services/syllabusUnits');
 // ── GET /teacher/syllabus/current ─────────────────────────────────────────
 router.get('/current', async (req, res) => {
   const { grade, subject, curriculum, schoolId } = req.query;
+  const { ibPypUnits } = require('../services/ibPyp');
+  const ibUnits = ibPypUnits(curriculum, grade, subject);
+  if (ibUnits) return res.json({ units: ibUnits });
   res.json({ units: await currentUnits({ grade, subject, curriculum, schoolId }) });
 });
 
@@ -232,6 +235,15 @@ router.get('/topic-by-name/resources', async (req, res) => {
     const pdfFile = /^[a-z0-9]+\.pdf$/i.test(String(req.query.pdf || '')) ? String(req.query.pdf).toLowerCase() : undefined;
     if (!curriculum || !grade || !subject || !topic) {
       return res.status(400).json({ error: 'curriculum, grade, subject and topic are required.' });
+    }
+    // IB PYP Class 3 and Class 5 lessons are written ahead of time and kept with the code: no database, no live AI.
+    const ibLesson = require('../services/ibPyp').ibPypLesson(curriculum, grade, subject, topic, pdfFile);
+    if (ibLesson) {
+      const topicId = `ib-pyp:${grade}:${subject}:${topic}`;
+      return res.json({ ok: true, resources: [{
+        id: `${topicId}:AI_EXPLANATION`, topicId, resourceType: 'AI_EXPLANATION', status: 'READY',
+        sourceTier: 'ORIGINAL_AI', source: 'Aivorah lesson', payload: ibLesson,
+      }] });
     }
     const { resolveResourcesByTopicName } = require('../services/curriculum/resourceResolver');
     const resources = await resolveResourcesByTopicName({ curriculum, grade, subject, topic, pdfFile });
