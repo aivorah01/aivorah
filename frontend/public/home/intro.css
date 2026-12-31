@@ -51,6 +51,20 @@ html.intro-active:not(.intro-revealing) body > :not(.site-intro) { visibility: h
   .intro-video,
   .intro-final { object-fit: cover; }
   .intro-curtain::before { background-size: cover; }
+  /* The closing text sits near the bottom edge, so wide windows crop only the sky at the top. */
+  html:not(.intro-phone) .site-intro,
+  html:not(.intro-phone) .intro-curtain::before { background-position: center bottom; }
+  html:not(.intro-phone) .intro-video,
+  html:not(.intro-phone) .intro-final { object-position: center bottom; }
+}
+/* Normal desktop and laptop windows: the browser bars make them wider than 16:9, so fit the entire frame
+   to the window: nothing cropped, no bands. Very wide or squarish screens keep the crop above,
+   where stretching would look wrong. */
+@media (min-aspect-ratio: 3/2) and (max-aspect-ratio: 5/2) {
+  html.intro-active:not(.intro-phone) .site-intro,
+  html:not(.intro-phone) .intro-curtain::before { background-size: 100% 100%; }
+  html:not(.intro-phone) .intro-video,
+  html:not(.intro-phone) .intro-final { object-fit: fill; }
 }
 .intro-video:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .intro-final { pointer-events: none; }
