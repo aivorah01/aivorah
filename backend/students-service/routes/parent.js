@@ -24,7 +24,7 @@ const parentLink = require('../services/parentLink');
 
 router.param('parentEmail', requireParentSelf);
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY });
 
 // Same @aivorah.student login-ID scheme the monolith used, kept identical so
 // existing accounts created there stay consistent with new ones created here.

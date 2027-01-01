@@ -108,7 +108,7 @@ router.post('/teacher', async (req, res) => {
     }
 
     const Groq = require('groq-sdk');
-    const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    const client = new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY });
 
     const systemPrompt = `You are an expert AI teaching assistant for the Aivorah platform, helping a professional school teacher make data-driven decisions.
 
@@ -201,7 +201,7 @@ router.post('/parent', async (req, res) => {
     if (!question?.trim()) return res.status(400).json({ error: 'question is required' });
 
     const Groq = require('groq-sdk');
-    const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    const client = new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY });
 
     const systemPrompt = `You are a warm, supportive AI assistant helping a parent understand and support their child's learning journey on the Aivorah platform.
 

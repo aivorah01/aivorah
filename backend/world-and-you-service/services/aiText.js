@@ -18,7 +18,7 @@ const REASONING_BUDGET = 1024;
 const DEFAULT_PAUSE_MS = 60 * 1000;
 
 // No retries inside the SDK: the next model is the retry.
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
+const groq = new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY, maxRetries: 0 });
 const pausedUntil = new Map(); // model -> time (ms) from which it may be asked again
 
 const statusOf = (err) => err?.status || err?.response?.status;

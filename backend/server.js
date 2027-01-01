@@ -10,6 +10,8 @@ const http = require('http');
 
 // Before the services load: they take fetch when they make their Supabase client.
 globalThis.fetch = require('./shared/bigReads').bigReads(globalThis.fetch, process.env.SUPABASE_URL);
+// A second Groq key takes over when the first has reached its limit.
+globalThis.fetch = require('./shared/groqKeys').withGroqKeys(globalThis.fetch);
 
 const PORT = process.env.PORT || 4000;
 

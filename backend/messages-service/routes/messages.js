@@ -671,7 +671,7 @@ router.post('/aivorah-reply', async (req, res) => {
       .reverse().map((m) => ({ role: m.sender_email === me ? 'user' : 'assistant', content: String(m.content || '').slice(0, 800) }));
 
     const Groq = require('groq-sdk');
-    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    const groq = new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY });
     // Aivorah is a general assistant: answer "how do I use X" questions about
     // the app directly and completely, AND (for parents) offer supportive,
     // practical advice on helping their child learn — whichever the message

@@ -85,7 +85,7 @@ const { embed } = require('../services/embeddings');
 
 const { withTextFallback } = require('../services/groqResilient');
 const { keepSingleAnswer, askedCount, EXTRA } = require('../services/quizCheck');
-const groq = withTextFallback(new Groq({ apiKey: process.env.GROQ_API_KEY }));
+const groq = withTextFallback(new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY }));
 // Result badge from the score itself (the model used to pick unrelated labels)
 function stampForScore(score) {
   return score >= 85 ? 'Excellent Work!' : score >= 60 ? 'Good Effort!' : score >= 30 ? 'Keep Going!' : "Let's Try Again";

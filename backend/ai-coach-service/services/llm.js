@@ -4,7 +4,7 @@ const { logLLMCall } = require('./tokenLogger');
 // Key rotation: GROQ_API_KEY, then GROQ_API_KEY_1, _2, ... — when one key
 // hits its rate-limit cap, the next one takes over instead of the whole
 // request failing. One Groq client per key, built once at startup.
-const GROQ_KEYS = ['GROQ_API_KEY', 'GROQ_API_KEY_1', 'GROQ_API_KEY_2', 'GROQ_API_KEY_3', 'GROQ_API_KEY_4']
+const GROQ_KEYS = ['GROQ_API_KEY', 'GROQ_API_KEY_1', 'GROQ_API_KEY_2', 'GROQ_API_KEY_3', 'GROQ_API_KEY_4', 'GROQ_API_KEY_5']
   .map((name) => process.env[name])
   .filter(Boolean);
 const groqClients = GROQ_KEYS.map((apiKey) => new Groq({ apiKey }));

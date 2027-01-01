@@ -421,7 +421,7 @@ router.post('/admin/ai-draft', requireAdminScope, async (req, res) => {
   if (!prompt) return res.status(400).json({ error: 'A short description of the announcement is required' });
   try {
     const Groq = require('groq-sdk');
-    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    const groq = new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY });
     const completion = await groq.chat.completions.create({
       model: 'openai/gpt-oss-120b',
       messages: [{

@@ -2,7 +2,7 @@ const Groq = require('groq-sdk');
 const nodemailer = require('nodemailer');
 const { Resend } = require('resend');
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = new Groq({ fetch: require('../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY });
 const SUPPORT_TEAM_EMAIL = 'aivorah24@gmail.com';
 
 // Resend (HTTP API) primary, Gmail SMTP fallback - same pattern already

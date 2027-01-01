@@ -34,7 +34,7 @@ function groq() {
   if (!process.env.GROQ_API_KEY) throw new Error('GROQ_API_KEY not configured');
   if (!groqClient) {
     const Groq = require('groq-sdk');
-    groqClient = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    groqClient = new Groq({ fetch: require('../../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY });
   }
   return groqClient;
 }
@@ -169,7 +169,7 @@ async function checkProviders({ force = false } = {}) {
     probe('groq', async () => {
       if (!process.env.GROQ_API_KEY) throw new Error('GROQ_API_KEY not configured');
       const Groq = require('groq-sdk');
-      await new Groq({ apiKey: process.env.GROQ_API_KEY }).chat.completions.create({
+      await new Groq({ fetch: require('../../../shared/groqKeys').groqFetch, apiKey: process.env.GROQ_API_KEY }).chat.completions.create({
         model: 'openai/gpt-oss-120b', max_tokens: 20, messages: [{ role: 'user', content: 'Reply with OK' }],
       });
       return 'text model answered';
