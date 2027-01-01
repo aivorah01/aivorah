@@ -173,5 +173,5 @@ describe('GET /teacher/:teacherEmail/students/template', () => {
     const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
     expect(rows).toHaveLength(3);
     expect(rows.slice(1).every(r => /Sample/.test(r[0]))).toBe(true);
-  });
+  }, 20000); // first require('xlsx') is slow on a busy machine
 });

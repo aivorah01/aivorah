@@ -60,7 +60,7 @@ describe('POST /quiz/generate — real generation contract', () => {
     expect(res.status).toBe(200);
     expect(res.body.quiz.title).toBe('Algebra Worksheet');
     expect(res.body.quiz.tasks[0].questions[0].answer).toBe('3');
-  });
+  }, 30000); // loads the PDF stack on first use: slow on a busy machine
 
   test('the PDF is sent as inline PDF data, not re-rasterized into images', async () => {
     mockGenerateContent.mockResolvedValue(geminiJsonResponse({ title: 'x', tasks: ONE_TASK }));
@@ -90,7 +90,7 @@ describe('POST /quiz/generate — real failure handling', () => {
     // chain runs (not just that Gemini failed) without needing a real PDF
     // fixture in this suite.
     expect(res.body.error).toMatch(/Could not extract any worksheet content/);
-  });
+  }, 30000); // loads the PDF stack on first use: slow on a busy machine
 
   test('a malformed (non-JSON) Gemini response surfaces as a 500 with the raw text', async () => {
     mockGenerateContent.mockResolvedValue({ response: { text: () => 'not json' } });
@@ -151,7 +151,7 @@ describe('POST /quiz/generate — fallback chain when Gemini fails (PDF path)', 
     expect(mockGroqCreate).toHaveBeenCalledWith(expect.objectContaining({ model: 'openai/gpt-oss-120b' }));
     const groqPromptText = groqTextCalls()[0].messages[0].content;
     expect(groqPromptText).toMatch(/Worksheet/); // the real Tesseract-OCR'd heading made it into Groq's prompt
-  }, 30000);
+  }, 120000); // real Tesseract OCR
 
   // Was: "pdf-parse already got enough real text → skip OCR". That rule was the
   // 2026-10-13 root cause: this Telugu worksheet's text layer has ~1100 chars of

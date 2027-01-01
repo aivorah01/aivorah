@@ -8,6 +8,15 @@ jest.replaceProperty(Platform, 'OS', 'web' as any);
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- must load after the platform is set
 const { CreationModeSelector } = require('../../components/CreationModeSelector') as typeof import('../../components/CreationModeSelector');
 
+// Prepare Worksheet is web-only (the phone app shows a "use the web app" alert),
+// so this file renders the web build. See CreationModeSelector.tsx (IS_WEB).
+jest.mock('react-native/Libraries/Utilities/Platform', () => ({
+  __esModule: true,
+  default: { OS: 'web', select: (obj: any) => obj.web ?? obj.default ?? obj.ios },
+  OS: 'web',
+  select: (obj: any) => obj.web ?? obj.default ?? obj.ios,
+}));
+
 const colors: any = { textDim: '#999', textMain: '#111' };
 
 test('options are Prepare Worksheet, Upload Worksheet, Generate AI Assignment, Bulk Upload; Prepare Worksheet opens its page', async () => {

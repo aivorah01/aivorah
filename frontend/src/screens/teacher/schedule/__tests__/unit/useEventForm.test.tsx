@@ -122,6 +122,7 @@ describe('useEventForm', () => {
     await user.press(screen.getByTestId('save-event'));
 
     await waitFor(() => expect(screen.getByTestId('modalVisible').props.children).toBe('false'));
+    // Second argument: teacherWorkspace, not set on this screen.
     expect(createEvent).toHaveBeenCalledWith(expect.objectContaining({
       title: 'My New Event', studentId: 'all', createdBy: 'teacher', creatorEmail: 'teacher@aivorah.test',
     }), undefined);

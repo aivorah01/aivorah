@@ -16,6 +16,15 @@ describe('requireAdminScope gate', () => {
     const res = await request(app).get('/school-admin/classes');
     expect(res.status).toBe(401);
   });
+
+  test('refuses a teacher, even for another school id they pass', async () => {
+    mockSb.setTable('users', { data: { id: 'teacher-1', role: 'teacher', school_id: 'school-1' }, error: null });
+    for (const path of ['/school-admin/classes', '/school-admin/people', '/school-admin/overview', '/school-admin/students']) {
+      const res = await request(app).get(`${path}?adminEmail=teacher@school.test&schoolId=school-2`);
+      expect(res.status).toBe(403);
+      expect(res.body).toEqual({ error: 'Not authorized to manage this school' });
+    }
+  });
 });
 
 describe('GET /school-admin/classes', () => {
