@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -15,6 +15,6 @@ declare const __DEV__: boolean;
 const LIVE_SERVICE = liveServiceUrl('aivorah-world-and-you-service', 'https://aivorah-world-and-you-service-kt7l.onrender.com');
 
 const WORLD_AND_YOU_SERVER_URL =
-  USE_LOCAL_SERVICES ? 'http://localhost:3010' : LIVE_SERVICE;
+  USE_LOCAL_SERVICES ? localServiceUrl('aivorah-world-and-you-service') : LIVE_SERVICE;
 
 export default WORLD_AND_YOU_SERVER_URL;

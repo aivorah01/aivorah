@@ -1,5 +1,5 @@
 {
-  "buildCommand": "EXPO_NO_TELEMETRY=1 CI=1 npx expo export --platform web && node scripts/finish-web-build.js",
+  "buildCommand": "EXPO_PUBLIC_GCP_PROJECT_NUMBER=${EXPO_PUBLIC_GCP_PROJECT_NUMBER:-345426001727} EXPO_NO_TELEMETRY=1 CI=1 npx expo export --platform web && node scripts/finish-web-build.js",
   "outputDirectory": "dist",
   "redirects": [
     {

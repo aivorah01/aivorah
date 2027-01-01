@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -18,6 +18,6 @@ const LIVE_SERVICE = liveServiceUrl('aivorah-students-service', 'https://aivorah
 
 // EXPO_PUBLIC_STUDENTS_URL points only this service elsewhere (e.g. a local copy).
 const STUDENTS_SERVER_URL =
-  process.env.EXPO_PUBLIC_STUDENTS_URL || (USE_LOCAL_SERVICES ? 'http://localhost:3017' : LIVE_SERVICE);
+  process.env.EXPO_PUBLIC_STUDENTS_URL || (USE_LOCAL_SERVICES ? localServiceUrl('aivorah-students-service') : LIVE_SERVICE);
 
 export default STUDENTS_SERVER_URL;

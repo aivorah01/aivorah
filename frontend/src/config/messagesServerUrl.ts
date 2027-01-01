@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -13,6 +13,6 @@ declare const __DEV__: boolean;
 const LIVE_MESSAGES_BACKEND = liveServiceUrl('aivorah-messages-service', 'https://aivorah-messages-service-v1-olh5.onrender.com');
 
 const MESSAGES_SERVER_URL =
-  USE_LOCAL_SERVICES ? 'http://localhost:3020' : LIVE_MESSAGES_BACKEND;
+  USE_LOCAL_SERVICES ? localServiceUrl('aivorah-messages-service') : LIVE_MESSAGES_BACKEND;
 
 export default MESSAGES_SERVER_URL;

@@ -1,4 +1,4 @@
-import { LEGACY_ACCOUNT_BACKEND, USE_LOCAL_SERVICES } from './localServices';
+import { LEGACY_ACCOUNT_BACKEND, USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { liveServiceUrl } from './cloudRun';
 
 // Auth microservice base URL (aivorah-auth-service) — /user/sync, /user/role,
@@ -13,6 +13,6 @@ import { liveServiceUrl } from './cloudRun';
 export const LIVE_SERVICE = liveServiceUrl('aivorah-auth-service', 'https://aivorah-auth-service-1.onrender.com');
 
 const AUTH_SERVER_URL =
-  USE_LOCAL_SERVICES ? 'http://localhost:4001' : (LEGACY_ACCOUNT_BACKEND ?? LIVE_SERVICE);
+  USE_LOCAL_SERVICES ? localServiceUrl('aivorah-auth-service') : (LEGACY_ACCOUNT_BACKEND ?? LIVE_SERVICE);
 
 export default AUTH_SERVER_URL;

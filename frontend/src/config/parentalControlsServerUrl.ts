@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -15,6 +15,6 @@ const LIVE_SERVICE = liveServiceUrl('aivorah-parental-controls-service', 'https:
 const OVERRIDE = process.env.EXPO_PUBLIC_PARENTAL_CONTROLS_URL;
 
 const PARENTAL_CONTROLS_SERVER_URL =
-  OVERRIDE || (USE_LOCAL_SERVICES ? 'http://localhost:3018' : LIVE_SERVICE);
+  OVERRIDE || (USE_LOCAL_SERVICES ? localServiceUrl('aivorah-parental-controls-service') : LIVE_SERVICE);
 
 export default PARENTAL_CONTROLS_SERVER_URL;

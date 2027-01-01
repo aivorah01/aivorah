@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -15,6 +15,6 @@ const LIVE_LEARNING_PATHS_BACKEND = liveServiceUrl('aivorah-learning-paths-servi
 
 // EXPO_PUBLIC_LEARNING_PATHS_URL points only this service elsewhere (e.g. a local copy).
 const LEARNING_PATHS_SERVER_URL =
-  process.env.EXPO_PUBLIC_LEARNING_PATHS_URL || (USE_LOCAL_SERVICES ? 'http://localhost:3015' : LIVE_LEARNING_PATHS_BACKEND);
+  process.env.EXPO_PUBLIC_LEARNING_PATHS_URL || (USE_LOCAL_SERVICES ? localServiceUrl('aivorah-learning-paths-service') : LIVE_LEARNING_PATHS_BACKEND);
 
 export default LEARNING_PATHS_SERVER_URL;

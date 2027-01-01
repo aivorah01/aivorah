@@ -15,21 +15,22 @@ Architecture, the repo list and deployment maps live in the private `aivorah24/a
 npm ci
 npm run web          # Expo web dev server
 ```
-By default web dev calls the **live** backend services. To call services on localhost instead:
+By default web dev calls the **live** backend. Put `EXPO_PUBLIC_GCP_PROJECT_NUMBER=345426001727` in `.env.local` so it uses Cloud Run (Vercel and EAS builds already set it). To call the backend running on your PC instead (`npm start` in `../backend`, port 4000):
 ```bash
 EXPO_PUBLIC_USE_LOCAL_SERVICES=1 npm run web
 ```
-Each `src/config/*ServerUrl.ts` file holds that service's live URL and local port.
+Each `src/config/*ServerUrl.ts` file holds that service's live URL; locally every service is `http://localhost:4000/<service>`.
 
 ## Environment variables
 All optional; none are secrets (they are bundled into the client).
 
 | Variable | Purpose |
 |---|---|
-| `EXPO_PUBLIC_USE_LOCAL_SERVICES` | `1` = point every service URL at localhost (web dev only) |
+| `EXPO_PUBLIC_GCP_PROJECT_NUMBER` | Google Cloud project number: every service uses its path on the Cloud Run backend. Set in `vercel.json` and `eas.json` |
+| `EXPO_PUBLIC_USE_LOCAL_SERVICES` | `1` = point every service URL at the local backend, `http://localhost:4000` (web dev only) |
 | `EXPO_PUBLIC_ASSIGNMENTS_URL` | Override the assignments service URL |
 | `EXPO_PUBLIC_STUDENTS_URL` | Override the students service URL |
-| `EXPO_PUBLIC_LEARNING_PATHS_URL` | Override the learning-paths service URL (e.g. `http://localhost:3015`) |
+| `EXPO_PUBLIC_LEARNING_PATHS_URL` | Override the learning-paths service URL (e.g. `http://localhost:4000/learning-paths`) |
 | `EXPO_PUBLIC_SCHOOL_ADMIN_URL` | Override the school-admin service URL |
 | `EXPO_PUBLIC_PARENTAL_CONTROLS_URL` | Override the parental-controls service URL |
 | `EXPO_PUBLIC_PLATFORM_ADMIN_URL` | Override the platform-admin service URL |

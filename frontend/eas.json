@@ -6,6 +6,7 @@
   "build": {
     "development": {
       "developmentClient": true,
+      "env": { "EXPO_PUBLIC_GCP_PROJECT_NUMBER": "345426001727" },
       "distribution": "internal",
       "android": { "buildType": "apk" },
       "ios": { "simulator": true }
@@ -18,6 +19,7 @@
     },
     "preview": {
       "distribution": "internal",
+      "env": { "EXPO_PUBLIC_GCP_PROJECT_NUMBER": "345426001727" },
       "android": { "buildType": "apk" },
       "ios": { "simulator": false }
     },
@@ -29,6 +31,7 @@
     },
     "production": {
       "autoIncrement": true,
+      "env": { "EXPO_PUBLIC_GCP_PROJECT_NUMBER": "345426001727" },
       "android": { "buildType": "app-bundle" },
       "ios": { "resourceClass": "m-medium" }
     }

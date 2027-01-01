@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -15,6 +15,6 @@ declare const __DEV__: boolean;
 const LIVE_SERVICE = liveServiceUrl('aivorah-daily-habits-service', 'https://aivorah-daily-habits-service-maj1.onrender.com');
 
 const DAILY_HABITS_SERVER_URL =
-  USE_LOCAL_SERVICES ? 'http://localhost:3012' : LIVE_SERVICE;
+  USE_LOCAL_SERVICES ? localServiceUrl('aivorah-daily-habits-service') : LIVE_SERVICE;
 
 export default DAILY_HABITS_SERVER_URL;

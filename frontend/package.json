@@ -7,7 +7,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "vercel-build": "EXPO_NO_TELEMETRY=1 CI=1 expo export --platform web && node scripts/finish-web-build.js",
+    "vercel-build": "EXPO_PUBLIC_GCP_PROJECT_NUMBER=${EXPO_PUBLIC_GCP_PROJECT_NUMBER:-345426001727} EXPO_NO_TELEMETRY=1 CI=1 expo export --platform web && node scripts/finish-web-build.js",
     "test": "jest",
     "test:unit": "jest --testPathIgnorePatterns=\"integration\"",
     "test:integration": "jest --testPathPattern=integration",

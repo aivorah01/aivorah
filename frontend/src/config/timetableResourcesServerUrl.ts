@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -10,6 +10,6 @@ const LIVE_SERVICE = liveServiceUrl('aivorah-timetable-resources-service', 'http
 // EXPO_PUBLIC_TIMETABLE_URL points only this service elsewhere (e.g. a local copy),
 // like EXPO_PUBLIC_SCHOOL_ADMIN_URL does for the school-admin service.
 const TIMETABLE_RESOURCES_SERVER_URL =
-  process.env.EXPO_PUBLIC_TIMETABLE_URL || (USE_LOCAL_SERVICES ? 'http://localhost:3021' : LIVE_SERVICE);
+  process.env.EXPO_PUBLIC_TIMETABLE_URL || (USE_LOCAL_SERVICES ? localServiceUrl('aivorah-timetable-resources-service') : LIVE_SERVICE);
 
 export default TIMETABLE_RESOURCES_SERVER_URL;

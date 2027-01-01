@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -15,6 +15,6 @@ const LIVE_ASSIGNMENTS_BACKEND = liveServiceUrl('aivorah-assignments-service', '
 
 // EXPO_PUBLIC_ASSIGNMENTS_URL points only this service elsewhere (e.g. a local copy).
 const ASSIGNMENTS_SERVER_URL =
-  process.env.EXPO_PUBLIC_ASSIGNMENTS_URL || (USE_LOCAL_SERVICES ? 'http://localhost:3015' : LIVE_ASSIGNMENTS_BACKEND);
+  process.env.EXPO_PUBLIC_ASSIGNMENTS_URL || (USE_LOCAL_SERVICES ? localServiceUrl('aivorah-assignments-service') : LIVE_ASSIGNMENTS_BACKEND);
 
 export default ASSIGNMENTS_SERVER_URL;

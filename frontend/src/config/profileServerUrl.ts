@@ -1,4 +1,4 @@
-import { LEGACY_ACCOUNT_BACKEND, USE_LOCAL_SERVICES } from './localServices';
+import { LEGACY_ACCOUNT_BACKEND, USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { liveServiceUrl } from './cloudRun';
 
 // Profile microservice base URL (aivorah-profile-service) — student + parent
@@ -10,6 +10,6 @@ import { liveServiceUrl } from './cloudRun';
 const LIVE_SERVICE = liveServiceUrl('aivorah-profile-service', 'https://aivorah-profile-service-h51m.onrender.com');
 
 const PROFILE_SERVER_URL =
-  USE_LOCAL_SERVICES ? 'http://localhost:4002' : (LEGACY_ACCOUNT_BACKEND ?? LIVE_SERVICE);
+  USE_LOCAL_SERVICES ? localServiceUrl('aivorah-profile-service') : (LEGACY_ACCOUNT_BACKEND ?? LIVE_SERVICE);
 
 export default PROFILE_SERVER_URL;

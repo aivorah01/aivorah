@@ -8,7 +8,7 @@ Use this to run all 20 `aivorah-*-service` backends on Google Cloud Run instead 
 
 **How the switch works**
 - Cloud Run gives every service a fixed address: `https://aivorah-<name>-service-<project-number>.asia-south1.run.app`.
-- The frontend picks Cloud Run when the Vercel env var `EXPO_PUBLIC_GCP_PROJECT_NUMBER` is set (`aivorah-frontend/src/config/cloudRun.ts`). If it's not set, the frontend keeps the Render addresses.
+- The frontend picks Cloud Run when `EXPO_PUBLIC_GCP_PROJECT_NUMBER` is set at build time (`frontend/src/config/cloudRun.ts`). It is set to `345426001727` in `frontend/vercel.json` (build command) and `frontend/eas.json`; a Vercel env var with the same name overrides it. If it's not set, the frontend keeps the Render addresses.
 - So moving over is one Vercel setting. Removing it again is the rollback.
 
 | Piece | Where |

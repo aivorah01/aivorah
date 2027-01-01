@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { Platform } from 'react-native';
 import { liveServiceUrl } from './cloudRun';
 
@@ -15,6 +15,6 @@ declare const __DEV__: boolean;
 const LIVE_SERVICE = liveServiceUrl('aivorah-teacher-dashboard-service', 'https://aivorah-teacher-dashboard-service-6lu3.onrender.com');
 
 const TEACHER_DASHBOARD_SERVER_URL =
-  USE_LOCAL_SERVICES ? 'http://localhost:3016' : LIVE_SERVICE;
+  USE_LOCAL_SERVICES ? localServiceUrl('aivorah-teacher-dashboard-service') : LIVE_SERVICE;
 
 export default TEACHER_DASHBOARD_SERVER_URL;

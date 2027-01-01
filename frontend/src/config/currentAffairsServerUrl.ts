@@ -1,4 +1,4 @@
-import { USE_LOCAL_SERVICES } from './localServices';
+import { USE_LOCAL_SERVICES, localServiceUrl } from './localServices';
 import { liveServiceUrl } from './cloudRun';
 
 // Current Affairs backend base URL (daily digest, weekly quiz, points/streaks,
@@ -10,6 +10,6 @@ const LIVE_SERVICE = liveServiceUrl('aivorah-world-and-you-service', 'https://ai
 
 // EXPO_PUBLIC_CURRENT_AFFAIRS_URL points only this feature elsewhere (e.g. a preview deploy).
 const CURRENT_AFFAIRS_SERVER_URL =
-  process.env.EXPO_PUBLIC_CURRENT_AFFAIRS_URL || (USE_LOCAL_SERVICES ? 'http://localhost:3010' : LIVE_SERVICE);
+  process.env.EXPO_PUBLIC_CURRENT_AFFAIRS_URL || (USE_LOCAL_SERVICES ? localServiceUrl('aivorah-world-and-you-service') : LIVE_SERVICE);
 
 export default CURRENT_AFFAIRS_SERVER_URL;
