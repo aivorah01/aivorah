@@ -54,6 +54,7 @@ function renderBlock(block: Block, i: number, colors: AppColors): React.ReactNod
     case 'explanation':
       return (
         <Card key={i} colors={colors}>
+          {!!block.title && <Heading colors={colors}>{block.title}</Heading>}
           <BodyText colors={colors}>{block.text}</BodyText>
         </Card>
       );

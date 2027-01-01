@@ -1,0 +1,410 @@
+{
+ "about": "CBSE Class 1 Arts and Physical Education and Well Being. NCERT prescribes no Class 1 textbook for these subjects (school learning units). Units, topics and the PE key ideas come from edurev-platform (curriculum-audit/additional-subjects-2026.json and its Class 1 PE notes); the rest of the lesson text, the Arts content and the questions are written by Aivorah for Class 1. Built into PDFs, lessons, chapter tests and Qdrant chunks by scripts/build-cbse-class1-arts-pe.cjs.",
+ "books": [
+  {
+   "subject": "Physical Education and Well Being",
+   "code": "a1pe1",
+   "folder": "physical_education",
+   "bookTitle": "Physical Education and Well Being - Class 1 Learning Units",
+   "source": "Units, topics and key ideas from edurev-platform (Class 1 PE). Lesson text and questions written by Aivorah.",
+   "units": [
+    {
+     "title": "Body Awareness and Movement",
+     "intro": "Our body can move in many ways. In this unit we learn the names of our body parts, how to keep safe space around us, and how to walk and run.",
+     "topics": [
+      {
+       "title": "Body Parts and Personal Space",
+       "intro": "Head, shoulders, arms, hands, legs and feet. Each body part helps us move.",
+       "points": [
+        ["Our body parts", "We have a head, a neck, shoulders, arms, elbows, hands, a tummy, knees, legs and feet. We use our arms to reach and wave. We use our legs and feet to stand, walk and jump."],
+        ["Touch and name", "When the teacher says a body part, we touch it. Touch your head. Touch your knees. Touch your toes. This helps us know our body well."],
+        ["Personal space", "Personal space is the little bubble of space around you. Stretch your arms out wide and turn slowly. If you touch no one, you are in your own space."],
+        ["Why leave space when moving?", "Space helps us move without bumping into others."],
+        ["How can you follow a movement signal?", "Watch or listen for the teacher's signal and move as agreed."]
+       ],
+       "words": [["Body parts", "the parts of our body, like arms, legs and head"], ["Personal space", "the safe space all around you"], ["Signal", "a sound or sign from the teacher that tells us what to do"]],
+       "activity": "Bubble game: Stand in your own space. Make a big bubble with your arms. Walk slowly when the teacher claps, and stop when the teacher raises a hand. Do not let your bubble touch anyone.",
+       "keyPoints": ["We know and can name our body parts.", "Personal space is the safe space around us.", "Space helps us move without bumping into others.", "We stop and go when the teacher gives a signal."],
+       "quiz": [
+        {"q": "Which body part do we use to wave hello?", "options": ["Hand", "Knee", "Toe", "Ear"], "a": 0, "why": "We wave with our hand."},
+        {"q": "What is personal space?", "options": ["The safe space around you", "A big playground", "A toy box", "A school bag"], "a": 0, "why": "Personal space is the safe space all around you."},
+        {"q": "Why do we leave space when moving?", "options": ["So we do not bump into others", "So we can run faster than others", "So we can sit down", "So we can hide"], "a": 0, "why": "Space helps us move without bumping into others."}
+       ]
+      },
+      {
+       "title": "Walking and Running",
+       "intro": "Walking and running take us from one place to another.",
+       "points": [
+        ["What does walking do?", "Walking moves you from one place to another."],
+        ["How we walk", "Stand tall, look ahead and swing your arms gently. Put one foot in front of the other."],
+        ["How we run", "When we run, we move faster than walking. Bend your arms, lift your knees and land softly on your feet."],
+        ["Safe running", "Look where you are going. Keep space between you and your friends. Slow down and stop when the teacher gives the signal."]
+       ],
+       "words": [["Walk", "to move by putting one foot in front of the other"], ["Run", "to move fast on your feet"], ["Stop", "to stand still"]],
+       "activity": "Traffic light game: Green card - walk. Yellow card - walk slowly. Red card - stop and stand still like a statue.",
+       "keyPoints": ["Walking moves you from one place to another.", "Running is faster than walking.", "We look ahead and keep space when we run.", "We stop when the teacher gives the signal."],
+       "quiz": [
+        {"q": "What does walking do?", "options": ["Moves you from one place to another", "Helps you sleep", "Makes you sing", "Makes you sit"], "a": 0, "why": "Walking moves you from one place to another."},
+        {"q": "Which is faster?", "options": ["Running", "Walking", "Standing", "Sitting"], "a": 0, "why": "Running is faster than walking."},
+        {"q": "What should you do when the teacher shows the stop signal?", "options": ["Stand still", "Run faster", "Jump around", "Shout"], "a": 0, "why": "We stop and stand still when we see the stop signal."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "Which body part do we use to stand and walk?", "options": ["Legs and feet", "Ears", "Nose", "Hair"], "answer": "Legs and feet."},
+      {"type": "true_false", "text": "Space helps us move without bumping into others.", "answer": "True."},
+      {"type": "short", "text": "Name three parts of your body.", "answer": "Any three, for example head, arms and legs."},
+      {"type": "short", "text": "What does walking do?", "answer": "Walking moves you from one place to another."},
+      {"type": "activity", "text": "Play the traffic light game with your friends: walk on green, walk slowly on yellow and stop on red.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Balance and Coordination",
+     "intro": "In this unit we learn to keep our body steady and to move our hands, legs and eyes together.",
+     "topics": [
+      {
+       "title": "Balancing and Coordination",
+       "intro": "Can you stand on one foot like a flamingo? That is balancing!",
+       "points": [
+        ["What does balancing mean?", "Balancing means keeping your body steady."],
+        ["Try to balance", "Stand on one foot. Stretch your arms out to the sides. Look at one spot in front of you. Count to five, then change feet."],
+        ["What is coordination?", "Coordination is when our body parts work together. When we clap our hands and tap our feet at the same time, our hands and feet work together."],
+        ["Eyes and hands together", "When we catch a ball, our eyes watch the ball and our hands move to catch it."]
+       ],
+       "words": [["Balance", "keeping your body steady"], ["Coordination", "body parts working together"], ["Steady", "not falling or wobbling"]],
+       "activity": "Flamingo stand: Stand on one foot with your arms out. Count to five. Now try the other foot.",
+       "keyPoints": ["Balancing means keeping your body steady.", "Looking at one spot helps us balance.", "Coordination means body parts working together.", "Our eyes and hands work together to catch a ball."],
+       "quiz": [
+        {"q": "What does balancing mean?", "options": ["Keeping your body steady", "Running very fast", "Sleeping", "Shouting"], "a": 0, "why": "Balancing means keeping your body steady."},
+        {"q": "What helps us balance on one foot?", "options": ["Looking at one spot", "Closing our eyes", "Jumping up and down", "Turning around fast"], "a": 0, "why": "Looking at one spot helps us keep steady."},
+        {"q": "When we catch a ball, which body parts work together?", "options": ["Eyes and hands", "Ears and nose", "Hair and teeth", "Knees and elbows only"], "a": 0, "why": "Our eyes watch the ball and our hands catch it."}
+       ]
+      },
+      {
+       "title": "Moving with Control",
+       "intro": "Moving with control means we move carefully and can stop when we want.",
+       "points": [
+        ["Slow and fast", "We can move slowly like a tortoise or quickly like a rabbit. A good mover can change speed and still stay in control."],
+        ["Stop safely", "To stop safely, bend your knees a little and keep your feet apart. Then stand still."],
+        ["Listen to the signal", "Watch or listen for the teacher's signal and move as agreed."],
+        ["Control before speed", "First learn to move carefully. Then you can try to move faster."]
+       ],
+       "words": [["Control", "moving carefully the way you want"], ["Speed", "how fast or slow you move"], ["Freeze", "to stop and stay very still"]],
+       "activity": "Animal moves: Move slowly like a tortoise, hop like a rabbit, and freeze like a statue when the teacher claps.",
+       "keyPoints": ["We can move slowly or quickly.", "We bend our knees a little to stop safely.", "We move as the teacher's signal tells us.", "We learn to move carefully before moving fast."],
+       "quiz": [
+        {"q": "Which animal moves slowly?", "options": ["Tortoise", "Rabbit", "Cheetah", "Horse"], "a": 0, "why": "A tortoise moves slowly."},
+        {"q": "How do we stop safely?", "options": ["Bend the knees a little and stand still", "Fall down on the floor", "Keep running", "Close our eyes"], "a": 0, "why": "Bending the knees a little helps us stop safely."},
+        {"q": "What should we learn first?", "options": ["To move carefully", "To run as fast as we can", "To push others", "To shout loudly"], "a": 0, "why": "We learn to move with control before we move fast."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "What does balancing mean?", "options": ["Keeping your body steady", "Eating food", "Reading a book", "Drawing a picture"], "answer": "Keeping your body steady."},
+      {"type": "true_false", "text": "Coordination means our body parts work together.", "answer": "True."},
+      {"type": "short", "text": "Name one animal that moves slowly and one that moves fast.", "answer": "For example, a tortoise moves slowly and a rabbit moves fast."},
+      {"type": "short", "text": "What do you do when the teacher claps for 'freeze'?", "answer": "Stop and stay very still."},
+      {"type": "activity", "text": "Stand on one foot like a flamingo and count to five. Then try the other foot.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Playing Together",
+     "intro": "Games are more fun when we play together. In this unit we learn to take turns and share.",
+     "topics": [
+      {
+       "title": "Taking Turns",
+       "intro": "In a game, everyone gets a turn.",
+       "points": [
+        ["How do we take turns?", "We wait for our turn and let others have a turn too."],
+        ["Why follow a game rule?", "A shared rule helps everyone play the same game."],
+        ["Waiting in a line", "When we stand in a line, we wait patiently. We do not push. We cheer for our friends while we wait."],
+        ["What can you say to a new player?", "You can welcome the player and explain the game kindly."]
+       ],
+       "words": [["Turn", "your time to play"], ["Rule", "what everyone agrees to do in a game"], ["Wait", "to stay calm until it is your time"]],
+       "activity": "Ball in a circle: Sit in a circle. Roll the ball to a friend and say their name. Everyone gets one turn before anyone gets a second turn.",
+       "keyPoints": ["We wait for our turn and let others have a turn too.", "A shared rule helps everyone play the same game.", "We do not push in a line.", "We welcome new players kindly."],
+       "quiz": [
+        {"q": "How do we take turns?", "options": ["We wait for our turn and let others have a turn too", "We always go first", "We push to the front", "We take the ball away"], "a": 0, "why": "Taking turns means waiting and letting others play too."},
+        {"q": "Why do we follow a game rule?", "options": ["So everyone plays the same game", "So only one child plays", "So the game stops", "So we can cheat"], "a": 0, "why": "A shared rule helps everyone play the same game."},
+        {"q": "A new child wants to play. What can you do?", "options": ["Welcome them and explain the game kindly", "Tell them to go away", "Laugh at them", "Hide the ball"], "a": 0, "why": "We welcome new players and explain the game kindly."}
+       ]
+      },
+      {
+       "title": "Sharing Equipment",
+       "intro": "Balls, ropes, rings and cones are equipment. We share them with our friends.",
+       "points": [
+        ["What does sharing equipment mean?", "It means using the equipment fairly and letting others use it too."],
+        ["Taking care of equipment", "We use balls, ropes and rings gently. We do not throw them at others or leave them on the floor."],
+        ["Putting things back", "After the game, we help to put the equipment back in its place."],
+        ["Fair play", "Fair play means following the rules and being kind and honest, even when we are not winning."]
+       ],
+       "words": [["Equipment", "things we use to play, like balls and ropes"], ["Share", "to let others use something too"], ["Fair play", "following rules and being kind and honest"]],
+       "activity": "Pass and share: In pairs, pass one ball to each other ten times. Then give the ball to the next pair and say 'Your turn!'",
+       "keyPoints": ["Sharing equipment means using it fairly and letting others use it too.", "We use equipment gently.", "We put equipment back after playing.", "Fair play means following rules and being kind and honest."],
+       "quiz": [
+        {"q": "What does sharing equipment mean?", "options": ["Using it fairly and letting others use it too", "Keeping the ball for yourself", "Breaking the rope", "Hiding the rings"], "a": 0, "why": "Sharing means everyone gets to use the equipment."},
+        {"q": "What do we do with equipment after the game?", "options": ["Put it back in its place", "Leave it on the floor", "Throw it away", "Take it home"], "a": 0, "why": "We help to put the equipment back."},
+        {"q": "Which of these shows fair play?", "options": ["Saying the ball went out when it did", "Hiding a mistake", "Not letting a friend play", "Pushing in the line"], "a": 0, "why": "Fair play means being honest about what happened."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "Which of these is equipment we play with?", "options": ["Ball", "Pillow", "Spoon", "Book"], "answer": "Ball."},
+      {"type": "true_false", "text": "We should push to the front of the line.", "answer": "False. We wait for our turn."},
+      {"type": "short", "text": "How do we take turns?", "answer": "We wait for our turn and let others have a turn too."},
+      {"type": "short", "text": "What do we do with the equipment after playing?", "answer": "We put it back in its place."},
+      {"type": "activity", "text": "Play a game where everyone gets one turn. Say 'Your turn!' when you pass the ball.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Healthy Habits",
+     "intro": "Healthy habits help our body grow strong. In this unit we learn about clean hands, safe water, food and rest.",
+     "topics": [
+      {
+       "title": "Cleanliness and Drinking Water",
+       "intro": "Clean hands and clean water keep us healthy.",
+       "points": [
+        ["Why do we wash our hands before eating?", "Clean hands help keep food clean."],
+        ["How to wash hands", "Wet your hands. Rub them with soap - the fronts, the backs and between the fingers. Wash off the soap with water and dry your hands with a clean towel."],
+        ["What can we drink when we need water?", "We can drink safe drinking water."],
+        ["Water after play", "When we play, our body gets hot and thirsty. We take a break and drink safe water from our own bottle."]
+       ],
+       "words": [["Clean", "free from dirt and germs"], ["Soap", "something we use with water to wash our hands"], ["Safe drinking water", "clean water that is good to drink"]],
+       "activity": "Handwash song: Sing a short song while you rub your hands with soap, then rinse and dry them.",
+       "keyPoints": ["Clean hands help keep food clean.", "We wash our hands with soap and water.", "We drink safe drinking water.", "We drink water after playing."],
+       "quiz": [
+        {"q": "Why do we wash our hands before eating?", "options": ["Clean hands help keep food clean", "To make our hands cold", "To play with water", "To make the food taste sweet"], "a": 0, "why": "Clean hands help keep food clean."},
+        {"q": "What should we drink when we are thirsty?", "options": ["Safe drinking water", "Pond water", "Paint water", "Puddle water"], "a": 0, "why": "We drink safe drinking water."},
+        {"q": "What do we use to wash our hands?", "options": ["Soap and water", "Sand", "Paint", "Mud"], "a": 0, "why": "We wash our hands with soap and water."}
+       ]
+      },
+      {
+       "title": "Rest and Daily Routines",
+       "intro": "Every day we eat, play, learn and rest. This is our daily routine.",
+       "points": [
+        ["Why do we need rest?", "Rest gives our bodies time to recover."],
+        ["Sleep well", "A good night's sleep helps us feel fresh and ready to learn and play the next day."],
+        ["Why eat different kinds of food?", "Different foods give our bodies different useful things."],
+        ["My day", "Wake up, brush your teeth, take a bath, eat breakfast, go to school, play, eat, rest and sleep. Doing these at the right time every day is a good routine."]
+       ],
+       "words": [["Rest", "a quiet time when the body relaxes"], ["Routine", "the things we do every day in order"], ["Healthy food", "food that helps our body grow"]],
+       "activity": "My day chart: Draw three pictures - morning, afternoon and night. Show one healthy habit in each picture.",
+       "keyPoints": ["Rest gives our bodies time to recover.", "Sleep helps us feel fresh.", "Different foods give our bodies different useful things.", "A daily routine helps us stay healthy."],
+       "quiz": [
+        {"q": "Why do we need rest?", "options": ["Rest gives our bodies time to recover", "Rest makes us hungry", "Rest makes us run fast", "Rest is not needed"], "a": 0, "why": "Rest gives our bodies time to recover."},
+        {"q": "Why do we eat different kinds of food?", "options": ["They give our bodies different useful things", "Only sweets are good", "Food is only for fun", "We should eat one food only"], "a": 0, "why": "Different foods give our bodies different useful things."},
+        {"q": "What do we do first in the morning?", "options": ["Wake up and brush our teeth", "Go to sleep", "Eat dinner", "Play at night"], "a": 0, "why": "We wake up and brush our teeth in the morning."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "When should we wash our hands?", "options": ["Before eating", "Only once a week", "Never", "Only at night"], "answer": "Before eating."},
+      {"type": "true_false", "text": "Rest gives our bodies time to recover.", "answer": "True."},
+      {"type": "short", "text": "What can we drink when we need water?", "answer": "Safe drinking water."},
+      {"type": "short", "text": "Write two healthy habits you follow every day.", "answer": "For example, washing hands before eating and sleeping on time."},
+      {"type": "activity", "text": "Show your friends the steps of washing hands with soap.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Simple Yoga and Breathing",
+     "intro": "Yoga helps us sit and stand well and feel calm. In this unit we learn good posture and calm breathing.",
+     "topics": [
+      {
+       "title": "Posture and Calm Breathing",
+       "intro": "Sit tall, relax your shoulders and breathe slowly.",
+       "points": [
+        ["What should you do during the teacher's instructions?", "Listen or watch carefully and follow the instructions."],
+        ["Good posture", "Sit with your back straight, your shoulders relaxed and your hands on your knees. Stand tall like a tree."],
+        ["What can you notice while sitting comfortably?", "You can notice your posture, your attention and your natural breathing."],
+        ["Calm breathing", "Breathe in slowly through your nose. Breathe out slowly. Feel your tummy go up and down."],
+        ["Does everyone have to make exactly the same shape?", "No. Our bodies differ and the teacher can help us take part."],
+        ["Is a calm activity a competition?", "No. We can pay attention without comparing who is best."]
+       ],
+       "words": [["Posture", "the way we hold our body when we sit or stand"], ["Breathe", "to take air in and let it out"], ["Calm", "quiet and relaxed"]],
+       "activity": "Balloon breathing: Sit tall. Breathe in slowly and imagine your tummy is a balloon filling up. Breathe out slowly and let the balloon go small. Do it three times.",
+       "keyPoints": ["We listen and follow the teacher's instructions.", "Good posture means sitting and standing tall.", "We breathe in and out slowly to feel calm.", "Yoga is not a competition - our bodies are different."],
+       "quiz": [
+        {"q": "What is good posture?", "options": ["Sitting and standing tall", "Bending down all the time", "Lying on the floor", "Hunching your back"], "a": 0, "why": "Good posture means sitting and standing tall."},
+        {"q": "How do we breathe to feel calm?", "options": ["Slowly in and slowly out", "Very fast", "We hold our breath", "We shout"], "a": 0, "why": "Slow breathing helps us feel calm."},
+        {"q": "Is a calm activity a competition?", "options": ["No, we do not compare who is best", "Yes, the fastest wins", "Yes, the loudest wins", "Yes, only one child can win"], "a": 0, "why": "We can pay attention without comparing who is best."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "How should we sit for yoga?", "options": ["With a straight back", "Lying down", "Upside down", "On one foot"], "answer": "With a straight back."},
+      {"type": "true_false", "text": "Everyone must make exactly the same shape in yoga.", "answer": "False. Our bodies differ and the teacher can help us take part."},
+      {"type": "short", "text": "What can you notice while sitting comfortably?", "answer": "Your posture, your attention and your natural breathing."},
+      {"type": "activity", "text": "Do balloon breathing three times: breathe in slowly, then breathe out slowly.", "answer": ""}
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "Arts",
+   "code": "a1art1",
+   "folder": "fine_arts",
+   "bookTitle": "Arts - Class 1 Learning Units",
+   "source": "Unit titles from edurev-platform (Class 1 Art). Lesson text and questions written by Aivorah.",
+   "units": [
+    {
+     "title": "Drawing and Colours",
+     "intro": "We can draw what we see and what we imagine. Colours make our pictures bright and happy.",
+     "topics": [
+      {
+       "title": "Drawing and Colours",
+       "intro": "Pick up a crayon. Let us draw and colour!",
+       "points": [
+        ["Lines", "Every drawing starts with lines. Lines can be straight, wavy, curly or zig-zag. A straight line can make a road. A wavy line can make water."],
+        ["Colours around us", "The sky is blue, leaves are green, the sun is yellow and a tomato is red. Look around you and name the colours you see."],
+        ["Primary colours", "Red, yellow and blue are primary colours. We can mix them to make new colours."],
+        ["Mixing colours", "Red and yellow make orange. Yellow and blue make green. Red and blue make purple."],
+        ["Colouring neatly", "Hold the crayon gently. Colour in one direction and try to stay inside the lines."]
+       ],
+       "words": [["Line", "a mark made with a pencil or crayon"], ["Colour", "red, blue, yellow and many more"], ["Mix", "to put two colours together to make a new one"]],
+       "activity": "Draw a tree, a sun and the sky. Use green for the leaves, yellow for the sun and blue for the sky.",
+       "keyPoints": ["Lines can be straight, wavy, curly or zig-zag.", "Red, yellow and blue are primary colours.", "Yellow and blue make green.", "We colour gently and stay inside the lines."],
+       "quiz": [
+        {"q": "Which of these is a primary colour?", "options": ["Red", "Green", "Orange", "Purple"], "a": 0, "why": "Red, yellow and blue are primary colours."},
+        {"q": "What do yellow and blue make?", "options": ["Green", "Red", "Pink", "Black"], "a": 0, "why": "Yellow and blue mix to make green."},
+        {"q": "Which line looks like water?", "options": ["A wavy line", "A dot", "A square", "A star"], "a": 0, "why": "A wavy line can show water."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "What do red and yellow make?", "options": ["Orange", "Blue", "Green", "White"], "answer": "Orange."},
+      {"type": "true_false", "text": "Red, yellow and blue are primary colours.", "answer": "True."},
+      {"type": "short", "text": "Name three colours you can see in your classroom.", "answer": "Any three colours, for example blue, red and green."},
+      {"type": "short", "text": "What colour is the sky on a sunny day?", "answer": "Blue."},
+      {"type": "activity", "text": "Draw a wavy line, a zig-zag line and a curly line. Colour the space between them.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Shapes and Patterns in Art",
+     "intro": "Shapes are all around us. When shapes or colours repeat, they make a pattern.",
+     "topics": [
+      {
+       "title": "Shapes and Patterns in Art",
+       "intro": "Circle, square, triangle - let us find shapes and make patterns!",
+       "points": [
+        ["Shapes", "A circle is round like a ball. A square has four equal sides. A triangle has three sides. A rectangle is like a door."],
+        ["Shapes in pictures", "We can draw a house with a square and a triangle. We can draw a sun with a circle and lines."],
+        ["What is a pattern?", "A pattern is something that repeats. Red, blue, red, blue is a colour pattern. Circle, square, circle, square is a shape pattern."],
+        ["Patterns around us", "We see patterns on clothes, mats, rangoli, tiles and leaves."]
+       ],
+       "words": [["Shape", "the outline of a thing, like a circle or square"], ["Pattern", "something that repeats again and again"], ["Rangoli", "a colourful pattern made on the floor"]],
+       "activity": "Make a bead pattern on paper: draw circle, triangle, circle, triangle and colour them red, yellow, red, yellow.",
+       "keyPoints": ["A circle is round and a triangle has three sides.", "We can draw pictures using shapes.", "A pattern repeats again and again.", "We see patterns on clothes, tiles and rangoli."],
+       "quiz": [
+        {"q": "Which shape is round like a ball?", "options": ["Circle", "Square", "Triangle", "Rectangle"], "a": 0, "why": "A circle is round."},
+        {"q": "How many sides does a triangle have?", "options": ["Three", "Two", "Four", "Five"], "a": 0, "why": "A triangle has three sides."},
+        {"q": "What comes next? Red, blue, red, blue, ...", "options": ["Red", "Green", "Yellow", "Black"], "a": 0, "why": "The pattern repeats red, blue, so red comes next."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "Which shapes make a simple house?", "options": ["A square and a triangle", "Only a circle", "Two lines", "A star"], "answer": "A square and a triangle."},
+      {"type": "true_false", "text": "A pattern repeats again and again.", "answer": "True."},
+      {"type": "short", "text": "Complete the pattern: circle, square, circle, square, ___", "answer": "Circle."},
+      {"type": "short", "text": "Name one place where you see a pattern.", "answer": "For example, on clothes, tiles, a mat or a rangoli."},
+      {"type": "activity", "text": "Make your own pattern with two shapes and two colours.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Music and Rhythm",
+     "intro": "Music is made of sounds. Rhythm is the beat we can clap and tap.",
+     "topics": [
+      {
+       "title": "Music and Rhythm",
+       "intro": "Clap, clap, tap! Let us make music.",
+       "points": [
+        ["Sounds around us", "Birds chirp, rain goes pitter-patter and a bell goes ding-dong. Some sounds are loud and some are soft."],
+        ["What is rhythm?", "Rhythm is a beat that repeats, like clap, clap, rest. We can clap, tap and stamp a rhythm."],
+        ["Instruments", "A drum, a flute, a bell and a tabla are musical instruments. We can also make music with our hands and feet."],
+        ["Singing together", "When we sing a song together, we start together, keep the same beat and finish together."]
+       ],
+       "words": [["Music", "sounds put together in a nice way"], ["Rhythm", "a beat that repeats"], ["Instrument", "something we play to make music, like a drum"]],
+       "activity": "Clap and stamp: Clap two times and stamp one time. Repeat it four times with your class.",
+       "keyPoints": ["Some sounds are loud and some are soft.", "Rhythm is a beat that repeats.", "A drum and a flute are instruments.", "We keep the same beat when we sing together."],
+       "quiz": [
+        {"q": "What is rhythm?", "options": ["A beat that repeats", "A colour", "A shape", "A kind of food"], "a": 0, "why": "Rhythm is a beat that repeats."},
+        {"q": "Which of these is a musical instrument?", "options": ["Drum", "Spoon only for eating", "Pillow", "Book"], "a": 0, "why": "A drum is a musical instrument."},
+        {"q": "Which sound is soft?", "options": ["A whisper", "A thunderclap", "A loud drum", "A car horn"], "a": 0, "why": "A whisper is a soft sound."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "Which sound does rain make?", "options": ["Pitter-patter", "Moo", "Ding-dong", "Quack"], "answer": "Pitter-patter."},
+      {"type": "true_false", "text": "We can make a rhythm by clapping.", "answer": "True."},
+      {"type": "short", "text": "Name two musical instruments.", "answer": "For example, a drum and a flute."},
+      {"type": "short", "text": "Name one loud sound and one soft sound.", "answer": "For example, a drum is loud and a whisper is soft."},
+      {"type": "activity", "text": "Clap two times and stamp one time. Repeat it with your friends.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Movement and Dance",
+     "intro": "Dance is moving our body to music. We can show feelings and stories when we dance.",
+     "topics": [
+      {
+       "title": "Movement and Dance",
+       "intro": "When the music plays, let your body move!",
+       "points": [
+        ["Moving to music", "We can sway, turn, hop, jump and stretch to music. Slow music makes slow moves. Fast music makes quick moves."],
+        ["Dancing like animals", "Flap your arms like a bird, stamp like an elephant and hop like a frog."],
+        ["Showing feelings", "We can show happy, sleepy or surprised feelings with our face and body when we dance."],
+        ["Dances of India", "India has many dances, like Bhangra, Garba and Kathak. People dance at festivals and celebrations."],
+        ["Dance safely", "Keep space around you, move gently and stop when the music stops."]
+       ],
+       "words": [["Dance", "moving the body to music"], ["Sway", "to move gently from side to side"], ["Festival", "a happy day that people celebrate together"]],
+       "activity": "Freeze dance: Dance when the music plays. When the music stops, freeze like a statue.",
+       "keyPoints": ["We move our body to music when we dance.", "Slow music makes slow moves; fast music makes quick moves.", "We can show feelings when we dance.", "India has many dances like Bhangra, Garba and Kathak."],
+       "quiz": [
+        {"q": "What is dance?", "options": ["Moving the body to music", "Drawing a picture", "Reading a book", "Sleeping"], "a": 0, "why": "Dance is moving the body to music."},
+        {"q": "How do we move to slow music?", "options": ["Slowly", "Very fast", "We do not move", "We run away"], "a": 0, "why": "Slow music makes slow moves."},
+        {"q": "Which of these is a dance from India?", "options": ["Garba", "Football", "Cricket", "Chess"], "a": 0, "why": "Garba is a dance from India."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "What do you do in freeze dance when the music stops?", "options": ["Stand still like a statue", "Keep dancing", "Sit down and sleep", "Run around"], "answer": "Stand still like a statue."},
+      {"type": "true_false", "text": "We can show feelings when we dance.", "answer": "True."},
+      {"type": "short", "text": "Name one animal move you can dance.", "answer": "For example, hop like a frog or flap like a bird."},
+      {"type": "short", "text": "Name one dance from India.", "answer": "For example, Bhangra, Garba or Kathak."},
+      {"type": "activity", "text": "Play freeze dance with your class.", "answer": ""}
+     ]
+    },
+    {
+     "title": "Stories and Role Play",
+     "intro": "We love stories! In role play, we pretend to be someone else and act out a story.",
+     "topics": [
+      {
+       "title": "Stories and Role Play",
+       "intro": "Once upon a time... let us tell and act a story.",
+       "points": [
+        ["Parts of a story", "A story has a beginning, a middle and an end. It has characters - the people or animals in the story."],
+        ["What is role play?", "In role play, we pretend to be a character. We can be a shopkeeper, a doctor, a lion or a rabbit."],
+        ["Using voice and face", "We can talk in a big voice like a giant or a small voice like a mouse. Our face can show if the character is happy or sad."],
+        ["Simple props", "A cap, a scarf or a paper crown can help us become a character."],
+        ["Acting together", "We listen to our friends, wait for our turn to speak and clap for everyone at the end."]
+       ],
+       "words": [["Story", "a tale with a beginning, middle and end"], ["Character", "a person or animal in a story"], ["Role play", "pretending to be a character"], ["Prop", "a thing we use when acting, like a cap"]],
+       "activity": "Shop play: One friend is the shopkeeper and one is the buyer. Pretend to buy fruits. Then change roles.",
+       "keyPoints": ["A story has a beginning, a middle and an end.", "Characters are the people or animals in a story.", "In role play we pretend to be a character.", "We wait for our turn and clap for our friends."],
+       "quiz": [
+        {"q": "What is a character?", "options": ["A person or animal in a story", "A colour", "A shape", "A musical instrument"], "a": 0, "why": "Characters are the people or animals in a story."},
+        {"q": "What do we do in role play?", "options": ["Pretend to be a character", "Sleep", "Only draw", "Only read silently"], "a": 0, "why": "In role play we pretend to be a character."},
+        {"q": "Which part comes first in a story?", "options": ["The beginning", "The end", "The middle", "The clapping"], "a": 0, "why": "A story starts with the beginning."}
+       ]
+      }
+     ],
+     "exercises": [
+      {"type": "mcq", "text": "Which of these can be a prop?", "options": ["A paper crown", "The sky", "A thought", "A song only"], "answer": "A paper crown."},
+      {"type": "true_false", "text": "A story has a beginning, a middle and an end.", "answer": "True."},
+      {"type": "short", "text": "Name a character from a story you like.", "answer": "Any character, for example the monkey in a monkey story."},
+      {"type": "short", "text": "What can you pretend to be in role play?", "answer": "For example, a shopkeeper, a doctor or an animal."},
+      {"type": "activity", "text": "Act out a short story with a friend. Use a big voice for a giant and a small voice for a mouse.", "answer": ""}
+     ]
+    }
+   ]
+  }
+ ]
+}

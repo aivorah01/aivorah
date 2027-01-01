@@ -407,6 +407,13 @@ router.get('/topic-by-name/resources', async (req, res) => {
       }
     }
 
+    // CBSE: the detailed explanation of the topic goes under the picture it belongs to.
+    if (!board && bookSection && explanation?.payload?.blocks?.length) {
+      const { placeDetails } = require('../services/curriculum/sectionDetails');
+      const details = bookSection.learn?.details || bookSection.mathTutor?.details;
+      explanation.payload = { ...explanation.payload, blocks: placeDetails(explanation.payload.blocks, details) };
+    }
+
     // ICSE has no official textbook PDF: "View in Book" opens the chapter's study-book page at this topic's section.
     if (board && explanation && explanation.status === 'READY' && explanation.payload) {
       const { topicPlace } = require('../services/icseBooks');

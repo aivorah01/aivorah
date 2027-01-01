@@ -54,5 +54,5 @@ describe('POST /lesson-narration/speech', () => {
     for (let i = 0; i < 600; i++) await request(app).post('/lesson-narration/speech').set('Authorization', 'Bearer s2').send({ text: 'Hi.' });
     expect((await request(app).post('/lesson-narration/speech').set('Authorization', 'Bearer s2').send({ text: 'Hi.' })).status).toBe(429);
     expect((await request(app).post('/lesson-narration/speech').set('Authorization', 'Bearer s3').send({ text: 'Hi.' })).status).toBe(200);
-  });
+  }, 30000); // 600 requests in a row: more than Jest's 5 s default on a busy machine
 });
